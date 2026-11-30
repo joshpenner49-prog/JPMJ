@@ -19,7 +19,7 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
       await p.goto(U + pg, { waitUntil: 'networkidle' });
       ok(`${tag} ${pg} no errors`, errs.length === 0, errs.join(' | '));
       ok(`${tag} ${pg} no sideways scroll`, !(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
-      ok(`${tag} ${pg} race week`, (await p.$eval('html', e => e.dataset.raceWeek)) === 'qatar');
+      ok(`${tag} ${pg} race week`, (await p.$eval('html', e => e.dataset.raceWeek)) === 'abudhabi');
       await p.close();
     }
     await ctx.close();
@@ -36,8 +36,8 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   for (const l of links) { const r = await p.request.get(l); ok('link ' + l.replace(U, ''), r.status() === 200, r.status()); }
   // homepage
   await p.goto(U + 'index.html', { waitUntil: 'networkidle' });
-  ok('countdown label', /Qatar GP/.test(await p.textContent('[data-countdown-label]')));
-  ok('lead circuit is Lusail', /4\.304|5\.419/.test(await p.textContent('.lead')) && /Lusail/.test(await p.textContent('.lead')));
+  ok('countdown label', /Abu Dhabi GP/.test(await p.textContent('[data-countdown-label]')));
+  ok('lead circuit is Yas Marina', /5\.281/.test(await p.textContent('.lead')) && /Yas Marina/.test(await p.textContent('.lead')));
   ok('ticker duplicated for scrolling', (await p.$$eval('.ticker-item', e => e.length)) === 12);
   ok('home standings 10 rows', (await p.$$eval('.intel-table tbody tr', e => e.length)) === 10);
   ok('vegas sign hidden', !(await p.isVisible('.vegas-stage')));
@@ -48,7 +48,7 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   // standings
   await p.goto(U + 'standings.html', { waitUntil: 'networkidle' });
   ok('standings 25 drivers', (await p.$$eval('#drivers-panel tbody tr', e => e.length)) === 25);
-  ok('standings LVG column', /LVG/.test(await p.textContent('#drivers-panel thead')));
+  ok('standings QAT column', /QAT/.test(await p.textContent('#drivers-panel thead')));
   // drivers search + career toggle
   await p.goto(U + 'drivers.html'); await p.fill('#driverSearch', 'ferrari');
   ok('drivers search', (await p.$$eval('.driver-grid-card', c => c.filter(x => getComputedStyle(x).display !== 'none' && !x.classList.contains('hidden')).length)) === 2);
@@ -57,11 +57,11 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   ok('career toggle shows figures', (await p.$$eval('.tile-value', t => t.map(x => x.textContent).join(' '))).length > 5);
   // archive
   await p.goto(U + 'archive.html', { waitUntil: 'networkidle' });
-  await p.click('#round-21 .race-row-head');
-  ok('archive round 21 opens', await p.isVisible('#round-21 .race-detail'));
-  // race day page: no download for the upcoming Qatar edition
+  await p.click('#round-22 .race-row-head');
+  ok('archive round 22 opens', await p.isVisible('#round-22 .race-detail'));
+  // race day page: no download for the upcoming Abu Dhabi edition
   await p.goto(U + 'raceday.html', { waitUntil: 'networkidle' });
-  ok('raceday latest is Qatar', /Qatar Grand Prix/.test(await p.textContent('.rd-latest')));
+  ok('raceday latest is Abu Dhabi', /Abu Dhabi Grand Prix/.test(await p.textContent('.rd-latest')));
   ok('no premature download', !(await p.$('.rd-latest a[download]')));
   ok('archive has 3 editions', (await p.$$eval('.rd-archive li', e => e.length)) === 3);
   // lights out game: no jackpot outside Vegas

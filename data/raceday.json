@@ -5,16 +5,16 @@
     {
       "edition": 4,
       "season": 2026,
-      "round": 22,
-      "grand_prix": "Qatar Grand Prix",
-      "short_name": "Qatar GP",
-      "circuit": "Lusail International Circuit",
-      "race_date": "Sunday 29 November 2026",
-      "folder": "raceday/2026-qatar",
-      "filename": "JP-Race-Day-Qatar-GP-2026.pdf",
+      "round": 23,
+      "grand_prix": "Abu Dhabi Grand Prix",
+      "short_name": "Abu Dhabi GP",
+      "circuit": "Yas Marina Circuit",
+      "race_date": "Sunday 6 December 2026",
+      "folder": "raceday/2026-abu-dhabi",
+      "filename": "JP-Race-Day-Abu-Dhabi-GP-2026.pdf",
       "status": "upcoming",
       "publication_date": null,
-      "publishes": "after qualifying on Saturday 28 November"
+      "publishes": "after qualifying on Saturday 5 December"
     },
     {
       "edition": 3,

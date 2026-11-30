@@ -78,10 +78,10 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- tyre compound info panel ----------
      Update SOFT/MEDIUM/HARD's compound number below every race weekend to
      match Pirelli's official nomination for that circuit (C1 = hardest,
-     C6 = softest — three consecutive numbers get nominated as that
+     C5 = softest in 2026 — three consecutive numbers get nominated as that
      weekend's hard/medium/soft). Intermediate and wet are fixed compounds
      and are never renominated, so their blurbs don't need updating. */
-  const CURRENT_GP_COMPOUNDS = { soft: "C4", medium: "C3", hard: "C2" }; // United States GP (Austin): Pirelli nomination C2/C3/C4
+  const CURRENT_GP_COMPOUNDS = { soft: "C5", medium: "C4", hard: "C3" }; // Abu Dhabi GP (Yas Marina): Pirelli nomination C3/C4/C5
 
   const TIRE_INFO = {
     soft: `Soft (${CURRENT_GP_COMPOUNDS.soft}): highest grip, fastest lap times, wears fastest. Used in qualifying and short, aggressive stints.`,

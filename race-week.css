@@ -1000,3 +1000,86 @@
 [data-race-week="qatar"] main.theme-dark > *,
 [data-race-week="qatar"] .driver-hero > * { position: relative; z-index: 1; }
 [data-race-week="qatar"] .ticker .tag { color: #F08AA2; }
+
+/* ============================================================
+   ABU DHABI: the season finale. The UAE flag (a red hoist with
+   green, white and black bands) and a Yas Marina sunset that turns
+   to night over the dark panels. Static, never over text.
+   ============================================================ */
+[data-race-week="abudhabi"] {
+  --rw-a: #00843D; /* UAE green */
+  --rw-b: #C8102E; /* UAE red */
+  --ad-red: #C8102E;
+  --ad-green: #00843D;
+  /* Accent swap: red #C8102E is 5.9:1 on ivory. On the dark
+     surfaces below the light accent is #FF8A7A (7.6:1). */
+  --red: #C8102E;
+  --red-dark: #FF8A7A;
+  --c-surface: #0E1517;
+  --c-raise: #152024;
+  --c-rule: #243438;
+  --c-muted: #A9BAB9;
+  --ad-flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 100' preserveAspectRatio='none'%3E%3Crect width='280' height='34' fill='%2300843D'/%3E%3Crect y='33' width='280' height='34' fill='%23FFFFFF'/%3E%3Crect y='66' width='280' height='34' fill='%23191A1C'/%3E%3Crect width='70' height='100' fill='%23C8102E'/%3E%3C/svg%3E");
+}
+/* the flag across the top: a red hoist, then green, white and black */
+[data-race-week="abudhabi"] body::before,
+[data-race-week="abudhabi"] footer.site-footer::before {
+  content: "";
+  display: block;
+  height: 15px;
+  background:
+    linear-gradient(var(--ad-red), var(--ad-red)) 0 0 / 18% 100% no-repeat,
+    linear-gradient(var(--ad-green) 0 33.4%, #FFFFFF 33.4% 66.6%, #191A1C 66.6%);
+  box-shadow: inset 0 -1px 0 rgba(25, 26, 28, 0.08);
+}
+[data-race-week="abudhabi"] footer.site-footer { position: relative; border-top: 0; padding-top: 47px; }
+[data-race-week="abudhabi"] footer.site-footer::before { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; }
+/* accent rules: a small UAE flag */
+[data-race-week="abudhabi"] .rw-rule,
+[data-race-week="abudhabi"] .lead-rule {
+  width: 56px; height: 20px;
+  background: var(--ad-flag) center / 100% 100% no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(25, 26, 28, 0.14);
+}
+[data-race-week="abudhabi"] .lead-rule { width: 70px; height: 25px; }
+/* section titles: a short red hoist bar */
+[data-race-week="abudhabi"] .section-title::before,
+[data-race-week="abudhabi"] .section-head h2::before,
+[data-race-week="abudhabi"] .verdict-section-h::before,
+[data-race-week="abudhabi"] .newsletter-copy h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.2em; height: 0.72em;
+  margin-right: 0.42em;
+  vertical-align: -0.02em;
+  background: linear-gradient(90deg, var(--ad-red) 0 100%);
+  box-shadow: 0.2em 0 0 0 var(--ad-green);
+}
+[data-race-week="abudhabi"] .intel .section-title::before,
+[data-race-week="abudhabi"] .theme-dark .section-head h2::before { background: #FF8A7A; box-shadow: 0.2em 0 0 0 #3FCB7E; }
+[data-race-week="abudhabi"] .masthead-nav a.active::after,
+[data-race-week="abudhabi"] .masthead-nav a[aria-current="page"]::after { background: var(--ad-red); }
+/* white dot shows against ivory with a hairline */
+[data-race-week="abudhabi"] .rw-tag .rw-dots span { box-shadow: inset 0 0 0 1px rgba(25, 26, 28, 0.25); }
+[data-race-week="abudhabi"] .driver-hero .rw-tag .rw-dots span,
+[data-race-week="abudhabi"] .theme-dark .rw-tag .rw-dots span { box-shadow: none; }
+/* countdown: red figures over a thin green-white-black line */
+[data-race-week="abudhabi"] .countdown-unit .num { color: var(--ad-red); }
+[data-race-week="abudhabi"] .countdown-strip { border-bottom: 0; box-shadow: inset 0 -2px 0 #191A1C, inset 0 -4px 0 #FFFFFF, inset 0 -6px 0 var(--ad-green); }
+/* twilight race: a sunset glow low on the horizon of the dark panels */
+[data-race-week="abudhabi"] .intel,
+[data-race-week="abudhabi"] main.theme-dark,
+[data-race-week="abudhabi"] .driver-hero { position: relative; }
+[data-race-week="abudhabi"] .intel::before,
+[data-race-week="abudhabi"] main.theme-dark::before,
+[data-race-week="abudhabi"] .driver-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 38% at 50% 112%, rgba(255, 138, 92, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 108%, rgba(255, 92, 120, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(40, 70, 110, 0.18), transparent 45%);
+}
+[data-race-week="abudhabi"] .intel > .wrap,
+[data-race-week="abudhabi"] main.theme-dark > *,
+[data-race-week="abudhabi"] .driver-hero > * { position: relative; z-index: 1; }
+[data-race-week="abudhabi"] .ticker .tag { color: #FF8A7A; }
