@@ -1,0 +1,336 @@
+{
+  "_about": "Content for one JP Race Day Programme edition. Layout lives in raceday/template.html; build with: python3 tools/build_raceday.py raceday/2026-united-states. Fields set to null are race-weekend information that must be filled in (and verified) before the build will produce a final, publishable PDF. Every figure carries a 'kind': verified (official/primary source), measured (computed from published timing data), estimate (sourced estimate with stated assumptions) or analysis (JP Motorsport Journal's editorial view).",
+  "status": "proof",
+  "edition": 4,
+  "season": 2026,
+  "round": 23,
+  "rounds_total": 23,
+  "grand_prix": "Abu Dhabi Grand Prix",
+  "short_name": "Abu Dhabi GP",
+  "slug": "abu-dhabi",
+  "circuit_id": "ae-2009",
+  "circuit_name": "Yas Marina Circuit",
+  "location": "Yas Island, Abu Dhabi",
+  "race_date": "Sunday 6 December 2026",
+  "race_date_iso": "2026-12-06",
+  "timezone_label": "GST (UTC+4), local time in Abu Dhabi",
+  "filename": "JP-Race-Day-Abu-Dhabi-GP-2026.pdf",
+  "publication_date": null,
+  "last_verified": "30 November 2026",
+  "cover": {
+    "headline": "The $10 million finale",
+    "standfirst": "Red Bull and McLaren arrive at the last race of 2026 level on 456 points for third in the Constructors'. Whoever scores more at Yas Marina takes it; on equal points, Red Bull.",
+    "photo": null,
+    "photo_credit": null,
+    "photo_note": "Free-licensed photo pending (Wikimedia Commons is blocked in the build environment). Until then the cover uses the circuit outline."
+  },
+  "intro": "Antonelli won in Qatar, where Verstappen sealed second in the Drivers' Championship and Ferrari second in the Constructors'. Abu Dhabi is the season finale: a twilight race at Yas Marina, with practice on Friday, qualifying on Saturday and the 58-lap race on Sunday at 5pm local time, starting in daylight and finishing under floodlights. Pirelli brings its three softest compounds.",
+  "storylines": [
+    {
+      "title": "Third place, $10 million",
+      "text": "Red Bull and McLaren are level on 456 points. McLaren must outscore Red Bull: on equal points Red Bull keep third on countback.",
+      "kind": "analysis",
+      "basis": "Standings after Round 22. Countback compares wins (Red Bull 4, McLaren 3), then second places. Prize money gap: published estimates of $9–10 million; F1's payouts are confidential."
+    },
+    {
+      "title": "Drivers' third",
+      "text": "Russell 282, Hamilton 275, Norris 274: eight points cover the three of them, with 25 left.",
+      "kind": "verified"
+    },
+    {
+      "title": "Verstappen's record",
+      "text": "He and Hamilton have won five times each in Abu Dhabi. A sixth would make Verstappen the most successful driver at Yas Marina on his own.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "5.281 km",
+        "kind": "verified",
+        "source": "f1"
+      },
+      {
+        "label": "Race laps",
+        "value": "58",
+        "kind": "verified",
+        "source": "f1"
+      },
+      {
+        "label": "Race distance",
+        "value": "306.183 km",
+        "kind": "verified",
+        "source": "f1"
+      },
+      {
+        "label": "Corners",
+        "value": "16, anticlockwise",
+        "kind": "verified",
+        "source": "f1"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "2009",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2021 layout)",
+        "value": "1:25.637 (2024)",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race start",
+        "value": "17:00, sunset",
+        "kind": "verified",
+        "source": "schedule"
+      }
+    ],
+    "overtaking_aids": null,
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated activation zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy. The Yas Marina zones come in the FIA event notes on race weekend and go into the final edition.",
+    "lap_m": 5281,
+    "straight_mode_zones": null,
+    "overtake_detection": null,
+    "map_markers": [],
+    "map_sections": [],
+    "map_note": "Corner numbers and Straight Mode zones are added in the final edition, checked against the FIA circuit map.",
+    "key_sections": [
+      {
+        "name": "The two straights",
+        "text": "Two long full-throttle runs, each ending in a heavy braking zone: the clearest overtaking chances of the lap.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The hotel section",
+        "text": "A slow, twisty final sector that runs under the Yas hotel. Traction out of the slow corners matters more than top speed here.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Sunset to night",
+        "text": "The race starts at 5pm in daylight and finishes under floodlights, so the track cools as it goes on, and grip changes with it.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 22 seconds from pit entry to exit in recent years, which keeps the cost of an extra stop down.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "The final sector rewards traction and a car that looks after its rear tyres; the straights reward low drag. Most of the lap time is won or lost getting out of the slow corners.",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": null,
+    "dek": "Sixteen corners, anticlockwise, from sunset into the night: two long straights and a slow, twisty final sector under the Yas hotel."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 22 s",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 22 s",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 22 s",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Yas Marina was 21.8–22.4 s in 2023, 2024 and 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "We could not find a published net race-time loss for Yas Marina, so we do not quote one: it is less than the pit-lane time, because the cars that stay out also cover that distance.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history": [
+      {
+        "year": 2023,
+        "pattern": "Two stops",
+        "detail": "Nine of the top 10 stopped twice",
+        "kind": "measured"
+      },
+      {
+        "year": 2024,
+        "pattern": "One stop",
+        "detail": "Eight of the top 10 stopped once",
+        "kind": "measured"
+      },
+      {
+        "year": 2025,
+        "pattern": "Mostly one stop",
+        "detail": "Six of the top 10 stopped once, four twice",
+        "kind": "measured"
+      }
+    ],
+    "history_note": "On the 2021 layout the top 10 have mostly stopped once since 2024; with the softest compounds again, a second stop is the main alternative.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds, as it did for Abu Dhabi in 2025.",
+    "tyres_kind": "verified",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": null,
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "one_vs_two": "One stop has been the usual race at Yas Marina for the last two years. Two stops come in when the soft and medium wear faster than expected, or when a Safety Car makes the second stop cheap.",
+    "one_vs_two_kind": "analysis",
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "pit_window": "Last year six of the top 10 stopped once and four twice, with first stops spread from lap 7 to lap 23.",
+    "pit_window_kind": "measured",
+    "neutralisation": "A VSC or Safety Car inside the pit window makes a stop cheaper for everyone, so the leaders often pit together and little changes. The real swing comes when it falls just before a team's planned stop, or when a rival has already stopped under green. A Safety Car early in the race can make a one-stop too long and force a second stop.",
+    "neutralisation_kind": "analysis",
+    "what_to_watch": [
+      "Red Bull and McLaren. Level on 456: every point between them on Sunday decides third.",
+      "The first stop. With the softest tyres, an early stop can commit a driver to a second one.",
+      "Safety Cars. A cheap stop under the Safety Car can turn a one-stop race into a two-stop one."
+    ],
+    "foot": "Pit times: f1db · Compounds: Pirelli"
+  },
+  "briefing": {
+    "grid": null,
+    "grid_note": "The official starting grid, including penalties and any driver substitutions, is added in the final edition after qualifying.",
+    "penalties": null,
+    "schedule": [
+      {
+        "day": "Fri 4 Dec",
+        "session": "Practice 1",
+        "time": "13:30"
+      },
+      {
+        "day": "Fri 4 Dec",
+        "session": "Practice 2",
+        "time": "17:00"
+      },
+      {
+        "day": "Sat 5 Dec",
+        "session": "Practice 3",
+        "time": "14:30"
+      },
+      {
+        "day": "Sat 5 Dec",
+        "session": "Qualifying",
+        "time": "18:00"
+      },
+      {
+        "day": "Sun 6 Dec",
+        "session": "Grand Prix (58 laps)",
+        "time": "17:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "battles": [
+      {
+        "title": "Constructors P3",
+        "text": "Red Bull 456 vs McLaren 456."
+      },
+      {
+        "title": "Drivers P3",
+        "text": "Russell 282, Hamilton 275, Norris 274."
+      },
+      {
+        "title": "Constructors P7",
+        "text": "Haas 31 vs Audi 29."
+      }
+    ],
+    "five_things": [
+      "Red Bull and McLaren, level on points with an estimated $9–10 million between third and fourth.",
+      "Third in the Drivers': Russell, Hamilton and Norris, eight points apart.",
+      "Verstappen, chasing a record sixth Abu Dhabi win.",
+      "Antonelli, chasing an 11th win to end his title-winning season.",
+      "Stroll, injured in Qatar and a doubt for the finale."
+    ],
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "sign_off": null,
+    "sign_off_note": "JP writes the sign-off for each edition.",
+    "sign_off_title": null
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db, results and pit stops 2019–2025 (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: ESPN; Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "f1": {
+      "label": "Circuit facts: Formula1.com",
+      "url": "https://www.formula1.com/en/racing/2026/abu-dhabi"
+    },
+    "pirelli_compounds": {
+      "label": "Pirelli compounds: Tyrepress",
+      "url": "https://www.tyrepress.com/2026/11/pirelli-confirms-tyre-compound-selections-for-final-rounds-of-2026-f1-season/"
+    },
+    "schedule": {
+      "label": "Session times: f1db",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "standings": {
+      "label": "Standings after Round 22 (checked against f1db)",
+      "url": "https://github.com/f1db/f1db"
+    }
+  },
+  "race_laps": 58,
+  "race_time": "17:00",
+  "tz_abbr": "GST"
+}
