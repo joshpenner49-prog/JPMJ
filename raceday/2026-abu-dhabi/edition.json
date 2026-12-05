@@ -16,25 +16,25 @@
   "timezone_label": "GST (UTC+4), local time in Abu Dhabi",
   "filename": "JP-Race-Day-Abu-Dhabi-GP-2026.pdf",
   "publication_date": null,
-  "last_verified": "30 November 2026",
+  "last_verified": "5 December 2026",
   "cover": {
     "headline": "The $10 million finale",
-    "standfirst": "Red Bull and McLaren arrive at the last race of 2026 level on 456 points for third in the Constructors'. Whoever scores more at Yas Marina takes it; on equal points, Red Bull.",
+    "standfirst": "Isack Hadjar's first pole puts Red Bull at the front for the season finale, with Verstappen fourth. McLaren start fifth and seventh, level with Red Bull on 456 points for third in the Constructors'.",
     "photo": null,
     "photo_credit": null,
     "photo_note": "Free-licensed photo pending (Wikimedia Commons is blocked in the build environment). Until then the cover uses the circuit outline."
   },
-  "intro": "Antonelli won in Qatar, where Verstappen sealed second in the Drivers' Championship and Ferrari second in the Constructors'. Abu Dhabi is the season finale: a twilight race at Yas Marina, with practice on Friday, qualifying on Saturday and the 58-lap race on Sunday at 5pm local time, starting in daylight and finishing under floodlights. Pirelli brings its three softest compounds.",
+  "intro": "Isack Hadjar took his first Formula 1 pole with a 1:23.956, 0.117 seconds ahead of Kimi Antonelli, with George Russell third and Max Verstappen fourth. It is the last race of 2026: 58 laps at Yas Marina on Sunday at 5pm local time, starting in daylight and finishing under floodlights, with third place in the Constructors' still to settle.",
   "storylines": [
     {
       "title": "Third place, $10 million",
-      "text": "Red Bull and McLaren are level on 456 points. McLaren must outscore Red Bull: on equal points Red Bull keep third on countback.",
+      "text": "Red Bull and McLaren are level on 456 points. Red Bull start first and fourth, McLaren fifth and seventh, and on equal points Red Bull keep third on countback.",
       "kind": "analysis",
       "basis": "Standings after Round 22. Countback compares wins (Red Bull 4, McLaren 3), then second places. Prize money gap: published estimates of $9–10 million; F1's payouts are confidential."
     },
     {
       "title": "Drivers' third",
-      "text": "Russell 282, Hamilton 275, Norris 274: eight points cover the three of them, with 25 left.",
+      "text": "Russell 282, Hamilton 275, Norris 274: eight points cover them, and they start third, sixth and seventh.",
       "kind": "verified"
     },
     {
@@ -88,14 +88,64 @@
         "source": "schedule"
       }
     ],
-    "overtaking_aids": null,
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, Turns 3 to 5, the back straight from Turn 5 to Turn 6, and Turn 8 to Turn 9. Overtake Mode detection is on the entry to Turn 16, with activation at the start of the main straight.",
     "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated activation zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy. The Yas Marina zones come in the FIA event notes on race weekend and go into the final edition.",
     "lap_m": 5281,
-    "straight_mode_zones": null,
-    "overtake_detection": null,
-    "map_markers": [],
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 5060,
+        "to_m": 220
+      },
+      {
+        "name": "Turns 3 to 5",
+        "from_m": 760,
+        "to_m": 1250
+      },
+      {
+        "name": "Back straight, Turns 5 to 6",
+        "from_m": 1400,
+        "to_m": 2480
+      },
+      {
+        "name": "Turns 8 to 9",
+        "from_m": 2700,
+        "to_m": 3470
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4960
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 5.2,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "5",
+        "at": 24.9,
+        "dx": -14,
+        "dy": 0
+      },
+      {
+        "n": "6",
+        "at": 48.0,
+        "dx": 0,
+        "dy": -14
+      },
+      {
+        "n": "16",
+        "at": 94.4,
+        "dx": 12,
+        "dy": 0
+      }
+    ],
     "map_sections": [],
-    "map_note": "Corner numbers and Straight Mode zones are added in the final edition, checked against the FIA circuit map.",
+    "map_note": "Corners 1, 5, 6 and 16 placed on the official outline; Straight Mode zones drawn from the F1 circuit guide's corner references, so their ends are approximate.",
     "key_sections": [
       {
         "name": "The two straights",
@@ -122,7 +172,8 @@
     "time_gain_loss": "The final sector rewards traction and a car that looks after its rear tyres; the straights reward low drag. Most of the lap time is won or lost getting out of the slow corners.",
     "time_gain_loss_kind": "analysis",
     "aero_note": null,
-    "dek": "Sixteen corners, anticlockwise, from sunset into the night: two long straights and a slow, twisty final sector under the Yas hotel."
+    "dek": "Sixteen corners, anticlockwise, from sunset into the night: two long straights and a slow, twisty final sector under the Yas hotel.",
+    "overtaking_aids_kind": "verified"
   },
   "strategy": {
     "pit_loss_rows": [
@@ -248,11 +299,11 @@
       }
     ],
     "five_things": [
+      "Hadjar from pole: the first Red Bull pole by a driver other than Verstappen since 2023.",
       "Red Bull and McLaren, level on points with an estimated $9–10 million between third and fourth.",
-      "Third in the Drivers': Russell, Hamilton and Norris, eight points apart.",
-      "Verstappen, chasing a record sixth Abu Dhabi win.",
-      "Antonelli, chasing an 11th win to end his title-winning season.",
-      "Stroll, injured in Qatar and a doubt for the finale."
+      "Third in the Drivers': Russell starts third, Hamilton sixth, Norris seventh.",
+      "Verstappen, from fourth, chasing a record sixth Abu Dhabi win.",
+      "Antonelli, alongside Hadjar on the front row, chasing an 11th win."
     ],
     "glossary": [
       [
@@ -328,6 +379,10 @@
     "standings": {
       "label": "Standings after Round 22 (checked against f1db)",
       "url": "https://github.com/f1db/f1db"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-yas-marina-circuit.1aaIXECMvzP6cSYaC79vaf"
     }
   },
   "race_laps": 58,
