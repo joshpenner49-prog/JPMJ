@@ -88,7 +88,7 @@
     <div class="driver-stat-tile"><div class="tile-icon">◎</div><div class="tile-value" data-season="0" data-career="0">0</div><div class="tile-label">Poles</div></div>
     <div class="driver-stat-tile"><div class="tile-icon">↑</div><div class="tile-value" data-season="0" data-career="0">0</div><div class="tile-label">Top 10s</div></div>
     <div class="driver-stat-tile"><div class="tile-icon">⬤</div><div class="tile-value" data-season="0" data-career="0">0</div><div class="tile-label">Points</div></div>
-    <div class="driver-stat-tile"><div class="tile-icon">▦</div><div class="tile-value" data-season="3" data-career="3">3</div><div class="tile-label">Starts</div></div>
+    <div class="driver-stat-tile"><div class="tile-icon">▦</div><div class="tile-value" data-season="4" data-career="4">4</div><div class="tile-label">Starts</div></div>
   </section>
 
   <section class="wrap driver-chart-wrap">
@@ -148,8 +148,8 @@
 <script>
 (function () {
   // round-by-round bar chart from per-round points (0 = did not score)
-  var roundPoints = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 0, null];
-  var ROUNDS_COMPLETE = 22; // set by generate_drivers.py from data/driver-stats.json
+  var roundPoints = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, 0, 0, 0];
+  var ROUNDS_COMPLETE = 23; // set by generate_drivers.py from data/driver-stats.json
   var chart = document.getElementById('driverChart');
   var labels = document.getElementById('driverChartLabels');
   var known = roundPoints.filter(function (v) { return v !== null; });

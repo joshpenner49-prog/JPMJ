@@ -1,0 +1,30 @@
+{
+ "_about": "Official Abu Dhabi GP 2026 result, used by tools/f1db_stats.py --official until f1db publishes Round 23. Only verified fields: points, top-10 positions, retirements and the pole (grid P1). position null = classified outside the top 10 (exact order not used). Delete this file's use once f1db has the round.",
+ "season": 2026,
+ "round": 23,
+ "pole": "isack-hadjar",
+ "results": {
+  "max-verstappen":   {"position": 1,  "points": 25},
+  "oscar-piastri":    {"position": 2,  "points": 18},
+  "kimi-antonelli":   {"position": 3,  "points": 15},
+  "george-russell":   {"position": 4,  "points": 12},
+  "lando-norris":     {"position": 5,  "points": 10},
+  "lewis-hamilton":   {"position": 6,  "points": 8},
+  "charles-leclerc":  {"position": 7,  "points": 6},
+  "isack-hadjar":     {"position": 8,  "points": 4},
+  "pierre-gasly":     {"position": 9,  "points": 2},
+  "oliver-bearman":   {"position": 10, "points": 1},
+  "liam-lawson":      {"position": null, "points": 0},
+  "nico-hulkenberg":  {"position": null, "points": 0},
+  "franco-colapinto": {"position": null, "points": 0},
+  "carlos-sainz-jr":  {"position": null, "points": 0},
+  "fernando-alonso":  {"position": null, "points": 0},
+  "alexander-albon":  {"position": null, "points": 0},
+  "rafael-camara":    {"position": null, "points": 0},
+  "lance-stroll":     {"position": null, "points": 0},
+  "sergio-perez":     {"position": 19, "points": 0},
+  "gabriel-bortoleto":{"position": "DNF", "points": 0},
+  "valtteri-bottas":  {"position": "DNF", "points": 0},
+  "arvid-lindblad":   {"position": "DNF", "points": 0}
+ }
+}

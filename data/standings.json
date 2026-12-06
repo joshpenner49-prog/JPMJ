@@ -1,69 +1,69 @@
 {
   "_about": "Championship standings, single source for standings.html and the homepage table. Edit this file after each round, then run: python3 tools/build_standings.py (it also checks the points against generate_drivers.py). 'prev' = position after the previous round; 'last' = points scored at the latest round (sprint + race). Ties are listed in official countback order.",
   "season": 2026,
-  "after_round": 22,
+  "after_round": 23,
   "rounds_total": 23,
-  "race": "Qatar Grand Prix",
-  "race_short": "QAT",
-  "venue": "Lusail International Circuit",
-  "date": "Nov 29, 2026",
+  "race": "Abu Dhabi Grand Prix",
+  "race_short": "ABU",
+  "venue": "Yas Marina Circuit",
+  "date": "Dec 6, 2026",
   "sprints_remaining": 0,
   "points_per_gp_max": 25,
-  "note": "Standings through Round 22 (Qatar GP, Nov 29 2026), checked against f1db. Kimi Antonelli is the 2026 Drivers' Champion, Mercedes the Constructors' Champions and Max Verstappen is guaranteed second. Red Bull and McLaren are level on points for third; positions on equal points follow official countback. Final update after the Abu Dhabi GP on Dec 6.",
+  "note": "Final 2026 standings after Round 23 (Abu Dhabi GP, Dec 6 2026). Rounds 1–22 checked against f1db; Abu Dhabi from the official classification, including Lando Norris's five-second post-race penalty, until f1db adds it. Kimi Antonelli is the 2026 Drivers' Champion and Mercedes the Constructors' Champions. Positions on equal points follow official countback.",
   "drivers": [
     {
       "name": "Kimi Antonelli",
       "team": "Mercedes",
-      "points": 427,
+      "points": 442,
       "prev": 1,
-      "last": 25
+      "last": 15
     },
     {
       "name": "Max Verstappen",
       "team": "Red Bull",
-      "points": 316,
+      "points": 341,
       "prev": 2,
-      "last": 12
+      "last": 25
     },
     {
       "name": "George Russell",
       "team": "Mercedes",
-      "points": 282,
-      "prev": 4,
-      "last": 18
-    },
-    {
-      "name": "Lewis Hamilton",
-      "team": "Ferrari",
-      "points": 275,
+      "points": 294,
       "prev": 3,
-      "last": 8
+      "last": 12
     },
     {
       "name": "Lando Norris",
       "team": "McLaren",
-      "points": 274,
+      "points": 284,
       "prev": 5,
       "last": 10
     },
     {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 283,
+      "prev": 4,
+      "last": 8
+    },
+    {
       "name": "Charles Leclerc",
       "team": "Ferrari",
-      "points": 256,
+      "points": 262,
       "prev": 6,
       "last": 6
     },
     {
       "name": "Oscar Piastri",
       "team": "McLaren",
-      "points": 182,
+      "points": 200,
       "prev": 7,
-      "last": 15
+      "last": 18
     },
     {
       "name": "Isack Hadjar",
       "team": "Red Bull",
-      "points": 126,
+      "points": 130,
       "prev": 8,
       "last": 4
     },
@@ -72,14 +72,14 @@
       "team": "Racing Bulls",
       "points": 91,
       "prev": 9,
-      "last": 2
+      "last": 0
     },
     {
       "name": "Pierre Gasly",
       "team": "Alpine",
-      "points": 52,
+      "points": 54,
       "prev": 10,
-      "last": 0
+      "last": 2
     },
     {
       "name": "Arvid Lindblad",
@@ -98,16 +98,16 @@
     {
       "name": "Oliver Bearman",
       "team": "Haas",
-      "points": 23,
+      "points": 24,
       "prev": 13,
-      "last": 0
+      "last": 1
     },
     {
       "name": "Gabriel Bortoleto",
       "team": "Audi",
       "points": 15,
       "prev": 14,
-      "last": 1
+      "last": 0
     },
     {
       "name": "Nico Hülkenberg",
@@ -190,51 +190,51 @@
   "constructors": [
     {
       "name": "Mercedes",
-      "points": 709,
+      "points": 736,
       "prev": 1,
-      "last": 43
+      "last": 27
     },
     {
       "name": "Ferrari",
-      "points": 531,
+      "points": 545,
       "prev": 2,
       "last": 14
     },
     {
       "name": "Red Bull",
-      "points": 456,
+      "points": 485,
       "prev": 3,
-      "last": 16
+      "last": 29
     },
     {
       "name": "McLaren",
-      "points": 456,
+      "points": 484,
       "prev": 4,
-      "last": 25
+      "last": 28
     },
     {
       "name": "Racing Bulls",
       "points": 116,
       "prev": 5,
-      "last": 2
+      "last": 0
     },
     {
       "name": "Alpine",
-      "points": 87,
+      "points": 89,
       "prev": 6,
-      "last": 0
+      "last": 2
     },
     {
       "name": "Haas",
-      "points": 31,
+      "points": 32,
       "prev": 7,
-      "last": 0
+      "last": 1
     },
     {
       "name": "Audi",
       "points": 29,
       "prev": 8,
-      "last": 1
+      "last": 0
     },
     {
       "name": "Williams",
@@ -279,7 +279,8 @@
       "MEX",
       "BRA",
       "LVG",
-      "QAT"
+      "QAT",
+      "ABU"
     ],
     "drivers_in_chart": 6
   }

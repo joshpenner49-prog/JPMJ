@@ -84,11 +84,11 @@
 
   <section class="driver-stats">
     <div class="driver-stat-tile"><div class="tile-icon">🏆</div><div class="tile-value" data-season="10" data-career="10">10</div><div class="tile-label">Wins</div></div>
-    <div class="driver-stat-tile"><div class="tile-icon">📊</div><div class="tile-value" data-season="17" data-career="20">17</div><div class="tile-label">Podiums</div></div>
+    <div class="driver-stat-tile"><div class="tile-icon">📊</div><div class="tile-value" data-season="18" data-career="21">18</div><div class="tile-label">Podiums</div></div>
     <div class="driver-stat-tile"><div class="tile-icon">◎</div><div class="tile-value" data-season="7" data-career="7">7</div><div class="tile-label">Poles</div></div>
-    <div class="driver-stat-tile"><div class="tile-icon">↑</div><div class="tile-value" data-season="20" data-career="34">20</div><div class="tile-label">Top 10s</div></div>
-    <div class="driver-stat-tile"><div class="tile-icon">⬤</div><div class="tile-value" data-season="427" data-career="577">427</div><div class="tile-label">Points</div></div>
-    <div class="driver-stat-tile"><div class="tile-icon">▦</div><div class="tile-value" data-season="22" data-career="46">22</div><div class="tile-label">Starts</div></div>
+    <div class="driver-stat-tile"><div class="tile-icon">↑</div><div class="tile-value" data-season="21" data-career="35">21</div><div class="tile-label">Top 10s</div></div>
+    <div class="driver-stat-tile"><div class="tile-icon">⬤</div><div class="tile-value" data-season="442" data-career="592">442</div><div class="tile-label">Points</div></div>
+    <div class="driver-stat-tile"><div class="tile-icon">▦</div><div class="tile-value" data-season="23" data-career="47">23</div><div class="tile-label">Starts</div></div>
   </section>
 
   <section class="wrap driver-chart-wrap">
@@ -148,8 +148,8 @@
 <script>
 (function () {
   // round-by-round bar chart from per-round points (0 = did not score)
-  var roundPoints = [18, 29, 25, 28, 31, 25, 0, 15, 8, 25, 15, 23, 25, 25, 10, 18, 20, 25, 15, 10, 12, 25, null];
-  var ROUNDS_COMPLETE = 22; // set by generate_drivers.py from data/driver-stats.json
+  var roundPoints = [18, 29, 25, 28, 31, 25, 0, 15, 8, 25, 15, 23, 25, 25, 10, 18, 20, 25, 15, 10, 12, 25, 15];
+  var ROUNDS_COMPLETE = 23; // set by generate_drivers.py from data/driver-stats.json
   var chart = document.getElementById('driverChart');
   var labels = document.getElementById('driverChartLabels');
   var known = roundPoints.filter(function (v) { return v !== null; });

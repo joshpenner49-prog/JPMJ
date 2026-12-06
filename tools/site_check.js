@@ -50,7 +50,7 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   // standings
   await p.goto(U + 'standings.html', { waitUntil: 'networkidle' });
   ok('standings 25 drivers', (await p.$$eval('#drivers-panel tbody tr', e => e.length)) === 25);
-  ok('standings QAT column', /QAT/.test(await p.textContent('#drivers-panel thead')));
+  ok('standings ABU column', /ABU/.test(await p.textContent('#drivers-panel thead')));
   // drivers search + career toggle
   await p.goto(U + 'drivers.html'); await p.fill('#driverSearch', 'ferrari');
   ok('drivers search', (await p.$$eval('.driver-grid-card', c => c.filter(x => getComputedStyle(x).display !== 'none' && !x.classList.contains('hidden')).length)) === 2);
@@ -59,8 +59,8 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   ok('career toggle shows figures', (await p.$$eval('.tile-value', t => t.map(x => x.textContent).join(' '))).length > 5);
   // archive
   await p.goto(U + 'archive.html', { waitUntil: 'networkidle' });
-  await p.click('#round-22 .race-row-head');
-  ok('archive round 22 opens', await p.isVisible('#round-22 .race-detail'));
+  await p.click('#round-23 .race-row-head');
+  ok('archive round 23 opens', await p.isVisible('#round-23 .race-detail'));
   // race day page: no download for the upcoming Abu Dhabi edition
   await p.goto(U + 'raceday.html', { waitUntil: 'networkidle' });
   ok('raceday latest is Abu Dhabi', /Abu Dhabi Grand Prix/.test(await p.textContent('.rd-latest')));
