@@ -62,7 +62,7 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   // race day page: no download for the upcoming Abu Dhabi edition
   await p.goto(U + 'raceday.html', { waitUntil: 'networkidle' });
   ok('raceday latest is Abu Dhabi', /Abu Dhabi Grand Prix/.test(await p.textContent('.rd-latest')));
-  ok('no premature download', !(await p.$('.rd-latest a[download]')));
+  ok('latest download is live', !!(await p.$('.rd-latest a[download]')));
   ok('archive has 3 editions', (await p.$$eval('.rd-archive li', e => e.length)) === 3);
   // lights out game: no jackpot outside Vegas
   await p.goto(U + 'lightsout.html', { waitUntil: 'networkidle' });

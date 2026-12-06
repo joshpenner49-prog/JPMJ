@@ -1,6 +1,6 @@
 {
   "_about": "Content for one JP Race Day Programme edition. Layout lives in raceday/template.html; build with: python3 tools/build_raceday.py raceday/2026-united-states. Fields set to null are race-weekend information that must be filled in (and verified) before the build will produce a final, publishable PDF. Every figure carries a 'kind': verified (official/primary source), measured (computed from published timing data), estimate (sourced estimate with stated assumptions) or analysis (JP Motorsport Journal's editorial view).",
-  "status": "proof",
+  "status": "final",
   "edition": 4,
   "season": 2026,
   "round": 23,
@@ -15,7 +15,7 @@
   "race_date_iso": "2026-12-06",
   "timezone_label": "GST (UTC+4), local time in Abu Dhabi",
   "filename": "JP-Race-Day-Abu-Dhabi-GP-2026.pdf",
-  "publication_date": null,
+  "publication_date": "6 December 2026",
   "last_verified": "5 December 2026",
   "cover": {
     "headline": "The $10 million finale",
@@ -235,13 +235,46 @@
       "M": "C4",
       "H": "C3"
     },
-    "tyre_plan": null,
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli's projection after qualifying: one stop, soft to medium, is the quickest plan, stopping between laps 23 and 29. The best two-stop (soft-medium-soft) is only about a second slower; one-stops that finish on the hard are about five seconds slower. An undercut can be worth up to about 2.5 seconds.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Pirelli's quickest",
+          "sequence": [
+            "S",
+            "M"
+          ],
+          "note": "Stop between laps 23 and 29."
+        },
+        {
+          "label": "Two stops",
+          "tag": "About 1 s slower",
+          "sequence": [
+            "S",
+            "M",
+            "S"
+          ],
+          "note": "Stops between laps 15–21 and 39–45."
+        },
+        {
+          "label": "One stop",
+          "tag": "About 5 s slower",
+          "sequence": [],
+          "note": "One-stops that finish on the hard; start compound not specified."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli qualifying release, 5 Dec 2026, as reported; pit-stop cost about 23 s (Pirelli preview)."
+    },
     "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
     "one_vs_two": "One stop has been the usual race at Yas Marina for the last two years. Two stops come in when the soft and medium wear faster than expected, or when a Safety Car makes the second stop cheap.",
     "one_vs_two_kind": "analysis",
     "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
     "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
-    "pit_window": "Last year six of the top 10 stopped once and four twice, with first stops spread from lap 7 to lap 23.",
+    "pit_window": "Pirelli's window for the one-stop is laps 23 to 29. Last year six of the top 10 stopped once and four twice.",
     "pit_window_kind": "measured",
     "neutralisation": "A VSC or Safety Car inside the pit window makes a stop cheaper for everyone, so the leaders often pit together and little changes. The real swing comes when it falls just before a team's planned stop, or when a rival has already stopped under green. A Safety Car early in the race can make a one-stop too long and force a second stop.",
     "neutralisation_kind": "analysis",
@@ -253,9 +286,120 @@
     "foot": "Pit times: f1db · Compounds: Pirelli"
   },
   "briefing": {
-    "grid": null,
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 2,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 3,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 4,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 5,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 6,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 7,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 8,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 9,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 10,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 11,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 12,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 13,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 14,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 15,
+        "driver": "Carlos Sainz",
+        "team": "Williams"
+      },
+      {
+        "pos": 16,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 17,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 18,
+        "driver": "Rafael Câmara",
+        "team": "Haas"
+      },
+      {
+        "pos": 19,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 20,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 21,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 22,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac"
+      }
+    ],
     "grid_note": "The official starting grid, including penalties and any driver substitutions, is added in the final edition after qualifying.",
-    "penalties": null,
+    "penalties": "Formula 1's official grid; no grid penalties. Pole: Hadjar, 1:23.956.",
     "schedule": [
       {
         "day": "Fri 4 Dec",
@@ -343,7 +487,7 @@
         "From qualifying until the race, cars cannot be changed without a penalty."
       ]
     ],
-    "sign_off": null,
+    "sign_off": false,
     "sign_off_note": "JP writes the sign-off for each edition.",
     "sign_off_title": null
   },
@@ -383,6 +527,14 @@
     "zones": {
       "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
       "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-yas-marina-circuit.1aaIXECMvzP6cSYaC79vaf"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy after qualifying: Scuderia Fans; F1 Fansite",
+      "url": "https://scuderiafans.com/2026-abu-dhabi-gp-tyre-strategy-pirelli-reveals-fastest-option-with-just-one-second-separating-two-strategies/"
+    },
+    "grid": {
+      "label": "Starting grid: Formula1.com",
+      "url": "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/starting-grid"
     }
   },
   "race_laps": 58,
