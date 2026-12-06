@@ -1083,3 +1083,146 @@
 [data-race-week="abudhabi"] main.theme-dark > *,
 [data-race-week="abudhabi"] .driver-hero > * { position: relative; z-index: 1; }
 [data-race-week="abudhabi"] .ticker .tag { color: #FF8A7A; }
+
+/* ============================================================
+   THE 2026 ANNUAL (December off-season): a printed year-end issue.
+   Warm paper, ink and gold. Gold text uses --an-gold-text (5.2:1
+   on the paper); brighter golds are decorative only.
+   ============================================================ */
+[data-race-week="annual"] {
+  --rw-a: #B8892E;
+  --rw-b: #1B1A17;
+  --an-gold-text: #7A5C22;
+  --an-gold: #B8892E;
+  --an-gold-hi: #E3C46F;
+  --an-gold-grad: linear-gradient(100deg, #9A7130 0%, #D4AF5A 28%, #F0D98E 46%, #C69A3E 64%, #8E6A2C 100%);
+  --red: #7A5C22;
+  --red-dark: #E2C27A;
+  --paper: #F4EFE4;
+  --c-surface: #17150F;
+  --c-raise: #211E16;
+  --c-rule: #3A3426;
+  --c-muted: #C2B79E;
+}
+[data-race-week="annual"] body { background: #F4EFE4; }
+/* the issue strip across the top, with a gold hairline */
+[data-race-week="annual"] body::before {
+  content: "THE 2026 ANNUAL · JP MOTORSPORT JOURNAL · SEASON ONE";
+  display: block; text-align: center;
+  font: 600 11px/32px "IBM Plex Mono", monospace; letter-spacing: 0.3em;
+  color: var(--an-gold-hi); background: #1B1A17;
+  border-bottom: 2px solid var(--an-gold);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px;
+}
+[data-race-week="annual"] footer.site-footer { position: relative; border-top: 0; padding-top: 44px; }
+[data-race-week="annual"] footer.site-footer::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px; pointer-events: none;
+  background: linear-gradient(#1B1A17 0 5px, var(--an-gold) 5px 7px, transparent 7px);
+}
+[data-race-week="annual"] .masthead-nav a.active::after,
+[data-race-week="annual"] .masthead-nav a[aria-current="page"]::after { background: var(--an-gold); }
+[data-race-week="annual"] .rw-rule,
+[data-race-week="annual"] .lead-rule { height: 3px; background: var(--an-gold-grad); }
+[data-race-week="annual"] .rw-tag .rw-dots span:first-child { background: var(--an-gold); }
+[data-race-week="annual"] .rw-tag .rw-dots span:last-child { background: #1B1A17; }
+/* section titles: a small gold diamond */
+[data-race-week="annual"] .section-title::before,
+[data-race-week="annual"] .section-head h2::before,
+[data-race-week="annual"] .verdict-section-h::before,
+[data-race-week="annual"] .newsletter-copy h2::before {
+  content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-right: 0.45em;
+  vertical-align: 0.12em; background: var(--an-gold-grad); transform: rotate(45deg);
+}
+[data-race-week="annual"] .section-head { border-bottom-color: var(--an-gold); }
+[data-race-week="annual"] .countdown-unit .num { color: var(--an-gold-text); }
+[data-race-week="annual"] .countdown-strip { border-bottom: 0; box-shadow: inset 0 -1px 0 var(--an-gold), inset 0 -4px 0 #F4EFE4, inset 0 -5px 0 var(--an-gold); }
+[data-race-week="annual"] .ticker .tag { color: var(--an-gold-hi); }
+[data-race-week="annual"] .ticker { border-bottom: 1px solid var(--an-gold); }
+/* dark panels: a gold glow from above */
+[data-race-week="annual"] .intel,
+[data-race-week="annual"] main.theme-dark,
+[data-race-week="annual"] .driver-hero { position: relative; }
+[data-race-week="annual"] .intel::before,
+[data-race-week="annual"] main.theme-dark::before,
+[data-race-week="annual"] .driver-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 45% at 50% -10%, rgba(227, 196, 111, 0.16), transparent 70%);
+  border-top: 2px solid var(--an-gold);
+}
+[data-race-week="annual"] .intel > .wrap,
+[data-race-week="annual"] main.theme-dark > *,
+[data-race-week="annual"] .driver-hero > * { position: relative; z-index: 1; }
+[data-race-week="annual"] .verdict-score-value,
+[data-race-week="annual"] .stat-bar .num { color: var(--an-gold-text); }
+[data-race-week="annual"] .intel .stat-bar .num { color: var(--an-gold-hi); }
+
+
+/* ---------- Annual sections: hidden outside the Annual ---------- */
+.annual-cover, .annual-section { display: none; }
+[data-race-week="annual"] .annual-cover,
+[data-race-week="annual"] .annual-section { display: block; }
+[data-race-week="annual"] .annual-cover {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: end;
+  padding-top: 40px; padding-bottom: 50px; position: relative;
+}
+[data-race-week="annual"] .annual-cover::after {
+  content: ""; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; height: 7px;
+  background: linear-gradient(#1B1A17 0 2px, transparent 2px 4px, #B8892E 4px 6px, transparent 6px);
+}
+[data-race-week="annual"] .lead-media { overflow-x: clip; }
+.annual-kicker { font: 600 12px "IBM Plex Mono", monospace; letter-spacing: 0.24em; text-transform: uppercase; color: var(--an-gold-text); }
+.annual-year {
+  font-family: "DM Serif Display", Georgia, serif; font-size: clamp(110px, 17vw, 210px); line-height: 0.82;
+  letter-spacing: -0.02em; margin: 14px 0 10px;
+  background: var(--an-gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(27, 26, 23, 0.25));
+}
+.annual-h { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.04; color: #1B1A17; margin: 0 0 12px; }
+.annual-dek { font-size: 18px; line-height: 1.5; color: #4A4537; max-width: 560px; }
+.annual-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 24px; border: 1px solid var(--an-gold); border-top: 3px solid var(--an-gold); background: rgba(255, 252, 244, 0.55); }
+.annual-stats div { padding: 14px 16px; border-right: 1px solid rgba(184, 137, 46, 0.35); }
+.annual-stats div:last-child { border-right: 0; }
+.annual-stats b { display: block; font: 400 36px/1 "DM Serif Display", Georgia, serif; color: var(--an-gold-text); }
+.annual-stats span { display: block; margin-top: 6px; font: 500 10.5px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: 0.12em; color: #5E5848; }
+.annual-toc { border-top: 3px solid #1B1A17; }
+.annual-toc-h { display: block; padding: 10px 0 6px; font: 600 11px "IBM Plex Mono", monospace; letter-spacing: 0.22em; text-transform: uppercase; color: var(--an-gold-text); border-bottom: 1px solid var(--an-gold); }
+.annual-toc ol { list-style: none; margin: 0; padding: 0; }
+.annual-toc a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 0; border-bottom: 1px solid #D9CDB2; color: #1B1A17; text-decoration: none; font: 500 16px Manrope, system-ui, sans-serif; }
+.annual-toc a.annual-toc-link { color: #1B1A17; text-decoration: none; }
+.annual-toc a.annual-toc-link:hover { color: var(--an-gold-text); }
+.annual-toc a span { font: 500 12px "IBM Plex Mono", monospace; color: var(--an-gold-text); }
+.annual-toc a:hover, .annual-toc a:focus-visible { color: var(--an-gold-text); }
+[data-race-week="annual"] .season-signoff-band { background: #FBF7EE; border-top: 0; border-bottom: 1px solid var(--an-gold); }
+[data-race-week="annual"] .signoff-band-head h2 { color: #1B1A17; }
+[data-race-week="annual"] .signoff-by { color: var(--an-gold-text); }
+[data-race-week="annual"] .annual-section { padding-top: 56px; padding-bottom: 16px; }
+.annual-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--an-gold); }
+.annual-card { padding: 22px 22px 24px 0; border-bottom: 1px solid #D9CDB2; }
+.annual-card + .annual-card { padding-left: 22px; }
+.annual-card:nth-child(3n + 1) { padding-left: 0; }
+.annual-card:nth-child(3n + 2), .annual-card:nth-child(3n + 3) { border-left: 1px solid #D9CDB2; }
+.annual-card b { display: block; font: 400 58px/1 "DM Serif Display", Georgia, serif; background: var(--an-gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.annual-card h3 { font: 700 13px Manrope, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; margin: 8px 0 6px; color: #1B1A17; }
+.annual-card p { font-size: 15px; line-height: 1.55; color: #4A4537; margin: 0; }
+.annual-winners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.an-win { position: relative; padding: 12px 14px 12px 18px; background: #FBF7EE; border: 1px solid #E2D7BF; display: grid; gap: 2px; }
+.an-win::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--team); }
+.an-win-rd { font: 600 11px "IBM Plex Mono", monospace; color: var(--an-gold-text); letter-spacing: 0.1em; }
+.an-win-gp { font: 500 12.5px Manrope, system-ui, sans-serif; color: #5E5848; }
+.an-win-who { font: 400 20px/1.15 "DM Serif Display", Georgia, serif; color: #1B1A17; }
+.an-win-team { font: 500 10.5px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: 0.12em; color: #6B6455; }
+.annual-note { margin-top: 12px; font: 500 11px "IBM Plex Mono", monospace; color: #6B6455; }
+@media (max-width: 900px) {
+  [data-race-week="annual"] .annual-cover { grid-template-columns: 1fr; gap: 28px; }
+  .annual-grid { grid-template-columns: 1fr 1fr; }
+  .annual-card:nth-child(n) { padding-left: 0; border-left: 0; padding-right: 12px; }
+  .annual-card:nth-child(2n) { padding-left: 16px; border-left: 1px solid #D9CDB2; }
+}
+@media (max-width: 560px) {
+  .annual-stats { grid-template-columns: 1fr 1fr; }
+  .annual-stats div:nth-child(2) { border-right: 0; }
+  .annual-stats div:nth-child(-n + 2) { border-bottom: 1px solid rgba(184, 137, 46, 0.35); }
+  .annual-grid { grid-template-columns: 1fr; }
+  .annual-card:nth-child(n) { padding-left: 0; border-left: 0; }
+  [data-race-week="annual"] body::before { letter-spacing: 0.16em; font-size: 10px; }
+}
