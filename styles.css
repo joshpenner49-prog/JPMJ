@@ -1053,3 +1053,14 @@ footer.site-footer {
 .story--breaking.story--older h3 { font-size: clamp(22px, 2.4vw, 30px); }
 .story--breaking.story--older p { font-size: 17px; }
 .story--breaking .analysis-grid { width: 100%; margin-top: 8px; }
+
+/* ---------- season sign-off (homepage band + thank-you page) ---------- */
+.season-signoff-band { border-top: 1px solid var(--rule); background: var(--paper-2, transparent); }
+.signoff-band-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; padding-top: 40px; padding-bottom: 40px; }
+.signoff-band-head h2 { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin-top: 8px; }
+.signoff-band-copy p { font-size: 16px; line-height: 1.65; margin-bottom: 12px; }
+.signoff-letter { max-width: 680px; }
+.signoff-letter p { font-size: 17px; line-height: 1.7; margin-bottom: 18px; }
+.signoff-letter p:first-child { font-family: var(--serif); font-size: clamp(21px, 2.2vw, 26px); line-height: 1.35; }
+.signoff-by { font-family: var(--serif); font-size: 22px !important; }
+@media (max-width: 760px) { .signoff-band-inner { grid-template-columns: 1fr; gap: 12px; } }

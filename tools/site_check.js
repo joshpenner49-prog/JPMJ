@@ -4,7 +4,7 @@
 const pw = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const U = 'http://localhost:8765/';
 const PAGES = ['index.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
-  'verdict.html', 'lightsout.html', 'raceday.html', 'about.html', 'contact.html', 'privacy.html', 'command-centre.html'];
+  'verdict.html', 'lightsout.html', 'raceday.html', 'about.html', 'contact.html', 'privacy.html', 'command-centre.html', 'thank-you-2026.html'];
 let pass = 0, fail = 0;
 const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.log('FAIL', name, extra || ''); };
 (async () => {
