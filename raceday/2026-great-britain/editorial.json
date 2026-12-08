@@ -1,0 +1,194 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "utc_offset": 1,
+  "short_name": "British GP",
+  "slug": "great-britain",
+  "circuit_id": "gb-1948",
+  "location": "Silverstone",
+  "timezone_label": "BST (UTC+1), local time at Silverstone",
+  "tz_abbr": "BST",
+  "filename": "JP-Race-Day-British-GP-2026.pdf",
+  "cover": {
+    "headline": "Antonelli on pole",
+    "standfirst": "The championship leader won Saturday's Sprint and starts from pole. Hamilton, a nine-time winner here, starts third.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Kimi Antonelli took pole with a 1:28.111, 0.175 seconds ahead of Charles Leclerc, and won Saturday's Sprint. George Russell won in Austria. Antonelli now leads him by 43 points. 52 laps on Sunday at 3pm on the hardest tyres Pirelli makes.",
+  "storylines": [
+    {
+      "title": "Forty-three points",
+      "text": "Antonelli 179, Russell 136, Hamilton 132, including the Sprint. Russell won in Austria; Antonelli won the Sprint.",
+      "kind": "verified"
+    },
+    {
+      "title": "Hamilton's home race",
+      "text": "Hamilton has won the British Grand Prix nine times, more than anyone. He starts third.",
+      "kind": "verified"
+    },
+    {
+      "title": "Weather",
+      "text": "Rain affected the last two British Grands Prix and forced drivers onto intermediates.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, Turns 5 to 6 (Wellington Straight), Turns 7 to 9 and Turns 14 to 15 (Hangar Straight). The Woodcote zone is switched off in the wet. Overtake Mode has one detection point.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 5700,
+        "to_m": 250
+      },
+      {
+        "name": "Turns 5 to 6",
+        "from_m": 1150,
+        "to_m": 1850
+      },
+      {
+        "name": "Turns 7 to 9",
+        "from_m": 2160,
+        "to_m": 2930
+      },
+      {
+        "name": "Turns 14 to 15",
+        "from_m": 4100,
+        "to_m": 4950
+      }
+    ],
+    "overtake_detection": false,
+    "aero_note": "Overtake detection: location not found in published sources",
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 300
+      },
+      {
+        "n": "3",
+        "at_m": 780
+      },
+      {
+        "n": "7",
+        "at_m": 2070
+      },
+      {
+        "n": "15",
+        "at_m": 4982
+      }
+    ],
+    "map_note": "Corners 1, 3, 7 and 15 placed on the outline; the start/finish line and zone ends are approximate.",
+    "key_sections": [
+      {
+        "name": "Maggotts and Becketts",
+        "text": "Turns 10 to 13, a fast left-right sequence that tests the car's balance more than anywhere else on the lap.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Hangar Straight to Stowe",
+        "text": "The longest Straight Mode zone, and the best place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Village and The Loop",
+        "text": "Turns 3 and 4, slow corners where a car close behind can attack on the way out.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 29 seconds from pit entry to exit in recent years, longer than at most tracks.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Fast, flowing corners take most of the lap time. The tyres work hardest through Copse, Maggotts and Becketts.",
+    "dek": "Eighteen corners on an old airfield: fast, flowing and home to the first World Championship race in 1950."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Silverstone was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_fix": {
+      "2024": {
+        "pattern": "Two stops (rain)",
+        "detail": "Nine of the top 10 stopped twice: to intermediates in the rain, then back to slicks"
+      },
+      "2025": {
+        "pattern": "Two stops (rain)",
+        "detail": "Nine of the top 10 stopped twice: wet start, changing conditions"
+      }
+    },
+    "history_note": "One stop in the last dry race, 2023. Rain set the stop count in 2024 and 2025.",
+    "tyres": "Pirelli has nominated C1 (hard), C2 (medium) and C3 (soft), its three hardest compounds.",
+    "compounds": {
+      "S": "C3",
+      "M": "C2",
+      "H": "C1"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects one stop, with teams favouring the C2 and C3. It says wear is not a deciding factor despite the abrasive surface.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Pirelli's expected",
+          "sequence": [
+            "S",
+            "M"
+          ],
+          "note": "Order not published; C2 and C3 favoured."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli preview, via the FIA's competition notes; dry race assumed. No pit window published."
+    },
+    "one_vs_two": "One stop if it stays dry. Rain would decide the stop count, as it did in the last two years.",
+    "pit_window": "Not published by Pirelli.",
+    "neutralisation": "A long pit lane makes a stop expensive under green flags, so a Safety Car or VSC is worth more here than at most tracks.",
+    "what_to_watch": [
+      "The weather.",
+      "Antonelli and Leclerc from the front row, into Abbey.",
+      "Hamilton from third, chasing a tenth British win."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 179, Russell 136."
+      },
+      {
+        "title": "Second",
+        "text": "Russell 136, Hamilton 132."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 315, Ferrari 215."
+      }
+    ],
+    "five_things": [
+      "Antonelli from pole after winning the Sprint.",
+      "Leclerc alongside him.",
+      "Hamilton from third, at home.",
+      "Russell from fourth after winning in Austria.",
+      "Stroll from the back after a 10-place penalty."
+    ]
+  },
+  "sources": {
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-british-grand-prix.3qD9d5o8X4x3se0F7Zg5i1"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli preview: FIA competition notes",
+      "url": "https://www.fia.com/system/files/decision-document/2026_british_grand_prix_-_competition_notes_-_pirelli_preview.pdf"
+    },
+    "zones": {
+      "label": "Straight Mode zones: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-silverstone-2026.5Sl0O8g393enBWVIkjRzOr"
+    }
+  }
+}

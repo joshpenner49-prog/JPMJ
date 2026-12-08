@@ -1,0 +1,176 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "utc_offset": 2,
+  "short_name": "Monaco GP",
+  "slug": "monaco",
+  "circuit_id": "mc-1929",
+  "location": "Monte Carlo",
+  "timezone_label": "CEST (UTC+2), local time in Monaco",
+  "tz_abbr": "CEST",
+  "filename": "JP-Race-Day-Monaco-GP-2026.pdf",
+  "cover": {
+    "headline": "Pole where it counts",
+    "standfirst": "Antonelli beat Verstappen by 0.043 seconds on the one track where the grid decides almost everything. He has won four in a row.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Kimi Antonelli took pole with a 1:12.051, 0.043 seconds ahead of Max Verstappen, with the Ferraris of Lewis Hamilton and Charles Leclerc on the second row. Antonelli has won the last four races and leads George Russell, who starts sixth, by 43 points. 78 laps on Sunday at 3pm, with no Straight Mode zones and no compulsory second stop this year.",
+  "storylines": [
+    {
+      "title": "Forty-three points",
+      "text": "Antonelli 131, Russell 88. Antonelli has won China, Japan, Miami and Canada; Russell starts five places behind him.",
+      "kind": "verified"
+    },
+    {
+      "title": "One stop again",
+      "text": "The rule that forced two stops here in 2025 has gone. Drivers must still use two compounds, so one stop is the minimum.",
+      "kind": "verified"
+    },
+    {
+      "title": "No Straight Mode",
+      "text": "The FIA set no Straight Mode zones in Monaco, on safety grounds. Overtake Mode still works, from one detection point.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "No Straight Mode zones at Monaco this year: the FIA left them out on safety grounds. Overtake detection is between Turns 16 and 17, with activation between Turns 18 and 19, onto the start/finish straight.",
+    "straight_mode_zones": false,
+    "overtake_detection": [
+      {
+        "at_m": 2850
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 222
+      },
+      {
+        "n": "6",
+        "at_m": 1248
+      },
+      {
+        "n": "10",
+        "at_m": 2135
+      },
+      {
+        "n": "18",
+        "at_m": 2953
+      }
+    ],
+    "map_note": "Corners 1, 6, 10 and 18 and the detection point placed on the outline; the start/finish line is placed approximately.",
+    "key_sections": [
+      {
+        "name": "Ste Dévote",
+        "text": "Turn 1, a tight right after the start. The first and best chance to pass on the opening lap.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The hairpin",
+        "text": "Turn 6, the slowest corner in Formula 1, taken at walking pace.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Tunnel to Nouvelle chicane",
+        "text": "The fastest part of the lap, out of the dark into the braking zone for Turn 10.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 24 to 26 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Qualifying decides most of the race: passing is close to impossible, so track position matters more than tyre pace.",
+    "dek": "Nineteen corners through the streets of Monte Carlo: the slowest, tightest lap of the year, and the hardest place to pass."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Monaco was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_fix": {
+      "2025": {
+        "pattern": "Two stops (compulsory)",
+        "detail": "All of the top 10 stopped twice: two stops were compulsory in 2025"
+      }
+    },
+    "history_note": "2025 was a forced two-stop race. In 2024 a red flag on lap 1 allowed a free tyre change, and most drivers made only that one.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Expected on race morning: one stop, soft to medium, with the stop between laps 31 and 37.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Expected",
+          "sequence": [
+            "S",
+            "M"
+          ],
+          "note": "Stop between laps 31 and 37."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published for this race.",
+      "source_line": "Pirelli's predicted strategy, as reported by GPblog on race day."
+    },
+    "one_vs_two": "With passing so hard, a second stop only pays if a Safety Car makes it cheap.",
+    "pit_window": "Laps 31 to 37 for soft to medium.",
+    "neutralisation": "A Safety Car or VSC is the main chance to change places. A stop under one costs far less, and can decide the race.",
+    "what_to_watch": [
+      "The start and Ste Dévote: the best chance to gain a place all day.",
+      "Verstappen 0.043 seconds behind on the front row.",
+      "Whether anyone gambles on a long first stint, waiting for a Safety Car."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 131, Russell 88."
+      },
+      {
+        "title": "Third",
+        "text": "Leclerc 75, Hamilton 72, Norris 58."
+      },
+      {
+        "title": "Constructors",
+        "text": "Ferrari 147, McLaren 106."
+      }
+    ],
+    "five_things": [
+      "Antonelli from pole, going for five in a row.",
+      "Verstappen alongside him on the front row.",
+      "Ferrari's Hamilton and Leclerc on row two.",
+      "Russell from sixth, where passing is hardest.",
+      "Norris, last year's winner, from eighth."
+    ]
+  },
+  "sources": {
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-monaco-grand-prix.6RNlF5Skp9niWsEz6urQMr"
+    },
+    "pirelli_strategy": {
+      "label": "Predicted strategy: GPblog",
+      "url": "https://www.gpblog.com/en/news/pirelli-reveals-monaco-gp-race-strategies-as-verstappen-and-antonelli-prepare-for-showdown"
+    },
+    "zones": {
+      "label": "No Straight Mode zones: PlanetF1; Overtake detection: Formula1.com circuit guide",
+      "url": "https://www.planetf1.com/news/fia-monaco-grand-prix-2026-active-aero"
+    },
+    "circuit_guide": {
+      "label": "Circuit guide: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-circuit-de-monaco.vFsmfGHr6RWyLFtxi58wi"
+    }
+  }
+}

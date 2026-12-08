@@ -236,9 +236,11 @@ def page_circuit(ed, c):
             else f'<div class="aids"><b>No DRS in 2026.</b> {e(ci["overtaking_aids_note"])}</div>')
     gloss = "".join(f"<div><b>{e(t)}</b>{e(d)}</div>" for t, d in ed["briefing"]["glossary"])
     aero = ""
-    if ci.get("straight_mode_zones"):
-        aero = ('<span><i class="key-zone"></i>Straight Mode zone</span>'
-                '<span><b class="key-det">D</b> Overtake detection</span>'
+    if ci.get("straight_mode_zones") or ci.get("straight_mode_zones") is False:
+        # False means "none at this race" (Monaco), not "still to come"
+        aero = (('<span><i class="key-zone"></i>Straight Mode zone</span>' if ci.get("straight_mode_zones")
+                 else '<span class="key-pending">No Straight Mode zones at this race</span>')
+                + ('<span><b class="key-det">D</b> Overtake detection</span>' if ci.get("overtake_detection") else "")
                 + (f'<span class="key-pending">{e(ci["aero_note"])}</span>' if ci.get("aero_note") else ""))
     else:
         aero = '<span class="key-pending">Straight Mode zones and Overtake detection: added in the final edition</span>'

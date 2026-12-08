@@ -270,7 +270,9 @@ def prog_label(e):
 
 
 def num_word(n):
-    return {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}.get(n, str(n))
+    words = ("Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen "
+             "Fifteen Sixteen Seventeen Eighteen Nineteen Twenty").split()
+    return words[n] if 0 <= n < len(words) else str(n)
 
 
 def race_block(r, full=False):

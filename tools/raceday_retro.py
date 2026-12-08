@@ -244,8 +244,10 @@ def main(f1db, season, slug, folder):
             row["note"] = f"qualified P{q}"
             notes.append(f"{name} qualified {nth(q)} and starts {nth(g['position'])}")
         elif g.get("gridPenalty"):
-            row["note"] = f'{g["gridPenalty"]}'.lower()
-            notes.append(f'{name}: {g["gridPenalty"]}')
+            gp_ = g["gridPenalty"]
+            txt = f"{gp_}-place grid penalty" if isinstance(gp_, int) else str(gp_)
+            row["note"] = f"{gp_}-place penalty" if isinstance(gp_, int) else txt.lower()
+            notes.append(f"{name}: {txt}")
         grid.append(row)
     pen = "Formula 1's official starting grid. " + ("; ".join(notes) + ". " if notes else "No grid penalties. ")
     pen += f'Pole: {driver_name(f1db, pole["driverId"]).split()[-1]}, {pole_time}.'
