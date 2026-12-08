@@ -9,7 +9,7 @@
   "date": "Dec 6, 2026",
   "sprints_remaining": 0,
   "points_per_gp_max": 25,
-  "note": "Final 2026 standings after Round 23 (Abu Dhabi GP, Dec 6 2026). Rounds 1–22 checked against f1db; Abu Dhabi from the official classification, including Lando Norris's five-second post-race penalty, until f1db adds it. Kimi Antonelli is the 2026 Drivers' Champion and Mercedes the Constructors' Champions. Positions on equal points follow official countback.",
+  "note": "Final 2026 standings after Round 23 (Abu Dhabi GP, Dec 6 2026), checked against f1db, including Lando Norris's five-second post-race penalty. Kimi Antonelli is the 2026 Drivers' Champion and Mercedes the Constructors' Champions. Positions on equal points follow official countback.",
   "drivers": [
     {
       "name": "Kimi Antonelli",

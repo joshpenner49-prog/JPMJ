@@ -20,7 +20,7 @@ Usage, after each race:
   python3 generate_drivers.py
 
 If f1db has not yet published the latest race, pass the official result:
-  python3 tools/f1db_stats.py path/to/f1db 2026 --official tools/official-2026-r23.json
+  python3 tools/f1db_stats.py path/to/f1db 2026 --official tools/official-<season>-r<round>.json
 It is applied only when that round has no f1db results; once f1db catches up
 it is ignored, so rerun without it and drop the file.
 """
