@@ -1,0 +1,19 @@
+{
+  "_about": "Hand-checked inputs for the 3D circuit guides. tools/build_circuit3d.py turns these plus the f1-circuits outline and Copernicus elevation into data/circuit3d/<id>.json. 'corners' gives the official turn numbers by distance from the start line along the outline (metres); the builder snaps each one to the nearest corner apex it detects. Check every circuit's numbering against the official circuit map before it goes live.",
+  "circuits": {
+    "au-1953": {
+      "name": "Albert Park Circuit",
+      "place": "Melbourne, Australia",
+      "f1db": { "season": 2026, "round": 1, "length_km": 5.278, "laps": 58 },
+      "dem_tile": "Copernicus_DSM_COG_10_S38_00_E144_00_DEM",
+      "numbering_checked": false,
+      "corners": [
+        {"n": 1, "at": 325}, {"n": 2, "at": 465}, {"n": 3, "at": 1060}, {"n": 4, "at": 1200},
+        {"n": 5, "at": 1420}, {"n": 6, "at": 1850}, {"n": 7, "at": 1935}, {"n": 8, "at": 2150},
+        {"n": 9, "at": 3285}, {"n": 10, "at": 3410}, {"n": 11, "at": 4085}, {"n": 12, "at": 4340},
+        {"n": 13, "at": 4605}, {"n": 14, "at": 4750}
+      ],
+      "straight_mode_zones": null
+    }
+  }
+}

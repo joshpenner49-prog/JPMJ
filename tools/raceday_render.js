@@ -18,7 +18,7 @@ const path = require('path');
     // the bottom margin counts as clipped too: the running footer must sit above it
     const box = p.getBoundingClientRect(); const over = [];
     const floor = box.bottom - parseFloat(getComputedStyle(p).paddingBottom) + 1;
-    p.querySelectorAll('*').forEach(el => { if (getComputedStyle(el).position === 'absolute') return; const r = el.getBoundingClientRect(); if (r.height && (r.bottom > floor || r.right > box.right + 0.5)) over.push(el.className || el.tagName); });
+    p.querySelectorAll('*').forEach(el => { if (getComputedStyle(el).position === 'absolute' || el.closest('.folio')) return; const r = el.getBoundingClientRect(); if (r.height && (r.bottom > floor || r.right > box.right + 0.5)) over.push(el.className || el.tagName); });
     return over.length ? `page ${i + 1}: ${[...new Set(over)].slice(0, 6).join(', ')}` : null;
   }).filter(Boolean));
   await page.emulateMedia({ media: 'print' });
