@@ -1,0 +1,166 @@
+{
+  "season": 2026,
+  "after_round": 3,
+  "rounds_total": 23,
+  "drivers": [
+    {
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "points": 75
+    },
+    {
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 68
+    },
+    {
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 55
+    },
+    {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 43
+    },
+    {
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 33
+    },
+    {
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "points": 28
+    },
+    {
+      "name": "Oliver Bearman",
+      "team": "Haas",
+      "points": 17
+    },
+    {
+      "name": "Pierre Gasly",
+      "team": "Alpine",
+      "points": 16
+    },
+    {
+      "name": "Max Verstappen",
+      "team": "Red Bull",
+      "points": 16
+    },
+    {
+      "name": "Liam Lawson",
+      "team": "Racing Bulls",
+      "points": 10
+    },
+    {
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "points": 4
+    },
+    {
+      "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "points": 4
+    },
+    {
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "points": 2
+    },
+    {
+      "name": "Carlos Sainz",
+      "team": "Williams",
+      "points": 2
+    },
+    {
+      "name": "Esteban Ocon",
+      "team": "Haas",
+      "points": 1
+    },
+    {
+      "name": "Franco Colapinto",
+      "team": "Alpine",
+      "points": 1
+    },
+    {
+      "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "points": 0
+    },
+    {
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 0
+    },
+    {
+      "name": "Valtteri Bottas",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Sergio Pérez",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "points": 0
+    },
+    {
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "points": 0
+    }
+  ],
+  "constructors": [
+    {
+      "name": "Mercedes",
+      "points": 143
+    },
+    {
+      "name": "Ferrari",
+      "points": 98
+    },
+    {
+      "name": "McLaren",
+      "points": 61
+    },
+    {
+      "name": "Red Bull",
+      "points": 20
+    },
+    {
+      "name": "Haas",
+      "points": 18
+    },
+    {
+      "name": "Alpine",
+      "points": 17
+    },
+    {
+      "name": "Racing Bulls",
+      "points": 14
+    },
+    {
+      "name": "Audi",
+      "points": 2
+    },
+    {
+      "name": "Williams",
+      "points": 2
+    },
+    {
+      "name": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Aston Martin",
+      "points": 0
+    }
+  ],
+  "race": "Japanese Grand Prix",
+  "includes_sprint": true,
+  "note": "Standings after Round 3 (Japanese Grand Prix), plus this weekend's Sprint, from f1db. A snapshot for this edition: it never changes."
+}

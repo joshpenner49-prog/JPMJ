@@ -1,0 +1,532 @@
+{
+  "_about": "Hand-written part of the Annual edition. Facts here are limited to what was known on race morning (Sunday 8 March 2026). tools/raceday_retro.py merges this with f1db into edition.json.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 1,
+  "rounds_total": 23,
+  "grand_prix": "Australian Grand Prix",
+  "circuit_name": "Albert Park Circuit",
+  "race_date": "Sunday 8 March 2026",
+  "race_date_iso": "2026-03-08",
+  "race_time": "15:00",
+  "race_laps": 58,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "5.278 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "58",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "306.124 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "14, clockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "1996",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2022 layout)",
+        "value": "1:19.813 (2024)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 5278,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": null,
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Five Straight Mode zones: the start/finish straight, Turns 2 to 3, Turns 5 to 6, Turns 8 to 9 along Lakeside, and the approach to Turn 11. Overtake detection is between Turns 13 and 14, with activation on the pit straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 4800,
+        "to_m": 250
+      },
+      {
+        "name": "Turns 2 to 3",
+        "from_m": 520,
+        "to_m": 1000
+      },
+      {
+        "name": "Turns 5 to 6",
+        "from_m": 1480,
+        "to_m": 1800
+      },
+      {
+        "name": "Turns 8 to 9, Lakeside",
+        "from_m": 2200,
+        "to_m": 3230
+      },
+      {
+        "name": "Approach to Turn 11",
+        "from_m": 3460,
+        "to_m": 4030
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4680
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 6.2,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "3",
+        "at": 20.1,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "9",
+        "at": 62.2,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "11",
+        "at": 77.4,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 3, 9 and 11 placed on the official outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turns 1 and 3",
+        "text": "The two heaviest stops on the lap. Turn 1 comes at the end of the start/finish straight, and Turn 3 at the end of the next long run: the classic overtaking spots.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Lakeside",
+        "text": "The flat-out run from Turn 8 to Turn 9 along the lake, created when the old chicane was removed in 2022. The FIA took its Straight Mode zone out on Saturday over safety concerns, then put it back after teams objected.",
+        "kind": "verified"
+      },
+      {
+        "name": "Turns 9 and 10",
+        "text": "A fast change of direction at the end of Lakeside. Cars arrive at top speed, so a good exit sets up the run to Turn 11.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 18 seconds from pit entry to exit in recent years, one of the quickest pit lanes on the calendar.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "A street circuit in a park: low grip early in the weekend, improving as rubber goes down. With no race running yet on these cars, how well each car uses its energy along the straights is the big unknown.",
+    "dek": "Fourteen corners, clockwise, round Albert Park Lake: a temporary circuit on public roads, reworked in 2022 for faster, more open racing."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 18 s",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 18 s",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 18 s",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "19.0 s in 2023, 18.0 s in 2024, 16.2 s in 2025",
+    "history": [
+      {
+        "year": 2023,
+        "kind": "measured",
+        "pattern": "Red flags",
+        "detail": "Three red flags; tyre changes under them count as stops, so the stop count says little"
+      },
+      {
+        "year": 2024,
+        "pattern": "Two stops",
+        "detail": "All of the top 10 stopped twice",
+        "kind": "measured"
+      },
+      {
+        "year": 2025,
+        "kind": "measured",
+        "pattern": "Wet race",
+        "detail": "Rain and Safety Cars: all of the top 10 changed tyres five times"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Albert Park was 19.0 s in 2023, 18.0 s in 2024, 16.2 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "The F1 strategy guide puts the total cost of a stop here at about 21 seconds, more than the pit-lane time alone, because the car also slows to enter and exit.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Recent Australian races have been shaped by red flags and rain more than by planned strategy. 2024, the one clean race, was a two-stop.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli's view after qualifying: medium to hard is the quickest plan on paper, stopping between laps 20 and 26; an aggressive soft start switches to the hard between laps 15 and 21. The F1 strategy guide rates the chance of a Safety Car here at 75%.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Pirelli's quickest",
+          "sequence": [
+            "M",
+            "H"
+          ],
+          "note": "Stop between laps 20 and 26."
+        },
+        {
+          "label": "One stop",
+          "tag": "Alternative",
+          "sequence": [
+            "S",
+            "H"
+          ],
+          "note": "Stop between laps 15 and 21."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli after qualifying, as reported by GPblog, 8 Mar 2026; stop cost and Safety Car chance: F1 strategy guide."
+    },
+    "one_vs_two": "With brand-new cars and tyres there is no race data yet. One stop is the plan on paper; a Safety Car, likely here, could change it.",
+    "pit_window": "Pirelli's windows: laps 20 to 26 starting on the medium, 15 to 21 on the soft.",
+    "neutralisation": "Albert Park has had a Safety Car or red flag in most recent races, and the F1 strategy guide rates the chance at 75%. A Safety Car inside the pit window makes a stop much cheaper, so teams will be ready to react.",
+    "what_to_watch": [
+      "The start. The first standing start with the new power units, and the run to Turn 1.",
+      "Straight Mode and Overtake Mode. The first time we see how much they help a following car in a race.",
+      "Verstappen from 20th. How quickly he gets through a field of untested cars."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 2,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 3,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 4,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 5,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 6,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 7,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 8,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 9,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 10,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 11,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 12,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 13,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 14,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 15,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 16,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 17,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 18,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 19,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 20,
+        "driver": "Max Verstappen",
+        "team": "Red Bull",
+        "note": "no quali time"
+      },
+      {
+        "pos": 21,
+        "driver": "Carlos Sainz",
+        "team": "Williams",
+        "note": "no quali time"
+      },
+      {
+        "pos": 22,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin",
+        "note": "no quali time"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Max Verstappen set no qualifying time; Carlos Sainz set no qualifying time; Lance Stroll set no qualifying time. Pole: Russell, 1:18.518.",
+    "schedule": [
+      {
+        "day": "Fri 6 Mar",
+        "session": "Practice 1",
+        "time": "12:30"
+      },
+      {
+        "day": "Fri 6 Mar",
+        "session": "Practice 2",
+        "time": "16:00"
+      },
+      {
+        "day": "Sat 7 Mar",
+        "session": "Practice 3",
+        "time": "12:30"
+      },
+      {
+        "day": "Sat 7 Mar",
+        "session": "Qualifying",
+        "time": "16:00"
+      },
+      {
+        "day": "Sun 8 Mar",
+        "session": "Grand Prix (58 laps)",
+        "time": "15:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "Mercedes",
+        "text": "Russell vs Antonelli from the front row."
+      },
+      {
+        "title": "Behind them",
+        "text": "Hadjar 3rd, Leclerc 4th, Piastri 5th: half a second covers them."
+      },
+      {
+        "title": "New teams",
+        "text": "Cadillac's first race: Pérez 18th, Bottas 19th."
+      }
+    ],
+    "five_things": [
+      "Russell from pole: Mercedes start the new era at the front.",
+      "Hadjar's first race for Red Bull, from third.",
+      "Verstappen from 20th, without a qualifying time.",
+      "Arvid Lindblad's first Grand Prix, from ninth for Racing Bulls.",
+      "Cadillac's first race, with Pérez and Bottas back after a year away."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "f1": {
+      "label": "Circuit guide and Straight Mode zones: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-2026-australian-grand-prix-albert-park.19zPlhKhMbTaVNFIPKAAMa"
+    },
+    "zones": {
+      "label": "Lakeside zone removed and restored: Speedcafe",
+      "url": "https://speedcafe.com/f1-news-2026-australian-grand-prix-fia-backflips-straight-mode-decision-albert-park-controversy/"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-australian-grand.4Uli9fb5X7hNAhkxzikv5B"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy after qualifying: GPblog",
+      "url": "https://www.gpblog.com/en/news/fastest-tyre-strategy-revealed-for-australian-gp-as-verstappen-targets-epic-recovery-drive"
+    },
+    "strategy_guide": {
+      "label": "Stop cost and Safety Car chance: F1 strategy guide",
+      "url": "https://www.formula1.com/en/latest/article/strategy-guide-what-are-the-tactical-options-for-the-2026-season-opener-in.7E3hR6eyvqwvgm3Wp9D4gA"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "short_name": "Australian GP",
+  "slug": "australia",
+  "circuit_id": "au-1953",
+  "location": "Melbourne",
+  "timezone_label": "AEDT (UTC+11), local time in Melbourne",
+  "tz_abbr": "AEDT",
+  "filename": "JP-Race-Day-Australian-GP-2026.pdf",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "cover": {
+    "headline": "Year zero",
+    "standfirst": "New cars, new power units, no DRS and two new names on the grid. Mercedes start the new era from the front row; Max Verstappen starts it from 20th.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "George Russell took pole with a 1:18.518, 0.293 seconds clear of Kimi Antonelli for a Mercedes front row, with Isack Hadjar third in his first race for Red Bull. It is the first race under the 2026 rules: 58 laps of Albert Park on Sunday at 3pm, with active aero instead of DRS and every driver starting the championship on zero.",
+  "storylines": [
+    {
+      "title": "The new rules",
+      "text": "Active aero Straight Mode replaces DRS, Overtake Mode gives a chasing car extra electrical energy, and the power units are new. Nobody has raced these cars yet.",
+      "kind": "verified"
+    },
+    {
+      "title": "Mercedes in front",
+      "text": "Russell and Antonelli lock out the front row, almost three tenths clear. Hadjar, promoted from Racing Bulls, is the next car, half a second off pole.",
+      "kind": "verified"
+    },
+    {
+      "title": "Verstappen from 20th",
+      "text": "Verstappen set no time in qualifying and starts 20th. Carlos Sainz and Lance Stroll also start without a time.",
+      "kind": "verified"
+    }
+  ]
+}

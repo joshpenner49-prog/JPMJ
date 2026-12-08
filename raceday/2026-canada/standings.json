@@ -1,0 +1,166 @@
+{
+  "season": 2026,
+  "after_round": 4,
+  "rounds_total": 23,
+  "drivers": [
+    {
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "points": 106
+    },
+    {
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 88
+    },
+    {
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 63
+    },
+    {
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 58
+    },
+    {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 54
+    },
+    {
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "points": 48
+    },
+    {
+      "name": "Max Verstappen",
+      "team": "Red Bull",
+      "points": 28
+    },
+    {
+      "name": "Oliver Bearman",
+      "team": "Haas",
+      "points": 17
+    },
+    {
+      "name": "Pierre Gasly",
+      "team": "Alpine",
+      "points": 16
+    },
+    {
+      "name": "Liam Lawson",
+      "team": "Racing Bulls",
+      "points": 10
+    },
+    {
+      "name": "Franco Colapinto",
+      "team": "Alpine",
+      "points": 7
+    },
+    {
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "points": 5
+    },
+    {
+      "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "points": 4
+    },
+    {
+      "name": "Carlos Sainz",
+      "team": "Williams",
+      "points": 4
+    },
+    {
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "points": 2
+    },
+    {
+      "name": "Esteban Ocon",
+      "team": "Haas",
+      "points": 1
+    },
+    {
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 1
+    },
+    {
+      "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "points": 0
+    },
+    {
+      "name": "Valtteri Bottas",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Sergio Pérez",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "points": 0
+    },
+    {
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "points": 0
+    }
+  ],
+  "constructors": [
+    {
+      "name": "Mercedes",
+      "points": 194
+    },
+    {
+      "name": "Ferrari",
+      "points": 117
+    },
+    {
+      "name": "McLaren",
+      "points": 106
+    },
+    {
+      "name": "Red Bull",
+      "points": 32
+    },
+    {
+      "name": "Alpine",
+      "points": 23
+    },
+    {
+      "name": "Haas",
+      "points": 18
+    },
+    {
+      "name": "Racing Bulls",
+      "points": 15
+    },
+    {
+      "name": "Williams",
+      "points": 5
+    },
+    {
+      "name": "Audi",
+      "points": 2
+    },
+    {
+      "name": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Aston Martin",
+      "points": 0
+    }
+  ],
+  "race": "Miami Grand Prix",
+  "includes_sprint": true,
+  "note": "Standings after Round 4 (Miami Grand Prix), plus this weekend's Sprint, from f1db. A snapshot for this edition: it never changes."
+}

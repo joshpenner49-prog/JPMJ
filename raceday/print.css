@@ -256,3 +256,9 @@ table.grid td { white-space: nowrap; }
 .cover--vegas .cover-rule { background: #FF4FAE !important; box-shadow: 0 0 2mm #FF4FAE; }
 .cover--vegas .story-list li::before, .cover--vegas .k-analysis { color: #FF6BBD; }
 .cover--vegas .cover-mast, .cover--vegas .run-foot, .cover--vegas .snap { position: relative; z-index: 1; }
+
+/* Annual editions: made after the season for the year's Annual book */
+.annual-flag { position: absolute; top: 4.5mm; left: 14mm; font-family: var(--mono); font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted, #9A958D); z-index: 5; }
+.snap--opener { display: block; }
+.snap--opener div { font-family: var(--mono); font-size: 7.4pt; letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); }
+p.opener { font-size: 8.4pt; margin-top: 1.5mm; }

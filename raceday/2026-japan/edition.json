@@ -1,0 +1,515 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 3,
+  "rounds_total": 23,
+  "grand_prix": "Japanese Grand Prix",
+  "circuit_name": "Suzuka Circuit",
+  "race_date": "Sunday 29 March 2026",
+  "race_date_iso": "2026-03-29",
+  "race_time": "14:00",
+  "race_laps": 53,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "5.807 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "53",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "307.471 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "18, clockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "1987",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2003 layout)",
+        "value": "1:30.965 (2025)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 5807,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": null,
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Two Straight Mode zones, fewer than at most circuits: the start/finish straight, and from the exit of Spoon to just before 130R. Overtake detection is at the penultimate corner, Turn 17, with the boost on the start/finish straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 5450,
+        "to_m": 350
+      },
+      {
+        "name": "Spoon exit to 130R",
+        "from_m": 3850,
+        "to_m": 4650
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 5250
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 9.1,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "11",
+        "at": 46.3,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "14",
+        "at": 64.6,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "15",
+        "at": 81.6,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 11, 14 and 15 placed on the official outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "The Esses",
+        "text": "Turns 3 to 7: a flowing sequence where one mistake costs time through every corner after it.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Spoon",
+        "text": "The long double left-hander, Turns 13 and 14. A good exit sets up the run past the Straight Mode zone to 130R.",
+        "kind": "analysis"
+      },
+      {
+        "name": "130R and the chicane",
+        "text": "130R (Turn 15) is one of F1's fastest corners. The chicane after it is the last braking zone of the lap.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 23.5 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "A figure-of-eight of high-speed corners that punishes the tyres more than most tracks; the FIA limited Straight Mode to two zones here.",
+    "dek": "Eighteen corners on a figure-of-eight, crossing over itself on a bridge: the Esses, Spoon, 130R and a final chicane."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 24 s",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 24 s",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 24 s",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "23.8 s in 2023, 23.4 s in 2024, 23.5 s in 2025",
+    "history": [
+      {
+        "year": 2023,
+        "pattern": "Two stops",
+        "detail": "Nine stopped twice of the top 10, one stopped once",
+        "kind": "measured"
+      },
+      {
+        "year": 2024,
+        "kind": "measured",
+        "pattern": "Two stops",
+        "detail": "Nine of the top 10 stopped twice, after a tyre change under a lap-1 red flag"
+      },
+      {
+        "year": 2025,
+        "pattern": "One stop",
+        "detail": "All of the top 10 stopped once",
+        "kind": "measured"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Suzuka was 23.8 s in 2023, 23.4 s in 2024, 23.5 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Two stops were the norm on harder-wearing tyres in 2023 and 2024; in 2025 every car in the top 10 stopped once.",
+    "tyres": "Pirelli has nominated C1 (hard), C2 (medium) and C3 (soft), the three hardest compounds of 2026.",
+    "compounds": {
+      "S": "C3",
+      "M": "C2",
+      "H": "C1"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects one stop: medium to hard, stopping between laps 15 and 21, is the most likely plan, with soft to hard very close on total race time. Two stops would cost about 10 seconds.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Most likely",
+          "sequence": [
+            "M",
+            "H"
+          ],
+          "note": "Stop between laps 15 and 21."
+        },
+        {
+          "label": "One stop",
+          "tag": "Very close",
+          "sequence": [
+            "S",
+            "H"
+          ],
+          "note": "Stop between laps 13 and 19."
+        },
+        {
+          "label": "Two stops",
+          "tag": "About 10 s slower",
+          "sequence": [],
+          "note": "Pirelli sees it as an option for a driver starting on the soft to gain places early."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli on race morning, as reported by GPblog and F1Technical."
+    },
+    "one_vs_two": "Pirelli brought its three hardest compounds. One stop is the plan; a driver starting on softs could gain early and then need two.",
+    "pit_window": "Pirelli's window for medium to hard: laps 15 to 21.",
+    "neutralisation": "Safety Cars have historically been rare at Suzuka, so a cheap stop is less likely than at most tracks. If one comes inside the window, everyone will take it.",
+    "what_to_watch": [
+      "The front row. Antonelli and Russell, four points apart.",
+      "Verstappen from 11th. He has won here four years running.",
+      "Two Straight Mode zones. Fewer chances to pass than at the first two rounds."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 2,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 3,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 4,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 5,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 6,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 7,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 8,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 9,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 10,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 11,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 12,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 13,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 14,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 15,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 16,
+        "driver": "Carlos Sainz",
+        "team": "Williams"
+      },
+      {
+        "pos": 17,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 18,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 19,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 20,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 21,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 22,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. No grid penalties. Pole: Antonelli, 1:28.778.",
+    "schedule": [
+      {
+        "day": "Fri 27 Mar",
+        "session": "Practice 1",
+        "time": "11:30"
+      },
+      {
+        "day": "Fri 27 Mar",
+        "session": "Practice 2",
+        "time": "15:00"
+      },
+      {
+        "day": "Sat 28 Mar",
+        "session": "Practice 3",
+        "time": "11:30"
+      },
+      {
+        "day": "Sat 28 Mar",
+        "session": "Qualifying",
+        "time": "15:00"
+      },
+      {
+        "day": "Sun 29 Mar",
+        "session": "Grand Prix (53 laps)",
+        "time": "14:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Russell 51, Antonelli 47."
+      },
+      {
+        "title": "Ferrari",
+        "text": "Leclerc 34, Hamilton 33; they start 4th and 6th."
+      },
+      {
+        "title": "Midfield",
+        "text": "Bearman 17, fifth in the standings, starts 18th."
+      }
+    ],
+    "five_things": [
+      "Antonelli's second pole in a row.",
+      "Russell defending a four-point lead from second.",
+      "Piastri third: McLaren's best grid slot of 2026.",
+      "Verstappen from 11th at a track he has won at four years in a row.",
+      "Gasly seventh: Alpine's best grid slot of the season, matching China."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-japanese-grand-prix.4V0p1BrC3PbEiWNzsivaSr"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: GPblog; F1Technical",
+      "url": "https://www.gpblog.com/en/news/verstappen-advantage-revealed-as-pirelli-confirm-tyre-strategies-for-japanese-gp"
+    },
+    "zones": {
+      "label": "Straight Mode zones: PlanetF1; Formula1.com circuit guide",
+      "url": "https://www.planetf1.com/news/fia-japanese-grand-prix-2026-suzuka-active-aero"
+    },
+    "detection": {
+      "label": "Overtake detection: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-suzuka-circuit.2BbgsRdkeux78UBGbmYiZV"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "short_name": "Japanese GP",
+  "slug": "japan",
+  "circuit_id": "jp-1962",
+  "location": "Suzuka",
+  "timezone_label": "JST (UTC+9), local time in Suzuka",
+  "tz_abbr": "JST",
+  "filename": "JP-Race-Day-Japanese-GP-2026.pdf",
+  "cover": {
+    "headline": "Antonelli again",
+    "standfirst": "A second pole in a row for the winner in Shanghai. Four points split the Mercedes drivers, and the man who has won the last four races here starts 11th.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Kimi Antonelli took pole with a 1:28.778, 0.298 seconds clear of George Russell, with Oscar Piastri third. Russell leads Antonelli by four points after two rounds. Max Verstappen, winner at Suzuka in each of the last four years, starts 11th. The race is 53 laps on Sunday at 2pm.",
+  "storylines": [
+    {
+      "title": "Four points",
+      "text": "Russell 51, Antonelli 47. Antonelli won last time out in China, his first Grand Prix win, and starts ahead of his team-mate again.",
+      "kind": "verified"
+    },
+    {
+      "title": "Verstappen's Suzuka",
+      "text": "He has won the last four Japanese Grands Prix. This time he starts 11th.",
+      "kind": "verified"
+    },
+    {
+      "title": "McLaren's best start yet",
+      "text": "Piastri's third is McLaren's highest grid slot of the season so far, with Norris fifth.",
+      "kind": "verified"
+    }
+  ]
+}

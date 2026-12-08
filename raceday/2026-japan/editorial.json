@@ -1,0 +1,202 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "utc_offset": 9,
+  "short_name": "Japanese GP",
+  "slug": "japan",
+  "circuit_id": "jp-1962",
+  "location": "Suzuka",
+  "timezone_label": "JST (UTC+9), local time in Suzuka",
+  "tz_abbr": "JST",
+  "filename": "JP-Race-Day-Japanese-GP-2026.pdf",
+  "cover": {
+    "headline": "Antonelli again",
+    "standfirst": "A second pole in a row for the winner in Shanghai. Four points split the Mercedes drivers, and the man who has won the last four races here starts 11th.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Kimi Antonelli took pole with a 1:28.778, 0.298 seconds clear of George Russell, with Oscar Piastri third. Russell leads Antonelli by four points after two rounds. Max Verstappen, winner at Suzuka in each of the last four years, starts 11th. The race is 53 laps on Sunday at 2pm.",
+  "storylines": [
+    {
+      "title": "Four points",
+      "text": "Russell 51, Antonelli 47. Antonelli won last time out in China, his first Grand Prix win, and starts ahead of his team-mate again.",
+      "kind": "verified"
+    },
+    {
+      "title": "Verstappen's Suzuka",
+      "text": "He has won the last four Japanese Grands Prix. This time he starts 11th.",
+      "kind": "verified"
+    },
+    {
+      "title": "McLaren's best start yet",
+      "text": "Piastri's third is McLaren's highest grid slot of the season so far, with Norris fifth.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Two Straight Mode zones, fewer than at most circuits: the start/finish straight, and from the exit of Spoon to just before 130R. Overtake detection is at the penultimate corner, Turn 17, with the boost on the start/finish straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 5450,
+        "to_m": 350
+      },
+      {
+        "name": "Spoon exit to 130R",
+        "from_m": 3850,
+        "to_m": 4650
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 5250
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 530
+      },
+      {
+        "n": "11",
+        "at_m": 2691
+      },
+      {
+        "n": "14",
+        "at_m": 3751
+      },
+      {
+        "n": "15",
+        "at_m": 4741
+      }
+    ],
+    "map_note": "Corners 1, 11, 14 and 15 placed on the official outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "The Esses",
+        "text": "Turns 3 to 7: a flowing sequence where one mistake costs time through every corner after it.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Spoon",
+        "text": "The long double left-hander, Turns 13 and 14. A good exit sets up the run past the Straight Mode zone to 130R.",
+        "kind": "analysis"
+      },
+      {
+        "name": "130R and the chicane",
+        "text": "130R (Turn 15) is one of F1's fastest corners. The chicane after it is the last braking zone of the lap.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 23.5 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "A figure-of-eight of high-speed corners that punishes the tyres more than most tracks; the FIA limited Straight Mode to two zones here.",
+    "dek": "Eighteen corners on a figure-of-eight, crossing over itself on a bridge: the Esses, Spoon, 130R and a final chicane."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Suzuka was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_fix": {
+      "2024": {
+        "pattern": "Two stops",
+        "detail": "Nine of the top 10 stopped twice, after a tyre change under a lap-1 red flag"
+      }
+    },
+    "history_note": "Two stops were the norm on harder-wearing tyres in 2023 and 2024; in 2025 every car in the top 10 stopped once.",
+    "tyres": "Pirelli has nominated C1 (hard), C2 (medium) and C3 (soft), the three hardest compounds of 2026.",
+    "compounds": {
+      "S": "C3",
+      "M": "C2",
+      "H": "C1"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects one stop: medium to hard, stopping between laps 15 and 21, is the most likely plan, with soft to hard very close on total race time. Two stops would cost about 10 seconds.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Most likely",
+          "sequence": [
+            "M",
+            "H"
+          ],
+          "note": "Stop between laps 15 and 21."
+        },
+        {
+          "label": "One stop",
+          "tag": "Very close",
+          "sequence": [
+            "S",
+            "H"
+          ],
+          "note": "Stop between laps 13 and 19."
+        },
+        {
+          "label": "Two stops",
+          "tag": "About 10 s slower",
+          "sequence": [],
+          "note": "Pirelli sees it as an option for a driver starting on the soft to gain places early."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli on race morning, as reported by GPblog and F1Technical."
+    },
+    "one_vs_two": "Pirelli brought its three hardest compounds. One stop is the plan; a driver starting on softs could gain early and then need two.",
+    "pit_window": "Pirelli's window for medium to hard: laps 15 to 21.",
+    "neutralisation": "Safety Cars have historically been rare at Suzuka, so a cheap stop is less likely than at most tracks. If one comes inside the window, everyone will take it.",
+    "what_to_watch": [
+      "The front row. Antonelli and Russell, four points apart.",
+      "Verstappen from 11th. He has won here four years running.",
+      "Two Straight Mode zones. Fewer chances to pass than at the first two rounds."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Russell 51, Antonelli 47."
+      },
+      {
+        "title": "Ferrari",
+        "text": "Leclerc 34, Hamilton 33; they start 4th and 6th."
+      },
+      {
+        "title": "Midfield",
+        "text": "Bearman 17, fifth in the standings, starts 18th."
+      }
+    ],
+    "five_things": [
+      "Antonelli's second pole in a row.",
+      "Russell defending a four-point lead from second.",
+      "Piastri third: McLaren's best grid slot of 2026.",
+      "Verstappen from 11th at a track he has won at four years in a row.",
+      "Gasly seventh: Alpine's best grid slot of the season, matching China."
+    ]
+  },
+  "sources": {
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-japanese-grand-prix.4V0p1BrC3PbEiWNzsivaSr"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: GPblog; F1Technical",
+      "url": "https://www.gpblog.com/en/news/verstappen-advantage-revealed-as-pirelli-confirm-tyre-strategies-for-japanese-gp"
+    },
+    "zones": {
+      "label": "Straight Mode zones: PlanetF1; Formula1.com circuit guide",
+      "url": "https://www.planetf1.com/news/fia-japanese-grand-prix-2026-suzuka-active-aero"
+    },
+    "detection": {
+      "label": "Overtake detection: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-suzuka-circuit.2BbgsRdkeux78UBGbmYiZV"
+    }
+  }
+}

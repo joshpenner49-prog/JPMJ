@@ -21,7 +21,7 @@ Writes annual/<year>/: annual.html (open it in a browser to review), the PDF and
 cover-front.png. The page count is padded to a multiple of four for printing.
 Requires: node + playwright (same as tools/build_raceday.py), beautifulsoup4, pyyaml.
 """
-import html, json, math, os, re, subprocess, sys
+import glob, html, json, math, os, re, subprocess, sys
 
 from bs4 import BeautifulSoup
 
@@ -133,9 +133,20 @@ def load_content(year, f1c):
     c["standings"] = json.load(open(os.path.join(ROOT, "data", "standings.json"), encoding="utf-8"))
     c["stats"] = json.load(open(os.path.join(ROOT, "data", "driver-stats.json"), encoding="utf-8"))
     c["raceday"] = json.load(open(os.path.join(ROOT, "data", "raceday.json"), encoding="utf-8"))
+    # Annual editions: programmes made after the season for this book
+    # (tools/raceday_retro.py), for races that had none at the time
+    annual = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "raceday", f"{year}-*", "edition.json"))):
+        ed = json.load(open(f, encoding="utf-8"))
+        folder = os.path.relpath(os.path.dirname(f), ROOT)
+        if (ed.get("series") == "annual" and ed.get("status") == "final"
+                and os.path.exists(os.path.join(ROOT, folder, "cover.png")) and os.path.exists(os.path.join(ROOT, folder, ed["filename"]))):
+            annual.append({"series": "annual", "season": year, "round": ed["round"], "short_name": ed["short_name"], "folder": folder})
+    c["annual_programmes"] = annual
     for r in races:
         r["programme"] = next((e for e in c["raceday"]["editions"] if e.get("status") == "published"
-                               and e["season"] == year and e["round"] == r["round"]), None)
+                               and e["season"] == year and e["round"] == r["round"]), None) or next(
+            (e for e in annual if e["round"] == r["round"]), None)
     return c
 
 
@@ -235,13 +246,31 @@ def build_pages(c, year):
                   f'<table class="ranked"><thead><tr><th class="num">#</th><th>Score</th><th>Grand Prix</th><th>In a line</th></tr></thead><tbody>{rk}</tbody></table>',
                   "", "JP's Verdicts"))
 
-    eds = sorted([e for e in c["raceday"]["editions"] if e.get("status") == "published" and e["season"] == year], key=lambda e: e["edition"])
-    rd = "".join(f'<figure class="rd"><img src="../../{e["folder"]}/cover.png" alt=""><figcaption><b>Edition {e["edition"]:02d}</b>'
-                 f'{E(e["short_name"])}</figcaption></figure>' for e in eds)
-    pages.append(("raceday", f'<div class="kicker">JP Race Day</div><h1 class="ph">The Race Day programmes</h1>'
-                  f'<p class="dek">Four free programmes in the first season, from Austin to Abu Dhabi: grid, circuit, strategy and the viewer&rsquo;s briefing for race day.</p>'
-                  f'<div class="rd-grid">{rd}</div>', "", "Race Day"))
+    live = [e for e in c["raceday"]["editions"] if e.get("status") == "published" and e["season"] == year]
+    eds = sorted(live + c["annual_programmes"], key=lambda e: e["round"])
+    rd = [f'<figure class="rd"><img src="../../{e["folder"]}/cover.png" alt=""><figcaption><b>{prog_label(e)}</b>'
+          f'{E(e["short_name"])}</figcaption></figure>' for e in eds]
+    dek = (f'{num_word(len(live))} free programmes went out live in the first season, from Austin to Abu Dhabi: grid, circuit, strategy and the viewer&rsquo;s briefing for race day.')
+    if c["annual_programmes"]:
+        dek += (f' {num_word(len(c["annual_programmes"]))} more were made for this book in December, using only what was known on race morning,'
+                ' and are marked Annual edition.')
+    # four covers fill a page two by two; more go four across, twelve to a page
+    per = 4 if len(rd) <= 4 else 12
+    for i in range(0, len(rd), per):
+        first = i == 0
+        pages.append(("raceday" if first else f"raceday-{i // per + 1}",
+                      (f'<div class="kicker">JP Race Day</div><h1 class="ph">The Race Day programmes</h1><p class="dek">{dek}</p>' if first
+                       else '<div class="kicker">JP Race Day</div><h1 class="ph">The Race Day programmes, continued</h1>')
+                      + f'<div class="rd-grid{"" if per == 4 else " rd-grid--many"}">{"".join(rd[i:i + per])}</div>', "", "Race Day"))
     return pages
+
+
+def prog_label(e):
+    return "Annual edition" if e.get("series") == "annual" else f'Edition {e["edition"]:02d}'
+
+
+def num_word(n):
+    return {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}.get(n, str(n))
 
 
 def race_block(r, full=False):
@@ -269,7 +298,7 @@ def race_block(r, full=False):
     if r.get("programme"):
         e = r["programme"]
         prog = (f'<figure class="prog"><img src="../../{e["folder"]}/cover.png" alt=""><figcaption><b>JP Race Day</b>'
-                f'Edition {e["edition"]:02d}</figcaption></figure>')
+                f'{prog_label(e)}</figcaption></figure>')
     body = f'<div class="race-body"><div class="recap">{recap}</div><div class="side"><ol class="podium">{pod}</ol>{prog}</div></div>'
     if not full:
         return f'<article class="race">{head}{body}</article>{rf}'
@@ -434,6 +463,9 @@ td.strong { font-weight: 600; color: var(--ink); }
 .rd figcaption b { font-family: var(--mono); font-weight: 600; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
 .rd-grid .rd { margin: 0; }
 .rd-grid { grid-template-columns: repeat(2, 62mm); justify-content: center; }
+.rd-grid--many { grid-template-columns: repeat(4, 38mm); gap: 5mm 6mm; }
+.rd-grid--many .rd figcaption { flex-direction: column; gap: .6mm; font-size: 7.6pt; margin-top: 1.6mm; }
+.rd-grid--many .rd figcaption b { font-size: 6.4pt; }
 
 /* end pages */
 .endpaper { justify-content: center; align-items: center; text-align: center; }

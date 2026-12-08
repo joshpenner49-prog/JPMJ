@@ -165,9 +165,17 @@ def track_svg(c, ed, dark=False, labels=True):
 
 
 # ---------- pages ----------
+def ed_tag(ed):
+    # Annual editions were made after the season for the year's Annual
+    # book, numbered by round rather than in the live edition sequence
+    if ed.get("series") == "annual":
+        return f'Annual edition · Round {ed["round"]}'
+    return f'Edition {ed["edition"]:02d}'
+
+
 def run_head(ed, title):
     return (f'<div class="run-head"><span class="brand">JP Race Day Programme</span>'
-            f'<span>{e(ed["short_name"])} · Edition {ed["edition"]:02d}</span><span>{e(title)}</span></div>')
+            f'<span>{e(ed["short_name"])} · {ed_tag(ed)}</span><span>{e(title)}</span></div>')
 
 
 def run_foot(ed, n, extra):
@@ -187,14 +195,24 @@ def page_cover(ed, c, st, proof):
         art = track_svg(c, ed, dark=True, labels=False)
     stories = "".join(
         f'<li><b>{e(s["title"])}{kind(s["kind"])}</b><span>{e(s["text"])}</span></li>' for s in ed["storylines"])
-    snap = "".join(
+    snap = "" if not st["after_round"] else "".join(
         f'<div><span class="p">P{i}</span><span class="n"><span class="stripe" style="background:{TEAM_COLORS.get(d["team"], "#888")}"></span>{e(d["name"].split()[-1])}</span><span class="pts">{d["points"]}</span></div>'
         for i, d in enumerate(st["drivers"][:5], 1))
     theme = f' cover--{ed["cover_theme"]}' if ed.get("cover_theme") else ""
-    return f'''<section class="page cover{theme}">{'<span class="proof-flag">PROOF · NOT FOR PUBLICATION</span>' if proof else ''}
+    if not st["after_round"]:
+        snap_html = '<div class="snap snap--opener"><div>Season opener: no championship points yet.</div></div>'
+    else:
+        snap_html = f'<div class="snap">{snap}</div>'
+    annual = ed.get("series") == "annual"
+    flag = ('<span class="proof-flag">PROOF · NOT FOR PUBLICATION</span>' if proof else '') + (
+        f'<span class="annual-flag">{e(ed["annual_note"])}</span>' if annual else '')
+    ed_box = (f'Annual<b>{ed["round"]:02d}</b>Round {ed["round"]} of {ed["rounds_total"]}' if annual
+              else f'Edition<b>{ed["edition"]:02d}</b>Round {ed["round"]} of {ed["rounds_total"]}')
+    stand_foot = ("Season opener" if not st["after_round"] else "Standings after Round " + str(st["after_round"]) + (" and the Sprint" if st.get("includes_sprint") else ""))
+    return f'''<section class="page cover{theme}">{flag}
   <div class="cover-top">
     <div class="cover-mast">{e(SITE_NAME)}<small>Est. 2026 · JP Race Day Programme</small></div>
-    <div class="cover-ed">Edition<b>{ed["edition"]:02d}</b>Round {ed["round"]} of {ed["rounds_total"]}</div>
+    <div class="cover-ed">{ed_box}</div>
   </div>
   <div class="cover-title">
     <div class="rd">JP Race Day · {e(ed["grand_prix"])}</div>
@@ -206,8 +224,8 @@ def page_cover(ed, c, st, proof):
     <div><p class="stand">{e(cv["standfirst"])}</p><p class="intro">{e(ed["intro"])}</p></div>
     <ol class="story-list">{stories}</ol>
   </div>
-  <div class="snap">{snap}</div>
-  {run_foot(ed, 1, "Standings after Round " + str(st["after_round"]) + " · Verified " + e(ed["last_verified"]))}
+  {snap_html}
+  {run_foot(ed, 1, stand_foot + " · Verified " + e(ed["last_verified"]))}
 </section>'''
 
 
@@ -240,7 +258,7 @@ def page_circuit(ed, c):
   <h3 class="sec" style="margin-top:3mm">Terms used in this programme</h3>
   <div class="gloss">{gloss}</div>
   <div class="legend" style="margin-top:2.5mm"><span>{kind("verified")}official source</span><span>{kind("measured")}computed from timing data or the outline</span><span>{kind("estimate")}sourced estimate</span><span>{kind("analysis")}our editorial view</span></div>
-  {run_foot(ed, 2, "Facts: Formula1.com · Verified " + e(ed["last_verified"]))}
+  {run_foot(ed, 2, "Facts: " + e(ed.get("facts_source", "Formula1.com")) + " · Verified " + e(ed["last_verified"]))}
 </section>'''
 
 
@@ -361,6 +379,13 @@ def page_briefing(ed, st, site_url):
     cons = "".join(
         f'<tr><td class="num">{i}</td><td><span class="stripe" style="background:{TEAM_COLORS.get(t["name"], "#888")}"></span>{e(t["name"])}</td><td class="num">{t["points"]}</td></tr>'
         for i, t in enumerate(st["constructors"][:5], 1))
+    if not st["after_round"]:
+        standings = ('<h3 class="sec">Standings entering the race</h3>'
+                     '<p class="opener">Round 1: the championship starts from zero. Every driver and team begins the season on no points.</p>')
+    else:
+        standings = (f'<h3 class="sec">Standings entering the race{kind("verified")}</h3>'
+                     f'<table class="tight"><thead><tr><th class="num">Pos</th><th>Driver</th><th class="num">Pts</th></tr></thead><tbody>{stand}</tbody></table>'
+                     f'<table class="tight" style="margin-top:2mm"><thead><tr><th class="num">Pos</th><th>Constructor</th><th class="num">Pts</th></tr></thead><tbody>{cons}</tbody></table>')
     if b.get("grid"):
         cell = lambda g: (f'<td class="num">{g["pos"]}</td><td><span class="stripe" style="background:{TEAM_COLORS.get(g.get("team"), "#888")}"></span>{e(g["driver"])}'
                           + (f'<span class="gnote{" gnote--inline" if len(g["note"]) <= 18 else ""}">{e(g["note"])}</span>' if g.get("note") else "") + '</td>')
@@ -391,9 +416,7 @@ def page_briefing(ed, st, site_url):
       <table class="tight battles"><tbody>{battles}</tbody></table>
     </div>
     <div>
-      <h3 class="sec">Standings entering the race{kind("verified")}</h3>
-      <table class="tight"><thead><tr><th class="num">Pos</th><th>Driver</th><th class="num">Pts</th></tr></thead><tbody>{stand}</tbody></table>
-      <table class="tight" style="margin-top:2mm"><thead><tr><th class="num">Pos</th><th>Constructor</th><th class="num">Pts</th></tr></thead><tbody>{cons}</tbody></table>
+      {standings}
       <h3 class="sec" style="margin-top:3mm">Five things to watch</h3>
       <ol class="five">{five}</ol>
     </div>
@@ -405,7 +428,7 @@ def page_briefing(ed, st, site_url):
 
 
 def build_html(ed, c, st, proof, site_url):
-    title = f'JP Race Day Programme · {ed["grand_prix"]} {ed["season"]} · Edition {ed["edition"]:02d}'
+    title = f'JP Race Day Programme · {ed["grand_prix"]} {ed["season"]} · {ed_tag(ed)}'
     css = open(os.path.join(ROOT, "raceday", "print.css"), encoding="utf-8").read()
     # site images (e.g. a cover theme's skyline) by absolute path, so the
     # page renders the same from the edition folder or its proof/ folder
@@ -462,7 +485,7 @@ def main():
         reader = PdfReader(pdf_path)
         writer = PdfWriter(clone_from=reader)
         writer.add_metadata({
-            "/Title": f'JP Race Day Programme: {ed["grand_prix"]} {ed["season"]} (Edition {ed["edition"]:02d})',
+            "/Title": f'JP Race Day Programme: {ed["grand_prix"]} {ed["season"]} ({ed_tag(ed)})',
             "/Author": SITE_NAME,
             "/Subject": f'Race-day programme for the {ed["grand_prix"]}, {ed["circuit_name"]}, {ed["race_date"]}',
             "/Keywords": f'Formula 1, {ed["grand_prix"]}, {ed["circuit_name"]}, JP Race Day',
