@@ -508,8 +508,8 @@ def document(pages, year):
 # the print edition: pages grow by 0.125 in (3.175 mm) of bleed on every side and every
 # margin moves in by the same amount, so the trimmed page matches the A4 book
 PRINT_CSS = """
-@page { size: 216.35mm 303.35mm; margin: 0; }
-.page { width: 216.35mm; height: 303.35mm; padding: 21.175mm 20.175mm 23.175mm; }
+@page { size: 216.408mm 303.276mm; margin: 0; }
+.page { width: 216.408mm; height: 303.276mm; padding: 21.175mm 20.175mm 23.175mm; }
 .folio { left: 20.175mm; right: 20.175mm; bottom: 16.675mm; }  /* 13.5 mm inside the trim */
 .cover, .backcover { padding: 0; }
 .prog img, .rd img { box-shadow: none; }
@@ -528,20 +528,29 @@ PRINT_ASSETS = {  # print copy: (source, page colour, max width px)
 
 # Lulu takes the cover as its own file: one spread, back cover on the left and
 # front on the right, no spine (saddle stitch), bleed on the outside edges.
-# Lulu paperback spine: interior pages / 17.48 + 1.524 mm (Book Creation
-# Guide). ANNUAL_SPINE_MM overrides it (0 = saddle stitch, no spine).
+# Spine: Lulu's cover template for the 34-page A4 magazine on 70# paper gives
+# 0.134 in. Other page counts fall back to the Book Creation Guide formula
+# (pages / 17.48 + 1.524 mm); check them against Lulu's template.
+# ANNUAL_SPINE_MM overrides it (0 = saddle stitch, no spine).
+LULU_SPINE_MM = {34: 0.134 * 25.4}
 SPINE_MM = os.environ.get("ANNUAL_SPINE_MM")
 
 
 def spread_css(spine):
-    w = 2 * 213.175 + spine
+    # Lulu's A4 template: each half 8.395 in (8.27 trim + 0.125 bleed), 11.94 in tall
+    half, H = 213.233, 303.276
+    w = 2 * half + spine
     return f"""
-@page {{ size: {w:.3f}mm 303.35mm; margin: 0; }}
-.page.spread {{ width: {w:.3f}mm; height: 303.35mm; padding: 0; flex-direction: row; background: #FBF5EA; }}
-.spread > .half {{ width: 213.175mm; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: center; }}
+@page {{ size: {w:.3f}mm {H}mm; margin: 0; }}
+.page.spread {{ width: {w:.3f}mm; height: {H}mm; padding: 0; flex-direction: row; background: #FBF5EA; }}
+.spread > .half {{ width: {half}mm; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: center; }}
 .spread > .half.back {{ align-items: center; text-align: center; padding-left: 3.175mm; }}
 .spread > .spine {{ width: {spine:.3f}mm; flex: none; height: 100%; background: {'#0B0B0C' if spine >= 6 else '#FBF5EA'}; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
 .spine span {{ writing-mode: vertical-rl; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: {min(spine * 0.42, 9):.2f}pt; letter-spacing: .18em; text-transform: uppercase; color: #E9D9AE; }}
+/* front: the cover art sits inside Lulu's safety box (0.5 in from the file
+   edge), on its own cream so the bleed and any trim drift stay invisible */
+.spread > .half.front {{ background: #FCF4E7; align-items: center; padding-right: 3.175mm; }}
+.spread .cover-art {{ width: {half - 3.175 - 2 * 9.525:.3f}mm; }}
 .spread .cover-art img {{ display: block; width: 100%; height: auto; }}
 """
 
@@ -691,7 +700,7 @@ def main(year, f1c):
     ri = render(inner, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-interior", "annual-print-interior.html", PRINT_CSS)
     front = base[0][1]
     # spine text only where Lulu allows it (wide enough to read)
-    spine = float(SPINE_MM) if SPINE_MM is not None else round(len(inner) / 17.48 + 1.524, 3)
+    spine = float(SPINE_MM) if SPINE_MM is not None else LULU_SPINE_MM.get(len(inner), round(len(inner) / 17.48 + 1.524, 3))
     spine_html = ""
     if spine:
         label = f"JP Motorsport Journal &middot; The Annual {year}" if spine >= 6 else ""
