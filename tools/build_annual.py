@@ -510,7 +510,7 @@ def document(pages, year):
 PRINT_CSS = """
 @page { size: 216.35mm 303.35mm; margin: 0; }
 .page { width: 216.35mm; height: 303.35mm; padding: 21.175mm 20.175mm 23.175mm; }
-.folio { left: 20.175mm; right: 20.175mm; bottom: 13.175mm; }
+.folio { left: 20.175mm; right: 20.175mm; bottom: 16.675mm; }  /* 13.5 mm inside the trim */
 .cover, .backcover { padding: 0; }
 .prog img, .rd img { box-shadow: none; }
 .prog img { border: .5pt solid var(--rule); }
@@ -520,16 +520,17 @@ PRINT_CSS = """
 # gold art flattened onto the colour of the page they sit on, at <= 600 PPI.
 PRINT_ASSETS = {  # print copy: (source, page colour, max width px)
     "signature-white.png": ("signature-gold.png", "#FFFFFF", 1300),
-    "insignia-white.png": ("insignia-gold.png", "#FFFFFF", 780),
-    "insignia-cream.png": ("insignia-gold.png", "#FBF5EA", 780),
+    "insignia-white.png": ("insignia-gold.png", "#FFFFFF", 680),
+    "insignia-cream.png": ("insignia-gold.png", "#FBF5EA", 680),
     "car-white.png": ("car-gold.png", "#FFFFFF", 2889),
 }
 
 
 # Lulu takes the cover as its own file: one spread, back cover on the left and
 # front on the right, no spine (saddle stitch), bleed on the outside edges.
-# Lulu paperback spine: pages / 17.48 + 1.524 mm (Book Creation Guide); 0 = saddle stitch
-SPINE_MM = float(os.environ.get("ANNUAL_SPINE_MM", "0"))
+# Lulu paperback spine: interior pages / 17.48 + 1.524 mm (Book Creation
+# Guide). ANNUAL_SPINE_MM overrides it (0 = saddle stitch, no spine).
+SPINE_MM = os.environ.get("ANNUAL_SPINE_MM")
 
 
 def spread_css(spine):
@@ -559,12 +560,26 @@ def make_print_assets():
         flat.convert("RGB").save(os.path.join(out_dir, name), optimize=True)
 
 
+def make_print_thumbs():
+    """Race Day covers at 640 px wide: about 550 PPI as race-page thumbnails,
+    under Lulu's 600 PPI ceiling and still over 400 PPI where shown larger."""
+    from PIL import Image
+    out_dir = os.path.join(ROOT, "annual", "assets", "print", "rd")
+    os.makedirs(out_dir, exist_ok=True)
+    for src in glob.glob(os.path.join(ROOT, "raceday", "*", "cover.png")):
+        im = Image.open(src).convert("RGB")
+        if im.width > 640:
+            im = im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS)
+        im.save(os.path.join(out_dir, os.path.basename(os.path.dirname(src)) + ".png"), optimize=True)
+
+
 def print_body(body, cls):
     """Point a page at the flattened print copies of the gold art."""
     ins = "insignia-cream.png" if cls == "backcover" else "insignia-white.png"
     return (body.replace("../assets/signature-gold.png", "../assets/print/signature-white.png")
                 .replace("../assets/insignia-gold.png", "../assets/print/" + ins)
-                .replace("../assets/car-gold.png", "../assets/print/car-white.png"))
+                .replace("../assets/car-gold.png", "../assets/print/car-white.png")
+                .replace("../../raceday/", "../assets/print/rd/").replace("/cover.png", ".png"))
 
 
 def render(spec, year, outdir, stem, html_name, extra_css):
@@ -588,6 +603,18 @@ def render(spec, year, outdir, stem, html_name, extra_css):
     r = subprocess.run(["node", os.path.join(ROOT, "tools", "raceday_render.js"), hp, pdf, png], capture_output=True, text=True)
     if extra_css and os.path.exists(png):
         os.remove(png)  # only the screen edition's thumbnail is kept
+    if extra_css and not r.returncode:
+        # Chromium rounds the page to whole CSS pixels (216.24 mm for 216.35);
+        # set the exact size Lulu expects. The sliver it adds is in the bleed.
+        import pypdf
+        w, h = (float(v) * 72 / 25.4 for v in re.findall(r"size: ([\d.]+)mm ([\d.]+)mm", extra_css)[-1])
+        rd = pypdf.PdfReader(pdf); wr = pypdf.PdfWriter()
+        for pg in rd.pages:
+            pg.mediabox = pypdf.generic.RectangleObject([0, 0, w, h])
+            pg.cropbox = pg.mediabox
+            wr.add_page(pg)
+        with open(pdf, "wb") as f:
+            wr.write(f)
     print(r.stdout.strip()); print(r.stderr.strip()[-2000:])
     print(f"{len(spec)} pages -> {pdf}")
     return r
@@ -650,6 +677,7 @@ def main(year, f1c):
     while len(pspec) % 4:
         pspec.insert(-2, ("", "", "blank", None))
     make_print_assets()
+    make_print_thumbs()
     pspec = [(k, print_body(b, c), c, sec) for k, b, c, sec in pspec]
     rp = render(pspec, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT", "annual-print.html", PRINT_CSS)
 
@@ -664,12 +692,13 @@ def main(year, f1c):
     ri = render(inner, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-interior", "annual-print-interior.html", PRINT_CSS)
     front = base[0][1]
     # spine text only where Lulu allows it (wide enough to read)
+    spine = float(SPINE_MM) if SPINE_MM is not None else round(len(inner) / 17.48 + 1.524, 3)
     spine_html = ""
-    if SPINE_MM:
-        label = f"JP Motorsport Journal &middot; The Annual {year}" if SPINE_MM >= 6 else ""
+    if spine:
+        label = f"JP Motorsport Journal &middot; The Annual {year}" if spine >= 6 else ""
         spine_html = f'<div class="spine"><span>{label}</span></div>'
     spread = [("", f'<div class="half back">{print_body(back_body, "backcover")}</div>{spine_html}<div class="half front">{front}</div>', "spread", None)]
-    rc = render(spread, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-cover", "annual-print-cover.html", PRINT_CSS + spread_css(SPINE_MM))
+    rc = render(spread, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-cover", "annual-print-cover.html", PRINT_CSS + spread_css(spine))
     rp = next((x for x in (rp, ri, rc) if x.returncode), rp)
     r = r if r.returncode else rp
     missing = [r["gp"] for r in c["races"] if not r["outline"]]
