@@ -474,7 +474,9 @@ td.strong { font-weight: 600; color: var(--ink); }
 .endpaper .quote { font-family: var(--serif); font-size: 30pt; line-height: 1.15; max-width: 130mm; }
 .endpaper .quote em { color: var(--gold-text); }
 .ep-mark { margin-bottom: 12mm; }
-.ep-car-wrap { width: 132mm; margin-top: 16mm; }
+.ep-sig { width: 62mm; margin-top: 8mm; }
+.ep-sig img { display: block; width: 100%; height: auto; }
+.ep-car-wrap { width: 132mm; margin-top: 12mm; }
 .ep-car { display: block; width: 100%; height: auto; }
 .dedication { margin-top: 14mm; max-width: 130mm; }
 .dedication p { font-family: var(--serif); font-style: italic; font-size: 17pt; line-height: 1.35; color: var(--gold-text); margin-top: 3mm; }
@@ -500,6 +502,7 @@ def main(year, f1c):
     # end pages: JP's own cover line with his insignia in gold, then the colophon
     spec.append(("", '<div class="ep-mark"><img src="../assets/insignia-gold.png" alt="" style="width:30mm;height:30mm"></div>'
                      '<div class="quote">Cheers to the first year of <em>many</em>.</div>'
+                     '<div class="ep-sig"><img src="../assets/signature-gold.png" alt="JP\u2019s signature"></div>'
                      '<div class="ep-car-wrap"><img class="ep-car" src="../assets/car-gold.png" alt=""></div>', "endpaper", None))
     bv = c["book_verdict_rounds"]
     origin = (f"Every recap in this book was first published on the website during the {year} season, as were JP&rsquo;s Verdicts "
@@ -529,7 +532,7 @@ def main(year, f1c):
                 f'<p><b>Data.</b> Results, standings and driver statistics from f1db (github.com/f1db/f1db), licensed CC BY 4.0. '
                 f'Circuit outlines from f1-circuits by Tomislav Bacinger (MIT), drawn only where they match the official lap length. '
                 f'Tyre, strategy and aero facts in the programmes are credited to their sources on each programme&rsquo;s last page.</p>'
-                f'<p><b>Type.</b> Set in DM Serif Display, Manrope and IBM Plex Mono.</p>'
+                f'<p><b>Type and art.</b> Set in DM Serif Display, Manrope and IBM Plex Mono. Car silhouette on the closing page from Vecteezy (vecteezy.com), used under its free licence.</p>'
                 f'<p>&copy; {year} JP Motorsport Journal. Not affiliated with Formula 1, the FIA or any team.</p></div>')
     spec.append(("", colophon, "", "About this book"))
     while len(spec) % 4:
