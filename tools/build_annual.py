@@ -471,6 +471,10 @@ td.strong { font-weight: 600; color: var(--ink); }
 .rd-grid--many .rd figcaption b { font-size: 6.4pt; }
 
 /* end pages */
+.backcover { background: #FBF5EA; justify-content: center; align-items: center; text-align: center; }
+.bc-mark img { display: block; width: 34mm; height: 34mm; margin: 0 auto 10mm; }
+.bc-title { font-family: var(--serif); font-size: 22pt; }
+.bc-url { font-family: var(--mono); font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin-top: 3mm; }
 .endpaper { justify-content: center; align-items: center; text-align: center; }
 .endpaper .quote { font-family: var(--serif); font-size: 30pt; line-height: 1.15; max-width: 130mm; }
 .endpaper .quote em { color: var(--gold-text); }
@@ -493,6 +497,42 @@ def document(pages, year):
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Annual {year} — JP Motorsport Journal</title>'
             f'<link rel="stylesheet" href="{FONTS}"><style>{CSS}</style></head><body>'
             + "".join(pages) + "</body></html>")
+
+
+# the print edition: pages grow by 3 mm of bleed on every side and every
+# margin moves in by the same 3 mm, so the trimmed page matches the A4 book
+PRINT_CSS = """
+@page { size: 216mm 303mm; margin: 0; }
+.page { width: 216mm; height: 303mm; padding: 21mm 20mm 23mm; }
+.folio { left: 20mm; right: 20mm; bottom: 13mm; }
+.cover, .backcover { padding: 0; }
+"""
+
+
+def render(spec, year, outdir, stem, html_name, extra_css):
+    """Number the pages, write the HTML and render the PDF."""
+    toc_at, out = {}, []
+    for i, (key, body, cls, section) in enumerate(spec, 1):
+        folio = i if section else None
+        if key:
+            toc_at[key] = i
+        out.append(page(body, cls, folio, section or ""))
+    docu = document(out, year)
+    if extra_css:
+        docu = docu.replace("</style>", extra_css + "</style>", 1)
+    for k, v in toc_at.items():
+        docu = docu.replace(f'data-toc="{k}"></span>', f'data-toc="{k}">{v}</span>')
+    hp = os.path.join(outdir, html_name)
+    with open(hp, "w", encoding="utf-8") as f:
+        f.write(docu)
+    pdf = os.path.join(outdir, stem + ".pdf")
+    png = os.path.join(outdir, "cover-front.png" if not extra_css else "cover-front-print.png")
+    r = subprocess.run(["node", os.path.join(ROOT, "tools", "raceday_render.js"), hp, pdf, png], capture_output=True, text=True)
+    if extra_css and os.path.exists(png):
+        os.remove(png)  # only the screen edition's thumbnail is kept
+    print(r.stdout.strip()); print(r.stderr.strip()[-2000:])
+    print(f"{len(spec)} pages -> {pdf}")
+    return r
 
 
 def main(year, f1c):
@@ -536,30 +576,23 @@ def main(year, f1c):
                 f'<p><b>Type and art.</b> Set in DM Serif Display, Manrope and IBM Plex Mono. Car silhouette on the closing page from Vecteezy (vecteezy.com), used under its free licence.</p>'
                 f'<p>&copy; {year} JP Motorsport Journal. Not affiliated with Formula 1, the FIA or any team.</p></div>')
     spec.append(("", colophon, "", "About this book"))
+    base = list(spec)
     while len(spec) % 4:
         spec.insert(-1, ("", "", "blank", None))
-
-    # folios: count from the contents page (page 3) onward, skipping blanks and end pages
-    toc_at, out, n = {}, [], 0
-    for i, (key, body, cls, section) in enumerate(spec, 1):
-        folio = i if section else None
-        if key:
-            toc_at[key] = i
-        out.append(page(body, cls, folio, section or ""))
-    docu = document(out, year)
-    for k, v in toc_at.items():
-        docu = docu.replace(f'data-toc="{k}"></span>', f'data-toc="{k}">{v}</span>')
-
     outdir = os.path.join(ROOT, "annual", str(year))
     os.makedirs(outdir, exist_ok=True)
-    hp = os.path.join(outdir, "annual.html")
-    with open(hp, "w", encoding="utf-8") as f:
-        f.write(docu)
-    pdf = os.path.join(outdir, f"JP-Motorsport-Journal-The-Annual-{year}.pdf")
-    png = os.path.join(outdir, "cover-front.png")
-    r = subprocess.run(["node", os.path.join(ROOT, "tools", "raceday_render.js"), hp, pdf, png], capture_output=True, text=True)
-    print(r.stdout.strip()); print(r.stderr.strip()[-2000:])
-    print(f"{len(spec)} pages -> {pdf}")
+    r = render(spec, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}", "annual.html", "")
+
+    # print edition: 3 mm bleed on every side, About this book moved inside,
+    # and a back cover, keeping the page count a multiple of four for stapling
+    back = ('<div class="bc-mark"><img src="../assets/insignia-gold.png" alt=""></div>'
+            f'<div class="bc-title">The Annual &middot; {year}</div>'
+            '<div class="bc-url">jpmotorsportjournal.com</div>', "backcover", None)
+    pspec = base + [("",) + back]
+    while len(pspec) % 4:
+        pspec.insert(-2, ("", "", "blank", None))
+    rp = render(pspec, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT", "annual-print.html", PRINT_CSS)
+    r = r if r.returncode else rp
     missing = [r["gp"] for r in c["races"] if not r["outline"]]
     if missing:
         print("No outline drawn (none matching the official length):", ", ".join(missing))
