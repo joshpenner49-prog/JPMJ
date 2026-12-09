@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 Build THE ANNUAL, JP Motorsport Journal's printed season book, as a print-ready
 A4 PDF with real, selectable text.
@@ -527,12 +528,19 @@ PRINT_ASSETS = {  # print copy: (source, page colour, max width px)
 
 # Lulu takes the cover as its own file: one spread, back cover on the left and
 # front on the right, no spine (saddle stitch), bleed on the outside edges.
-SPREAD_CSS = """
-@page { size: 426.35mm 303.35mm; margin: 0; }
-.page.spread { width: 426.35mm; height: 303.35mm; padding: 0; flex-direction: row; background: #FBF5EA; }
-.spread > .half { width: 213.175mm; height: 100%; display: flex; flex-direction: column; justify-content: center; }
-.spread > .half.back { align-items: center; text-align: center; padding-left: 3.175mm; }
-.spread .cover-art img { display: block; width: 100%; height: auto; }
+SPINE_MM = float(os.environ.get("ANNUAL_SPINE_MM", "0"))  # from Lulu's cover template
+
+
+def spread_css(spine):
+    w = 2 * 213.175 + spine
+    return f"""
+@page {{ size: {w:.3f}mm 303.35mm; margin: 0; }}
+.page.spread {{ width: {w:.3f}mm; height: 303.35mm; padding: 0; flex-direction: row; background: #FBF5EA; }}
+.spread > .half {{ width: 213.175mm; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: center; }}
+.spread > .half.back {{ align-items: center; text-align: center; padding-left: 3.175mm; }}
+.spread > .spine {{ width: {spine:.3f}mm; flex: none; height: 100%; background: #0B0B0C; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
+.spine span {{ writing-mode: vertical-rl; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: {min(spine * 0.42, 9):.2f}pt; letter-spacing: .18em; text-transform: uppercase; color: #E9D9AE; }}
+.spread .cover-art img {{ display: block; width: 100%; height: auto; }}
 """
 
 
@@ -654,8 +662,13 @@ def main(year, f1c):
     inner = [(k, print_body(b, c), c, sec) for k, b, c, sec in inner]
     ri = render(inner, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-interior", "annual-print-interior.html", PRINT_CSS)
     front = base[0][1]
-    spread = [("", f'<div class="half back">{print_body(back_body, "backcover")}</div><div class="half front">{front}</div>', "spread", None)]
-    rc = render(spread, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-cover", "annual-print-cover.html", PRINT_CSS + SPREAD_CSS)
+    # spine text only where Lulu allows it (wide enough to read)
+    spine_html = ""
+    if SPINE_MM:
+        label = f"JP Motorsport Journal &middot; The Annual {year}" if SPINE_MM >= 6 else ""
+        spine_html = f'<div class="spine"><span>{label}</span></div>'
+    spread = [("", f'<div class="half back">{print_body(back_body, "backcover")}</div>{spine_html}<div class="half front">{front}</div>', "spread", None)]
+    rc = render(spread, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-cover", "annual-print-cover.html", PRINT_CSS + spread_css(SPINE_MM))
     rp = next((x for x in (rp, ri, rc) if x.returncode), rp)
     r = r if r.returncode else rp
     missing = [r["gp"] for r in c["races"] if not r["outline"]]
