@@ -474,7 +474,7 @@ td.strong { font-weight: 600; color: var(--ink); }
 .endpaper .quote { font-family: var(--serif); font-size: 30pt; line-height: 1.15; max-width: 130mm; }
 .endpaper .quote em { color: var(--gold-text); }
 .ep-mark { margin-bottom: 12mm; }
-.ep-car-wrap { width: 124mm; margin-top: 16mm; }
+.ep-car-wrap { width: 132mm; margin-top: 16mm; }
 .ep-car { display: block; width: 100%; height: auto; }
 .dedication { margin-top: 14mm; max-width: 130mm; }
 .dedication p { font-family: var(--serif); font-style: italic; font-size: 17pt; line-height: 1.35; color: var(--gold-text); margin-top: 3mm; }
@@ -498,10 +498,9 @@ def main(year, f1c):
     spec = build_pages(c, year)
     # end pages: JP's own cover line, then the colophon
     # end pages: JP's own cover line with his insignia in gold, then the colophon
-    from annual_endpaper import CAR
     spec.append(("", '<div class="ep-mark"><img src="../assets/insignia-gold.png" alt="" style="width:30mm;height:30mm"></div>'
                      '<div class="quote">Cheers to the first year of <em>many</em>.</div>'
-                     f'<div class="ep-car-wrap">{CAR}</div>', "endpaper", None))
+                     '<div class="ep-car-wrap"><img class="ep-car" src="../assets/car-gold.png" alt=""></div>', "endpaper", None))
     bv = c["book_verdict_rounds"]
     origin = (f"Every recap in this book was first published on the website during the {year} season, as were JP&rsquo;s Verdicts "
               f"from Round {max(bv) + 1} onward. The Verdicts for Rounds {min(bv)}&ndash;{max(bv)} were written for this book."
