@@ -528,7 +528,8 @@ PRINT_ASSETS = {  # print copy: (source, page colour, max width px)
 
 # Lulu takes the cover as its own file: one spread, back cover on the left and
 # front on the right, no spine (saddle stitch), bleed on the outside edges.
-SPINE_MM = float(os.environ.get("ANNUAL_SPINE_MM", "0"))  # from Lulu's cover template
+# Lulu paperback spine: pages / 17.48 + 1.524 mm (Book Creation Guide); 0 = saddle stitch
+SPINE_MM = float(os.environ.get("ANNUAL_SPINE_MM", "0"))
 
 
 def spread_css(spine):
@@ -538,7 +539,7 @@ def spread_css(spine):
 .page.spread {{ width: {w:.3f}mm; height: 303.35mm; padding: 0; flex-direction: row; background: #FBF5EA; }}
 .spread > .half {{ width: 213.175mm; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: center; }}
 .spread > .half.back {{ align-items: center; text-align: center; padding-left: 3.175mm; }}
-.spread > .spine {{ width: {spine:.3f}mm; flex: none; height: 100%; background: #0B0B0C; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
+.spread > .spine {{ width: {spine:.3f}mm; flex: none; height: 100%; background: {'#0B0B0C' if spine >= 6 else '#FBF5EA'}; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
 .spine span {{ writing-mode: vertical-rl; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: {min(spine * 0.42, 9):.2f}pt; letter-spacing: .18em; text-transform: uppercase; color: #E9D9AE; }}
 .spread .cover-art img {{ display: block; width: 100%; height: auto; }}
 """
