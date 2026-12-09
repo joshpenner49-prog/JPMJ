@@ -183,9 +183,16 @@ def main(f1db, season, slug, folder):
             stops[p["driverId"]] = max(stops.get(p["driverId"], 0), p["stop"])
         counts = [stops.get(x, 0) for x in top]
         hist.append((y, counts))
-    lo, hi = min(m for _, m in med), max(m for _, m in med)
-    lane = f"about {round(statistics.mean(m for _, m in med))} s"
-    med_txt = ", ".join(f"{m:.1f} s in {y}" for y, m in med)
+    if med:
+        lane = f"about {round(statistics.mean(m for _, m in med))} s"
+        med_txt = ", ".join(f"{m:.1f} s in {y}" for y, m in med)
+        lane_kind = "measured"
+    else:
+        # a new circuit: nothing measured yet, so editorial.json says what
+        # was published before the race (or the cell says so plainly)
+        lane = edi.get("strategy", {}).get("pit_lane_text", "not yet measured")
+        lane_kind = edi.get("strategy", {}).get("pit_lane_kind")
+        med_txt = ""
 
     history = []
     times = lambda k: {1: "once", 2: "twice"}.get(k, f"{WORDS[k].lower()} times")
@@ -299,9 +306,9 @@ def main(f1db, season, slug, folder):
         "circuit": {"facts": facts, "lap_m": round(race["courseLength"] * 1000)},
         "strategy": {
             "pit_loss_rows": [
-                {"condition": "Green flag", "pit_lane": lane, "net_loss": "see note", "saving": "—", "net_kind": "estimate", "net_source": "f1db"},
-                {"condition": "Virtual Safety Car", "pit_lane": lane, "net_loss": "less than green", "saving": "roughly 17–40%", "net_kind": "estimate", "net_source": "vsc"},
-                {"condition": "Safety Car", "pit_lane": lane, "net_loss": "less again", "saving": "roughly 35–60%", "net_kind": "estimate", "net_source": "vsc"},
+                {"condition": "Green flag", "pit_lane": lane, "pit_lane_kind": lane_kind, "net_loss": "see note", "saving": "—", "net_kind": "estimate", "net_source": "f1db"},
+                {"condition": "Virtual Safety Car", "pit_lane": lane, "pit_lane_kind": lane_kind, "net_loss": "less than green", "saving": "roughly 17–40%", "net_kind": "estimate", "net_source": "vsc"},
+                {"condition": "Safety Car", "pit_lane": lane, "pit_lane_kind": lane_kind, "net_loss": "less again", "saving": "roughly 35–60%", "net_kind": "estimate", "net_source": "vsc"},
             ],
             "pit_lane_medians": med_txt,
             "history": history,

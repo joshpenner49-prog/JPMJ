@@ -1,0 +1,170 @@
+{
+  "season": 2026,
+  "after_round": 12,
+  "rounds_total": 23,
+  "drivers": [
+    {
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "points": 242
+    },
+    {
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 183
+    },
+    {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 183
+    },
+    {
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 159
+    },
+    {
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 155
+    },
+    {
+      "name": "Max Verstappen",
+      "team": "Red Bull",
+      "points": 112
+    },
+    {
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "points": 106
+    },
+    {
+      "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "points": 71
+    },
+    {
+      "name": "Liam Lawson",
+      "team": "Red Bull",
+      "points": 51
+    },
+    {
+      "name": "Pierre Gasly",
+      "team": "Alpine",
+      "points": 35
+    },
+    {
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "points": 25
+    },
+    {
+      "name": "Franco Colapinto",
+      "team": "Alpine",
+      "points": 19
+    },
+    {
+      "name": "Oliver Bearman",
+      "team": "Haas",
+      "points": 18
+    },
+    {
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "points": 10
+    },
+    {
+      "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "points": 6
+    },
+    {
+      "name": "Carlos Sainz",
+      "team": "Williams",
+      "points": 6
+    },
+    {
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 5
+    },
+    {
+      "name": "Esteban Ocon",
+      "team": "Haas",
+      "points": 3
+    },
+    {
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "points": 3
+    },
+    {
+      "name": "Yuki Tsunoda",
+      "team": "Racing Bulls",
+      "points": 0
+    },
+    {
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "points": 0
+    },
+    {
+      "name": "Valtteri Bottas",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Sergio Pérez",
+      "team": "Cadillac",
+      "points": 0
+    }
+  ],
+  "constructors": [
+    {
+      "name": "Mercedes",
+      "points": 425
+    },
+    {
+      "name": "Ferrari",
+      "points": 338
+    },
+    {
+      "name": "McLaren",
+      "points": 265
+    },
+    {
+      "name": "Red Bull",
+      "points": 189
+    },
+    {
+      "name": "Racing Bulls",
+      "points": 70
+    },
+    {
+      "name": "Alpine",
+      "points": 54
+    },
+    {
+      "name": "Haas",
+      "points": 21
+    },
+    {
+      "name": "Audi",
+      "points": 16
+    },
+    {
+      "name": "Williams",
+      "points": 11
+    },
+    {
+      "name": "Aston Martin",
+      "points": 3
+    },
+    {
+      "name": "Cadillac",
+      "points": 0
+    }
+  ],
+  "race": "Dutch Grand Prix",
+  "note": "Standings after Round 12 (Dutch Grand Prix), from f1db. A snapshot for this edition: it never changes."
+}

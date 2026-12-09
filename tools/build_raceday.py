@@ -320,12 +320,14 @@ def tyre_plan(s, laps):
 def page_strategy(ed):
     s = ed["strategy"]
     rows = "".join(
-        f'<tr><td>{e(r["condition"])}</td><td class="big">{e(r["pit_lane"])}{kind("measured")}</td>'
+        f'<tr><td>{e(r["condition"])}</td><td class="big">{e(r["pit_lane"])}{kind(r.get("pit_lane_kind", "measured"))}</td>'
         f'<td class="big">{e(r["net_loss"])}{kind(r["net_kind"])}</td><td class="big">{e(r["saving"])}</td></tr>'
         for r in s["pit_loss_rows"])
 
     notes = "".join(f"<li>{e(n)}</li>" for n in s["pit_loss_notes"])
     hist = "".join(f'<tr><td class="num">{h["year"]}</td><td><b>{e(h["pattern"])}</b></td><td>{e(h["detail"])}{kind(h["kind"])}</td></tr>' for h in s["history"])
+    if not s["history"]:
+        hist = f'<tr><td>{e(s.get("history_empty", "No past races at this circuit."))}</td></tr>'
     plan = tyre_plan(s, ed["race_laps"])
     # the pre-weekend one-or-two-stop reading gives way to the real plan
     # likewise the historical pit window: the plan's windows replace it
