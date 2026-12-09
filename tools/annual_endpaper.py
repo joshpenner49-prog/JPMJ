@@ -36,26 +36,32 @@ def gold_insignia(size_mm):
     return svg
 
 
-CAR = '''<svg class="ep-car" viewBox="0 0 620 150" aria-hidden="true">
+CAR = '''<svg class="ep-car" viewBox="0 0 640 196" aria-hidden="true">
 <defs><linearGradient id="car-g" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#EBD28E"/><stop offset=".45" stop-color="#B8892E"/><stop offset="1" stop-color="#7A5C22"/></linearGradient></defs>
 <g fill="url(#car-g)">
-<path d="M24 50 H82 L80 59 H24 Z"/><path d="M28 63 H78 L77 68 H28 Z"/>
-<path d="M26 46 H36 V114 H26 Z"/>
-<path d="M58 60 H65 L68 100 H60 Z"/>
-<path d="M40 104 L100 96 C150 92 178 80 210 66 L236 50 Q246 45 256 48 L264 72 L302 74 L342 80 C410 88 480 98 546 108 L566 114 L562 121 L470 124 L300 127 L160 127 L80 125 L40 119 Z"/>
-<path d="M42 119 L80 125 L84 131 L50 129 Z"/>
-<path d="M80 128 H520 V132 H80 Z"/>
-<circle cx="287" cy="66" r="9"/>
-<path d="M548 119 H556 L558 129 H550 Z"/>
-<path d="M512 128 H596 V134 H516 Z"/><path d="M520 122 H592 V125 H522 Z"/>
-<path d="M588 108 H597 V136 H588 Z"/>
+<path d="M40 152 C90 140 170 126 232 118 L268 108 L300 110 L348 104 L352 84 Q356 72 372 72 L392 74 C440 84 500 96 560 112 L584 118 L584 150 L560 158 L500 162 L180 164 L120 160 L40 158 Z"/>
+<path d="M236 152 C258 130 298 122 340 121 L440 121 C470 125 496 138 512 152 Z"/>
+<path d="M170 161 H506 V169 H170 Z"/>
+<path d="M578 56 H612 L616 152 L586 154 Z"/>
+<path d="M552 56 H616 V67 H556 Z"/><path d="M556 72 H616 V80 H560 Z"/>
+<path d="M546 128 H600 V135 H548 Z"/>
+<path d="M22 172 L128 165 L130 171 L24 178 Z"/><path d="M30 161 L118 151 L120 157 L32 167 Z"/>
+<path d="M16 146 H32 L35 180 H19 Z"/>
+<path d="M246 104 H264 V109 H248 Z"/><path d="M256 109 H260 V114 H256 Z"/>
+<circle cx="322" cy="97" r="11"/>
 </g>
-<path d="M266 73 Q290 52 324 77" fill="none" stroke="url(#car-g)" stroke-width="4" stroke-linecap="round"/>
-<g fill="#1B1A17"><circle cx="132" cy="110" r="30"/><circle cx="470" cy="112" r="28"/></g>
-<g fill="none" stroke="url(#car-g)" stroke-width="2.5"><circle cx="132" cy="110" r="17"/><circle cx="470" cy="112" r="15"/></g>
-<g fill="url(#car-g)"><circle cx="132" cy="110" r="4"/><circle cx="470" cy="112" r="4"/></g>
-<path d="M0 140.5 H620" stroke="#B8892E" stroke-width="1"/>
+<path d="M270 109 Q296 80 352 103" fill="none" stroke="url(#car-g)" stroke-width="5" stroke-linecap="round"/>
+<path d="M276 108 V96" stroke="url(#car-g)" stroke-width="4"/>
+<path d="M300 132 L440 130" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.5"/>
+<g fill="#1B1A17"><circle cx="150" cy="148" r="32"/><circle cx="520" cy="146" r="34"/></g>
+<g fill="none" stroke="url(#car-g)" stroke-width="2.5"><circle cx="150" cy="148" r="20"/><circle cx="520" cy="146" r="21"/></g>
+<g stroke="url(#car-g)" stroke-width="2.2">
+<path d="M150 128 V168 M131 142 L169 154 M131 154 L169 142"/>
+<path d="M520 125 V167 M500 140 L540 152 M500 152 L540 140"/></g>
+<g fill="url(#car-g)"><circle cx="150" cy="148" r="5"/><circle cx="520" cy="146" r="5"/></g>
+<g stroke="url(#car-g)" stroke-width="3" stroke-linecap="round"><path d="M150 148 L236 130 M150 148 L236 146 M520 146 L476 126 M520 146 L476 150"/></g>
+<path d="M0 180.5 H640" stroke="#B8892E" stroke-width="1"/>
 </svg>'''
 
 
