@@ -49,31 +49,31 @@ def wheel(cx,cy,r):
         out.append(f'<path d="M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}" stroke="{W}" stroke-width="1.6"/>')
     return ''.join(out)
 body=f'''<g fill="{G}">
-<path d="M36 150 C80 138 150 124 214 114 L252 106 L332 104 L340 80 Q344 68 358 68 L376 70 C424 78 482 92 534 102 L556 106 L560 152 L540 160 L180 166 L96 162 L36 160 Z"/>
-<path d="M200 152 C216 124 256 113 300 112 L424 112 C454 116 480 132 494 152 Z"/>
-<path d="M120 158 H530 V168 H120 Z"/>
-<path d="M8 136 H27 V175 H8 Z"/>
-<path d="M18 174 L22 150 L80 145 L130 155 L132 170 L80 173 Z"/><path d="M226 104 H246 V110 H228 Z"/><path d="M236 110 H240 V116 H236 Z"/>
-<path d="M526 58 L598 46 L602 96 L592 100 L594 152 L556 154 L546 112 Z"/>
-<circle cx="296" cy="98" r="12"/>
+<path d="M28 150C61 138 113.6 124 162.2 114L191.1 106L251.9 104L258 80Q261 68 271.7 68L285.4 70C321.8 78 366.7 92 416.1 102L437 106L440.8 152L421.8 160L136.4 166L73 162L28 160Z"/>
+<path d="M151.6 152C163.8 124 194.2 113 227.6 112L321.8 112C344.6 116 364.8 132 378.1 152Z"/>
+<path d="M91 158H412.3V168H91Z"/>
+<path d="M7 136H21.2V175H7Z"/>
+<path d="M14.5 174L17.5 150L61 145L98.5 155L100 170L61 173Z"/><path d="M171.4 104H186.6V110H172.9Z"/><path d="M179 110H182V116H179Z"/>
+<path d="M408.5 58L476.9 46L480.7 96L471.2 100L473.1 152L437 154L427.5 112Z"/>
+<circle cx="224.6" cy="98" r="12"/>
 </g>
 <g fill="none" stroke="{W}" stroke-linecap="round">
-<path d="M26 164 L128 164" stroke-width="1.8"/><path d="M28 156 L118 155" stroke-width="1.5"/>
-<path d="M534 68 L600 58 M536 80 L600 72" stroke-width="2.2"/><path d="M552 118 L594 117" stroke-width="1.6"/>
-<path d="M344 76 L356 72" stroke-width="3"/>
-<path d="M236 128 C270 120 300 119 330 119 L430 119" stroke-width="1.6"/>
-<path d="M214 152 C228 134 250 126 276 124" stroke-width="1.4"/>
-<path d="M360 80 C420 88 480 100 530 108" stroke-width="1.4"/>
-<path d="M124 158 H528" stroke-width="1.6"/>
-<path d="M252 106 Q290 76 336 103" stroke-width="9"/>
+<path d="M20.5 164L97 164" stroke-width="1.8"/><path d="M22 156L89.5 155" stroke-width="1.5"/>
+<path d="M416.1 68L478.8 58M418 80L478.8 72" stroke-width="2.2"/><path d="M433.2 118L473.1 117" stroke-width="1.6"/>
+<path d="M261 76L270.2 72" stroke-width="3"/>
+<path d="M179 128C204.8 120 227.6 119 250.4 119L326.4 119" stroke-width="1.6"/>
+<path d="M162.2 152C172.9 134 189.6 126 209.4 124" stroke-width="1.4"/>
+<path d="M273.2 80C318.8 88 364.8 100 412.3 108" stroke-width="1.4"/>
+<path d="M94 158H410.4" stroke-width="1.6"/>
+<path d="M191.1 106Q220 76 255 103" stroke-width="9"/>
 </g>
-<path d="M252 106 Q290 76 336 103" fill="none" stroke="{G}" stroke-width="5" stroke-linecap="round"/>
-<path d="M260 104 L266 92" stroke="{G}" stroke-width="4"/>'''
-CAR=f'''<svg class="ep-car" viewBox="0 0 610 186" aria-hidden="true">
+<path d="M191.1 106Q220 76 255 103" fill="none" stroke="{G}" stroke-width="5" stroke-linecap="round"/>
+<path d="M197.2 104L201.8 92" stroke="{G}" stroke-width="4"/>'''
+CAR=f'''<svg class="ep-car" viewBox="0 0 490 186" aria-hidden="true">
 <defs><linearGradient id="car-g" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#E3C377"/><stop offset=".5" stop-color="#B8892E"/><stop offset="1" stop-color="#8A6524"/></linearGradient></defs>
-{body}{wheel(140,138,36)}{wheel(476,136,38)}
-<path d="M0 174.5 H610" stroke="#B8892E" stroke-width="1"/>
+{body}{wheel(106.0,138,36)}{wheel(361.4,136,38)}
+<path d="M0 174.5 H490" stroke="#B8892E" stroke-width="1"/>
 </svg>'''
 
 

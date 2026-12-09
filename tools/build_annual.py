@@ -474,7 +474,7 @@ td.strong { font-weight: 600; color: var(--ink); }
 .endpaper .quote { font-family: var(--serif); font-size: 30pt; line-height: 1.15; max-width: 130mm; }
 .endpaper .quote em { color: var(--gold-text); }
 .ep-mark { margin-bottom: 12mm; }
-.ep-car-wrap { width: 150mm; margin-top: 16mm; }
+.ep-car-wrap { width: 124mm; margin-top: 16mm; }
 .ep-car { display: block; width: 100%; height: auto; }
 .dedication { margin-top: 14mm; max-width: 130mm; }
 .dedication p { font-family: var(--serif); font-style: italic; font-size: 17pt; line-height: 1.35; color: var(--gold-text); margin-top: 3mm; }
