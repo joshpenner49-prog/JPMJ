@@ -476,8 +476,10 @@ td.strong { font-weight: 600; color: var(--ink); }
 .ep-mark { margin-bottom: 12mm; }
 .ep-car-wrap { width: 150mm; margin-top: 16mm; }
 .ep-car { display: block; width: 100%; height: auto; }
-.dedication { margin-top: 22mm; max-width: 130mm; }
+.dedication { margin-top: 14mm; max-width: 130mm; }
 .dedication p { font-family: var(--serif); font-style: italic; font-size: 17pt; line-height: 1.35; color: var(--gold-text); margin-top: 3mm; }
+.ab-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 12mm; max-width: 176mm; }
+.ab-notes p { font-size: 9.6pt; line-height: 1.55; margin-top: 2mm; }
 .colophon-lede { font-family: var(--serif); font-size: 15pt; line-height: 1.35; max-width: 150mm; margin-top: 4mm; }
 .colophon { margin-top: auto; font-size: 7.6pt; color: var(--grey); line-height: 1.6; max-width: 150mm; }
 .colophon b { color: var(--ink); }
@@ -518,6 +520,11 @@ def main(year, f1c):
                 f'every race, every Verdict and both championships, collected in one place.</p></div>'
                 f'<div class="dedication"><div class="kicker">Dedication</div>'
                 f'<p>To all the readers and viewers who have supported JP Motorsport Journal in its first year as a publication.</p></div>'
+                f'<div class="ab-notes"><div><div class="kicker">Thanks</div>'
+                f'<p>Thank you to F1 Unchained, f1db and the many other publications whose reporting and data helped make this book possible.</p></div>'
+                f'<div><div class="kicker">Looking ahead to {year + 1}</div>'
+                f'<p>In {year + 1} we plan to take the reader&rsquo;s experience to another level: building on the successes of our first year, '
+                f'and learning from what we did not get right.</p></div></div>'
                 f'<div class="colophon"><p><b>JP Motorsport Journal</b>. {origin} Read more at jpmotorsportjournal.com.</p>'
                 f'{rd_txt}'
                 f'<p><b>Data.</b> Results, standings and driver statistics from f1db (github.com/f1db/f1db), licensed CC BY 4.0. '
