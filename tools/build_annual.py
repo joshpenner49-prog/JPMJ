@@ -547,10 +547,11 @@ def spread_css(spine):
 .spread > .half.back {{ align-items: center; text-align: center; padding-left: 3.175mm; }}
 .spread > .spine {{ width: {spine:.3f}mm; flex: none; height: 100%; background: {'#0B0B0C' if spine >= 6 else '#FBF5EA'}; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
 .spine span {{ writing-mode: vertical-rl; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: {min(spine * 0.42, 9):.2f}pt; letter-spacing: .18em; text-transform: uppercase; color: #E9D9AE; }}
-/* front: the cover art sits inside Lulu's safety box (0.5 in from the file
-   edge), on its own cream so the bleed and any trim drift stay invisible */
+/* front: the cover art sits 15 mm inside the trim, well within Lulu's
+   safety box (0.5 in from the file edge), on its own cream so the bleed
+   and any trim drift stay invisible */
 .spread > .half.front {{ background: #FCF4E7; align-items: center; padding-right: 3.175mm; }}
-.spread .cover-art {{ width: {half - 3.175 - 2 * 9.525:.3f}mm; }}
+.spread .cover-art {{ width: {half - 3.175 - 2 * 15:.3f}mm; }}
 .spread .cover-art img {{ display: block; width: 100%; height: auto; }}
 """
 
