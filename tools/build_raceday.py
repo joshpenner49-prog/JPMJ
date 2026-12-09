@@ -129,7 +129,9 @@ def track_svg(c, ed, dark=False, labels=True):
         ci = ed["circuit"]
         lap_m = ci["lap_m"]
         L = c["length"]
-        for z in ci.get("straight_mode_zones") or []:
+        # a string means the zones are described in words but not drawn
+        zones = ci.get("straight_mode_zones")
+        for z in (zones if isinstance(zones, list) else []):
             a, b = z["from_m"] / lap_m * L, z["to_m"] / lap_m * L
             for x0, x1 in ([(a, b)] if b > a else [(a, L), (0, b)]):
                 out.append(f'<path d="{c["d"]}" fill="none" stroke="#1F5FD6" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="0 {x0:.1f} {x1 - x0:.1f} {L:.1f}"/>')
@@ -236,7 +238,11 @@ def page_circuit(ed, c):
             else f'<div class="aids"><b>No DRS in 2026.</b> {e(ci["overtaking_aids_note"])}</div>')
     gloss = "".join(f"<div><b>{e(t)}</b>{e(d)}</div>" for t, d in ed["briefing"]["glossary"])
     aero = ""
-    if ci.get("straight_mode_zones") or ci.get("straight_mode_zones") is False:
+    if isinstance(ci.get("straight_mode_zones"), str):
+        aero = (f'<span class="key-pending">{e(ci["straight_mode_zones"])}</span>'
+                + ('<span><b class="key-det">D</b> Overtake detection</span>' if ci.get("overtake_detection") else "")
+                + (f'<span class="key-pending">{e(ci["aero_note"])}</span>' if ci.get("aero_note") else ""))
+    elif ci.get("straight_mode_zones") or ci.get("straight_mode_zones") is False:
         # False means "none at this race" (Monaco), not "still to come"
         aero = (('<span><i class="key-zone"></i>Straight Mode zone</span>' if ci.get("straight_mode_zones")
                  else '<span class="key-pending">No Straight Mode zones at this race</span>')

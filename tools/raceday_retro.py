@@ -232,6 +232,7 @@ def main(f1db, season, slug, folder):
     pole_time = pole.get("q3") or pole.get("time")
     grid = []
     notes = []
+    grid_fix = edi.get("briefing", {}).pop("grid_note_fix", {})
     for g in load(f"{rdir}/starting-grid-positions.yml"):
         name = driver_name(f1db, g["driverId"])
         row = {"pos": g["position"], "driver": name, "team": TEAM[g["constructorId"]]}
@@ -255,6 +256,9 @@ def main(f1db, season, slug, folder):
             txt = f"{gp_}-place grid penalty" if isinstance(gp_, int) else str(gp_)
             row["note"] = f"{gp_}-place penalty" if isinstance(gp_, int) else txt.lower()
             notes.append(f"{name}: {txt}")
+        # editorial.json can replace a grid tag where f1db's figure is disputed
+        if g["driverId"] in grid_fix:
+            row["note"] = grid_fix[g["driverId"]]
         grid.append(row)
     pen = "Formula 1's official starting grid. " + ("; ".join(notes) + ". " if notes else "No grid penalties. ")
     pen += f'Pole: {driver_name(f1db, pole["driverId"]).split()[-1]}, {pole_time}.'
