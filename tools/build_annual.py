@@ -80,6 +80,11 @@ def load_content(year, f1c):
                       "where": circuit_text, "winner": head.select_one(".winner").get_text(strip=True).lstrip("●"),
                       "date": head.select_one(".date").get_text(strip=True), "recap": paras, "podium": podium})
     races.sort(key=lambda r: r["round"])
+    # 2026 had two races in Spain: Barcelona's is officially the
+    # Barcelona-Catalunya Grand Prix, so it is not confused with Madrid's Spanish GP
+    for r in races:
+        if r["gp"] == "Spanish GP" and "Barcelona" in r["where"]:
+            r["gp"] = "Barcelona-Catalunya GP"
 
     ver = soup("verdict.html")
     verdicts = {}
