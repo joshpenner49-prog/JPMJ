@@ -504,14 +504,58 @@ def document(pages, year):
             + "".join(pages) + "</body></html>")
 
 
-# the print edition: pages grow by 3 mm of bleed on every side and every
-# margin moves in by the same 3 mm, so the trimmed page matches the A4 book
+# the print edition: pages grow by 0.125 in (3.175 mm) of bleed on every side and every
+# margin moves in by the same amount, so the trimmed page matches the A4 book
 PRINT_CSS = """
-@page { size: 216mm 303mm; margin: 0; }
-.page { width: 216mm; height: 303mm; padding: 21mm 20mm 23mm; }
-.folio { left: 20mm; right: 20mm; bottom: 13mm; }
+@page { size: 216.35mm 303.35mm; margin: 0; }
+.page { width: 216.35mm; height: 303.35mm; padding: 21.175mm 20.175mm 23.175mm; }
+.folio { left: 20.175mm; right: 20.175mm; bottom: 13.175mm; }
 .cover, .backcover { padding: 0; }
+.prog img, .rd img { box-shadow: none; }
+.prog img { border: .5pt solid var(--rule); }
 """
+
+# Printers flag see-through images, so the print edition uses copies of the
+# gold art flattened onto the colour of the page they sit on, at <= 600 PPI.
+PRINT_ASSETS = {  # print copy: (source, page colour, max width px)
+    "signature-white.png": ("signature-gold.png", "#FFFFFF", 1300),
+    "insignia-white.png": ("insignia-gold.png", "#FFFFFF", 780),
+    "insignia-cream.png": ("insignia-gold.png", "#FBF5EA", 780),
+    "car-white.png": ("car-gold.png", "#FFFFFF", 2889),
+}
+
+
+# Lulu takes the cover as its own file: one spread, back cover on the left and
+# front on the right, no spine (saddle stitch), bleed on the outside edges.
+SPREAD_CSS = """
+@page { size: 426.35mm 303.35mm; margin: 0; }
+.page.spread { width: 426.35mm; height: 303.35mm; padding: 0; flex-direction: row; background: #FBF5EA; }
+.spread > .half { width: 213.175mm; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.spread > .half.back { align-items: center; text-align: center; padding-left: 3.175mm; }
+.spread .cover-art img { display: block; width: 100%; height: auto; }
+"""
+
+
+def make_print_assets():
+    from PIL import Image
+    src_dir = os.path.join(ROOT, "annual", "assets")
+    out_dir = os.path.join(src_dir, "print")
+    os.makedirs(out_dir, exist_ok=True)
+    for name, (src, bg, max_w) in PRINT_ASSETS.items():
+        im = Image.open(os.path.join(src_dir, src)).convert("RGBA")
+        if im.width > max_w:
+            im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
+        flat = Image.new("RGBA", im.size, bg)
+        flat.alpha_composite(im)
+        flat.convert("RGB").save(os.path.join(out_dir, name), optimize=True)
+
+
+def print_body(body, cls):
+    """Point a page at the flattened print copies of the gold art."""
+    ins = "insignia-cream.png" if cls == "backcover" else "insignia-white.png"
+    return (body.replace("../assets/signature-gold.png", "../assets/print/signature-white.png")
+                .replace("../assets/insignia-gold.png", "../assets/print/" + ins)
+                .replace("../assets/car-gold.png", "../assets/print/car-white.png"))
 
 
 def render(spec, year, outdir, stem, html_name, extra_css):
@@ -588,15 +632,31 @@ def main(year, f1c):
     os.makedirs(outdir, exist_ok=True)
     r = render(spec, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}", "annual.html", "")
 
-    # print edition: 3 mm bleed on every side, About this book moved inside,
+    # print edition: bleed on every side, About this book moved inside,
     # and a back cover, keeping the page count a multiple of four for stapling
-    back = ('<div class="bc-mark"><img src="../assets/insignia-gold.png" alt=""></div>'
-            f'<div class="bc-title">The Annual &middot; {year}</div>'
-            '<div class="bc-url">jpmotorsportjournal.com</div>', "backcover", None)
-    pspec = base + [("",) + back]
+    back_body = ('<div class="bc-mark"><img src="../assets/insignia-gold.png" alt=""></div>'
+                 f'<div class="bc-title">The Annual &middot; {year}</div>'
+                 '<div class="bc-url">jpmotorsportjournal.com</div>')
+    pspec = base + [("", back_body, "backcover", None)]
     while len(pspec) % 4:
         pspec.insert(-2, ("", "", "blank", None))
+    make_print_assets()
+    pspec = [(k, print_body(b, c), c, sec) for k, b, c, sec in pspec]
     rp = render(pspec, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT", "annual-print.html", PRINT_CSS)
+
+    # Lulu: the interior without the covers (blank pages keep the closing page
+    # and About this book on right-hand pages), and the cover as one spread
+    inner = [p for p in base if p[2] != "cover"]
+    end = inner.pop(); close = inner.pop()
+    inner += [close, ("", "", "blank", None), end]
+    while len(inner) % 4:
+        inner.append(("", "", "blank", None))
+    inner = [(k, print_body(b, c), c, sec) for k, b, c, sec in inner]
+    ri = render(inner, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-interior", "annual-print-interior.html", PRINT_CSS)
+    front = base[0][1]
+    spread = [("", f'<div class="half back">{print_body(back_body, "backcover")}</div><div class="half front">{front}</div>', "spread", None)]
+    rc = render(spread, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-cover", "annual-print-cover.html", PRINT_CSS + SPREAD_CSS)
+    rp = next((x for x in (rp, ri, rc) if x.returncode), rp)
     r = r if r.returncode else rp
     missing = [r["gp"] for r in c["races"] if not r["outline"]]
     if missing:
