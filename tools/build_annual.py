@@ -681,12 +681,11 @@ def main(year, f1c):
     pspec = [(k, print_body(b, c), c, sec) for k, b, c, sec in pspec]
     rp = render(pspec, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT", "annual-print.html", PRINT_CSS)
 
-    # Lulu: the interior without the covers (blank pages keep the closing page
-    # and About this book on right-hand pages), and the cover as one spread
+    # Lulu: the interior without the covers, and the cover as one spread
+    # paperback: no blank pages; the closing page and About this book face
+    # each other, and an odd count gets one blank at the very end
     inner = [p for p in base if p[2] != "cover"]
-    end = inner.pop(); close = inner.pop()
-    inner += [close, ("", "", "blank", None), end]
-    while len(inner) % 4:
+    if len(inner) % 2:
         inner.append(("", "", "blank", None))
     inner = [(k, print_body(b, c), c, sec) for k, b, c, sec in inner]
     ri = render(inner, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-interior", "annual-print-interior.html", PRINT_CSS)
