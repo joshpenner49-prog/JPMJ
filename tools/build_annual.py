@@ -202,7 +202,7 @@ def build_pages(c, year):
 
     fw = "".join(f"<p>{p}</p>" for p in c["foreword"])
     pages.append(("foreword", f'<div class="kicker">Foreword</div><h1 class="ph">Thank you for {year}</h1>'
-                  f'<div class="foreword">{fw}<p class="sig">&mdash; JP</p></div>', "", "Foreword"))
+                  f'<div class="foreword">{fw}<p class="sig"><img src="../assets/signature-gold.png" alt="JP"></p></div>', "", "Foreword"))
 
     cards = "".join(f'<div class="num-card"><b>{E(n["big"])}</b><h3>{E(n["h"])}</h3><p>{n["p"]}</p></div>' for n in c["numbers"])
     winners = "".join(f'<li><span class="wr">{r["round"]:02d}</span><span class="wg">{E(r["gp"])} <span class="muted">{E(r["where"].split("·")[0].strip())}</span></span><span class="ww">{E(r["winner"])}</span></li>'
@@ -391,7 +391,8 @@ p { margin: 0 0 2.2mm; }
 .foreword { columns: 1; max-width: 140mm; }
 .foreword p { font-size: 11pt; line-height: 1.7; }
 .foreword p:first-child { font-family: var(--serif); font-size: 16pt; line-height: 1.35; margin-bottom: 4mm; }
-.foreword .sig { font-family: var(--serif); font-size: 18pt; color: var(--gold-text); margin-top: 5mm; }
+.foreword .sig { margin-top: 6mm; }
+.foreword .sig img { display: block; width: 58mm; height: auto; }
 
 /* numbers */
 .num-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2pt solid var(--gold); }
