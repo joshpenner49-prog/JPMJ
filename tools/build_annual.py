@@ -510,7 +510,7 @@ def document(pages, year):
 PRINT_CSS = """
 @page { size: 216.408mm 303.276mm; margin: 0; }
 .page { width: 216.408mm; height: 303.276mm; padding: 21.175mm 20.175mm 23.175mm; }
-.folio { left: 20.175mm; right: 20.175mm; bottom: 16.675mm; }  /* 13.5 mm inside the trim */
+.folio { left: 20.175mm; right: 20.175mm; bottom: 16.675mm; }
 .cover, .backcover { padding: 0; }
 .prog img, .rd img { box-shadow: none; }
 .prog img { border: .5pt solid var(--rule); }
@@ -519,8 +519,8 @@ PRINT_CSS = """
 # Printers flag see-through images, so the print edition uses copies of the
 # gold art flattened onto the colour of the page they sit on, at <= 600 PPI.
 PRINT_ASSETS = {  # print copy: (source, page colour, max width px)
-    "signature-white.png": ("signature-gold.png", "#FFFFFF", 1300),
-    "insignia-white.png": ("insignia-gold.png", "#FFFFFF", 680),
+    "signature-white.png": ("signature-gold.png", "#FFFFFF", 1200),
+    "insignia-white.png": ("insignia-gold.png", "#FFFFFF", 620),
     "insignia-cream.png": ("insignia-gold.png", "#FBF5EA", 680),
     "car-white.png": ("car-gold.png", "#FFFFFF", 2889),
 }
@@ -532,6 +532,9 @@ PRINT_ASSETS = {  # print copy: (source, page colour, max width px)
 # 0.134 in. Other page counts fall back to the Book Creation Guide formula
 # (pages / 17.48 + 1.524 mm); check them against Lulu's template.
 # ANNUAL_SPINE_MM overrides it (0 = saddle stitch, no spine).
+# Interior pages are printed at 94%: margins grow from ~17 to ~22 mm inside
+# the trim (page numbers ~21 mm) without reflowing any page.
+INTERIOR_SCALE = 0.94
 LULU_SPINE_MM = {34: 0.134 * 25.4}
 SPINE_MM = os.environ.get("ANNUAL_SPINE_MM")
 
@@ -592,7 +595,7 @@ def print_body(body, cls):
                 .replace("../../raceday/", "../assets/print/rd/").replace("/cover.png", ".png"))
 
 
-def render(spec, year, outdir, stem, html_name, extra_css):
+def render(spec, year, outdir, stem, html_name, extra_css, scale=1.0):
     """Number the pages, write the HTML and render the PDF."""
     toc_at, out = {}, []
     for i, (key, body, cls, section) in enumerate(spec, 1):
@@ -620,6 +623,12 @@ def render(spec, year, outdir, stem, html_name, extra_css):
         w, h = (float(v) * 72 / 25.4 for v in re.findall(r"size: ([\d.]+)mm ([\d.]+)mm", extra_css)[-1])
         rd = pypdf.PdfReader(pdf); wr = pypdf.PdfWriter()
         for pg in rd.pages:
+            if scale != 1.0:
+                # shrink the whole page about its centre: identical layout,
+                # with wider margins all round (no full-bleed art inside)
+                ow, oh = float(pg.mediabox.width), float(pg.mediabox.height)
+                pg.add_transformation(pypdf.Transformation().scale(scale).translate(
+                    (w - ow * scale) / 2, (h - oh * scale) / 2))
             pg.mediabox = pypdf.generic.RectangleObject([0, 0, w, h])
             pg.cropbox = pg.mediabox
             wr.add_page(pg)
@@ -698,7 +707,7 @@ def main(year, f1c):
     if len(inner) % 2:
         inner.append(("", "", "blank", None))
     inner = [(k, print_body(b, c), c, sec) for k, b, c, sec in inner]
-    ri = render(inner, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-interior", "annual-print-interior.html", PRINT_CSS)
+    ri = render(inner, year, outdir, f"JP-Motorsport-Journal-The-Annual-{year}-PRINT-interior", "annual-print-interior.html", PRINT_CSS, scale=INTERIOR_SCALE)
     front = base[0][1]
     # spine text only where Lulu allows it (wide enough to read)
     spine = float(SPINE_MM) if SPINE_MM is not None else LULU_SPINE_MM.get(len(inner), round(len(inner) / 17.48 + 1.524, 3))
