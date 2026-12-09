@@ -6,6 +6,7 @@ The gold insignia goes into the book as annual/assets/insignia-gold.png:
 drawn as SVG its letters print dull in the PDF. To redraw the PNG:
   python3 tools/annual_endpaper.py
 """
+import math
 import os
 import re
 
@@ -36,33 +37,45 @@ def gold_insignia(size_mm):
     return svg
 
 
-CAR = '''<svg class="ep-car" viewBox="0 0 640 196" aria-hidden="true">
-<defs><linearGradient id="car-g" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#EBD28E"/><stop offset=".45" stop-color="#B8892E"/><stop offset="1" stop-color="#7A5C22"/></linearGradient></defs>
-<g fill="url(#car-g)">
-<path d="M40 152 C90 140 170 126 232 118 L268 108 L300 110 L348 104 L352 84 Q356 72 372 72 L392 74 C440 84 500 96 560 112 L584 118 L584 150 L560 158 L500 162 L180 164 L120 160 L40 158 Z"/>
-<path d="M236 152 C258 130 298 122 340 121 L440 121 C470 125 496 138 512 152 Z"/>
-<path d="M170 161 H506 V169 H170 Z"/>
-<path d="M578 56 H612 L616 152 L586 154 Z"/>
-<path d="M552 56 H616 V67 H556 Z"/><path d="M556 72 H616 V80 H560 Z"/>
-<path d="M546 128 H600 V135 H548 Z"/>
-<path d="M22 172 L128 165 L130 171 L24 178 Z"/><path d="M30 161 L118 151 L120 157 L32 167 Z"/>
-<path d="M16 146 H32 L35 180 H19 Z"/>
-<path d="M246 104 H264 V109 H248 Z"/><path d="M256 109 H260 V114 H256 Z"/>
-<circle cx="322" cy="97" r="11"/>
+# solid silhouette with paper-white cut lines and spoked wheels
+G='url(#car-g)'; W='#FFFFFF'
+def wheel(cx,cy,r):
+    out=[f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{G}" stroke="{W}" stroke-width="3"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{r*0.64:.1f}" fill="none" stroke="{W}" stroke-width="2.4"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{r*0.18:.1f}" fill="none" stroke="{W}" stroke-width="2"/>']
+    for i in range(10):
+        a=math.radians(i*36+8)
+        x1,y1=cx+r*0.2*math.cos(a),cy+r*0.2*math.sin(a); x2,y2=cx+r*0.6*math.cos(a+0.18),cy+r*0.6*math.sin(a+0.18)
+        out.append(f'<path d="M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}" stroke="{W}" stroke-width="1.6"/>')
+    return ''.join(out)
+body=f'''<g fill="{G}">
+<path d="M36 150 C80 138 150 124 214 114 L252 106 L332 104 L340 80 Q344 68 358 68 L376 70 C424 78 482 92 534 102 L556 106 L560 152 L540 160 L180 166 L96 162 L36 160 Z"/>
+<path d="M200 152 C216 124 256 113 300 112 L424 112 C454 116 480 132 494 152 Z"/>
+<path d="M120 158 H530 V168 H120 Z"/>
+<path d="M8 136 H27 V175 H8 Z"/>
+<path d="M18 174 L22 150 L80 145 L130 155 L132 170 L80 173 Z"/><path d="M226 104 H246 V110 H228 Z"/><path d="M236 110 H240 V116 H236 Z"/>
+<path d="M526 58 L598 46 L602 96 L592 100 L594 152 L556 154 L546 112 Z"/>
+<circle cx="296" cy="98" r="12"/>
 </g>
-<path d="M270 109 Q296 80 352 103" fill="none" stroke="url(#car-g)" stroke-width="5" stroke-linecap="round"/>
-<path d="M276 108 V96" stroke="url(#car-g)" stroke-width="4"/>
-<path d="M300 132 L440 130" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.5"/>
-<g fill="#1B1A17"><circle cx="150" cy="148" r="32"/><circle cx="520" cy="146" r="34"/></g>
-<g fill="none" stroke="url(#car-g)" stroke-width="2.5"><circle cx="150" cy="148" r="20"/><circle cx="520" cy="146" r="21"/></g>
-<g stroke="url(#car-g)" stroke-width="2.2">
-<path d="M150 128 V168 M131 142 L169 154 M131 154 L169 142"/>
-<path d="M520 125 V167 M500 140 L540 152 M500 152 L540 140"/></g>
-<g fill="url(#car-g)"><circle cx="150" cy="148" r="5"/><circle cx="520" cy="146" r="5"/></g>
-<g stroke="url(#car-g)" stroke-width="3" stroke-linecap="round"><path d="M150 148 L236 130 M150 148 L236 146 M520 146 L476 126 M520 146 L476 150"/></g>
-<path d="M0 180.5 H640" stroke="#B8892E" stroke-width="1"/>
+<g fill="none" stroke="{W}" stroke-linecap="round">
+<path d="M26 164 L128 164" stroke-width="1.8"/><path d="M28 156 L118 155" stroke-width="1.5"/>
+<path d="M534 68 L600 58 M536 80 L600 72" stroke-width="2.2"/><path d="M552 118 L594 117" stroke-width="1.6"/>
+<path d="M344 76 L356 72" stroke-width="3"/>
+<path d="M236 128 C270 120 300 119 330 119 L430 119" stroke-width="1.6"/>
+<path d="M214 152 C228 134 250 126 276 124" stroke-width="1.4"/>
+<path d="M360 80 C420 88 480 100 530 108" stroke-width="1.4"/>
+<path d="M124 158 H528" stroke-width="1.6"/>
+<path d="M252 106 Q290 76 336 103" stroke-width="9"/>
+</g>
+<path d="M252 106 Q290 76 336 103" fill="none" stroke="{G}" stroke-width="5" stroke-linecap="round"/>
+<path d="M260 104 L266 92" stroke="{G}" stroke-width="4"/>'''
+CAR=f'''<svg class="ep-car" viewBox="0 0 610 186" aria-hidden="true">
+<defs><linearGradient id="car-g" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#E3C377"/><stop offset=".5" stop-color="#B8892E"/><stop offset="1" stop-color="#8A6524"/></linearGradient></defs>
+{body}{wheel(140,138,36)}{wheel(476,136,38)}
+<path d="M0 174.5 H610" stroke="#B8892E" stroke-width="1"/>
 </svg>'''
+
 
 
 if __name__ == "__main__":
