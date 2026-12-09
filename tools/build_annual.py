@@ -473,6 +473,10 @@ td.strong { font-weight: 600; color: var(--ink); }
 .endpaper { justify-content: center; align-items: center; text-align: center; }
 .endpaper .quote { font-family: var(--serif); font-size: 30pt; line-height: 1.15; max-width: 130mm; }
 .endpaper .quote em { color: var(--gold-text); }
+.ep-mark { margin-bottom: 12mm; }
+.ep-car-wrap { width: 150mm; margin-top: 16mm; }
+.ep-car { display: block; width: 100%; height: auto; }
+.colophon-lede { font-family: var(--serif); font-size: 15pt; line-height: 1.35; max-width: 150mm; margin-top: 4mm; }
 .colophon { margin-top: auto; font-size: 7.6pt; color: var(--grey); line-height: 1.6; max-width: 150mm; }
 .colophon b { color: var(--ink); }
 """
@@ -489,15 +493,33 @@ def main(year, f1c):
     c = load_content(year, f1c)
     spec = build_pages(c, year)
     # end pages: JP's own cover line, then the colophon
-    spec.append(("", '<div class="quote">Cheers to the first year of <em>many</em>.</div>', "endpaper", None))
+    # end pages: JP's own cover line with his insignia in gold, then the colophon
+    from annual_endpaper import CAR
+    spec.append(("", '<div class="ep-mark"><img src="../assets/insignia-gold.png" alt="" style="width:30mm;height:30mm"></div>'
+                     '<div class="quote">Cheers to the first year of <em>many</em>.</div>'
+                     f'<div class="ep-car-wrap">{CAR}</div>', "endpaper", None))
     bv = c["book_verdict_rounds"]
     origin = (f"Every recap in this book was first published on the website during the {year} season, as were JP&rsquo;s Verdicts "
               f"from Round {max(bv) + 1} onward. The Verdicts for Rounds {min(bv)}&ndash;{max(bv)} were written for this book."
               if bv else f"Every recap and Verdict in this book was first published on the website during the {year} season.")
+    rd = [json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(ROOT, "raceday", f"{year}-*", "edition.json"))]
+    rd = [d for d in rd if d.get("season") == year]
+    n_annual = sum(1 for d in rd if d.get("series") == "annual")
+    live = sorted(d["round"] for d in rd if d.get("series") != "annual")
+    live_txt = ", ".join(str(r) for r in live[:-1]) + f" and {live[-1]}" if len(live) > 1 else "".join(map(str, live))
+    rd_txt = (f'<p><b>The Race Day programmes.</b> The live programme was published after qualifying for Rounds {live_txt}. '
+              f'The other {num_word(n_annual).lower()} were made in December {year} for this book, using only what was known on race morning, '
+              f'and are marked Annual edition. Every figure in them carries a label: verified, measured, estimate or analysis.</p>'
+              if rd else "")
     colophon = (f'<div class="kicker">The Annual · {year}</div><h1 class="ph">About this book</h1>'
-                f'<div class="colophon"><p><b>JP Motorsport Journal</b>. {origin}</p>'
+                f'<div class="colophon-lede"><p>The Annual is JP Motorsport Journal&rsquo;s record of the {year} Formula 1 season: '
+                f'every race, every Verdict and both championships, collected in one place.</p></div>'
+                f'<div class="colophon"><p><b>JP Motorsport Journal</b>. {origin} Read more at jpmotorsportjournal.com.</p>'
+                f'{rd_txt}'
                 f'<p><b>Data.</b> Results, standings and driver statistics from f1db (github.com/f1db/f1db), licensed CC BY 4.0. '
-                f'Circuit outlines from f1-circuits by Tomislav Bacinger (MIT), drawn only where they match the official lap length.</p>'
+                f'Circuit outlines from f1-circuits by Tomislav Bacinger (MIT), drawn only where they match the official lap length. '
+                f'Tyre, strategy and aero facts in the programmes are credited to their sources on each programme&rsquo;s last page.</p>'
+                f'<p><b>Type.</b> Set in DM Serif Display, Manrope and IBM Plex Mono.</p>'
                 f'<p>&copy; {year} JP Motorsport Journal. Not affiliated with Formula 1, the FIA or any team.</p></div>')
     spec.append(("", colophon, "", "About this book"))
     while len(spec) % 4:
