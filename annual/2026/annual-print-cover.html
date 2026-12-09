@@ -150,9 +150,11 @@ td.strong { font-weight: 600; color: var(--ink); }
 .prog img, .rd img { box-shadow: none; }
 .prog img { border: .5pt solid var(--rule); }
 
-@page { size: 426.35mm 303.35mm; margin: 0; }
-.page.spread { width: 426.35mm; height: 303.35mm; padding: 0; flex-direction: row; background: #FBF5EA; }
-.spread > .half { width: 213.175mm; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+@page { size: 426.350mm 303.35mm; margin: 0; }
+.page.spread { width: 426.350mm; height: 303.35mm; padding: 0; flex-direction: row; background: #FBF5EA; }
+.spread > .half { width: 213.175mm; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: center; }
 .spread > .half.back { align-items: center; text-align: center; padding-left: 3.175mm; }
+.spread > .spine { width: 0.000mm; flex: none; height: 100%; background: #0B0B0C; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.spine span { writing-mode: vertical-rl; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 0.00pt; letter-spacing: .18em; text-transform: uppercase; color: #E9D9AE; }
 .spread .cover-art img { display: block; width: 100%; height: auto; }
 </style></head><body><section class="page spread"><div class="half back"><div class="bc-mark"><img src="../assets/print/insignia-cream.png" alt=""></div><div class="bc-title">The Annual &middot; 2026</div><div class="bc-url">jpmotorsportjournal.com</div></div><div class="half front"><div class="cover-art"><img src="../../img/JP-Motorsport-Journal-Annual-2026.jpg" alt=""></div></div></section></body></html>
