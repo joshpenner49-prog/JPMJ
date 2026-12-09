@@ -103,6 +103,26 @@ def archive(eds):
     return f'    <ol class="rd-archive" reversed>{rows}\n    </ol>'
 
 
+def annual_editions():
+    """Every Annual edition (series "annual", final PDF present), by round.
+    These were made in December for The Annual, so they are listed apart
+    from the numbered live editions."""
+    import glob
+    eds = []
+    for f in glob.glob(os.path.join(ROOT, "raceday", "*", "edition.json")):
+        d = json.load(open(f, encoding="utf-8"))
+        folder = os.path.relpath(os.path.dirname(f), ROOT)
+        if d.get("series") == "annual" and d.get("status") == "final" and os.path.exists(os.path.join(ROOT, folder, d["filename"])):
+            eds.append(dict(d, folder=folder))
+    eds.sort(key=lambda d: d["round"])
+    rows = "".join(
+        f'\n      <li><span class="rd-arch-num">R{e["round"]:02d}</span>'
+        f'<span class="rd-arch-gp">{esc(e["grand_prix"])}<span class="meta-mono">{esc(e["race_date"])} · {esc(e["circuit_name"])}</span></span>'
+        f'<a class="link" href="{esc(e["folder"])}/{esc(e["filename"])}" download>PDF · {size_mb(e):.1f} MB</a></li>'
+        for e in eds)
+    return f'    <ol class="rd-archive">{rows}\n    </ol>', len(eds)
+
+
 def replace_block(text, name, content):
     pat = re.compile(r"<!-- BUILD:%s -->.*?<!-- /BUILD:%s -->" % (name, name), re.S)
     if not pat.search(text):
@@ -116,8 +136,10 @@ def main():
     s = open(PAGE, encoding="utf-8").read()
     s = replace_block(s, "raceday-latest", latest(eds[0]))
     s = replace_block(s, "raceday-archive", archive(eds[1:]))
+    block, n_annual = annual_editions()
+    s = replace_block(s, "raceday-annual", block)
     open(PAGE, "w", encoding="utf-8").write(s)
-    print(f"Race Day page built: latest Edition {eds[0]['edition']:02d} ({eds[0]['status']}), {len(eds) - 1} in the archive")
+    print(f"Race Day page built: latest Edition {eds[0]['edition']:02d} ({eds[0]['status']}), {len(eds) - 1} in the archive, {n_annual} Annual editions")
 
 
 if __name__ == "__main__":
