@@ -108,15 +108,20 @@ function init(data) {
     const toPx = (x, y) => [((x - (cx - groundSize / 2)) / groundSize) * 2048, ((cy + groundSize / 2 - y) / groundSize) * 2048];
     if (data.water) {
       const w = data.water;
-      const sx = (w.dx / groundSize) * 2048, sy = (w.dy / groundSize) * 2048;
-      g.filter = "blur(3px)";
-      g.fillStyle = "#1C3A52";
+      // one pixel per mask cell, then a single scaled, blurred draw (cell-by-cell
+      // blurred fills stall the page where there is a lot of sea, e.g. Monaco)
+      const cols = w.rows[0].length, nr = w.rows.length;
+      const m = document.createElement("canvas"); m.width = cols; m.height = nr;
+      const mg = m.getContext("2d"), img = mg.createImageData(cols, nr);
       w.rows.forEach((row, r) => {
         for (let k = 0; k < row.length; k++) if (row[k] === "1") {
-          const [px, py] = toPx(w.x0 + k * w.dx, w.y0 - r * w.dy);
-          g.fillRect(px - 0.5, py - 0.5, sx + 1, sy + 1);
+          const o = (r * cols + k) * 4; img.data[o] = 0x1C; img.data[o + 1] = 0x3A; img.data[o + 2] = 0x52; img.data[o + 3] = 255;
         }
       });
+      mg.putImageData(img, 0, 0);
+      const [px, py] = toPx(w.x0, w.y0);
+      g.filter = "blur(3px)"; g.imageSmoothingEnabled = true;
+      g.drawImage(m, px, py, (cols * w.dx / groundSize) * 2048, (nr * w.dy / groundSize) * 2048);
       g.filter = "none";
     }
     // faint 500 m grid
