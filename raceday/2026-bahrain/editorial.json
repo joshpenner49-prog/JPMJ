@@ -1,0 +1,185 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "utc_offset": 8,
+  "short_name": "Bahrain GP in Malaysia",
+  "slug": "bahrain",
+  "circuit_id": "my-1999",
+  "location": "Sepang, Malaysia",
+  "timezone_label": "MYT (UTC+8), local time at Sepang",
+  "tz_abbr": "MYT",
+  "filename": "JP-Race-Day-Bahrain-GP-in-Malaysia-2026.pdf",
+  "cover": {
+    "headline": "Bahrain, in Malaysia",
+    "standfirst": "F1 returns to Sepang for the first time since 2017. Verstappen, the last winner here, starts from pole.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "The Bahrain Grand Prix moved to Sepang after the race in Bahrain was cancelled because of the conflict in the Middle East. Max Verstappen took pole with a 1:35.130, 0.298 seconds ahead of Lewis Hamilton. Kimi Antonelli starts third and leads George Russell, the winner in Baku, by 66 points. 56 laps at 3pm.",
+  "storylines": [
+    {
+      "title": "Back at Sepang",
+      "text": "F1 last raced here in 2017, when Verstappen won. Formula 1 and the FIA confirmed the move on 26 July.",
+      "kind": "verified"
+    },
+    {
+      "title": "Sixty-six points",
+      "text": "Antonelli 302, Russell 236, Hamilton 199. Russell won in Baku; he starts seventh here.",
+      "kind": "verified"
+    },
+    {
+      "title": "Hadjar's penalty",
+      "text": "Isack Hadjar qualified third but starts eighth after a five-place grid penalty.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, the back straight, Turn 3 to Turn 4, and out of Turn 8. The 2026 Overtake detection point was not published.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 4950,
+        "to_m": 340
+      },
+      {
+        "name": "Back straight",
+        "from_m": 3990,
+        "to_m": 4830
+      },
+      {
+        "name": "Turn 3 to Turn 4",
+        "from_m": 900,
+        "to_m": 1250
+      },
+      {
+        "name": "Out of Turn 8",
+        "from_m": 2440,
+        "to_m": 2850
+      }
+    ],
+    "overtake_detection": false,
+    "aero_note": "Overtake detection point not published",
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 385
+      },
+      {
+        "n": "4",
+        "at_m": 1296
+      },
+      {
+        "n": "9",
+        "at_m": 2887
+      },
+      {
+        "n": "15",
+        "at_m": 4879
+      }
+    ],
+    "map_note": "Corners 1, 4, 9 and 15 placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turns 1 and 2",
+        "text": "A tight right then left at the end of the start/finish straight: a main place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turn 15",
+        "text": "The hairpin at the end of the back straight, the other big braking zone, leading onto the start/finish straight.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The straights",
+        "text": "Two long straights side by side, joined by Turn 15: the slipstream and Overtake Mode matter most here.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 24–26 seconds from pit entry to exit when F1 last raced here, 2015–2017.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Long straights, slow hairpins and fast sweepers in between: a balance between top speed and downforce.",
+    "dek": "Fifteen corners and two long straights at Sepang, back on the calendar for the first time since 2017."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Sepang was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "These are the 2015–2017 Malaysian Grands Prix, run with different cars and tyres.",
+    "tyres": "Pirelli has nominated C2 (hard), C3 (medium) and C4 (soft), the same three compounds as at the last Malaysian Grand Prix in 2017.",
+    "compounds": {
+      "S": "C4",
+      "M": "C3",
+      "H": "C2"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pre-race reports saw two or three stops as viable on Sepang's abrasive surface.",
+      "strategies": [
+        {
+          "label": "Two stops",
+          "tag": "Reported option",
+          "sequence": []
+        },
+        {
+          "label": "Three stops",
+          "tag": "Reported option",
+          "sequence": []
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "RacingNews365 and Autosport pre-race reports; dry race assumed. Compound order and pit windows not confirmed."
+    },
+    "one_vs_two": "Two or three stops, according to pre-race reports. Sepang's surface is hard on tyres.",
+    "pit_window": "Not confirmed.",
+    "neutralisation": "Heat and an abrasive surface. A Safety Car at the right time can change the number of stops.",
+    "what_to_watch": [
+      "Verstappen from pole, with only one set of hard tyres.",
+      "Antonelli from third, with a 66-point lead.",
+      "How many stops the leaders make."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 302, Russell 236."
+      },
+      {
+        "title": "Third",
+        "text": "Hamilton 199, Norris 186, Leclerc 179."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 538, Ferrari 378."
+      }
+    ],
+    "five_things": [
+      "Verstappen from pole by 0.298 seconds.",
+      "Hamilton alongside him on the front row.",
+      "Antonelli third, Russell seventh.",
+      "Hadjar from eighth after a five-place penalty.",
+      "Colapinto and Lindblad at the back after penalties."
+    ]
+  },
+  "sources": {
+    "announcement": {
+      "label": "Move to Sepang: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/formula-1-and-fia-confirm-malaysia-will-join-2026-calendar-as-host-venue-for-bahrain-grand-prix.6lL7vjFEM2VVynRHvg1TCf"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-bahrain-grand-prix-in-malaysia.4vcrMxYY9DWg7PwyiNMrEV"
+    },
+    "zones": {
+      "label": "Straight Mode zones: PlanetF1; Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-sepang-international-circuit.2KTLvyxBXmwVftSJxmYeZ2"
+    }
+  }
+}

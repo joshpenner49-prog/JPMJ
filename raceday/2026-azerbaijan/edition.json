@@ -1,0 +1,499 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 15,
+  "rounds_total": 23,
+  "grand_prix": "Azerbaijan Grand Prix",
+  "circuit_name": "Baku City Circuit",
+  "race_date": "Saturday 26 September 2026",
+  "race_date_iso": "2026-09-26",
+  "race_time": "15:00",
+  "race_laps": 51,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "6.003 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "51",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "306.049 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "20, anticlockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "2016",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2016 layout)",
+        "value": "1:43.009 (2019)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 6003,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": "Second zone not drawn: its position was not published",
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Two Straight Mode zones, the first from Turn 19 down the 2.2 km main straight into Turn 1. Overtake detection is shortly after Turn 16, with activation at the entry to Turn 17.",
+    "straight_mode_zones": [
+      {
+        "name": "Turn 19 to Turn 1",
+        "from_m": 4600,
+        "to_m": 150
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4060
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 3.0,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "3",
+        "at": 23.1,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "8",
+        "at": 43.2,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 3 and 8 and the detection point placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turn 1",
+        "text": "A 90-degree left at the end of the 2.2 km run: the main place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Castle section",
+        "text": "Turns 8 to 10, the narrowest part of the lap, squeezed past the old city walls.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The long run",
+        "text": "From Turn 16 to Turn 1, flat out past the waterfront: the slipstream and Overtake Mode matter most here.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 21 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Long straights and slow corners: low drag for the straights, braking stability for the 90-degree turns.",
+    "dek": "Twenty corners through Baku: a narrow climb past the old city walls and the longest flat-out run of the year."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 21 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 21 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 21 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "21.0 s in 2023, 20.6 s in 2024, 20.7 s in 2025",
+    "history": [
+      {
+        "year": 2023,
+        "pattern": "One stop",
+        "detail": "Nine stopped once of the top 10, one stopped twice",
+        "kind": "measured"
+      },
+      {
+        "year": 2024,
+        "pattern": "One stop",
+        "detail": "Nine stopped once of the top 10, one stopped twice",
+        "kind": "measured"
+      },
+      {
+        "year": 2025,
+        "pattern": "One stop",
+        "detail": "All of the top 10 stopped once",
+        "kind": "measured"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Baku was 21.0 s in 2023, 20.6 s in 2024, 20.7 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "One stop in each of the last three years.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects one stop, with the medium or the soft against the hard.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Main option",
+          "sequence": [
+            "M",
+            "H"
+          ]
+        },
+        {
+          "label": "One stop",
+          "tag": "Alternative",
+          "sequence": [
+            "S",
+            "H"
+          ]
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli, as reported by Sky Sport Italia; dry race assumed. Pit windows not confirmed."
+    },
+    "one_vs_two": "One stop, unless a Safety Car makes a second one cheap.",
+    "pit_window": "Not confirmed.",
+    "neutralisation": "Walls everywhere, and Safety Cars are common in Baku. One at the right time decides strategies.",
+    "what_to_watch": [
+      "Russell's pace from pole.",
+      "Antonelli from 16th, with an 81-point lead to protect.",
+      "A Safety Car, and who pits under it."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 2,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 3,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 4,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 5,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 6,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 7,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 8,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 9,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 10,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 11,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 12,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 13,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 14,
+        "driver": "Carlos Sainz",
+        "team": "Williams",
+        "note": "5-place penalty"
+      },
+      {
+        "pos": 15,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 16,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 17,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 18,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 19,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 20,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac",
+        "note": "3-place penalty"
+      },
+      {
+        "pos": 21,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin",
+        "note": "30-place penalty"
+      },
+      {
+        "pos": 22,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin",
+        "note": "20-place penalty"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Carlos Sainz: 5-place grid penalty; Sergio Pérez: 3-place grid penalty; Fernando Alonso: 30-place grid penalty; Lance Stroll: 20-place grid penalty. Pole: Russell, 1:42.526.",
+    "schedule": [
+      {
+        "day": "Thu 24 Sep",
+        "session": "Practice 1",
+        "time": "12:30"
+      },
+      {
+        "day": "Thu 24 Sep",
+        "session": "Practice 2",
+        "time": "16:00"
+      },
+      {
+        "day": "Fri 25 Sep",
+        "session": "Practice 3",
+        "time": "12:30"
+      },
+      {
+        "day": "Fri 25 Sep",
+        "session": "Qualifying",
+        "time": "16:00"
+      },
+      {
+        "day": "Sat 26 Sep",
+        "session": "Grand Prix (51 laps)",
+        "time": "15:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 292, Russell 211."
+      },
+      {
+        "title": "Third",
+        "text": "Hamilton 191, Norris 186."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 503, Ferrari 358."
+      }
+    ],
+    "five_things": [
+      "Russell from pole by 0.837 seconds.",
+      "Leclerc and Piastri behind him.",
+      "Antonelli from 16th.",
+      "Verstappen, last year's winner here, from eighth.",
+      "Alonso and Stroll at the back after penalties."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-azerbaijan-grand-prix.1UFiasleBnLs9s0hyRCpS0"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: Sky Sport Italia",
+      "url": "https://sport.sky.it/formula-1/2026/09/26/f1-gp-baku-2026-azerbaijan-strategie-pirelli"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide; PlanetF1",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-baku-city-circuit.320UGBNQu2ALdgAtax1gRn"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "short_name": "Azerbaijan GP",
+  "slug": "azerbaijan",
+  "circuit_id": "az-2016",
+  "location": "Baku",
+  "timezone_label": "AZT (UTC+4), local time in Baku",
+  "tz_abbr": "AZT",
+  "filename": "JP-Race-Day-Azerbaijan-GP-2026.pdf",
+  "cover": {
+    "headline": "Russell by 0.8 seconds",
+    "standfirst": "A huge pole margin on a Saturday race day. Antonelli, who has won the last two, starts 16th.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "George Russell took pole with a 1:42.526, 0.837 seconds ahead of Charles Leclerc. Kimi Antonelli won in Madrid and leads Russell by 81 points, but starts 16th. The race is on Saturday this year, because Sunday is Azerbaijan's Remembrance Day. 51 laps at 3pm.",
+  "storylines": [
+    {
+      "title": "Eighty-one points",
+      "text": "Antonelli 292, Russell 211, Hamilton 191. Antonelli won at Monza and in Madrid; he starts 16th here.",
+      "kind": "verified"
+    },
+    {
+      "title": "Saturday race",
+      "text": "The Grand Prix runs on Saturday because 27 September is Remembrance Day in Azerbaijan.",
+      "kind": "verified"
+    },
+    {
+      "title": "A big margin",
+      "text": "Russell's pole was 0.837 seconds clear of Leclerc. Piastri was third, a thousandth further back.",
+      "kind": "verified"
+    }
+  ]
+}

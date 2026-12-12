@@ -1,0 +1,165 @@
+{
+  "season": 2026,
+  "after_round": 7,
+  "rounds_total": 23,
+  "drivers": [
+    {
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "points": 156
+    },
+    {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 115
+    },
+    {
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 106
+    },
+    {
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 75
+    },
+    {
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 73
+    },
+    {
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "points": 70
+    },
+    {
+      "name": "Max Verstappen",
+      "team": "Red Bull",
+      "points": 55
+    },
+    {
+      "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "points": 37
+    },
+    {
+      "name": "Pierre Gasly",
+      "team": "Alpine",
+      "points": 32
+    },
+    {
+      "name": "Liam Lawson",
+      "team": "Racing Bulls",
+      "points": 30
+    },
+    {
+      "name": "Oliver Bearman",
+      "team": "Haas",
+      "points": 18
+    },
+    {
+      "name": "Franco Colapinto",
+      "team": "Alpine",
+      "points": 16
+    },
+    {
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "points": 15
+    },
+    {
+      "name": "Carlos Sainz",
+      "team": "Williams",
+      "points": 6
+    },
+    {
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 5
+    },
+    {
+      "name": "Esteban Ocon",
+      "team": "Haas",
+      "points": 3
+    },
+    {
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "points": 2
+    },
+    {
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "points": 1
+    },
+    {
+      "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "points": 0
+    },
+    {
+      "name": "Valtteri Bottas",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Sergio Pérez",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "points": 0
+    }
+  ],
+  "constructors": [
+    {
+      "name": "Mercedes",
+      "points": 262
+    },
+    {
+      "name": "Ferrari",
+      "points": 190
+    },
+    {
+      "name": "McLaren",
+      "points": 143
+    },
+    {
+      "name": "Red Bull",
+      "points": 92
+    },
+    {
+      "name": "Alpine",
+      "points": 48
+    },
+    {
+      "name": "Racing Bulls",
+      "points": 45
+    },
+    {
+      "name": "Haas",
+      "points": 21
+    },
+    {
+      "name": "Williams",
+      "points": 11
+    },
+    {
+      "name": "Audi",
+      "points": 2
+    },
+    {
+      "name": "Aston Martin",
+      "points": 1
+    },
+    {
+      "name": "Cadillac",
+      "points": 0
+    }
+  ],
+  "race": "Barcelona-Catalunya Grand Prix",
+  "note": "Standings after Round 7 (Barcelona-Catalunya Grand Prix), from f1db. A snapshot for this edition: it never changes."
+}

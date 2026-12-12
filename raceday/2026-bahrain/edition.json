@@ -1,0 +1,509 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 16,
+  "rounds_total": 23,
+  "grand_prix": "Bahrain Grand Prix",
+  "circuit_name": "Sepang International Circuit",
+  "race_date": "Sunday 4 October 2026",
+  "race_date_iso": "2026-10-04",
+  "race_time": "15:00",
+  "race_laps": 56,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "5.543 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "56",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "310.408 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "15, clockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "1999",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (1999 layout)",
+        "value": "1:34.080 (2017)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 5543,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": "Overtake detection point not published",
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, the back straight, Turn 3 to Turn 4, and out of Turn 8. The 2026 Overtake detection point was not published.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 4950,
+        "to_m": 340
+      },
+      {
+        "name": "Back straight",
+        "from_m": 3990,
+        "to_m": 4830
+      },
+      {
+        "name": "Turn 3 to Turn 4",
+        "from_m": 900,
+        "to_m": 1250
+      },
+      {
+        "name": "Out of Turn 8",
+        "from_m": 2440,
+        "to_m": 2850
+      }
+    ],
+    "overtake_detection": false,
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 6.9,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "4",
+        "at": 23.4,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "9",
+        "at": 52.1,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "15",
+        "at": 88.0,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 4, 9 and 15 placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turns 1 and 2",
+        "text": "A tight right then left at the end of the start/finish straight: a main place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turn 15",
+        "text": "The hairpin at the end of the back straight, the other big braking zone, leading onto the start/finish straight.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The straights",
+        "text": "Two long straights side by side, joined by Turn 15: the slipstream and Overtake Mode matter most here.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 24–26 seconds from pit entry to exit when F1 last raced here, 2015–2017.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Long straights, slow hairpins and fast sweepers in between: a balance between top speed and downforce.",
+    "dek": "Fifteen corners and two long straights at Sepang, back on the calendar for the first time since 2017."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 25 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 25 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 25 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "25.6 s in 2015, 24.7 s in 2016, 24.4 s in 2017",
+    "history": [
+      {
+        "year": 2015,
+        "pattern": "Three stops",
+        "detail": "Eight stopped three times of the top 10, two stopped twice",
+        "kind": "measured"
+      },
+      {
+        "year": 2016,
+        "pattern": "Mixed",
+        "detail": "Five stopped three times of the top 10, three stopped twice, two stopped once",
+        "kind": "measured"
+      },
+      {
+        "year": 2017,
+        "pattern": "One stop",
+        "detail": "All of the top 10 stopped once",
+        "kind": "measured"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Sepang was 25.6 s in 2015, 24.7 s in 2016, 24.4 s in 2017 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "These are the 2015–2017 Malaysian Grands Prix, run with different cars and tyres.",
+    "tyres": "Pirelli has nominated C2 (hard), C3 (medium) and C4 (soft), the same three compounds as at the last Malaysian Grand Prix in 2017.",
+    "compounds": {
+      "S": "C4",
+      "M": "C3",
+      "H": "C2"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pre-race reports saw two or three stops as viable on Sepang's abrasive surface.",
+      "strategies": [
+        {
+          "label": "Two stops",
+          "tag": "Reported option",
+          "sequence": []
+        },
+        {
+          "label": "Three stops",
+          "tag": "Reported option",
+          "sequence": []
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "RacingNews365 and Autosport pre-race reports; dry race assumed. Compound order and pit windows not confirmed."
+    },
+    "one_vs_two": "Two or three stops, according to pre-race reports. Sepang's surface is hard on tyres.",
+    "pit_window": "Not confirmed.",
+    "neutralisation": "Heat and an abrasive surface. A Safety Car at the right time can change the number of stops.",
+    "what_to_watch": [
+      "Verstappen from pole, with only one set of hard tyres.",
+      "Antonelli from third, with a 66-point lead.",
+      "How many stops the leaders make."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 2,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 3,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 4,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 5,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 6,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 7,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 8,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull",
+        "note": "5-place penalty"
+      },
+      {
+        "pos": 9,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 10,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 11,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 12,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 13,
+        "driver": "Carlos Sainz",
+        "team": "Williams"
+      },
+      {
+        "pos": 14,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 15,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 16,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 17,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 18,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 19,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 20,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 21,
+        "driver": "Franco Colapinto",
+        "team": "Alpine",
+        "note": "15-place penalty"
+      },
+      {
+        "pos": 22,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls",
+        "note": "30-place penalty"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Isack Hadjar: 5-place grid penalty; Franco Colapinto: 15-place grid penalty; Arvid Lindblad: 30-place grid penalty. Pole: Verstappen, 1:35.130.",
+    "schedule": [
+      {
+        "day": "Fri 2 Oct",
+        "session": "Practice 1",
+        "time": "12:30"
+      },
+      {
+        "day": "Fri 2 Oct",
+        "session": "Practice 2",
+        "time": "16:00"
+      },
+      {
+        "day": "Sat 3 Oct",
+        "session": "Practice 3",
+        "time": "12:30"
+      },
+      {
+        "day": "Sat 3 Oct",
+        "session": "Qualifying",
+        "time": "16:00"
+      },
+      {
+        "day": "Sun 4 Oct",
+        "session": "Grand Prix (56 laps)",
+        "time": "15:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 302, Russell 236."
+      },
+      {
+        "title": "Third",
+        "text": "Hamilton 199, Norris 186, Leclerc 179."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 538, Ferrari 378."
+      }
+    ],
+    "five_things": [
+      "Verstappen from pole by 0.298 seconds.",
+      "Hamilton alongside him on the front row.",
+      "Antonelli third, Russell seventh.",
+      "Hadjar from eighth after a five-place penalty.",
+      "Colapinto and Lindblad at the back after penalties."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "announcement": {
+      "label": "Move to Sepang: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/formula-1-and-fia-confirm-malaysia-will-join-2026-calendar-as-host-venue-for-bahrain-grand-prix.6lL7vjFEM2VVynRHvg1TCf"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-bahrain-grand-prix-in-malaysia.4vcrMxYY9DWg7PwyiNMrEV"
+    },
+    "zones": {
+      "label": "Straight Mode zones: PlanetF1; Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-sepang-international-circuit.2KTLvyxBXmwVftSJxmYeZ2"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "short_name": "Bahrain GP in Malaysia",
+  "slug": "bahrain",
+  "circuit_id": "my-1999",
+  "location": "Sepang, Malaysia",
+  "timezone_label": "MYT (UTC+8), local time at Sepang",
+  "tz_abbr": "MYT",
+  "filename": "JP-Race-Day-Bahrain-GP-in-Malaysia-2026.pdf",
+  "cover": {
+    "headline": "Bahrain, in Malaysia",
+    "standfirst": "F1 returns to Sepang for the first time since 2017. Verstappen, the last winner here, starts from pole.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "The Bahrain Grand Prix moved to Sepang after the race in Bahrain was cancelled because of the conflict in the Middle East. Max Verstappen took pole with a 1:35.130, 0.298 seconds ahead of Lewis Hamilton. Kimi Antonelli starts third and leads George Russell, the winner in Baku, by 66 points. 56 laps at 3pm.",
+  "storylines": [
+    {
+      "title": "Back at Sepang",
+      "text": "F1 last raced here in 2017, when Verstappen won. Formula 1 and the FIA confirmed the move on 26 July.",
+      "kind": "verified"
+    },
+    {
+      "title": "Sixty-six points",
+      "text": "Antonelli 302, Russell 236, Hamilton 199. Russell won in Baku; he starts seventh here.",
+      "kind": "verified"
+    },
+    {
+      "title": "Hadjar's penalty",
+      "text": "Isack Hadjar qualified third but starts eighth after a five-place grid penalty.",
+      "kind": "verified"
+    }
+  ]
+}

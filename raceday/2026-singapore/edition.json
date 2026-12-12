@@ -1,0 +1,474 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 17,
+  "rounds_total": 23,
+  "grand_prix": "Singapore Grand Prix",
+  "circuit_name": "Marina Bay Street Circuit",
+  "race_date": "Sunday 11 October 2026",
+  "race_date_iso": "2026-10-11",
+  "race_time": "20:00",
+  "race_laps": 62,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "4.927 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "62",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "305.337 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "19, anticlockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "2008",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2023 layout)",
+        "value": "1:33.808 (2025)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 4927,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": "Detection after Turn 16 not drawn",
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Five Straight Mode zones; their positions were not published. Overtake detection is heading out of Turn 16, with activation at the exit of Turn 17.",
+    "straight_mode_zones": "Five Straight Mode zones: positions not published",
+    "overtake_detection": false,
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 5.2,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "3",
+        "at": 14.4,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1 and 3 placed on the outline. The Straight Mode zones are not drawn because their positions were not published.",
+    "key_sections": [
+      {
+        "name": "Turns 1 to 3",
+        "text": "A left-right-left after the start, ending in the slow Turn 3: the main place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Out of Turn 3",
+        "text": "A long straight out of the hairpin: the slipstream and Overtake Mode matter here.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The walls",
+        "text": "Nineteen corners between concrete walls, at night, in heat and humidity: small mistakes end races.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 30 seconds from pit entry to exit in 2023 and 2024; 24.1 seconds in 2025.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Slow, short-straight corners one after another: traction and braking stability over top speed.",
+    "dek": "Nineteen corners between the walls of Marina Bay, raced at night since 2008."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 28 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 28 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 28 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "30.5 s in 2023, 29.6 s in 2024, 24.1 s in 2025",
+    "history": [
+      {
+        "year": 2023,
+        "pattern": "One stop",
+        "detail": "Eight stopped once of the top 10, two stopped twice",
+        "kind": "measured"
+      },
+      {
+        "year": 2024,
+        "pattern": "One stop",
+        "detail": "All of the top 10 stopped once",
+        "kind": "measured"
+      },
+      {
+        "year": 2025,
+        "pattern": "One stop",
+        "detail": "Nine stopped once of the top 10, one stopped twice",
+        "kind": "measured"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Marina Bay was 30.5 s in 2023, 29.6 s in 2024, 24.1 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Mostly one stop in the last three years.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects one stop using the soft and the medium. Two stops are about 10 seconds slower.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Main option",
+          "sequence": [],
+          "note": "Soft and medium"
+        },
+        {
+          "label": "Two stops",
+          "tag": "About 10 s slower",
+          "sequence": []
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race, beyond the 10-second figure.",
+      "source_line": "Pirelli (Mario Marrafuschi), as reported by RacingNews365; dry race assumed. Pit windows not confirmed."
+    },
+    "one_vs_two": "One stop, unless a Safety Car makes a second one cheap.",
+    "pit_window": "Not confirmed.",
+    "neutralisation": "A Safety Car has come out at every Singapore Grand Prix. When it comes decides strategies.",
+    "what_to_watch": [
+      "Verstappen from pole, after wins in Malaysia and the Sprint.",
+      "Russell from 19th.",
+      "The Safety Car, and who pits under it."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 2,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 3,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 4,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 5,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 6,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 7,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 8,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 9,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 10,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 11,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 12,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 13,
+        "driver": "Carlos Sainz",
+        "team": "Williams"
+      },
+      {
+        "pos": 14,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 15,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 16,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 17,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 18,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 19,
+        "driver": "George Russell",
+        "team": "Mercedes",
+        "note": "PU penalty"
+      },
+      {
+        "pos": "PL",
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin",
+        "note": "pit lane"
+      },
+      {
+        "pos": "PL",
+        "driver": "Lance Stroll",
+        "team": "Aston Martin",
+        "note": "pit lane"
+      },
+      {
+        "pos": "PL",
+        "driver": "Isack Hadjar",
+        "team": "Red Bull",
+        "note": "pit lane"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Russell: power unit penalty, starts 19th; Alonso, Stroll and Hadjar start from the pit lane. Pole: Verstappen, 1:31.373.",
+    "schedule": [
+      {
+        "day": "Fri 9 Oct",
+        "session": "Practice 1",
+        "time": "16:30"
+      },
+      {
+        "day": "Fri 9 Oct",
+        "session": "Sprint Qualifying",
+        "time": "20:30"
+      },
+      {
+        "day": "Sat 10 Oct",
+        "session": "Sprint (21 laps)",
+        "time": "17:00"
+      },
+      {
+        "day": "Sat 10 Oct",
+        "session": "Qualifying",
+        "time": "21:00"
+      },
+      {
+        "day": "Sun 11 Oct",
+        "session": "Grand Prix (62 laps)",
+        "time": "20:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 325, Russell 236."
+      },
+      {
+        "title": "Third",
+        "text": "Hamilton 221, Leclerc 197, Verstappen 196."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 561, Ferrari 418."
+      }
+    ],
+    "five_things": [
+      "Verstappen from pole by 0.054 seconds.",
+      "Leclerc and Hamilton behind him.",
+      "Antonelli from fourth.",
+      "Russell from 19th after a power unit penalty.",
+      "Alonso, Stroll and Hadjar from the pit lane."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: RacingNews365",
+      "url": "https://racingnews365.com/looming-singapore-jeopardy-could-instigate-strategic-mayhem-for-f1-teams"
+    },
+    "zones": {
+      "label": "Overtake detection: Formula1.com circuit guide; Straight Mode zones: PlanetF1",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-marina-bay-street-circuit.3d9yfiqIKoQhcMnRLESWbz"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "short_name": "Singapore GP",
+  "slug": "singapore",
+  "circuit_id": "sg-2008",
+  "location": "Marina Bay, Singapore",
+  "timezone_label": "SGT (UTC+8), local time in Singapore",
+  "tz_abbr": "SGT",
+  "filename": "JP-Race-Day-Singapore-GP-2026.pdf",
+  "cover": {
+    "headline": "Verstappen, again",
+    "standfirst": "Winner in Malaysia, winner of Saturday's Sprint, and on pole by 0.054 seconds. Russell starts 19th.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Max Verstappen took pole with a 1:31.373, 0.054 seconds ahead of Charles Leclerc. He won in Malaysia last Sunday and won the Sprint here on Saturday. Kimi Antonelli starts fourth and leads by 89 points; George Russell starts 19th after a power unit penalty. 62 laps at 8pm, under the lights.",
+  "storylines": [
+    {
+      "title": "Eighty-nine points",
+      "text": "Antonelli 325, Russell 236, Hamilton 221, after the Sprint.",
+      "kind": "verified"
+    },
+    {
+      "title": "Russell's penalty",
+      "text": "Russell retired late in Malaysia with a power unit failure while running third. The replacement takes him over his allocation, so he starts 19th.",
+      "kind": "verified"
+    },
+    {
+      "title": "Pit-lane starters",
+      "text": "Fernando Alonso, Lance Stroll and Isack Hadjar start from the pit lane.",
+      "kind": "verified"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "utc_offset": 2,
+  "short_name": "Dutch GP",
+  "slug": "netherlands",
+  "circuit_id": "nl-1948",
+  "location": "Zandvoort",
+  "timezone_label": "CEST (UTC+2), local time in Zandvoort",
+  "tz_abbr": "CEST",
+  "filename": "JP-Race-Day-Dutch-GP-2026.pdf",
+  "cover": {
+    "headline": "The last Zandvoort",
+    "standfirst": "Norris won in Hungary and is on pole again for the final Dutch Grand Prix. Russell, who won the Sprint, starts alongside him.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Lando Norris took pole with a 1:11.163, 0.102 seconds ahead of George Russell, who won Saturday's Sprint. Norris won in Hungary. This is the last Dutch Grand Prix at Zandvoort for the foreseeable future. Isack Hadjar is out with a wrist injury, so Liam Lawson drives for Red Bull and Yuki Tsunoda returns with Racing Bulls. 72 laps on Sunday at 3pm.",
+  "storylines": [
+    {
+      "title": "Fifty-three points",
+      "text": "Antonelli 224, Hamilton 171, Russell 168, including the Sprint. Antonelli starts third.",
+      "kind": "verified"
+    },
+    {
+      "title": "Last time here",
+      "text": "The Dutch Grand Prix leaves the calendar after this race. Verstappen won the first three here after its return in 2021; he starts seventh.",
+      "kind": "verified"
+    },
+    {
+      "title": "Hadjar out",
+      "text": "Hadjar hurt his wrist during the summer break. Lawson steps up to Red Bull, and Tsunoda returns at Racing Bulls.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Two Straight Mode zones: the start/finish straight and Turns 10 to 11. Active aero is not allowed through the banked final corner. Overtake detection is just before Turn 13, with activation between Turns 13 and 14, onto the start/finish straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 3950,
+        "to_m": 370
+      },
+      {
+        "name": "Turns 10 to 11",
+        "from_m": 2600,
+        "to_m": 2840
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 3540
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 415
+      },
+      {
+        "n": "3",
+        "at_m": 925
+      },
+      {
+        "n": "7",
+        "at_m": 1715
+      }
+    ],
+    "map_note": "Corners 1, 3 and 7 and the detection point placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Tarzan",
+        "text": "Turn 1, a wide right-hand hairpin at the end of the main straight, and the main passing place.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Hugenholtz",
+        "text": "Turn 3, a steeply banked left that lets drivers take more than one line.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Arie Luyendyk",
+        "text": "Turn 14, the banked final corner onto the start/finish straight. Active aero is not allowed through it.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 18 to 21 seconds from pit entry to exit in recent years; it was quicker in 2025.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Narrow and fast, with few places to pass, so track position matters and a Safety Car can change everything.",
+    "dek": "Fourteen corners among the dunes, with two banked turns and a narrow track that makes passing hard."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Zandvoort was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_fix": {
+      "2023": {
+        "pattern": "Rain",
+        "detail": "Most of the top 10 stopped five or six times: rain at the start and the end, and a red flag"
+      }
+    },
+    "history_note": "2023 was a wet race. One stop was most common in 2024, two stops in 2025.",
+    "tyres": "Pirelli has nominated C2 (hard), C3 (medium) and C4 (soft), the same as last year.",
+    "compounds": {
+      "S": "C4",
+      "M": "C3",
+      "H": "C2"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli's simulations on Saturday evening made one stop the fastest way to the flag: medium, then hard. Soft, then hard, was about a second slower.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Pirelli's quickest",
+          "sequence": [
+            "M",
+            "H"
+          ]
+        },
+        {
+          "label": "One stop",
+          "tag": "About 1 s slower",
+          "sequence": [
+            "S",
+            "H"
+          ]
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli's simulations, as described in McLaren's strategy debrief; dry race assumed. No pit windows published."
+    },
+    "one_vs_two": "One stop on paper. Safety Cars are common here, and the coastal weather can turn it into a different race.",
+    "pit_window": "Not published by Pirelli.",
+    "neutralisation": "A narrow track with gravel close by makes Safety Cars likely. One in the right window makes a stop cheap.",
+    "what_to_watch": [
+      "Norris and Russell into Tarzan.",
+      "Verstappen's last home race at Zandvoort, from seventh.",
+      "Antonelli from third, 53 points clear."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 224, Hamilton 171."
+      },
+      {
+        "title": "Second",
+        "text": "Hamilton 171, Russell 168."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 392, Ferrari 316."
+      }
+    ],
+    "five_things": [
+      "Norris from pole, after winning in Hungary.",
+      "Russell alongside him after winning the Sprint.",
+      "Antonelli from third.",
+      "Verstappen from seventh, at home for the last time here.",
+      "Tsunoda back on the grid."
+    ]
+  },
+  "sources": {
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-dutch-grand-prix.402ufleb78rXrqaispof9U"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli simulations: McLaren strategy debrief",
+      "url": "https://www.mclaren.com/racing/formula-1/2026/dutch-grand-prix/strategy-debrief/"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
+      "url": "https://formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-circuit-zandvoort.3yxmn4LiWkbNTKpad7IRSo"
+    },
+    "zones_2": {
+      "label": "Two zones, none through the banking: PlanetF1",
+      "url": "https://www.planetf1.com/news/fia-dutch-grand-prix-2026-active-aero"
+    },
+    "hadjar": {
+      "label": "Hadjar out, Lawson and Tsunoda in: Formula1.com",
+      "url": "https://formula1.com/en/latest/article/red-bull-confirm-hadjar-to-miss-dutch-grand-prix-as-lawson-steps-up-and-tsunoda-returns.3D3k7oc9dUwwEBZC7upjR1"
+    }
+  }
+}
