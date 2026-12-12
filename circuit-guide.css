@@ -66,8 +66,9 @@
 .cg-profile svg { display: block; width: 100%; height: 110px; border-bottom: 1px solid var(--charcoal); }
 .cg-pa { fill: rgba(184, 137, 46, 0.28); stroke: #B8892E; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .cg-pt { stroke: rgba(25, 26, 28, 0.18); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.cg-profile-plot { position: relative; padding-top: 16px; }
-.cg-profile-labels { position: absolute; left: 0; right: 0; top: 0; height: 14px; }
+.cg-profile-plot { position: relative; padding-top: 30px; }
+.cg-profile-labels { position: absolute; left: 0; right: 0; top: 14px; height: 14px; }
+.cg-pl--up { top: -14px; }
 .cg-pl { position: absolute; transform: translateX(-50%); font: 500 11px var(--mono); color: var(--grey); }
 .cg-pm { stroke: var(--red); stroke-width: 2; vector-effect: non-scaling-stroke; }
 
@@ -84,3 +85,15 @@
   .cg-hint { font-size: 10px; }
   .cg-pl { display: none; }
 }
+
+/* hub: circuit-guides.html */
+.cgh { padding-bottom: 48px; }
+.cgh-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.cgh-card { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--rule); color: var(--charcoal); text-decoration: none; background: var(--ivory); transition: border-color .15s; }
+.cgh-card:hover, .cgh-card:focus-visible { border-color: var(--charcoal); }
+.cgh-card svg { display: block; width: 100%; height: 150px; margin-bottom: 10px; }
+.cgh-card path { fill: none; stroke: var(--charcoal); stroke-width: 28; stroke-linejoin: round; vector-effect: none; }
+.cgh-card:hover path { stroke: var(--red); }
+.cgh-round { color: var(--grey); font-size: 11px; letter-spacing: .08em; }
+.cgh-name { font: 400 26px/1.1 var(--serif); }
+.cgh-meta { color: var(--grey); font-size: 11.5px; }

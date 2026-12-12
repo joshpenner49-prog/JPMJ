@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-race-week="annual">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hungaroring 3D Circuit Guide — JP Motorsport Journal</title>
+<meta name="description" content="Hungaroring in 3D: spin the real circuit, fly to every corner and ride the lap. A JP Motorsport Journal circuit guide.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hungaroring 3D Circuit Guide — JP Motorsport Journal">
+<meta property="og:description" content="Hungaroring in 3D: spin the real circuit, fly to every corner and ride the lap. A JP Motorsport Journal circuit guide.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:site_name" content="JP Motorsport Journal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hungaroring 3D Circuit Guide — JP Motorsport Journal">
+<meta name="twitter:description" content="Hungaroring in 3D: spin the real circuit, fly to every corner and ride the lap. A JP Motorsport Journal circuit guide.">
+<meta name="twitter:image" content="og-image.png">
+
+<link rel="icon" href="img/insignia.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without blocking first paint; text shows in a size-matched fallback until they arrive -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="race-week.css">
+<link rel="stylesheet" href="circuit-guide.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="masthead-meta">
+      <span>EST. 2026</span>
+      <span>SEASON 2026 · ALL 23 ROUNDS COMPLETE · SEE YOU IN 2027</span>
+    </div>
+    <a href="index.html" class="masthead-brand">
+      <span class="masthead-insignia"><span data-insignia data-size="64" data-theme="light" data-decorative><img src="img/insignia.svg" alt="" width="64" height="64"></span></span>
+      <span class="masthead-wordmark">JP Motorsport Journal</span>
+    </a>
+    <nav class="masthead-nav" aria-label="Primary">
+      <ul>
+        <li><a href="archive.html">Archive</a></li>
+        <li><a href="standings.html">Standings</a></li>
+        <li><a href="drivers.html">Drivers</a></li>
+        <li><a href="verdict.html">The Verdict</a></li>
+        <li><a href="lightsout.html">Lights Out</a></li>
+        <li><a href="raceday.html">JP Race Day</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero wrap cg-hero" style="grid-template-columns: 1fr; padding-bottom: 20px;">
+    <div>
+      <div class="hero-eyebrow">3D Circuit Guide · Prototype</div>
+      <h1>Hungaroring</h1>
+      <span class="rw-rule" aria-hidden="true"></span>
+      <p class="lede">Budapest, Hungary, Round 11 of the 2026 season. Spin the real circuit, fly to any corner, or ride a lap from the cockpit's point of view.</p>
+    </div>
+  </section>
+
+  <section class="wrap cg" data-circuit-guide="data/circuit3d/hu-1986.json" aria-label="Hungaroring in 3D">
+    <div class="cg-layout">
+      <div class="cg-stage">
+        <canvas class="cg-canvas" aria-label="3D model of Hungaroring. Drag to turn it, scroll or pinch to zoom, or use the corner buttons below."></canvas>
+        <div class="cg-labels" aria-hidden="false"></div>
+        <div class="cg-fallback" aria-hidden="true"><svg role="img" aria-label="Hungaroring outline with the 14 corners numbered"></svg></div>
+        <div class="cg-ride-hud" aria-live="polite"><span class="cg-ride-tag">Onboard</span><span class="cg-ride-next"></span></div>
+        <p class="cg-hint">Drag to turn · Scroll or pinch to zoom · Double-click to reset</p>
+      </div>
+
+      <aside class="cg-panel" aria-live="polite">
+        <div class="cg-panel-intro">
+          <span class="cat-label">The circuit</span>
+          <h2 class="cg-panel-h">Hungaroring</h2>
+          <p>14 corners over 4.381 km. Pick a corner to fly to it, or ride the lap.</p>
+          <dl class="cg-facts">
+            <div><dt>Length</dt><dd data-fact="length">4.381 km</dd></div>
+            <div><dt>Race laps (2026)</dt><dd data-fact="laps">70</dd></div>
+            <div><dt>Corners</dt><dd data-fact="corners">14</dd></div>
+            <div><dt>Height range</dt><dd data-fact="height">About 32 m</dd></div>
+            <div><dt>Straight Mode zones</dt><dd class="cg-pending">Added when the FIA publishes the 2027 event notes</dd></div>
+          </dl>
+        </div>
+        <div class="cg-panel-corner" hidden>
+          <span class="cat-label">Corner</span>
+          <div class="cg-turn"><span class="cg-turn-num">Turn <b class="cg-turn-n"></b></span><span class="cg-turn-dir"></span></div>
+          <p class="cg-turn-elev meta-mono"></p>
+          <div class="cg-jp-note" hidden><span class="cg-jp-tag">JP's note</span><p></p></div>
+          <p class="cg-turn-next meta-mono"></p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cg-controls">
+      <div class="cg-actions">
+        <button type="button" class="btn btn--red" data-cg="ride" aria-pressed="false">&#9654; <span>Ride the lap</span></button>
+        <button type="button" class="btn" data-cg="overview">Overview</button>
+        <button type="button" class="btn" data-cg="height" aria-pressed="false" title="Exaggerate the height so the gradients show">Height <span>×1</span></button>
+      </div>
+      <div class="cg-chips" role="group" aria-label="Fly to a corner"></div>
+    </div>
+
+    <figure class="cg-profile">
+      <figcaption><span class="cat-label">Elevation along the lap</span><span class="cg-profile-range meta-mono"></span></figcaption>
+      <div class="cg-profile-plot">
+        <div class="cg-profile-labels" aria-hidden="true"></div>
+        <svg preserveAspectRatio="none" role="img" aria-label="Height of the track along one lap, corners marked"></svg>
+      </div>
+    </figure>
+
+    <div class="cg-notes">
+      <p><b>About this guide.</b> The track is the real outline, which measures within 0.1% of the official 4.381 km lap. Heights come from 30 m satellite data that includes trees and buildings, smoothed along the track, so treat them as approximate. Water is drawn from the same satellite data. The corner numbers come from F1's own timing data. The ride's camera pace is illustrative, not real lap speed.</p>
+      <p class="cg-credits">Circuit outline from <a href="https://github.com/bacinger/f1-circuits">f1-circuits</a> by Tomislav Bacinger (<a href="licenses/f1-circuits-LICENSE">MIT</a>). Elevation and water: Copernicus DEM GLO-30, &copy; DLR e.V. 2010–2014 and &copy; Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Corner numbering from Formula 1 live-timing circuit data. Length and laps from <a href="https://github.com/f1db/f1db">f1db</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). 3D drawn with <a href="https://threejs.org">three.js</a> (<a href="licenses/three-LICENSE">MIT</a>).</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-wordmark">JP Motorsport Journal</a>
+      <p class="footer-tagline">Breaking news, deep-dive race recaps, and the strategy calls that decide championships — from the paddock to your feed. Written by one person who watches every session.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="#" data-cookie-settings>Cookie choices</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-meta">
+    <span>EST. 2026 · © 2026 JP MOTORSPORT JOURNAL</span>
+    <a href="mailto:joshpenner49@gmail.com">joshpenner49@gmail.com</a>
+    <span>LAST UPDATED DEC 6, 2026</span>
+  </div>
+  <div class="wrap footer-legal">
+    <p>Some links on this site may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
+    <p>Circuit outlines from <a href="https://github.com/bacinger/f1-circuits">f1-circuits</a> by Tomislav Bacinger (<a href="licenses/f1-circuits-LICENSE">MIT</a>). Results and driver statistics from <a href="https://github.com/f1db/f1db">f1db</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="js/precision-mark.js" defer></script>
+<script type="module" src="js/circuit-guide-3d.js"></script>
+<script src="analytics.js" defer></script>
+</body>
+</html>

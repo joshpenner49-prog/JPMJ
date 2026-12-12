@@ -23,6 +23,8 @@ if (root && SRC) {
 }
 
 function init(data) {
+  // k: position in the list (selection); t: the label shown ("9" or "9a")
+  data.corners.forEach((c, k) => { c.k = k; c.t = c.label || String(c.n); });
   const pts = data.points.map(([x, y, z]) => ({ x, y, z }));
   const N = pts.length;
   drawProfile(data);
@@ -170,9 +172,9 @@ function init(data) {
   const overlay = $(".cg-labels");
   data.corners.forEach((c) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "cg-label"; b.textContent = c.n;
-    b.setAttribute("aria-label", `Turn ${c.n}, ${c.dir}-hander`);
-    b.addEventListener("click", () => selectCorner(c.n));
+    b.type = "button"; b.className = "cg-label"; b.textContent = c.t;
+    b.setAttribute("aria-label", `Turn ${c.t}${c.dir_unsure ? "" : `, ${c.dir}-hander`}`);
+    b.addEventListener("click", () => selectCorner(c.k));
     overlay.appendChild(b);
     markers.push({ c, el: b });
   });
@@ -222,24 +224,28 @@ function init(data) {
   let selected = null;
   function selectCorner(n) {
     stopRide();
-    const c = data.corners.find((k) => k.n === n); if (!c) return;
+    const c = data.corners[n]; if (!c) return;
     selected = n;
     const p = pts[c.i], t = tangent(c.i);
     // look along the direction of travel, from behind and above
     flyTo({ target: P(p), theta: Math.atan2(-t.x, t.y) + Math.PI, phi: 0.9, radius: 520 });
     showCorner(c);
-    markers.forEach((m) => m.el.classList.toggle("is-on", m.c.n === n));
+    markers.forEach((m) => m.el.classList.toggle("is-on", m.c.k === n));
     root.querySelectorAll(".cg-chip").forEach((ch) => ch.setAttribute("aria-pressed", String(+ch.dataset.n === n)));
     setProfileMarker(c.i);
   }
   function showCorner(c) {
     $(".cg-panel-corner").hidden = false;
     $(".cg-panel-intro").hidden = true;
-    $(".cg-turn-n").textContent = c.n;
-    $(".cg-turn-dir").textContent = ordinalDir(c.dir);
-    $(".cg-turn-elev").textContent = `About ${Math.round(c.elev)} m above sea level`;
-    const next = data.corners.find((k) => k.n === c.n + 1) || data.corners[0];
-    $(".cg-turn-next").textContent = `Next: Turn ${next.n}, ${next.dir}`;
+    $(".cg-turn-n").textContent = c.t;
+    $(".cg-turn-dir").textContent = c.dir_unsure ? "" : ordinalDir(c.dir);
+    $(".cg-turn-elev").textContent = data.elevation === false ? "" : `About ${Math.round(c.elev)} m above sea level`;
+    const next = data.corners[(c.k + 1) % data.corners.length];
+    $(".cg-turn-next").textContent = `Next: Turn ${next.t}${next.dir_unsure ? "" : `, ${next.dir}`}`;
+    // JP's own note on the corner, when he has written one
+    const note = data.notes && data.notes[c.t];
+    $(".cg-jp-note").hidden = !note;
+    if (note) $(".cg-jp-note p").textContent = note;
   }
   root.addEventListener("click", (e) => {
     const b = e.target.closest("[data-cg]"); if (!b) return;
@@ -253,7 +259,7 @@ function init(data) {
   // ---------- ride the lap: onboard-style chase camera ----------
   const curv = pts.map((_, i) => { const a = tangent(i - 2 < 0 ? i - 2 + N : i - 2), b = tangent((i + 2) % N); return Math.abs(Math.atan2(a.x * b.y - a.y * b.x, a.x * b.x + a.y * b.y)); });
   function startRide() {
-    anim = null; ride = { s: selected ? data.corners.find((k) => k.n === selected).i - 12 : 0, last: performance.now() };
+    anim = null; ride = { s: selected !== null ? data.corners[selected].i - 12 : 0, last: performance.now() };
     if (ride.s < 0) ride.s += N;
     root.classList.add("cg-riding");
     halo.visible = false; pins.visible = false;
@@ -285,7 +291,7 @@ function init(data) {
     camera.position.copy(ridePos); camera.lookAt(rideLook);
     setProfileMarker(Math.floor(ride.s));
     const next = data.corners.find((k) => k.i > ride.s) || data.corners[0];
-    $(".cg-ride-next").textContent = `Next: Turn ${next.n} · ${next.dir}`;
+    $(".cg-ride-next").textContent = `Next: Turn ${next.t}${next.dir_unsure ? "" : ` · ${next.dir}`}`;
   }
 
   // ---------- render loop ----------
@@ -338,10 +344,10 @@ function buildChips(data) {
   const box = $(".cg-chips");
   data.corners.forEach((c) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "cg-chip"; b.dataset.cg = "corner"; b.dataset.n = c.n;
+    b.type = "button"; b.className = "cg-chip"; b.dataset.cg = "corner"; b.dataset.n = c.k;
     b.setAttribute("aria-pressed", "false");
-    b.innerHTML = `<b>T${c.n}</b><span>${c.dir === "left" ? "L" : "R"}</span>`;
-    b.setAttribute("aria-label", `Turn ${c.n}, ${c.dir}-hander`);
+    b.innerHTML = `<b>T${c.t}</b>${c.dir_unsure ? "" : `<span>${c.dir === "left" ? "L" : "R"}</span>`}`;
+    b.setAttribute("aria-label", `Turn ${c.t}${c.dir_unsure ? "" : `, ${c.dir}-hander`}`);
     box.appendChild(b);
   });
 }
@@ -352,7 +358,11 @@ function fillFacts(data) {
   set("length", `${f.length_km.toFixed(3)} km`);
   set("laps", String(f.laps));
   set("corners", String(data.corners.length));
-  set("height", `About ${Math.round(data.elev_max - data.elev_min)} m`);
+  if (data.elevation === false) {
+    // no public satellite elevation for this country: drawn flat, said plainly
+    set("height", "No data");
+    root.querySelectorAll(".cg-profile, [data-cg=\"height\"]").forEach((el) => { el.hidden = true; });
+  } else set("height", `About ${Math.round(data.elev_max - data.elev_min)} m`);
 }
 
 let profileMarker;
@@ -364,9 +374,13 @@ function drawProfile(data) {
   let d = `M0 ${H} `; data.points.forEach((p, i) => { d += `L${X(i).toFixed(1)} ${Y(p[2]).toFixed(1)} `; }); d += `L${W} ${H} Z`;
   let ticks = "";
   const labels = $(".cg-profile-labels");
+  let lastPct = -10, row = 0;
   data.corners.forEach((c) => {
     ticks += `<line x1="${X(c.i)}" x2="${X(c.i)}" y1="0" y2="${H}" class="cg-pt"/>`;
-    const s = document.createElement("span"); s.className = "cg-pl"; s.style.left = `${(c.i / n) * 100}%`; s.textContent = c.n; labels.appendChild(s);
+    const pct = (c.i / n) * 100;
+    // corners closer than ~2.5% of the lap (chicanes) take turns on a second row
+    row = pct - lastPct < 2.5 ? 1 - row : 0; lastPct = pct;
+    const s = document.createElement("span"); s.className = "cg-pl" + (row ? " cg-pl--up" : ""); s.style.left = `${pct}%`; s.textContent = c.t; labels.appendChild(s);
   });
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = `<path d="${d}" class="cg-pa"/>${ticks}<line class="cg-pm" x1="0" x2="0" y1="0" y2="${H}"/>`;
@@ -387,6 +401,6 @@ function drawFallback(data) {
   svg.setAttribute("viewBox", `${x0 - m} ${-y1 - m} ${x1 - x0 + 2 * m} ${y1 - y0 + 2 * m}`);
   const d = "M" + data.points.map((p) => `${p[0]} ${-p[1]}`).join("L") + "Z";
   let labels = "";
-  data.corners.forEach((c) => { const p = data.points[c.i]; labels += `<g class="cg-fl"><circle cx="${p[0]}" cy="${-p[1]}" r="46"/><text x="${p[0]}" y="${-p[1] + 17}">${c.n}</text></g>`; });
+  data.corners.forEach((c) => { const p = data.points[c.i]; labels += `<g class="cg-fl"><circle cx="${p[0]}" cy="${-p[1]}" r="46"/><text x="${p[0]}" y="${-p[1] + 17}">${c.t}</text></g>`; });
   svg.innerHTML = `<path d="${d}" class="cg-ft"/>${labels}`;
 }
