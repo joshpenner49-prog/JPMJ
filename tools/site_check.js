@@ -3,7 +3,7 @@
 // Update the race-week and per-race expectations each week.
 const pw = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const U = 'http://localhost:8765/';
-const PAGES = ['index.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
+const PAGES = ['index.html', 'season-2027.html', 'circuit-guides.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
   'verdict.html', 'lightsout.html', 'raceday.html', 'about.html', 'contact.html', 'privacy.html', 'command-centre.html', 'thank-you-2026.html'];
 let pass = 0, fail = 0;
 const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.log('FAIL', name, extra || ''); };
@@ -34,13 +34,22 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
     for (const h of await p.$$eval('a[href]', as => as.map(a => a.href))) if (h.startsWith(U)) links.add(h.split('#')[0]);
   }
   for (const l of links) { const r = await p.request.get(l); ok('link ' + l.replace(U, ''), r.status() === 200, r.status()); }
+  // 2027 season hub
+  await p.goto(U + 'season-2027.html', { waitUntil: 'domcontentloaded' });
+  ok('hub: 24 rounds + testing', (await p.$$eval('.sh-ev', e => e.length)) === 25);
+  ok('hub: 22 drivers linked', (await p.$$eval('.sh-team a', e => e.length)) === 22);
+  ok('hub: one round marked next', (await p.$$eval('.sh-ev.is-next', e => e.length)) === 1);
+  await p.click('[data-tz="track"]');
+  ok('hub: track time shows UTC offset', /UTC\+3/.test(await p.textContent('#ev-bahrain .sh-s-time')));
+  await p.click('[data-tz="local"]');
+  ok('hub: nav marks the page', (await p.getAttribute('.masthead-nav a[aria-current]', 'href')) === 'season-2027.html');
   // homepage
   await p.goto(U + 'index.html', { waitUntil: 'networkidle' });
-  ok('countdown label', /Abu Dhabi GP/.test(await p.textContent('[data-countdown-label]')));
+  ok('countdown label', /Bahrain GP/.test(await p.textContent('[data-countdown-label]')));
   ok('lead circuit is Yas Marina', /5\.281/.test(await p.textContent('.lead')) && /Yas Marina/.test(await p.textContent('.lead')));
   ok('annual cover shown', await p.isVisible('.annual-cover') && /Season one, in the books/.test(await p.textContent('.annual-cover h1')));
   ok('annual: 23 winners', (await p.$$eval('.an-win', e => e.length)) === 23);
-  ok('ticker duplicated for scrolling', (await p.$$eval('.ticker-item', e => e.length)) === 12);
+  ok('ticker duplicated for scrolling', (await p.$$eval('.ticker-item', e => e.length)) === 14);
   ok('home standings 10 rows', (await p.$$eval('.intel-table tbody tr', e => e.length)) === 10);
   ok('vegas sign hidden', !(await p.isVisible('.vegas-stage')));
   ok('odds board hidden', !(await p.isVisible('.odds-board')));

@@ -1,5 +1,5 @@
 {
-  "_about": "Inputs for the 3D circuit guides. tools/official_corners.py fills 'corners' (official turn numbers, as metres from the start line in the race direction), 'outline' (where the start line sits on the f1-circuits outline and whether it runs backwards) and the facts, from F1's timing data and f1db. tools/build_circuit3d.py turns these plus the outline and Copernicus elevation into data/circuit3d/<id>.json, snapping each corner to the apex it measures; tools/build_circuit_guides.py writes the pages. Hand-written: slug, short, lede, intro and 'notes' (JP's own words per corner label, e.g. {\"1\": \"...\"}; never written for him).",
+  "_about": "Inputs for the 3D circuit guides. tools/official_corners.py fills 'corners' (official turn numbers, as metres from the start line in the race direction), 'outline' (where the start line sits on the f1-circuits outline and whether it runs backwards) and the facts, from F1's timing data and f1db. tools/build_circuit3d.py turns these plus the outline and Copernicus elevation into data/circuit3d/<id>.json, snapping each corner to the apex it measures; tools/build_circuit_guides.py writes the pages. Hand-written: slug, short, lede, intro and 'notes' (JP's own words per corner label, e.g. {\"1\": \"...\"}; never written for him). f1_event links a circuit to its formula1.com event slug (data/season-<year>.json).",
   "circuits": {
     "au-1953": {
       "name": "Albert Park Circuit",
@@ -92,7 +92,8 @@
       "slug": "albert-park",
       "short": "Albert Park",
       "lede": "Melbourne, the season opener. Spin the real circuit, fly to any corner, or ride a lap from the cockpit's point of view.",
-      "intro": "A fast street-and-parkland lap around Albert Park Lake, run on public roads that close for the race weekend. Pick a corner to fly to it, or ride the lap."
+      "intro": "A fast street-and-parkland lap around Albert Park Lake, run on public roads that close for the race weekend. Pick a corner to fly to it, or ride the lap.",
+      "f1_event": "australia"
     },
     "sg-2008": {
       "outline": {
@@ -208,7 +209,8 @@
       "dem_tile": "Copernicus_DSM_COG_10_N01_00_E103_00_DEM",
       "straight_mode_zones": null,
       "slug": "marina-bay",
-      "short": "Marina Bay"
+      "short": "Marina Bay",
+      "f1_event": "singapore"
     },
     "gb-1948": {
       "outline": {
@@ -319,7 +321,8 @@
       "dem_tile": "Copernicus_DSM_COG_10_N52_00_W002_00_DEM",
       "straight_mode_zones": null,
       "slug": "silverstone",
-      "short": "Silverstone"
+      "short": "Silverstone",
+      "f1_event": "great-britain"
     },
     "mc-1929": {
       "outline": {
@@ -439,7 +442,8 @@
       "dir_unsure": [
         10,
         11
-      ]
+      ],
+      "f1_event": "monaco"
     },
     "jp-1962": {
       "name": "Suzuka Circuit",
@@ -558,7 +562,8 @@
           "clearance_m": 7,
           "note": "back straight before 130R crosses over the track after the Degner curves"
         }
-      ]
+      ],
+      "f1_event": "japan"
     },
     "cn-2004": {
       "name": "Shanghai International Circuit",
@@ -659,7 +664,8 @@
       ],
       "numbering_checked": "F1 timing data (Shanghai, 2026): 16 corners, outlines agree to 5 m RMS",
       "slug": "shanghai",
-      "short": "Shanghai"
+      "short": "Shanghai",
+      "f1_event": "china"
     },
     "us-2022": {
       "name": "Miami International Autodrome",
@@ -775,7 +781,8 @@
       ],
       "numbering_checked": "F1 timing data (Miami, 2026): 19 corners, outlines agree to 8 m RMS",
       "slug": "miami",
-      "short": "Miami"
+      "short": "Miami",
+      "f1_event": "miami"
     },
     "ca-1978": {
       "name": "Circuit Gilles Villeneuve",
@@ -866,7 +873,8 @@
       ],
       "numbering_checked": "F1 timing data (Montreal, 2026): 14 corners, outlines agree to 7 m RMS",
       "slug": "montreal",
-      "short": "Montreal"
+      "short": "Montreal",
+      "f1_event": "canada"
     },
     "es-1991": {
       "name": "Circuit de Barcelona-Catalunya",
@@ -1028,7 +1036,8 @@
       ],
       "numbering_checked": "F1 timing data (Spielberg, 2026): 10 corners, outlines agree to 4 m RMS",
       "slug": "red-bull-ring",
-      "short": "Red Bull Ring"
+      "short": "Red Bull Ring",
+      "f1_event": "austria"
     },
     "be-1925": {
       "name": "Circuit de Spa-Francorchamps",
@@ -1144,7 +1153,8 @@
       ],
       "numbering_checked": "F1 timing data (Spa-Francorchamps, 2026): 19 corners, outlines agree to 6 m RMS",
       "slug": "spa-francorchamps",
-      "short": "Spa-Francorchamps"
+      "short": "Spa-Francorchamps",
+      "f1_event": "belgium"
     },
     "hu-1986": {
       "name": "Hungaroring",
@@ -1235,7 +1245,8 @@
       ],
       "numbering_checked": "F1 timing data (Hungaroring, 2026): 14 corners, outlines agree to 5 m RMS",
       "slug": "hungaroring",
-      "short": "Hungaroring"
+      "short": "Hungaroring",
+      "f1_event": "hungary"
     },
     "nl-1948": {
       "name": "Circuit Zandvoort",
@@ -1402,7 +1413,8 @@
       ],
       "numbering_checked": "F1 timing data (Monza, 2026): 11 corners, outlines agree to 4 m RMS",
       "slug": "monza",
-      "short": "Monza"
+      "short": "Monza",
+      "f1_event": "italy"
     },
     "az-2016": {
       "name": "Baku City Circuit",
@@ -1523,7 +1535,8 @@
       ],
       "numbering_checked": "F1 timing data (Baku, 2026): 20 corners, outlines agree to 9 m RMS",
       "slug": "baku",
-      "short": "Baku"
+      "short": "Baku",
+      "f1_event": "azerbaijan"
     },
     "us-2012": {
       "name": "Circuit of the Americas",
@@ -1644,7 +1657,8 @@
       ],
       "numbering_checked": "F1 timing data (Austin, 2026): 20 corners, outlines agree to 6 m RMS",
       "slug": "cota",
-      "short": "Circuit of the Americas"
+      "short": "Circuit of the Americas",
+      "f1_event": "united-states"
     },
     "mx-1962": {
       "name": "Autódromo Hermanos Rodríguez",
@@ -1750,7 +1764,8 @@
       ],
       "numbering_checked": "F1 timing data (Mexico City, 2026): 17 corners, outlines agree to 5 m RMS",
       "slug": "mexico-city",
-      "short": "Mexico City"
+      "short": "Mexico City",
+      "f1_event": "mexico"
     },
     "br-1940": {
       "name": "Autódromo José Carlos Pace",
@@ -1846,7 +1861,8 @@
       ],
       "numbering_checked": "F1 timing data (Interlagos, 2026): 15 corners, outlines agree to 6 m RMS",
       "slug": "interlagos",
-      "short": "Interlagos"
+      "short": "Interlagos",
+      "f1_event": "brazil"
     },
     "us-2023": {
       "name": "Las Vegas Street Circuit",
@@ -1952,7 +1968,8 @@
       ],
       "numbering_checked": "F1 timing data (Las Vegas, 2026): 17 corners, outlines agree to 10 m RMS",
       "slug": "las-vegas",
-      "short": "Las Vegas"
+      "short": "Las Vegas",
+      "f1_event": "las-vegas"
     },
     "qa-2004": {
       "name": "Lusail International Circuit",
@@ -2053,7 +2070,8 @@
       ],
       "numbering_checked": "F1 timing data (Losail, 2026): 16 corners, outlines agree to 4 m RMS",
       "slug": "lusail",
-      "short": "Lusail"
+      "short": "Lusail",
+      "f1_event": "qatar"
     },
     "ae-2009": {
       "name": "Yas Marina Circuit",
@@ -2154,7 +2172,451 @@
       ],
       "numbering_checked": "F1 timing data (Yas Marina Circuit, 2026): 16 corners, outlines agree to 6 m RMS",
       "slug": "yas-marina",
-      "short": "Yas Marina"
+      "short": "Yas Marina",
+      "f1_event": "united-arab-emirates"
+    },
+    "bh-2002": {
+      "outline": {
+        "start_at": 5285.9,
+        "reverse": false
+      },
+      "corners": [
+        {
+          "n": 1,
+          "at": 715,
+          "label_hint": "right"
+        },
+        {
+          "n": 2,
+          "at": 815,
+          "label_hint": "left"
+        },
+        {
+          "n": 3,
+          "at": 930,
+          "label_hint": "right"
+        },
+        {
+          "n": 4,
+          "at": 1525,
+          "label_hint": "right"
+        },
+        {
+          "n": 5,
+          "at": 1790,
+          "label_hint": "left"
+        },
+        {
+          "n": 6,
+          "at": 1880,
+          "label_hint": "right"
+        },
+        {
+          "n": 7,
+          "at": 1975,
+          "label_hint": "left"
+        },
+        {
+          "n": 8,
+          "at": 2235,
+          "label_hint": "right"
+        },
+        {
+          "n": 9,
+          "at": 2615,
+          "label_hint": "left"
+        },
+        {
+          "n": 10,
+          "at": 2705,
+          "label_hint": "left"
+        },
+        {
+          "n": 11,
+          "at": 3490,
+          "label_hint": "left"
+        },
+        {
+          "n": 12,
+          "at": 3890,
+          "label_hint": "right"
+        },
+        {
+          "n": 13,
+          "at": 4110,
+          "label_hint": "right"
+        },
+        {
+          "n": 14,
+          "at": 4930,
+          "label_hint": "right"
+        },
+        {
+          "n": 15,
+          "at": 5005,
+          "label_hint": "right"
+        }
+      ],
+      "numbering_checked": "F1 timing data (Sakhir, 2026): 15 corners, outlines agree to 9 m RMS",
+      "name": "Bahrain International Circuit",
+      "place": "Sakhir, Bahrain",
+      "f1db": {
+        "season": 2025,
+        "round": 4,
+        "length_km": 5.412,
+        "laps": 57
+      },
+      "dem_tile": "Copernicus_DSM_COG_10_N26_00_E050_00_DEM",
+      "straight_mode_zones": null,
+      "slug": "bahrain",
+      "short": "Bahrain",
+      "f1_event": "bahrain"
+    },
+    "sa-2021": {
+      "outline": {
+        "start_at": 6151.8,
+        "reverse": false
+      },
+      "corners": [
+        {
+          "n": 1,
+          "at": 485,
+          "label_hint": "left"
+        },
+        {
+          "n": 2,
+          "at": 550,
+          "label_hint": "left"
+        },
+        {
+          "n": 3,
+          "at": 700,
+          "label_hint": "left"
+        },
+        {
+          "n": 4,
+          "at": 1005,
+          "label_hint": "left"
+        },
+        {
+          "n": 5,
+          "at": 1110,
+          "label_hint": "left"
+        },
+        {
+          "n": 6,
+          "at": 1270,
+          "label_hint": "left"
+        },
+        {
+          "n": 7,
+          "at": 1390,
+          "label_hint": "left"
+        },
+        {
+          "n": 8,
+          "at": 1460,
+          "label_hint": "left"
+        },
+        {
+          "n": 9,
+          "at": 1620,
+          "label_hint": "right"
+        },
+        {
+          "n": 10,
+          "at": 1730,
+          "label_hint": "left"
+        },
+        {
+          "n": 11,
+          "at": 1830,
+          "label_hint": "left"
+        },
+        {
+          "n": 12,
+          "at": 1920,
+          "label_hint": "left"
+        },
+        {
+          "n": 13,
+          "at": 2450,
+          "label_hint": "left"
+        },
+        {
+          "n": 14,
+          "at": 2775,
+          "label_hint": "left"
+        },
+        {
+          "n": 15,
+          "at": 2980,
+          "label_hint": "left"
+        },
+        {
+          "n": 16,
+          "at": 3120,
+          "label_hint": "left"
+        },
+        {
+          "n": 17,
+          "at": 3215,
+          "label_hint": "left"
+        },
+        {
+          "n": 18,
+          "at": 3440,
+          "label_hint": "left"
+        },
+        {
+          "n": 19,
+          "at": 3640,
+          "label_hint": "left"
+        },
+        {
+          "n": 20,
+          "at": 3850,
+          "label_hint": "left"
+        },
+        {
+          "n": 21,
+          "at": 4055,
+          "label_hint": "left"
+        },
+        {
+          "n": 22,
+          "at": 4300,
+          "label_hint": "left"
+        },
+        {
+          "n": 23,
+          "at": 4395,
+          "label_hint": "left"
+        },
+        {
+          "n": 24,
+          "at": 4540,
+          "label_hint": "left"
+        },
+        {
+          "n": 25,
+          "at": 4835,
+          "label_hint": "left"
+        },
+        {
+          "n": 26,
+          "at": 5195,
+          "label_hint": "left"
+        },
+        {
+          "n": 27,
+          "at": 5590,
+          "label_hint": "left"
+        }
+      ],
+      "numbering_checked": "F1 timing data (Jeddah, 2026): 27 corners, outlines agree to 6 m RMS",
+      "name": "Jeddah Corniche Circuit",
+      "place": "Jeddah, Saudi Arabia",
+      "f1db": {
+        "season": 2025,
+        "round": 5,
+        "length_km": 6.174,
+        "laps": 50
+      },
+      "dem_tile": "Copernicus_DSM_COG_10_N21_00_E039_00_DEM",
+      "straight_mode_zones": null,
+      "slug": "jeddah",
+      "short": "Jeddah",
+      "f1_event": "saudi-arabia"
+    },
+    "pt-2008": {
+      "outline": {
+        "start_at": 4401.2,
+        "reverse": false
+      },
+      "corners": [
+        {
+          "n": 1,
+          "at": 670,
+          "label_hint": "right"
+        },
+        {
+          "n": 2,
+          "at": 830,
+          "label_hint": "right"
+        },
+        {
+          "n": 3,
+          "at": 980,
+          "label_hint": "right"
+        },
+        {
+          "n": 4,
+          "at": 1135,
+          "label_hint": "left"
+        },
+        {
+          "n": 5,
+          "at": 1720,
+          "label_hint": "left"
+        },
+        {
+          "n": 6,
+          "at": 1950,
+          "label_hint": "left"
+        },
+        {
+          "n": 7,
+          "at": 2190,
+          "label_hint": "right"
+        },
+        {
+          "n": 8,
+          "at": 2350,
+          "label_hint": "right"
+        },
+        {
+          "n": 9,
+          "at": 2680,
+          "label_hint": "right"
+        },
+        {
+          "n": 10,
+          "at": 2945,
+          "label_hint": "right"
+        },
+        {
+          "n": 11,
+          "at": 3015,
+          "label_hint": "right"
+        },
+        {
+          "n": 12,
+          "at": 3230,
+          "label_hint": "left"
+        },
+        {
+          "n": 13,
+          "at": 3430,
+          "label_hint": "left"
+        },
+        {
+          "n": 14,
+          "at": 3660,
+          "label_hint": "right"
+        },
+        {
+          "n": 15,
+          "at": 4115,
+          "label_hint": "right"
+        }
+      ],
+      "numbering_checked": "F1 timing data (Algarve International Circuit, 2026): 15 corners, outlines agree to 7 m RMS",
+      "name": "Algarve International Circuit",
+      "place": "Portimão, Portugal",
+      "f1db": {
+        "season": 2021,
+        "round": 3,
+        "length_km": 4.653,
+        "laps": 66
+      },
+      "dem_tile": "Copernicus_DSM_COG_10_N37_00_W009_00_DEM",
+      "straight_mode_zones": null,
+      "slug": "portimao",
+      "short": "Portimão",
+      "f1_event": "portugal"
+    },
+    "tr-2005": {
+      "outline": {
+        "start_at": 5112.3,
+        "reverse": false
+      },
+      "corners": [
+        {
+          "n": 1,
+          "at": 450,
+          "label_hint": "left"
+        },
+        {
+          "n": 2,
+          "at": 800,
+          "label_hint": "right"
+        },
+        {
+          "n": 3,
+          "at": 1185,
+          "label_hint": "left"
+        },
+        {
+          "n": 4,
+          "at": 1325,
+          "label_hint": "right"
+        },
+        {
+          "n": 5,
+          "at": 1480,
+          "label_hint": "left"
+        },
+        {
+          "n": 6,
+          "at": 1575,
+          "label_hint": "left"
+        },
+        {
+          "n": 7,
+          "at": 2095,
+          "label_hint": "right"
+        },
+        {
+          "n": 8,
+          "at": 2715,
+          "label_hint": "right"
+        },
+        {
+          "n": 9,
+          "at": 3465,
+          "label_hint": "left"
+        },
+        {
+          "n": 10,
+          "at": 3560,
+          "label_hint": "right"
+        },
+        {
+          "n": 11,
+          "at": 4090,
+          "label_hint": "right"
+        },
+        {
+          "n": 12,
+          "at": 4835,
+          "label_hint": "left"
+        },
+        {
+          "n": 13,
+          "at": 4955,
+          "label_hint": "right"
+        },
+        {
+          "n": 14,
+          "at": 5040,
+          "label_hint": "left"
+        }
+      ],
+      "numbering_checked": "F1 timing data (Istanbul, 2026): 14 corners, outlines agree to 4 m RMS",
+      "name": "TOSFED İstanbul Park",
+      "place": "Istanbul, Turkey",
+      "f1db": {
+        "season": 2021,
+        "round": 16,
+        "length_km": 5.338,
+        "laps": 58
+      },
+      "dem_tile": "Copernicus_DSM_COG_10_N40_00_E029_00_DEM",
+      "straight_mode_zones": null,
+      "slug": "istanbul-park",
+      "short": "Istanbul Park",
+      "f1_event": "turkey"
     }
   }
 }

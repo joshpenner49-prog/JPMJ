@@ -35,6 +35,7 @@ KEYS = {
     "es-1991": 15, "at-1969": 19, "gb-1948": 2, "be-1925": 7, "hu-1986": 4, "nl-1948": 55,
     "it-1922": 39, "az-2016": 144, "sg-2008": 61, "us-2012": 9, "mx-1962": 65, "br-1940": 14,
     "us-2023": 152, "qa-2004": 150, "ae-2009": 70, "sa-2021": 149, "bh-2002": 63, "it-1953": 6,
+    "pt-2008": 147, "tr-2005": 59,
 }
 
 
@@ -76,16 +77,30 @@ def fetch(key, years):
 
 def fill_facts(entry, f1c, cid, f1db, n_corners, season=2026):
     """Name, place, round, length, laps and elevation tile from f1db and f1-circuits."""
-    order = [x["id"] for x in json.load(open(os.path.join(f1c, "championships", f"f1-locations-{season}.json")))]
-    rnd = order.index(cid) + 1  # the championship file lists the season in round order
-    race = next(r for r in json.load(open(os.path.join(f1db, "f1db-races.json"))) if r["year"] == season and r["round"] == rnd)
-    circ = next(c for c in json.load(open(os.path.join(f1db, "f1db-circuits.json"))) if c["id"] == race["circuitId"])
+    # the latest race at this circuit, matched by location (f1db circuits within
+    # 20 km of the outline: f1db's Jeddah point sits 13 km from the track), never
+    # by round order, which shifts in reshuffled seasons
+    feat0 = json.load(open(os.path.join(f1c, "circuits", f"{cid}.geojson")))["features"][0]["geometry"]["coordinates"]
+    clon = sum(p[0] for p in feat0) / len(feat0); clat = sum(p[1] for p in feat0) / len(feat0)
+    circs = json.load(open(os.path.join(f1db, "f1db-circuits.json")))
+    km = lambda c: math.hypot((c["latitude"] - clat) * 111, (c["longitude"] - clon) * 111 * math.cos(math.radians(clat)))
+    races = [r for r in json.load(open(os.path.join(f1db, "f1db-races.json"))) if r["year"] <= season]
+    near = {c["id"]: c for c in circs if km(c) < 20}
+    cand = [r for r in races if r["circuitId"] in near]
+    if not cand:
+        sys.exit(f"{cid}: no f1db circuit within 20 km of the outline")
+    # several old venues can sit close together (Las Vegas and Caesars Palace):
+    # take the one raced most recently
+    race = max(cand, key=lambda r: (r["year"], r["round"]))
+    circ = near[race["circuitId"]]
+    season, rnd = race["year"], race["round"]
     country = next(c for c in json.load(open(os.path.join(f1db, "f1db-countries.json"))) if c["id"] == circ["countryId"])
     feat = json.load(open(os.path.join(f1c, "circuits", f"{cid}.geojson")))["features"][0]
     lons = [p[0] for p in feat["geometry"]["coordinates"]]; lats = [p[1] for p in feat["geometry"]["coordinates"]]
     lat, lon = math.floor(min(lats)), math.floor(min(lons))
     if math.floor(max(lats)) != lat or math.floor(max(lons)) != lon:
         print("  note: the track crosses a 1-degree elevation tile edge; only one tile is used")
+    print(f"  facts from {season} round {rnd}: {circ['fullName']}")
     entry.setdefault("name", circ["fullName"])
     entry.setdefault("place", f"{circ['placeName']}, {country['name']}")
     entry.setdefault("f1db", {"season": season, "round": rnd, "length_km": race["courseLength"], "laps": race["laps"]})
@@ -106,7 +121,7 @@ def main():
             args.append(a)
     f1c, cid = args[0], args[1]
     key = int(args[2]) if len(args) > 2 else KEYS[cid]
-    years = [int(sys.argv[sys.argv.index("--year") + 1])] if "--year" in sys.argv else [2026, 2025, 2024, 2023]
+    years = [int(sys.argv[sys.argv.index("--year") + 1])] if "--year" in sys.argv else [2026, 2025, 2024, 2023, 2022, 2021, 2020]
     year, mv = fetch(key, years)
 
     P = outline(f1c, cid)

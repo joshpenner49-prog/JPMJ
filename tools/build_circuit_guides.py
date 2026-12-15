@@ -17,6 +17,7 @@ import html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOINDEX = '<meta name="robots" content="noindex">'
+SEASON = None
 
 
 def load():
@@ -27,7 +28,17 @@ def load():
         if not os.path.exists(path) or "slug" not in cfg:
             continue
         out.append((cid, cfg, json.load(open(path, encoding="utf-8"))))
-    return sorted(out, key=lambda x: x[2]["f1db"]["round"])
+    # in the order of the newest season on file; circuits not on it go last
+    seasons = sorted(f for f in os.listdir(os.path.join(ROOT, "data")) if re.fullmatch(r"season-\d{4}\.json", f))
+    cal = {}
+    if seasons:
+        sz = json.load(open(os.path.join(ROOT, "data", seasons[-1]), encoding="utf-8"))
+        cal = {e["slug"]: (sz["season"], e["round"]) for e in sz["events"] if e["round"]}
+        global SEASON
+        SEASON = sz["season"]
+    for cid, cfg, d in out:
+        d["_cal"] = cal.get(cfg.get("f1_event"))
+    return sorted(out, key=lambda x: (x[2]["_cal"] is None, x[2]["_cal"] or (0, 0), x[2]["f1db"]["season"], x[2]["f1db"]["round"]))
 
 
 def about(cfg, d):
@@ -76,12 +87,19 @@ def page(tpl, cid, cfg, d):
     return out
 
 
-def thumb(d):
-    xs = [p[0] for p in d["points"]]; ys = [-p[1] for p in d["points"]]
+def thumb(d, step=3):
+    pts = d["points"][::step]  # every 30 m is plenty for a thumbnail
+    xs = [p[0] for p in pts]; ys = [-p[1] for p in pts]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); pad = 60
     path = "M" + " L".join(f"{x:.0f} {y:.0f}" for x, y in zip(xs, ys)) + " Z"
     return (f'<svg viewBox="{x0 - pad:.0f} {y0 - pad:.0f} {x1 - x0 + 2 * pad:.0f} {y1 - y0 + 2 * pad:.0f}" aria-hidden="true">'
             f'<path d="{path}"/></svg>')
+
+
+def cal_label(d):
+    if d.get("_cal"):
+        return f"Round {d['_cal'][1]} · {d['_cal'][0]}"
+    return f"Not on the {SEASON} calendar · last raced {d['f1db']['season']}"
 
 
 def hub(tpl, items):
@@ -90,7 +108,7 @@ def hub(tpl, items):
         f = d["f1db"]
         cards.append(
             f'<li><a class="cgh-card" href="circuit-guide-{cfg["slug"]}.html">{thumb(d)}'
-            f'<span class="cgh-round meta-mono">R{f["round"]:02d} · {f["season"]}</span>'
+            f'<span class="cgh-round meta-mono">{cal_label(d)}</span>'
             f'<span class="cgh-name">{html.escape(cfg["short"])}</span>'
             f'<span class="cgh-meta meta-mono">{f["length_km"]:.3f} km · {len(d["corners"])} corners · '
             f'{round(d["elev_max"] - d["elev_min"])} m height range</span></a></li>')
