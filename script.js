@@ -1,3 +1,12 @@
+/* ---------- offline reading: register the service worker at the site root ---------- */
+(function () {
+  const src = document.currentScript && document.currentScript.src;
+  if (!src || !("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(new URL("sw.js", src).href).catch(() => { /* not critical */ });
+  });
+})();
+
 document.addEventListener("DOMContentLoaded", () => {
   /* ---------- mobile nav ---------- */
   const toggle = document.querySelector(".nav-toggle");

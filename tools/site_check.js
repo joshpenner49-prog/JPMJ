@@ -34,6 +34,11 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
     for (const h of await p.$$eval('a[href]', as => as.map(a => a.href))) if (h.startsWith(U)) links.add(h.split('#')[0]);
   }
   for (const l of links) { const r = await p.request.get(l); ok('link ' + l.replace(U, ''), r.status() === 200, r.status()); }
+  // offline reading (PWA)
+  const man = await (await p.request.get(U + 'manifest.webmanifest')).json();
+  ok('manifest: name and 3 icons', man.short_name === 'JPMJ' && man.icons.length === 3);
+  for (const ic of man.icons) ok('manifest icon ' + ic.src, (await p.request.get(U + ic.src)).status() === 200);
+  ok('service worker file', (await p.request.get(U + 'sw.js')).status() === 200 && (await p.request.get(U + 'offline.html')).status() === 200);
   // site search
   let fresh = true; try { require('child_process').execSync('python3 tools/build_search_index.py --check', { stdio: 'pipe' }); } catch (e) { fresh = false; }
   ok('search index up to date', fresh);
