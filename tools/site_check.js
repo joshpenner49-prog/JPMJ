@@ -3,7 +3,7 @@
 // Update the race-week and per-race expectations each week.
 const pw = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const U = 'http://localhost:8765/';
-const PAGES = ['index.html', 'season-2027.html', 'search.html', 'circuit-guides.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
+const PAGES = ['index.html', 'season-2027.html', 'search.html', 'ratings-2027.html', 'circuit-guides.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
   'verdict.html', 'lightsout.html', 'raceday.html', 'about.html', 'contact.html', 'privacy.html', 'command-centre.html', 'thank-you-2026.html'];
 let pass = 0, fail = 0;
 const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.log('FAIL', name, extra || ''); };
@@ -39,6 +39,10 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   ok('manifest: name and 3 icons', man.short_name === 'JPMJ' && man.icons.length === 3);
   for (const ic of man.icons) ok('manifest icon ' + ic.src, (await p.request.get(U + ic.src)).status() === 200);
   ok('service worker file', (await p.request.get(U + 'sw.js')).status() === 200 && (await p.request.get(U + 'offline.html')).status() === 200);
+  // ratings scaffold (noindex until JP's first scores)
+  await p.goto(U + 'ratings-2027.html', { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('.rt-grid tbody tr', { timeout: 5000 }).catch(() => {});
+  ok('ratings: 22 driver rows, 24 rounds', (await p.$$eval('.rt-grid tbody tr', e => e.length)) === 22 && (await p.$$eval('.rt-rh', e => e.length)) === 24);
   // site search
   let fresh = true; try { require('child_process').execSync('python3 tools/build_search_index.py --check', { stdio: 'pipe' }); } catch (e) { fresh = false; }
   ok('search index up to date', fresh);
