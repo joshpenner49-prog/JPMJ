@@ -1,3 +1,9 @@
+/* ---------- theme preview: ?theme=garage (or annual) shows a page in that theme ---------- */
+(function () {
+  const t = new URLSearchParams(location.search).get("theme");
+  if (t && /^(garage|annual)$/.test(t)) document.documentElement.setAttribute("data-race-week", t);
+})();
+
 /* ---------- offline reading: register the service worker at the site root ---------- */
 (function () {
   const src = document.currentScript && document.currentScript.src;

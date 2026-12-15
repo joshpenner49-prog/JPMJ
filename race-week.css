@@ -1226,3 +1226,96 @@
   .annual-card:nth-child(n) { padding-left: 0; border-left: 0; }
   [data-race-week="annual"] body::before { letter-spacing: 0.16em; font-size: 10px; }
 }
+
+
+/* ============================================================
+   WINTER GARAGE (January off-season, before testing): the cars are
+   being built. Cool steel paper, graphite panels, a safety-orange
+   accent and a hazard-stripe hairline. Orange text uses --red
+   (#A8400E, 5.4:1 on the paper); --red-dark (#FF9A4D) is 8.3:1 on
+   the graphite. The Annual stays on the front page as the latest issue.
+   Switch on with: python3 tools/set_theme.py garage
+   Preview any page with ?theme=garage
+   ============================================================ */
+[data-race-week="garage"] {
+  --rw-a: #FF9A4D;
+  --rw-b: #15181B;
+  --gr-hazard: repeating-linear-gradient(-45deg, #F2B33D 0 10px, #15181B 10px 20px);
+  --red: #A8400E;
+  --red-dark: #FF9A4D;
+  --paper: #EEF0F0;
+  --ivory: #EEF0F0;
+  --ivory-2: #E2E6E7;
+  --rule: #CDD3D6;
+  --grey: #5C646B;
+  --c-surface: #15181B;
+  --c-raise: #1E2226;
+  --c-rule: #30363B;
+  --c-muted: #A9B2B9;
+  /* the Annual's gold, cooled to steel for the cover kept on the front page */
+  --an-gold-text: #4C5660;
+  --an-gold: #8D99A3;
+  --an-gold-hi: #D5DCE1;
+  --an-gold-grad: linear-gradient(100deg, #5E6871 0%, #A9B4BC 30%, #E4E9EC 48%, #96A2AB 66%, #56616A 100%);
+}
+[data-race-week="garage"] body { background: #EEF0F0; }
+[data-race-week="garage"] body::before {
+  content: "WINTER GARAGE · JP MOTORSPORT JOURNAL · BUILDING SEASON TWO";
+  display: block; text-align: center;
+  font: 600 11px/32px "IBM Plex Mono", monospace; letter-spacing: 0.3em;
+  color: #F2B33D; background: #15181B;
+  border-bottom: 4px solid transparent; border-image: var(--gr-hazard) 4;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px;
+}
+[data-race-week="garage"] footer.site-footer { position: relative; border-top: 0; padding-top: 44px; }
+[data-race-week="garage"] footer.site-footer::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; pointer-events: none; background: var(--gr-hazard);
+}
+[data-race-week="garage"] .masthead-nav a.active::after,
+[data-race-week="garage"] .masthead-nav a[aria-current="page"]::after { background: var(--red); }
+[data-race-week="garage"] .rw-rule,
+[data-race-week="garage"] .lead-rule { height: 4px; background: var(--gr-hazard); }
+[data-race-week="garage"] .section-head { border-bottom-color: var(--charcoal); }
+[data-race-week="garage"] .countdown-unit .num { color: var(--red); }
+[data-race-week="garage"] .ticker .tag { color: var(--red-dark); }
+[data-race-week="garage"] .ticker { border-bottom: 2px solid #F2B33D; }
+/* dark panels: a work-light from above */
+[data-race-week="garage"] .intel,
+[data-race-week="garage"] main.theme-dark,
+[data-race-week="garage"] .driver-hero { position: relative; }
+[data-race-week="garage"] .intel::before,
+[data-race-week="garage"] main.theme-dark::before,
+[data-race-week="garage"] .driver-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 55% 40% at 50% -8%, rgba(213, 220, 225, 0.14), transparent 70%);
+  border-top: 3px solid #F2B33D;
+}
+[data-race-week="garage"] .intel > .wrap,
+[data-race-week="garage"] main.theme-dark > *,
+[data-race-week="garage"] .driver-hero > * { position: relative; z-index: 1; }
+/* the Annual cover stays up through January */
+[data-race-week="garage"] .annual-cover,
+[data-race-week="garage"] .annual-section { display: block; }
+[data-race-week="garage"] .annual-cover {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: end;
+  padding-top: 40px; padding-bottom: 50px; position: relative;
+}
+[data-race-week="garage"] .annual-section { padding-top: 56px; padding-bottom: 16px; }
+[data-race-week="garage"] .season-signoff-band { background: #F6F7F7; border-top: 0; border-bottom: 1px solid var(--rule); }
+[data-race-week="garage"] .lead-media { overflow-x: clip; }
+@media (max-width: 900px) {
+  [data-race-week="garage"] .annual-cover { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 560px) {
+  [data-race-week="garage"] body::before { letter-spacing: 0.16em; font-size: 10px; }
+}
+/* the Annual's hard-coded golds, cooled */
+[data-race-week="garage"] .annual-toc a { border-bottom-color: var(--rule); }
+[data-race-week="garage"] .annual-toc-h { border-bottom-color: var(--an-gold); }
+[data-race-week="garage"] .annual-stats { background: rgba(255, 255, 255, 0.5); }
+[data-race-week="garage"] .annual-stats div { border-color: var(--rule); }
+[data-race-week="garage"] .annual-card, [data-race-week="garage"] .annual-card:nth-child(n) { border-color: var(--rule); }
+[data-race-week="garage"] .an-win { background: #F6F7F7; border-color: var(--rule); }
+[data-race-week="garage"] .annual-cover::after {
+  content: ""; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; height: 5px; background: var(--gr-hazard);
+}
