@@ -19,7 +19,7 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
       await p.goto(U + pg, { waitUntil: 'networkidle' });
       ok(`${tag} ${pg} no errors`, errs.length === 0, errs.join(' | '));
       ok(`${tag} ${pg} no sideways scroll`, !(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
-      ok(`${tag} ${pg} race week`, (await p.$eval('html', e => e.dataset.raceWeek)) === 'annual');
+      ok(`${tag} ${pg} race week`, (await p.$eval('html', e => e.dataset.raceWeek)) === 'garage');
       await p.close();
     }
     await ctx.close();
