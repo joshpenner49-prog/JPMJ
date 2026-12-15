@@ -211,6 +211,8 @@ main :is(p, li) a:not([class]):hover { color: var(--charcoal); }
 .masthead-nav a:hover { color: var(--red); }
 .masthead-nav a.active::after,
 .masthead-nav a[aria-current="page"]::after { background: var(--red); }
+.masthead-nav .nav-search { margin-left: auto; }
+.masthead-nav .nav-search a { padding-left: 20px; background: no-repeat left calc(50% + 2px) / 14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23191A1C' stroke-width='2'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.3 10.3 15 15'/%3E%3C/svg%3E"); }
 
 /* ---------- 3D insignia (js/precision-mark.js) ---------- */
 [data-insignia] { display: block; position: relative; max-width: 100%; aspect-ratio: 1 / 1; }
@@ -670,6 +672,7 @@ footer.site-footer {
 
 @media (max-width: 760px) {
   .masthead-nav ul { column-gap: 28px; }
+  .masthead-nav .nav-search { margin-left: 0; }
   .driver-card { grid-template-columns: 1fr; gap: 12px; }
 }
 

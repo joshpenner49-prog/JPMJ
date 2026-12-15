@@ -3,7 +3,7 @@
 // Update the race-week and per-race expectations each week.
 const pw = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const U = 'http://localhost:8765/';
-const PAGES = ['index.html', 'season-2027.html', 'circuit-guides.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
+const PAGES = ['index.html', 'season-2027.html', 'search.html', 'circuit-guides.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
   'verdict.html', 'lightsout.html', 'raceday.html', 'about.html', 'contact.html', 'privacy.html', 'command-centre.html', 'thank-you-2026.html'];
 let pass = 0, fail = 0;
 const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.log('FAIL', name, extra || ''); };
@@ -34,6 +34,12 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
     for (const h of await p.$$eval('a[href]', as => as.map(a => a.href))) if (h.startsWith(U)) links.add(h.split('#')[0]);
   }
   for (const l of links) { const r = await p.request.get(l); ok('link ' + l.replace(U, ''), r.status() === 200, r.status()); }
+  // site search
+  let fresh = true; try { require('child_process').execSync('python3 tools/build_search_index.py --check', { stdio: 'pipe' }); } catch (e) { fresh = false; }
+  ok('search index up to date', fresh);
+  await p.goto(U + 'search.html?q=monaco', { waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('.sr-item', { timeout: 5000 }).catch(() => {});
+  ok('search finds Monaco', (await p.$$eval('.sr-item', e => e.length)) > 2);
   // 2027 season hub
   await p.goto(U + 'season-2027.html', { waitUntil: 'domcontentloaded' });
   ok('hub: 24 rounds + testing', (await p.$$eval('.sh-ev', e => e.length)) === 25);

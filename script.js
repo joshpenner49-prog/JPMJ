@@ -487,3 +487,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+/* ---------- "/" jumps to site search (not while typing) ---------- */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  const link = document.querySelector(".nav-search a");
+  if (!link || link.getAttribute("aria-current") === "page") return;
+  e.preventDefault();
+  location.href = link.href;
+});
