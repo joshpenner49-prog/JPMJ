@@ -1,0 +1,21 @@
+{
+  "_about": "The printed Annual, sold through Lulu's bookstore (Lulu prints, ships and takes payment). Fill in buy_url and price from the Lulu listing, then run python3 tools/build_annual_shop.py. With buy_url null the page says 'on sale soon' and shows no price.",
+  "edition": "001",
+  "title": "The 2026 Annual",
+  "subtitle": "Season one, in the books",
+  "buy_url": null,
+  "price": null,
+  "currency": "CAD",
+  "pages": 34,
+  "format": "A4 paperback, perfect bound",
+  "printer": "Printed on demand by Lulu",
+  "cover": "img/annual-2026-cover.jpg",
+  "contents": [
+    "JP's season sign-off: thank you for 2026",
+    "The season in numbers and all 23 winners",
+    "The Drivers' and Constructors' Championships, and the title fight round by round",
+    "All 23 Grands Prix, race by race",
+    "Every Verdict, ranked",
+    "The Race Day programmes"
+  ]
+}

@@ -3,7 +3,7 @@
 // Update the race-week and per-race expectations each week.
 const pw = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const U = 'http://localhost:8765/';
-const PAGES = ['index.html', 'season-2027.html', 'search.html', 'ratings-2027.html', 'circuit-guides.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
+const PAGES = ['index.html', 'season-2027.html', 'search.html', 'ratings-2027.html', 'the-annual.html', 'circuit-guides.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
   'verdict.html', 'lightsout.html', 'raceday.html', 'about.html', 'contact.html', 'privacy.html', 'command-centre.html', 'thank-you-2026.html'];
 let pass = 0, fail = 0;
 const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.log('FAIL', name, extra || ''); };
@@ -43,6 +43,10 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   await p.goto(U + 'ratings-2027.html', { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('.rt-grid tbody tr', { timeout: 5000 }).catch(() => {});
   ok('ratings: 22 driver rows, 24 rounds', (await p.$$eval('.rt-grid tbody tr', e => e.length)) === 22 && (await p.$$eval('.rt-rh', e => e.length)) === 24);
+  // printed Annual shop page
+  await p.goto(U + 'the-annual.html', { waitUntil: 'domcontentloaded' });
+  ok('annual shop: buy box shown', await p.isVisible('.an-buybox'));
+  ok('print files kept out of the deploy', !require('child_process').execSync('git check-attr export-ignore annual/2026/annual.html').toString().includes('unspecified'));
   // site search
   let fresh = true; try { require('child_process').execSync('python3 tools/build_search_index.py --check', { stdio: 'pipe' }); } catch (e) { fresh = false; }
   ok('search index up to date', fresh);
