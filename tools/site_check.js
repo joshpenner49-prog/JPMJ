@@ -46,7 +46,7 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   // printed Annual shop page
   await p.goto(U + 'the-annual.html', { waitUntil: 'domcontentloaded' });
   ok('annual shop: buy box shown', await p.isVisible('.an-buybox'));
-  ok('print files kept out of the deploy', !require('child_process').execSync('git check-attr export-ignore annual/2026/annual.html').toString().includes('unspecified'));
+  ok('print files kept out of the deploy', !/^annual\//m.test(require('child_process').execSync('git archive HEAD | tar -t', { maxBuffer: 1 << 26 }).toString()));
   // site search
   let fresh = true; try { require('child_process').execSync('python3 tools/build_search_index.py --check', { stdio: 'pipe' }); } catch (e) { fresh = false; }
   ok('search index up to date', fresh);
