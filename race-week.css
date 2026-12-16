@@ -1192,6 +1192,27 @@
 .annual-toc a.annual-toc-link:hover { color: var(--an-gold-text); }
 .annual-toc a span { font: 500 12px "IBM Plex Mono", monospace; color: var(--an-gold-text); }
 .annual-toc a:hover, .annual-toc a:focus-visible { color: var(--an-gold-text); }
+/* "Now in print" card above the issue contents (filled by tools/build_annual_shop.py) */
+.an-promo { display: none; }
+[data-race-week="annual"] .an-promo {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 18px; align-items: center;
+  margin-bottom: 28px; padding: 18px; background: #1B1A17; color: #F4EFE4;
+  border-top: 3px solid var(--an-gold); box-shadow: 0 10px 28px -18px rgba(27, 26, 23, 0.7);
+}
+.an-promo-cover img { display: block; width: 92px; height: auto; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); }
+.an-promo-kicker { font: 600 10.5px "IBM Plex Mono", monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #E2BE6E; }
+.an-promo-h { font: 400 26px/1.1 "DM Serif Display", Georgia, serif; color: #FBF7EE; margin: 6px 0 4px; }
+.an-promo-dek { margin: 0; font-size: 14px; color: #CFC6B2; }
+.an-promo-price { margin: 4px 0 0; font-size: 14px; color: #CFC6B2; }
+.an-promo-price b { color: #FBF7EE; font-weight: 700; }
+.an-promo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.an-promo-buy {
+  display: inline-block; padding: 10px 16px; background: var(--an-gold-grad, #D9B25E); background-color: #D9B25E;
+  color: #1B1A17; font: 700 14px Manrope, system-ui, sans-serif; text-decoration: none; letter-spacing: 0.01em;
+}
+.an-promo-buy:hover, .an-promo-buy:focus-visible { filter: brightness(1.08); outline: 2px solid #F4EFE4; outline-offset: 2px; }
+.an-promo-more { font: 500 13.5px Manrope, system-ui, sans-serif; color: #F4EFE4; text-decoration: underline; text-underline-offset: 3px; }
+.an-promo-more:hover { color: #E2BE6E; }
 [data-race-week="annual"] .season-signoff-band { background: #FBF7EE; border-top: 0; border-bottom: 1px solid var(--an-gold); }
 [data-race-week="annual"] .signoff-band-head h2 { color: #1B1A17; }
 [data-race-week="annual"] .signoff-by { color: var(--an-gold-text); }

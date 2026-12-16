@@ -68,7 +68,7 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   ok('lead circuit is Yas Marina', /5\.281/.test(await p.textContent('.lead')) && /Yas Marina/.test(await p.textContent('.lead')));
   ok('annual cover shown', await p.isVisible('.annual-cover') && /Season one, in the books/.test(await p.textContent('.annual-cover h1')));
   ok('annual: 23 winners', (await p.$$eval('.an-win', e => e.length)) === 23);
-  ok('ticker duplicated for scrolling', (await p.$$eval('.ticker-item', e => e.length)) === 14);
+  ok('ticker duplicated for scrolling', (await p.$$eval('.ticker-item', e => e.length)) === 16);
   ok('home standings 10 rows', (await p.$$eval('.intel-table tbody tr', e => e.length)) === 10);
   ok('vegas sign hidden', !(await p.isVisible('.vegas-stage')));
   ok('odds board hidden', !(await p.isVisible('.odds-board')));

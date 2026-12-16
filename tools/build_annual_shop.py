@@ -14,6 +14,33 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 esc = lambda s: html.escape(str(s), quote=True)
 
 
+def write_home_promo(d, live):
+    """Fill the "Now in print" card at the top of index.html (empty until the book is on sale)."""
+    path = os.path.join(ROOT, "index.html")
+    page = open(path, encoding="utf-8").read()
+    start, end = "<!-- shop-promo:start (written by tools/build_annual_shop.py) -->", "<!-- shop-promo:end -->"
+    if start not in page or end not in page:
+        raise SystemExit("index.html is missing the shop-promo markers")
+    card = ""
+    if live:
+        price = f'<p class="an-promo-price"><b>{esc(d["price"])} {esc(d["currency"])}</b> plus shipping</p>' if d.get("price") else ""
+        card = f'''
+    <aside class="an-promo" aria-labelledby="an-promo-h">
+      <a class="an-promo-cover" href="the-annual.html" tabindex="-1" aria-hidden="true"><img src="{esc(d["cover"])}" width="760" height="1014" alt=""></a>
+      <div class="an-promo-body">
+        <div class="an-promo-kicker">Now in print · Edition {esc(d["edition"])}</div>
+        <h2 id="an-promo-h" class="an-promo-h">Get {esc(d["title"])}</h2>
+        <p class="an-promo-dek">{esc(d["pages"])} pages, {esc(d["format"].split(",")[0])}.</p>
+        {price}
+        <div class="an-promo-actions"><a class="an-promo-buy" href="{esc(d["buy_url"])}" rel="noopener">Buy on Lulu<span aria-hidden="true"> →</span></a><a class="an-promo-more" href="the-annual.html">About the book</a></div>
+      </div>
+    </aside>
+    '''
+    i, j = page.index(start) + len(start), page.index(end)
+    page = page[:i] + (card if card else "\n    ") + page[j:]
+    open(path, "w", encoding="utf-8").write(page)
+
+
 def main():
     d = json.load(open(os.path.join(ROOT, "data", "annual-shop.json"), encoding="utf-8"))
     live = bool(d.get("buy_url"))
@@ -65,6 +92,7 @@ def main():
 '''
     out = os.path.join(ROOT, "the-annual.html")
     open(out, "w", encoding="utf-8").write(head + body + foot)
+    write_home_promo(d, live)
     print("wrote the-annual.html:", "on sale, " + d["buy_url"] if live else "on sale soon (no buy link yet)")
 
 
