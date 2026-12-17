@@ -1,0 +1,25 @@
+/* THE PRINTED ANNUAL (the-annual.html) */
+.an-shop { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 56px; padding-top: 48px; padding-bottom: 64px; align-items: start; }
+.an-cover { margin: 0; position: sticky; top: 24px; }
+.an-cover img { display: block; width: 100%; height: auto; box-shadow: 0 2px 0 rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.22); }
+.an-info h1 { font: 400 clamp(40px, 5.5vw, 68px)/1 var(--serif); margin: 10px 0 6px; }
+.an-sub { font: 400 italic 22px/1.3 var(--serif); color: var(--grey); margin: 0 0 18px; }
+.an-dek { font-size: 17px; line-height: 1.6; max-width: 46ch; margin: 0 0 24px; }
+.an-buybox { border: 2px solid var(--charcoal); padding: 20px 22px; background: var(--ivory); margin-bottom: 28px; }
+.an-buy { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--charcoal); color: var(--ivory); font: 700 15px var(--sans); text-decoration: none; }
+.an-buy:hover, .an-buy:focus-visible { background: var(--red); color: #fff; }
+.an-price { margin: 12px 0 0; font-size: 15px; }
+.an-soon { font: 400 30px/1 var(--serif); margin: 0 0 8px; }
+.an-fine { color: var(--grey); font-size: 13.5px; line-height: 1.55; margin: 8px 0 0; }
+.an-notify { display: inline-block; margin-top: 12px; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--red); }
+.an-specs { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 28px; border-top: 1px solid var(--rule); }
+.an-specs div { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.an-specs dt { font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--grey); }
+.an-specs dd { margin: 4px 0 0; font-size: 14.5px; }
+.an-kicker { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--red); margin: 0 0 10px; }
+.an-contents { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; }
+@media (max-width: 820px) {
+  .an-shop { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+  .an-cover { position: static; max-width: 420px; }
+  .an-specs { grid-template-columns: 1fr; }
+}

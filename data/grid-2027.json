@@ -1,0 +1,165 @@
+{
+  "_about": "2027 team line-ups as confirmed by Formula 1 (source below). Driver pages are the site's existing 2026 pages; 2027 car numbers are not listed until F1 publishes the entry list.",
+  "season": 2027,
+  "source": "https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX",
+  "source_date": "2026-11-26",
+  "teams": [
+    {
+      "team": "Mercedes",
+      "principal": "Toto Wolff",
+      "drivers": [
+        [
+          "Kimi Antonelli",
+          12
+        ],
+        [
+          "George Russell",
+          63
+        ]
+      ]
+    },
+    {
+      "team": "Ferrari",
+      "principal": "Fred Vasseur",
+      "drivers": [
+        [
+          "Lewis Hamilton",
+          44
+        ],
+        [
+          "Charles Leclerc",
+          16
+        ]
+      ]
+    },
+    {
+      "team": "Red Bull",
+      "principal": "Laurent Mekies",
+      "drivers": [
+        [
+          "Max Verstappen",
+          3
+        ],
+        [
+          "Isack Hadjar",
+          6
+        ]
+      ]
+    },
+    {
+      "team": "McLaren",
+      "principal": "Andrea Stella",
+      "drivers": [
+        [
+          "Lando Norris",
+          1
+        ],
+        [
+          "Oscar Piastri",
+          81
+        ]
+      ]
+    },
+    {
+      "team": "Racing Bulls",
+      "principal": "Alan Permane",
+      "drivers": [
+        [
+          "Liam Lawson",
+          30
+        ],
+        [
+          "Arvid Lindblad",
+          41
+        ]
+      ]
+    },
+    {
+      "team": "Alpine",
+      "principal": "Flavio Briatore / Steve Nielsen",
+      "drivers": [
+        [
+          "Pierre Gasly",
+          10
+        ],
+        [
+          "Franco Colapinto",
+          43
+        ]
+      ]
+    },
+    {
+      "team": "Haas",
+      "principal": "Ayao Komatsu",
+      "drivers": [
+        [
+          "Oliver Bearman",
+          87
+        ],
+        [
+          "Rafael Câmara",
+          51
+        ]
+      ]
+    },
+    {
+      "team": "Audi",
+      "principal": "Mattia Binotto / Allan McNish",
+      "drivers": [
+        [
+          "Nico Hülkenberg",
+          27
+        ],
+        [
+          "Gabriel Bortoleto",
+          5
+        ]
+      ]
+    },
+    {
+      "team": "Williams",
+      "principal": "James Vowles",
+      "drivers": [
+        [
+          "Carlos Sainz",
+          55
+        ],
+        [
+          "Alexander Albon",
+          23
+        ]
+      ]
+    },
+    {
+      "team": "Aston Martin",
+      "principal": "Adrian Newey",
+      "drivers": [
+        [
+          "Fernando Alonso",
+          14
+        ],
+        [
+          "Lance Stroll",
+          18
+        ]
+      ]
+    },
+    {
+      "team": "Cadillac",
+      "principal": "Marcin Budkowski",
+      "drivers": [
+        [
+          "Sergio Pérez",
+          11
+        ],
+        [
+          "Valtteri Bottas",
+          77
+        ]
+      ]
+    }
+  ],
+  "changes": [
+    "Haas: The only team with a new line-up. Rafael Câmara replaces Esteban Ocon full-time, after racing the final four rounds of 2026."
+  ]
+}

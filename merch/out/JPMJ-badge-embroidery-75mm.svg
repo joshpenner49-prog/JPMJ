@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="75mm" height="75mm">
+<!-- JP Motorsport Journal badge, embroidery version. 75 x 75 mm. Threads: gold #C49A45, black #1B1A17. -->
+<path d="M16 4 H84 L96 16 V84 L84 96 H16 L4 84 V16 Z M17.5 8.5 L8.5 17.5 V82.5 L17.5 91.5 H82.5 L91.5 82.5 V17.5 L82.5 8.5 Z" fill="#C49A45" fill-rule="evenodd"/><path d="M17.5 8.5 H82.5 L91.5 17.5 V82.5 L82.5 91.5 H17.5 L8.5 82.5 V17.5 Z" fill="#1B1A17"/>
+<g fill="#C49A45">
+<path d="M11.5 49 Q20 33 42 27.2 Q25 38 11.5 49 Z"/>
+<path d="M10.5 52 L28 50.2 L10.5 54.6 Z"/>
+<path d="M24.8 36.4 H30.3 L28 41.2 H22.5 Z"/><path d="M35.8 36.4 H40.4 L38.1 41.2 H33.5 Z"/>
+<path d="M19.6 41.2 H25.7 L23.4 46 H17.3 Z"/><path d="M30.6 41.2 H36.1 L33.8 46 H28.3 Z"/>
+<path d="M70 29.6 L89.5 28 L70 33 Z"/><path d="M74 34.6 L87.2 33.9 L74 37.6 Z"/><path d="M75.6 39.4 L84.6 39.3 L75.6 42 Z"/>
+<path d="M41 30 H50 V61 Q50 73 39.5 73 Q29 73 29 62 V59 H37.5 V61 Q37.5 64.5 39.5 64.5 Q41 64.5 41 61 Z"/>
+<path d="M53 30 H66 Q76.5 30 76.5 41.5 Q76.5 53 66 53 H62 V73 H53 Z M62 37.5 V45.5 H65 Q68.5 45.5 68.5 41.5 Q68.5 37.5 65 37.5 Z" fill-rule="evenodd"/>
+</g>
+</svg>

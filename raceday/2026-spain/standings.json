@@ -1,0 +1,170 @@
+{
+  "season": 2026,
+  "after_round": 13,
+  "rounds_total": 23,
+  "drivers": [
+    {
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "points": 267
+    },
+    {
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 201
+    },
+    {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 191
+    },
+    {
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 171
+    },
+    {
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 155
+    },
+    {
+      "name": "Max Verstappen",
+      "team": "Red Bull",
+      "points": 127
+    },
+    {
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "points": 116
+    },
+    {
+      "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "points": 71
+    },
+    {
+      "name": "Liam Lawson",
+      "team": "Red Bull",
+      "points": 51
+    },
+    {
+      "name": "Pierre Gasly",
+      "team": "Alpine",
+      "points": 41
+    },
+    {
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "points": 29
+    },
+    {
+      "name": "Franco Colapinto",
+      "team": "Alpine",
+      "points": 21
+    },
+    {
+      "name": "Oliver Bearman",
+      "team": "Haas",
+      "points": 18
+    },
+    {
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "points": 10
+    },
+    {
+      "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "points": 6
+    },
+    {
+      "name": "Carlos Sainz",
+      "team": "Williams",
+      "points": 6
+    },
+    {
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 5
+    },
+    {
+      "name": "Esteban Ocon",
+      "team": "Haas",
+      "points": 3
+    },
+    {
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "points": 3
+    },
+    {
+      "name": "Yuki Tsunoda",
+      "team": "Racing Bulls",
+      "points": 1
+    },
+    {
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "points": 0
+    },
+    {
+      "name": "Valtteri Bottas",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Sergio Pérez",
+      "team": "Cadillac",
+      "points": 0
+    }
+  ],
+  "constructors": [
+    {
+      "name": "Mercedes",
+      "points": 468
+    },
+    {
+      "name": "Ferrari",
+      "points": 346
+    },
+    {
+      "name": "McLaren",
+      "points": 287
+    },
+    {
+      "name": "Red Bull",
+      "points": 204
+    },
+    {
+      "name": "Racing Bulls",
+      "points": 75
+    },
+    {
+      "name": "Alpine",
+      "points": 62
+    },
+    {
+      "name": "Haas",
+      "points": 21
+    },
+    {
+      "name": "Audi",
+      "points": 16
+    },
+    {
+      "name": "Williams",
+      "points": 11
+    },
+    {
+      "name": "Aston Martin",
+      "points": 3
+    },
+    {
+      "name": "Cadillac",
+      "points": 0
+    }
+  ],
+  "race": "Italian Grand Prix",
+  "note": "Standings after Round 13 (Italian Grand Prix), from f1db. A snapshot for this edition: it never changes."
+}

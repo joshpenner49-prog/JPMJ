@@ -1,0 +1,206 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "utc_offset": -4,
+  "short_name": "Canadian GP",
+  "slug": "canada",
+  "circuit_id": "ca-1978",
+  "location": "Montreal",
+  "timezone_label": "EDT (UTC−4), local time in Montreal",
+  "tz_abbr": "EDT",
+  "filename": "JP-Race-Day-Canadian-GP-2026.pdf",
+  "cover": {
+    "headline": "Russell strikes back",
+    "standfirst": "Last year's winner here takes pole and the Sprint. Antonelli has won three in a row; Hamilton starts fifth, one win from a record of his own.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "George Russell took pole with a 1:12.578, 0.068 seconds ahead of Kimi Antonelli, and won Saturday's Sprint. Antonelli has won the last three races and leads Russell by 18 points. The first Canadian Grand Prix with a Sprint is 70 laps on Sunday at 4pm, with rain forecast.",
+  "storylines": [
+    {
+      "title": "Eighteen points",
+      "text": "Antonelli 106, Russell 88. Antonelli has won China, Japan and Miami; Russell has pole and the Sprint this weekend, and won here last year.",
+      "kind": "verified"
+    },
+    {
+      "title": "Hamilton's record",
+      "text": "Hamilton and Michael Schumacher have won seven times each in Montreal. An eighth would be a record of his own. He starts fifth.",
+      "kind": "verified"
+    },
+    {
+      "title": "Rain",
+      "text": "Forecasts gave around a 60% chance of rain during the race, which would make Pirelli's dry plan irrelevant.",
+      "kind": "estimate",
+      "basis": "Pre-race forecasts as reported."
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, Turns 7 to 8, Turns 9 to 10, and Turns 11 to 13 along the back straight. Overtake detection is just before Turn 13, with activation at the exit of Turn 14.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 4170,
+        "to_m": 380
+      },
+      {
+        "name": "Turns 7 to 8",
+        "from_m": 1530,
+        "to_m": 1990
+      },
+      {
+        "name": "Turns 9 to 10",
+        "from_m": 2250,
+        "to_m": 2850
+      },
+      {
+        "name": "Turns 11 to 13",
+        "from_m": 3000,
+        "to_m": 4040
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4050
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 450
+      },
+      {
+        "n": "10",
+        "at_m": 2900
+      },
+      {
+        "n": "13",
+        "at_m": 4100
+      }
+    ],
+    "map_note": "Corners 1, 10 and 13 placed on the official outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turn 10 hairpin",
+        "text": "The slowest corner of the lap, at the end of a Straight Mode zone, and a classic passing spot.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The back straight",
+        "text": "From the hairpin to the final chicane: the longest run on the lap, with the Overtake detection point at its end.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Final chicane",
+        "text": "Turns 13 and 14, with the Wall of Champions on the exit. Hit the kerb too hard and the wall is waiting.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 24 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "A stop-start lap of straights and chicanes: heavy braking, hard acceleration and a lot of energy recovered under braking.",
+    "dek": "Fourteen corners on Île Notre-Dame: long straights, tight chicanes and a hairpin, ending at the Wall of Champions."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Montreal was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Two stops have been the most common race here in each of the last three years, helped by Safety Cars and changing weather.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli's dry-race view: one stop, medium to hard, stopping between laps 21 and 27. Soft to hard stops between laps 17 and 23, and a reverse plan, hard to medium, stops between laps 38 and 44.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Pirelli's quickest",
+          "sequence": [
+            "M",
+            "H"
+          ],
+          "note": "Stop between laps 21 and 27."
+        },
+        {
+          "label": "One stop",
+          "tag": "Alternative",
+          "sequence": [
+            "S",
+            "H"
+          ],
+          "note": "Stop between laps 17 and 23."
+        },
+        {
+          "label": "One stop",
+          "tag": "Reverse",
+          "sequence": [
+            "H",
+            "M"
+          ],
+          "note": "Stop between laps 38 and 44."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli strategy guide, as published by Formula1.com; dry race assumed."
+    },
+    "one_vs_two": "Pirelli's plan assumes a dry race. Rain, and the Safety Cars Montreal often brings, could turn it into a two-stop race or a wet one.",
+    "pit_window": "Pirelli's window for medium to hard: laps 21 to 27.",
+    "neutralisation": "The walls are close all the way round, and Safety Cars are common here. One inside the window makes a stop cheap for everyone.",
+    "what_to_watch": [
+      "The weather. The biggest strategy question of the day.",
+      "Russell vs Antonelli from the front row, 18 points apart.",
+      "Hamilton from fifth, chasing an eighth Montreal win."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 106, Russell 88."
+      },
+      {
+        "title": "Third",
+        "text": "Leclerc 63, Norris 58, Hamilton 54."
+      },
+      {
+        "title": "Constructors",
+        "text": "Ferrari 117, McLaren 106."
+      }
+    ],
+    "five_things": [
+      "Russell from pole after winning the Sprint.",
+      "Antonelli going for a fourth win in a row.",
+      "McLaren's Norris and Piastri on the second row.",
+      "Hamilton's chance at an eighth Montreal win.",
+      "Stroll from the pit lane."
+    ]
+  },
+  "sources": {
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-canadian-grand-prix.2Olo6kVcWh1n3FfU0OancF"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy guide: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/pirelli-strategy-guide-what-are-the-possible-race-strategies-for-the.3Bb5DCdyBrWO26cAVsvRdD"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-circuit-gilles-villeneuve.5RUqO9YE80jmCiuODWNX9g"
+    },
+    "rain": {
+      "label": "Rain forecast: F1Technical",
+      "url": "https://www.f1technical.net/news/28554"
+    }
+  }
+}

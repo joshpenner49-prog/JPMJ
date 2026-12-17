@@ -1,0 +1,509 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 12,
+  "rounds_total": 23,
+  "grand_prix": "Dutch Grand Prix",
+  "circuit_name": "Circuit Zandvoort",
+  "race_date": "Sunday 23 August 2026",
+  "race_date_iso": "2026-08-23",
+  "race_time": "15:00",
+  "race_laps": 72,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "4.259 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "72",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "306.587 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "14, clockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "1952",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2021 layout)",
+        "value": "1:11.097 (2021)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 4259,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": null,
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Two Straight Mode zones: the start/finish straight and Turns 10 to 11. Active aero is not allowed through the banked final corner. Overtake detection is just before Turn 13, with activation between Turns 13 and 14, onto the start/finish straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 3950,
+        "to_m": 370
+      },
+      {
+        "name": "Turns 10 to 11",
+        "from_m": 2600,
+        "to_m": 2840
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 3540
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 9.7,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "3",
+        "at": 21.7,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "7",
+        "at": 40.3,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 3 and 7 and the detection point placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Tarzan",
+        "text": "Turn 1, a wide right-hand hairpin at the end of the main straight, and the main passing place.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Hugenholtz",
+        "text": "Turn 3, a steeply banked left that lets drivers take more than one line.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Arie Luyendyk",
+        "text": "Turn 14, the banked final corner onto the start/finish straight. Active aero is not allowed through it.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 18 to 21 seconds from pit entry to exit in recent years; it was quicker in 2025.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Narrow and fast, with few places to pass, so track position matters and a Safety Car can change everything.",
+    "dek": "Fourteen corners among the dunes, with two banked turns and a narrow track that makes passing hard."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 20 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 20 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 20 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "20.5 s in 2023, 21.2 s in 2024, 18.0 s in 2025",
+    "history": [
+      {
+        "year": 2023,
+        "kind": "measured",
+        "pattern": "Rain",
+        "detail": "Most of the top 10 stopped five or six times: rain at the start and the end, and a red flag"
+      },
+      {
+        "year": 2024,
+        "pattern": "One stop",
+        "detail": "Eight stopped once of the top 10, two stopped twice",
+        "kind": "measured"
+      },
+      {
+        "year": 2025,
+        "pattern": "Two stops",
+        "detail": "Eight stopped twice of the top 10, two stopped once",
+        "kind": "measured"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Zandvoort was 20.5 s in 2023, 21.2 s in 2024, 18.0 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "2023 was a wet race. One stop was most common in 2024, two stops in 2025.",
+    "tyres": "Pirelli has nominated C2 (hard), C3 (medium) and C4 (soft), the same as last year.",
+    "compounds": {
+      "S": "C4",
+      "M": "C3",
+      "H": "C2"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli's simulations on Saturday evening made one stop the fastest way to the flag: medium, then hard. Soft, then hard, was about a second slower.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Pirelli's quickest",
+          "sequence": [
+            "M",
+            "H"
+          ]
+        },
+        {
+          "label": "One stop",
+          "tag": "About 1 s slower",
+          "sequence": [
+            "S",
+            "H"
+          ]
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli's simulations, as described in McLaren's strategy debrief; dry race assumed. No pit windows published."
+    },
+    "one_vs_two": "One stop on paper. Safety Cars are common here, and the coastal weather can turn it into a different race.",
+    "pit_window": "Not published by Pirelli.",
+    "neutralisation": "A narrow track with gravel close by makes Safety Cars likely. One in the right window makes a stop cheap.",
+    "what_to_watch": [
+      "Norris and Russell into Tarzan.",
+      "Verstappen's last home race at Zandvoort, from seventh.",
+      "Antonelli from third, 53 points clear."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 2,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 3,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 4,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 5,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 6,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 7,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 8,
+        "driver": "Liam Lawson",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 9,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 10,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 11,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 12,
+        "driver": "Yuki Tsunoda",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 13,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 14,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 15,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 16,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 17,
+        "driver": "Carlos Sainz",
+        "team": "Williams"
+      },
+      {
+        "pos": 18,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 19,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 20,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 21,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": "PL",
+        "driver": "Sergio Pérez",
+        "team": "Cadillac",
+        "note": "pit lane"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Sergio Pérez starts from the pit lane. Pole: Norris, 1:11.163.",
+    "schedule": [
+      {
+        "day": "Fri 21 Aug",
+        "session": "Practice 1",
+        "time": "12:30"
+      },
+      {
+        "day": "Fri 21 Aug",
+        "session": "Sprint Qualifying",
+        "time": "16:30"
+      },
+      {
+        "day": "Sat 22 Aug",
+        "session": "Sprint (24 laps)",
+        "time": "12:00"
+      },
+      {
+        "day": "Sat 22 Aug",
+        "session": "Qualifying",
+        "time": "16:00"
+      },
+      {
+        "day": "Sun 23 Aug",
+        "session": "Grand Prix (72 laps)",
+        "time": "15:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 224, Hamilton 171."
+      },
+      {
+        "title": "Second",
+        "text": "Hamilton 171, Russell 168."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 392, Ferrari 316."
+      }
+    ],
+    "five_things": [
+      "Norris from pole, after winning in Hungary.",
+      "Russell alongside him after winning the Sprint.",
+      "Antonelli from third.",
+      "Verstappen from seventh, at home for the last time here.",
+      "Tsunoda back on the grid."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-dutch-grand-prix.402ufleb78rXrqaispof9U"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli simulations: McLaren strategy debrief",
+      "url": "https://www.mclaren.com/racing/formula-1/2026/dutch-grand-prix/strategy-debrief/"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
+      "url": "https://formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-circuit-zandvoort.3yxmn4LiWkbNTKpad7IRSo"
+    },
+    "zones_2": {
+      "label": "Two zones, none through the banking: PlanetF1",
+      "url": "https://www.planetf1.com/news/fia-dutch-grand-prix-2026-active-aero"
+    },
+    "hadjar": {
+      "label": "Hadjar out, Lawson and Tsunoda in: Formula1.com",
+      "url": "https://formula1.com/en/latest/article/red-bull-confirm-hadjar-to-miss-dutch-grand-prix-as-lawson-steps-up-and-tsunoda-returns.3D3k7oc9dUwwEBZC7upjR1"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "short_name": "Dutch GP",
+  "slug": "netherlands",
+  "circuit_id": "nl-1948",
+  "location": "Zandvoort",
+  "timezone_label": "CEST (UTC+2), local time in Zandvoort",
+  "tz_abbr": "CEST",
+  "filename": "JP-Race-Day-Dutch-GP-2026.pdf",
+  "cover": {
+    "headline": "The last Zandvoort",
+    "standfirst": "Norris won in Hungary and is on pole again for the final Dutch Grand Prix. Russell, who won the Sprint, starts alongside him.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Lando Norris took pole with a 1:11.163, 0.102 seconds ahead of George Russell, who won Saturday's Sprint. Norris won in Hungary. This is the last Dutch Grand Prix at Zandvoort for the foreseeable future. Isack Hadjar is out with a wrist injury, so Liam Lawson drives for Red Bull and Yuki Tsunoda returns with Racing Bulls. 72 laps on Sunday at 3pm.",
+  "storylines": [
+    {
+      "title": "Fifty-three points",
+      "text": "Antonelli 224, Hamilton 171, Russell 168, including the Sprint. Antonelli starts third.",
+      "kind": "verified"
+    },
+    {
+      "title": "Last time here",
+      "text": "The Dutch Grand Prix leaves the calendar after this race. Verstappen won the first three here after its return in 2021; he starts seventh.",
+      "kind": "verified"
+    },
+    {
+      "title": "Hadjar out",
+      "text": "Hadjar hurt his wrist during the summer break. Lawson steps up to Red Bull, and Tsunoda returns at Racing Bulls.",
+      "kind": "verified"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+/* ============================================================
+   3D CIRCUIT GUIDE (circuit-guide-*.html, js/circuit-guide-3d.js)
+   ============================================================ */
+.cg { padding-bottom: 56px; }
+.cg-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0; border: 1px solid var(--charcoal); background: var(--c-surface); }
+.cg-stage { position: relative; min-height: 520px; overflow: hidden; background: #111315; }
+.cg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.cg-canvas:active { cursor: grabbing; }
+.cg-labels { position: absolute; inset: 0; pointer-events: none; }
+.cg-label {
+  position: absolute; left: 0; top: 0; pointer-events: auto; will-change: transform;
+  min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; border: 1px solid rgba(227, 196, 111, 0.85);
+  background: rgba(17, 19, 21, 0.86); color: #F5F2EC; font: 600 12px/24px var(--mono); text-align: center; cursor: pointer;
+  transition: background 0.15s, color 0.15s, opacity 0.2s;
+}
+.cg-label:hover, .cg-label:focus-visible, .cg-label.is-on { background: #E3C46F; color: #111315; outline: none; }
+.cg-label--sf { pointer-events: none; border-color: rgba(245, 242, 236, 0.5); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 9px; }
+.cg-riding .cg-label { opacity: 0 !important; pointer-events: none !important; }
+.cg-hint { position: absolute; left: 14px; bottom: 10px; margin: 0; font: 500 11px var(--mono); color: rgba(236, 232, 225, 0.6); pointer-events: none; }
+.cg-riding .cg-hint { display: none; }
+.cg-ride-hud { position: absolute; left: 14px; top: 14px; display: none; gap: 10px; align-items: center; font: 600 12px var(--mono); color: #F5F2EC; }
+.cg-riding .cg-ride-hud { display: flex; }
+.cg-ride-tag { background: var(--red); padding: 3px 8px; letter-spacing: 0.14em; text-transform: uppercase; font-size: 10px; }
+.cg-ride-next { background: rgba(17, 19, 21, 0.8); padding: 3px 8px; }
+
+/* 2D fallback: shown until WebGL starts, or if it can't */
+.cg-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; }
+.cg-fallback svg { width: 100%; height: 100%; }
+.cg-ft { fill: none; stroke: #ECE8E1; stroke-width: 22; stroke-linejoin: round; }
+.cg-fl circle { fill: #111315; stroke: #E3C46F; stroke-width: 6; }
+.cg-fl text { fill: #F5F2EC; font: 600 48px var(--mono); text-anchor: middle; }
+.cg-3d .cg-fallback { display: none; }
+.cg:not(.cg-3d) .cg-canvas, .cg:not(.cg-3d) .cg-hint, .cg:not(.cg-3d) [data-cg="ride"], .cg:not(.cg-3d) [data-cg="height"] { display: none; }
+
+.cg-panel { padding: 24px 22px; color: var(--c-text); border-left: 1px solid var(--c-rule); overflow: auto; }
+.cg-panel .cat-label { color: #E3C46F; }
+.cg-panel p { color: var(--c-muted); font-size: 14.5px; line-height: 1.6; }
+.cg-panel-h { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1; margin: 8px 0 12px; color: var(--c-text); }
+.cg-facts { margin: 18px 0 0; border-top: 1px solid var(--c-rule); }
+.cg-facts div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--c-rule); }
+.cg-facts dt { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--c-muted); }
+.cg-facts dd { margin: 0; font: 600 14px var(--mono); color: var(--c-text); text-align: right; }
+.cg-facts dd.cg-pending { font: 500 11.5px/1.4 var(--sans); color: var(--c-muted); max-width: 150px; }
+.cg-turn { display: flex; flex-direction: column; gap: 4px; margin: 10px 0 6px; }
+.cg-turn-num { font-family: var(--serif); font-size: 44px; line-height: 1; color: var(--c-text); }
+.cg-turn-num b { font-weight: 400; color: #E3C46F; }
+.cg-turn-dir { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-text); }
+.cg-panel .meta-mono { color: var(--c-muted); font-size: 12px; }
+.cg-jp-note { margin: 18px 0; padding: 14px; border: 1px dashed rgba(227, 196, 111, 0.6); }
+.cg-jp-tag { font: 600 10.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #E3C46F; }
+.cg-jp-note p { margin: 6px 0 0; font-size: 13.5px; font-style: italic; }
+
+.cg-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.cg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cg-actions .btn[aria-pressed="true"] { background: var(--charcoal); border-color: var(--charcoal); color: var(--ivory); }
+.cg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cg-chip { display: inline-flex; gap: 4px; align-items: baseline; padding: 6px 9px; border: 1px solid var(--rule); background: transparent; color: var(--charcoal); font: 500 12px var(--mono); cursor: pointer; }
+.cg-chip b { font-weight: 600; }
+.cg-chip span { color: var(--grey); font-size: 10.5px; }
+.cg-chip:hover, .cg-chip:focus-visible { border-color: var(--charcoal); }
+.cg-chip[aria-pressed="true"] { background: var(--charcoal); border-color: var(--charcoal); color: var(--ivory); }
+.cg-chip[aria-pressed="true"] span { color: #E3C46F; }
+
+.cg-profile { margin: 22px 0 0; }
+.cg-profile figcaption { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 8px; }
+.cg-profile svg { display: block; width: 100%; height: 110px; border-bottom: 1px solid var(--charcoal); }
+.cg-pa { fill: rgba(184, 137, 46, 0.28); stroke: #B8892E; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.cg-pt { stroke: rgba(25, 26, 28, 0.18); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cg-profile-plot { position: relative; padding-top: 30px; }
+.cg-profile-labels { position: absolute; left: 0; right: 0; top: 14px; height: 14px; }
+.cg-pl--up { top: -14px; }
+.cg-pl { position: absolute; transform: translateX(-50%); font: 500 11px var(--mono); color: var(--grey); }
+.cg-pm { stroke: var(--red); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+.cg-notes { margin-top: 26px; max-width: 820px; font-size: 14px; line-height: 1.65; color: var(--grey); }
+.cg-notes b { color: var(--charcoal); }
+.cg-credits { font-size: 12.5px; }
+
+@media (max-width: 900px) {
+  .cg-layout { grid-template-columns: 1fr; }
+  .cg-panel { border-left: 0; border-top: 1px solid var(--c-rule); }
+  .cg-stage { aspect-ratio: 4 / 3.4; min-height: 0; height: auto; }
+}
+@media (max-width: 560px) {
+  .cg-hint { font-size: 10px; }
+  .cg-pl { display: none; }
+}
+
+/* hub: circuit-guides.html */
+.cgh { padding-bottom: 48px; }
+.cgh-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.cgh-card { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--rule); color: var(--charcoal); text-decoration: none; background: var(--ivory); transition: border-color .15s; }
+.cgh-card:hover, .cgh-card:focus-visible { border-color: var(--charcoal); }
+.cgh-card svg { display: block; width: 100%; height: 150px; margin-bottom: 10px; }
+.cgh-card path { fill: none; stroke: var(--charcoal); stroke-width: 28; stroke-linejoin: round; vector-effect: none; }
+.cgh-card:hover path { stroke: var(--red); }
+.cgh-round { color: var(--grey); font-size: 11px; letter-spacing: .08em; }
+.cgh-name { font: 400 26px/1.1 var(--serif); }
+.cgh-meta { color: var(--grey); font-size: 11.5px; }

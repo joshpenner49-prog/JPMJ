@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>JP Race Day Programme · Japanese Grand Prix 2026 · Annual edition · Round 3</title>
+<meta name="author" content="JP Motorsport Journal"><meta name="description" content="Four-page race-day programme for the Japanese Grand Prix, 2026.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"><style>/* ============================================================
+   JP RACE DAY PROGRAMME — A4 print layout (four pages).
+   Uses the JP Motorsport Journal tokens: ivory, charcoal, one red
+   accent; DM Serif Display / Manrope / IBM Plex Mono.
+   ============================================================ */
+@page { size: A4 portrait; margin: 0; }
+:root {
+  --ivory: #F5F2EC; --ivory-2: #ECE7DE; --charcoal: #191A1C; --grey: #6B6761;
+  --rule: #D9D3C8; --red: #C5283D; --red-dark: #E8687A;
+  --c-text: #ECE8E1; --c-muted: #A29E97; --c-rule: #34363B; --c-raise: #222326;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Manrope', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #8A8780; }
+body { font-family: var(--sans); color: var(--charcoal); font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-synthesis: none; }
+.page {
+  width: 210mm; height: 297mm; overflow: hidden; position: relative;
+  background: var(--ivory); padding: 14mm 14mm 16mm; page-break-after: always; break-after: page;
+  display: flex; flex-direction: column;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+@media screen { .page { margin: 0 auto 8mm; box-shadow: 0 2px 12px rgba(0,0,0,.25); } body { padding: 8mm 0; } }
+
+/* running header + footer */
+.run-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--charcoal); padding-bottom: 2.2mm; margin-bottom: 5mm; font-family: var(--mono); font-size: 7.4pt; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+.run-head .brand { font-family: var(--serif); font-size: 11.5pt; letter-spacing: 0; text-transform: none; color: var(--charcoal); }
+.run-foot { margin-top: auto; padding-top: 2.4mm; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 6mm; font-family: var(--mono); font-size: 6.6pt; letter-spacing: .04em; color: var(--grey); }
+.run-foot .num { color: var(--charcoal); font-weight: 600; }
+.run-foot span { white-space: nowrap; }
+
+/* type */
+.kicker { font-family: var(--sans); font-weight: 700; font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.page-title { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 1.02; letter-spacing: -.01em; margin: 1.5mm 0 1mm; }
+.page-dek { font-size: 10.6pt; line-height: 1.5; color: #3A3733; max-width: 150mm; margin: 0 0 5mm; }
+h3.sec { font-family: var(--serif); font-weight: 400; font-size: 14pt; line-height: 1.1; margin: 0 0 2mm; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--grey); }
+p { margin: 0 0 2mm; }
+
+/* labels for the kind of information */
+.k { display: inline-block; font-family: var(--mono); font-size: 5.8pt; letter-spacing: .08em; text-transform: uppercase; padding: .2mm 1.1mm; border: .6pt solid currentColor; border-radius: 0; vertical-align: 1pt; margin-left: 1mm; white-space: nowrap; }
+.k-verified { color: #2F5D3A; } .k-measured { color: #33507A; } .k-estimate { color: #8A5A10; } .k-analysis { color: var(--red); }
+.legend { display: flex; flex-wrap: wrap; gap: 1.5mm 4mm; font-family: var(--mono); font-size: 6.6pt; color: var(--grey); align-items: center; }
+.legend .k { margin-left: 0; margin-right: 1mm; }
+
+/* pending (proof only) */
+.pending { border: 1pt dashed var(--grey); padding: 3mm; font-family: var(--mono); font-size: 7.6pt; color: var(--grey); background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(107,103,97,.06) 6px 12px); }
+.proof-flag { position: absolute; top: 4.5mm; right: 14mm; font-family: var(--mono); font-size: 6.8pt; letter-spacing: .14em; color: #fff; background: var(--red); padding: .8mm 2mm; z-index: 5; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 6.6pt; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); padding: 1.4mm 1.6mm; border-bottom: .8pt solid var(--charcoal); }
+td { padding: 1.5mm 1.6mm; border-bottom: .5pt solid var(--rule); vertical-align: top; }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.stripe { display: inline-block; width: 1.1mm; height: 3.4mm; margin-right: 1.6mm; vertical-align: -.6mm; }
+
+/* ---------- PAGE 1: cover ---------- */
+.cover { padding: 0; background: var(--charcoal); color: var(--c-text); }
+.cover-top { padding: 12mm 14mm 0; display: flex; justify-content: space-between; align-items: flex-start; }
+.cover-mast { font-family: var(--serif); font-size: 15pt; line-height: 1; }
+.cover-mast small { display: block; margin-top: 1.6mm; font-family: var(--mono); font-size: 6.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--c-muted); }
+.cover-ed { text-align: right; font-family: var(--mono); font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: var(--c-muted); }
+.cover-ed b { display: block; font-family: var(--serif); font-weight: 400; font-size: 22pt; letter-spacing: 0; color: var(--c-text); line-height: 1; margin-top: 1mm; }
+.cover-title { padding: 8mm 14mm 0; }
+.cover-title .rd { font-family: var(--sans); font-weight: 800; font-size: 9pt; letter-spacing: .32em; text-transform: uppercase; color: var(--red-dark); }
+.cover-title h1 { font-family: var(--serif); font-weight: 400; font-size: 52pt; line-height: .95; letter-spacing: -.015em; margin: 3mm 0 0; }
+.cover-art { position: relative; height: 92mm; margin: 6mm 0 0; overflow: hidden; }
+.cover-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-art .credit { position: absolute; right: 3mm; bottom: 2mm; font-family: var(--mono); font-size: 5.8pt; color: rgba(236,232,225,.85); background: rgba(25,26,28,.55); padding: .5mm 1.4mm; }
+.cover-art svg { width: 100%; height: 100%; display: block; }
+.cover-rule { position: absolute; left: 14mm; top: 0; width: 16mm; height: 1mm; background: var(--red); }
+.cover-meta { padding: 5mm 14mm 0; display: flex; gap: 8mm; font-family: var(--mono); font-size: 7.8pt; letter-spacing: .06em; text-transform: uppercase; color: var(--c-muted); }
+.cover-meta b { color: var(--c-text); font-weight: 500; }
+.cover-body { padding: 5mm 14mm 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 8mm; }
+.cover-body .stand { font-family: var(--serif); font-size: 13.5pt; line-height: 1.25; margin: 0 0 3mm; }
+.cover-body .intro { font-size: 8.8pt; line-height: 1.5; color: #CFCAC2; }
+.story-list { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.story-list li { counter-increment: s; border-top: .6pt solid var(--c-rule); padding: 2.2mm 0 2.4mm 8mm; position: relative; }
+.story-list li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 2.4mm; font-family: var(--mono); font-size: 7.6pt; color: var(--red-dark); }
+.story-list b { display: block; font-family: var(--sans); font-weight: 700; font-size: 8.8pt; color: var(--c-text); margin-bottom: .8mm; }
+.story-list span { font-size: 8pt; line-height: 1.45; color: #CFCAC2; }
+.cover .k-analysis { color: var(--red-dark); } .cover .k-verified { color: #8FC79B; } .cover .k-measured { color: #9DB7E0; } .cover .k-estimate { color: #E3B567; }
+.snap { margin: 4mm 14mm 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: .8pt solid var(--c-text); }
+.snap div { padding: 2mm 2mm 0 0; }
+.snap .p { font-family: var(--mono); font-size: 6.6pt; color: var(--c-muted); letter-spacing: .08em; }
+.snap .n { font-family: var(--sans); font-weight: 600; font-size: 8.4pt; display: block; margin-top: .6mm; }
+.snap .pts { font-family: var(--mono); font-size: 11pt; color: var(--c-text); }
+.cover .run-foot { margin: auto 14mm 9mm; border-top-color: var(--c-rule); color: var(--c-muted); }
+.cover .run-foot .num { color: var(--c-text); }
+
+/* ---------- PAGE 2: circuit ---------- */
+.circ-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 7mm; }
+.map { border-top: .8pt solid var(--charcoal); padding-top: 2mm; }
+.map svg { width: 100%; height: auto; display: block; }
+.map-note { font-family: var(--mono); font-size: 6.4pt; color: var(--grey); margin-top: 1mm; }
+.map-key { display: flex; flex-wrap: wrap; gap: 1mm 4mm; margin-bottom: 1.2mm; font-size: 7pt; color: var(--charcoal); }
+.map-key b { display: inline-block; width: 3.4mm; height: 3.4mm; line-height: 3.2mm; text-align: center; border: .8pt solid var(--charcoal); border-radius: 50%; font-size: 6pt; margin-right: .6mm; }
+.facts td:first-child { font-family: var(--mono); font-size: 6.8pt; letter-spacing: .06em; text-transform: uppercase; color: var(--grey); width: 1%; white-space: nowrap; padding-top: 1.5mm; padding-right: 3mm; }
+.facts td { font-size: 8.4pt; padding-top: 1.1mm; padding-bottom: 1.1mm; }
+.aids { margin-top: 3mm; padding: 2.4mm 3mm; background: var(--ivory-2); font-size: 7.6pt; line-height: 1.42; }
+.key { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 7mm; margin-top: 3.5mm; }
+.key div { border-top: .8pt solid var(--charcoal); padding-top: 1.6mm; font-size: 8pt; line-height: 1.42; }
+.key b { display: block; font-family: var(--serif); font-weight: 400; font-size: 12.5pt; margin-bottom: .8mm; }
+.callout { margin-top: 3mm; border-left: 1.4pt solid var(--red); padding: .6mm 0 .6mm 4mm; font-family: var(--serif); font-size: 10.8pt; line-height: 1.3; }
+
+/* ---------- PAGE 3: strategy ---------- */
+.loss-table td:first-child { font-weight: 700; }
+.loss-table td.big { font-family: var(--mono); font-size: 10pt; font-weight: 500; white-space: nowrap; }
+.bars { margin: 3mm 0 1mm; }
+.bar-row { display: grid; grid-template-columns: 30mm 1fr 22mm; align-items: center; gap: 3mm; margin: 1.3mm 0; font-size: 7.6pt; }
+.bar-row .lab { font-family: var(--mono); font-size: 6.8pt; text-transform: uppercase; letter-spacing: .06em; color: var(--grey); }
+.bar-track { position: relative; height: 4mm; background: var(--ivory-2); }
+.bar-fill { position: absolute; top: 0; bottom: 0; background: var(--charcoal); }
+.bar-range { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(90deg, var(--charcoal) 0 1.2px, transparent 1.2px 3px); opacity: .55; }
+.bar-row .val { font-family: var(--mono); font-size: 7.4pt; text-align: right; }
+.notes { margin: 2mm 0 0; padding: 0; list-style: none; }
+.notes li { font-size: 7.3pt; line-height: 1.4; padding: .7mm 0 .7mm 4mm; position: relative; color: #3A3733; }
+.notes li::before { content: ""; position: absolute; left: 0; top: 2.2mm; width: 1.6mm; height: 1.6mm; background: var(--red); }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 4mm; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 3mm; }
+.panel { border-top: .8pt solid var(--charcoal); padding-top: 1.8mm; font-size: 8pt; line-height: 1.45; }
+.panel h4 { margin: 0 0 1mm; font-family: var(--sans); font-weight: 700; font-size: 7.4pt; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.hist td { font-size: 7.8pt; }
+.watch { margin-top: 3.5mm; background: var(--charcoal); color: var(--c-text); padding: 3.5mm 4mm; }
+.watch h4 { margin: 0 0 1.5mm; font-family: var(--serif); font-weight: 400; font-size: 13pt; color: var(--c-text); }
+.watch ol { margin: 0; padding-left: 4.6mm; font-size: 8pt; line-height: 1.45; }
+.watch li { margin: .7mm 0; } .watch li::marker { color: var(--red-dark); font-family: var(--mono); }
+
+/* ---------- PAGE 4: viewer's briefing ---------- */
+.brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.sched td { font-size: 8.2pt; }
+.sched td.t { font-family: var(--mono); text-align: right; white-space: nowrap; }
+.sched tr.race td { font-weight: 700; }
+.start-box { background: var(--charcoal); color: var(--c-text); padding: 2.6mm 4mm; margin-bottom: 3mm; display: flex; justify-content: space-between; align-items: center; gap: 4mm; }
+.start-box .small { text-align: right; line-height: 1.5; }
+.start-box .big { font-family: var(--serif); font-size: 22pt; line-height: 1; }
+.start-box .small { font-family: var(--mono); font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); }
+.five { list-style: none; margin: 0; padding: 0; counter-reset: f; }
+.five li { counter-increment: f; position: relative; padding: 1.2mm 0 1.2mm 6.5mm; border-top: .5pt solid var(--rule); font-size: 7.8pt; line-height: 1.38; }
+.five li::before { content: counter(f); position: absolute; left: 0; top: .9mm; font-family: var(--serif); font-size: 12pt; color: var(--red); }
+.gloss { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 5mm; }
+.gloss div { border-top: .5pt solid var(--rule); padding: .7mm 0; font-size: 6.8pt; line-height: 1.3; }
+.gloss b { font-family: var(--sans); font-weight: 700; margin-right: 1mm; }
+.signoff { margin-top: 3mm; font-family: var(--serif); font-size: 10.5pt; line-height: 1.35; border-left: 1.4pt solid var(--red); padding-left: 4mm; }
+.signoff .by { display: block; margin-top: 1.4mm; font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+.sources { margin-top: 3mm; font-size: 6.2pt; line-height: 1.35; color: var(--grey); columns: 3; column-gap: 5mm; }
+.sources a { color: var(--grey); text-decoration: underline; }
+.sources div { break-inside: avoid; margin-bottom: .6mm; }
+.web { margin-top: 2mm; display: flex; justify-content: space-between; align-items: center; border-top: .8pt solid var(--charcoal); padding-top: 2mm; }
+.web .brand { font-family: var(--serif); font-size: 13pt; }
+.web a { font-family: var(--mono); font-size: 7.4pt; color: var(--red); text-decoration: none; }
+/* compact tables for the briefing page */
+table.tight td { padding: .75mm 1.4mm; font-size: 7.9pt; line-height: 1.3; }
+table.tight th { padding: .9mm 1.4mm; }
+table.tight .stripe { height: 3mm; vertical-align: -.5mm; }
+table.battles td:first-child { width: 30%; white-space: nowrap; }
+table.grid td.num { width: 6mm; color: var(--grey); }
+table.grid td { white-space: nowrap; }
+.gnote { display: block; padding-left: 2.7mm; font-size: 6.3pt; color: var(--red); white-space: normal; }
+.panel .pending { margin: 2mm 0; }
+.run-foot a { color: inherit; text-decoration: none; }
+.start-box .big { white-space: nowrap; }
+/* tyre strategy (page 3, final edition) */
+.tyre-plan { margin-top: 3mm; border-top: .8pt solid var(--charcoal); padding-top: 1.8mm; }
+.tyre-plan h4 { margin: 0 0 1mm; font-family: var(--sans); font-weight: 700; font-size: 7.4pt; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.tp-sum { margin: 0 0 2mm; font-size: 8pt; line-height: 1.42; }
+.tp-row { display: grid; grid-template-columns: 30mm 1fr 30mm; gap: 3mm; align-items: center; margin: 1.2mm 0; }
+.tp-lab { font-size: 7.4pt; line-height: 1.2; } .tp-lab b { display: block; font-size: 8pt; }
+.tp-track { position: relative; height: 5mm; background: var(--ivory-2); }
+.tp-stint { position: absolute; top: .9mm; bottom: .9mm; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 6.4pt; font-weight: 600; border-right: 1.4pt solid var(--ivory); box-sizing: border-box; }
+.tp-S { background: #DA291C; color: #fff; } .tp-M { background: #F2C230; color: #191A1C; } .tp-H { background: #FFFFFF; color: #191A1C; box-shadow: inset 0 0 0 .6pt #191A1C; }
+.tp-win { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(25,26,28,.28) 0 1.5px, transparent 1.5px 4px); }
+.tp-pit { font-family: var(--mono); font-size: 6.8pt; color: var(--grey); }
+.tp-axis { margin-top: 0; } .tp-axis .tp-lab { font-family: var(--mono); font-size: 6.4pt; color: var(--grey); text-transform: uppercase; }
+.tp-ticks { height: 3mm; background: none; border-top: .5pt solid var(--grey); }
+.tp-ticks span { position: absolute; top: .4mm; transform: translateX(-50%); font-family: var(--mono); font-size: 6pt; color: var(--grey); }
+.tp-foot { display: flex; flex-direction: column; gap: 1.2mm; margin-top: 1.5mm; align-items: baseline; }
+.tp-legend { display: flex; flex-wrap: wrap; gap: 1mm 3.5mm; font-family: var(--mono); font-size: 6.6pt; color: var(--grey); }
+.tp-legend i { display: inline-block; width: 3mm; height: 3mm; margin-right: 1mm; vertical-align: -.5mm; }
+.tp-legend i.tp-winkey { background: repeating-linear-gradient(135deg, rgba(25,26,28,.4) 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 .5pt var(--grey); }
+.tp-deltas { display: flex; flex-wrap: wrap; gap: 1mm 4mm; align-items: baseline; font-size: 7.6pt; }
+.tp-deltas > *, .tp-legend > span { white-space: nowrap; }
+.tp-d-head { font-family: var(--mono); font-size: 6.4pt; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+.tp-d-lab { color: var(--grey); margin-right: 1.2mm; } .tp-d-val { font-family: var(--mono); font-weight: 600; }
+.tp-legend .tp-src { white-space: normal; font-size: 6.2pt; }
+.tyre-plan .pending { margin-top: 1mm; padding: 2.2mm 3mm; }
+.map-key i.key-zone { display: inline-block; width: 6mm; height: 1.2mm; background: #1F5FD6; vertical-align: .5mm; margin-right: 1.2mm; }
+.map-key b.key-det { border: 0; border-radius: 0; background: #1F5FD6; color: #fff; }
+.map-key .key-pending { color: var(--grey); font-size: 6.4pt; }
+.hist td:nth-child(2) { white-space: nowrap; }
+.hist td { padding-top: 1.1mm; padding-bottom: 1.1mm; }
+.tp-row { margin: .9mm 0; }
+.loss-table td { padding-top: 1.1mm; padding-bottom: 1.1mm; }
+.watch { padding: 2.8mm 4mm; }
+.signoff .so-title { display: block; margin-bottom: 1.2mm; font-family: var(--sans); font-weight: 700; font-size: 7.4pt; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.signoff { font-size: 10pt; line-height: 1.32; margin-top: 2.5mm; }
+.signoff .by { margin-top: .8mm; }
+.sources { margin-top: 2.5mm; }
+.tp-seqs { display: grid; gap: 1.2mm; margin: 1.5mm 0; }
+.tp-seq { display: grid; grid-template-columns: 34mm auto 1fr; gap: 4mm; align-items: center; }
+.tp-chips { display: flex; align-items: center; gap: 1.5mm; white-space: nowrap; }
+.tp-chip { display: inline-block; padding: .6mm 2.4mm; font-family: var(--mono); font-size: 7pt; font-weight: 600; }
+.tp-arrow { color: var(--grey); font-size: 8pt; }
+.tp-note { font-size: 7.6pt; line-height: 1.35; color: #3A3733; }
+.tp-foot { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1mm 6mm; }
+.gnote { font-size: 6pt; }
+.tp-chart .tp-row { grid-template-columns: 44mm 1fr 34mm; margin: .6mm 0; }
+.tp-chart .tp-lab { white-space: nowrap; }
+.tp-chart .tp-lab b { display: inline; margin-right: 1.5mm; }
+.tp-chart .tp-lab { color: var(--grey); font-size: 6.8pt; }
+.tp-chart .tp-lab b { color: var(--charcoal); }
+.gnote--inline { display: inline; padding-left: 1.2mm; white-space: nowrap; }
+.tp-seqs .tp-lab { white-space: nowrap; color: var(--grey); font-size: 6.8pt; }
+.tp-seqs .tp-lab b { display: inline; margin-right: 1.5mm; color: var(--charcoal); }
+.tp-chart + .tp-seqs .tp-seq { grid-template-columns: 44mm auto 1fr; }
+/* race-day weather panel (page 3) */
+.wx-big { display: flex; gap: 5mm; margin: 1mm 0 1.6mm; }
+.wx-big div { display: flex; flex-direction: column; }
+.wx-v { font-family: var(--serif); font-size: 16pt; line-height: 1; }
+.wx-l { font-family: var(--mono); font-size: 6.2pt; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); margin-top: .8mm; }
+.wx-t td { font-size: 7.4pt; padding-top: .9mm; padding-bottom: .9mm; }
+.wx-t td:first-child { white-space: nowrap; width: 1%; padding-right: 2.5mm; }
+.cols2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.wx-tl { display: flex; align-items: flex-end; gap: 2.4mm; margin: .6mm 0 1.6mm; flex-wrap: wrap; }
+.wx-tl > div { display: flex; flex-direction: column; align-items: center; width: 9mm; }
+.wx-tl-p { font-family: var(--mono); font-size: 6.6pt; }
+.wx-tl-bar { width: 4mm; height: 8mm; background: var(--ivory-2); position: relative; margin: .4mm 0; }
+.wx-tl-bar i { position: absolute; left: 0; right: 0; bottom: 0; background: #33507A; }
+.wx-tl-t { font-family: var(--mono); font-size: 6pt; color: var(--grey); }
+.wx-tl > div.race .wx-tl-t { color: var(--charcoal); font-weight: 600; }
+.wx-tl > div.race .wx-tl-bar { box-shadow: 0 0 0 .6pt var(--red); }
+.wx-tl-cap { font-family: var(--mono); font-size: 6pt; color: var(--grey); align-self: center; max-width: 30mm; line-height: 1.3; }
+.wx { margin-top: 3mm; }
+.wx-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 6mm; }
+.wx-tl-cap { font-family: var(--mono); font-size: 6pt; color: var(--grey); margin-bottom: 1.4mm; }
+.wx-t { table-layout: fixed; }
+.wx-t td:first-child { width: 25mm; white-space: nowrap; }
+.wx-t td:last-child { white-space: normal; }
+/* cover themes: an edition can dress its cover for the race (cover_theme) */
+.cover--vegas {
+  background:
+    radial-gradient(circle, rgba(255,255,255,.55) 0 .5px, transparent .9px) 0 0 / 9mm 8mm,
+    radial-gradient(ellipse 120% 55% at 50% 0%, #2A1458 0%, transparent 65%),
+    #0E0A24;
+}
+.cover--vegas::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4mm;
+  background: radial-gradient(circle, #FFF6C8 0 .5mm, #FFC93C .7mm, transparent 1.1mm) 0 50% / 4mm 4mm repeat-x, #3A0E2E;
+  border-bottom: .5mm solid #FF4FAE; }
+.cover--vegas .cover-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; opacity: .6;
+  background: url("file:///home/user/JPMJ/img/vegas-skyline.svg") center bottom / auto 30mm repeat-x; pointer-events: none; z-index: 0; }
+.cover--vegas .cover-art svg { position: relative; z-index: 1; }
+.cover--vegas .cover-title .rd { color: #FFC93C; }
+.cover--vegas .cover-title h1 { color: #FFF4FA; text-shadow: 0 0 2mm rgba(255,79,174,.75), 0 0 5mm rgba(255,79,174,.4); }
+.cover--vegas .cover-rule { background: #FF4FAE !important; box-shadow: 0 0 2mm #FF4FAE; }
+.cover--vegas .story-list li::before, .cover--vegas .k-analysis { color: #FF6BBD; }
+.cover--vegas .cover-mast, .cover--vegas .run-foot, .cover--vegas .snap { position: relative; z-index: 1; }
+
+/* Annual editions: made after the season for the year's Annual book */
+.annual-flag { position: absolute; top: 4.5mm; left: 14mm; font-family: var(--mono); font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted, #9A958D); z-index: 5; }
+.snap--opener { display: block; }
+.snap--opener div { font-family: var(--mono); font-size: 7.4pt; letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); }
+p.opener { font-size: 8.4pt; margin-top: 1.5mm; }
+</style></head><body>
+<section class="page cover"><span class="annual-flag">Annual edition · made in December 2026 from race-morning information</span>
+  <div class="cover-top">
+    <div class="cover-mast">JP Motorsport Journal<small>Est. 2026 · JP Race Day Programme</small></div>
+    <div class="cover-ed">Annual<b>03</b>Round 3 of 23</div>
+  </div>
+  <div class="cover-title">
+    <div class="rd">JP Race Day · Japanese Grand Prix</div>
+    <h1>Antonelli again</h1>
+  </div>
+  <div class="cover-art"><span class="cover-rule"></span><svg viewBox="-12 -12 424 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Suzuka International Racing Course track map"><path d="M333.6 146.1 L355.1 175.9 L380.1 211.4 L382.4 215.1 L383.5 218.9 L384.0 222.3 L383.7 225.6 L383.1 228.1 L379.2 237.7 L377.5 240.2 L375.2 242.0 L373.3 242.9 L369.9 243.5 L366.8 243.2 L363.6 241.8 L360.6 239.2 L357.8 234.2 L343.4 208.2 L340.5 205.4 L337.9 204.4 L334.0 203.4 L325.7 202.8 L321.5 201.3 L318.7 199.0 L316.7 196.1 L315.8 193.3 L313.0 178.8 L311.7 175.0 L309.4 171.7 L306.7 169.4 L303.1 167.4 L299.4 166.4 L289.7 165.6 L285.3 164.4 L282.3 162.7 L279.3 160.0 L277.2 156.5 L276.0 152.9 L275.6 149.5 L275.8 146.4 L276.6 143.8 L282.3 131.0 L283.2 128.5 L283.6 125.0 L283.2 122.6 L282.2 119.2 L280.5 116.2 L277.1 113.4 L272.9 110.8 L267.9 107.8 L263.5 105.7 L260.2 104.5 L255.5 103.3 L250.1 102.9 L245.8 102.8 L242.2 103.5 L239.2 104.5 L234.6 106.1 L229.7 108.4 L223.9 112.5 L219.4 116.7 L200.0 137.0 L199.0 138.2 L196.1 138.7 L169.9 139.2 L168.3 138.9 L166.6 137.5 L166.0 135.4 L165.8 133.7 L163.0 117.1 L159.8 86.2 L159.2 80.5 L159.2 77.7 L159.7 74.8 L160.4 71.8 L161.9 68.7 L163.4 65.7 L168.3 56.3 L168.9 54.9 L168.6 53.5 L167.9 52.2 L166.6 51.2 L165.1 50.6 L163.6 50.6 L161.8 51.6 L160.2 53.6 L153.3 63.7 L147.8 71.4 L144.2 75.9 L141.3 78.8 L138.8 80.6 L134.6 83.5 L130.3 85.4 L125.8 86.4 L118.1 87.0 L110.9 86.8 L105.4 86.0 L99.1 84.2 L92.1 81.7 L84.4 78.1 L79.5 75.5 L75.3 72.5 L71.4 69.2 L67.4 65.0 L63.3 59.8 L60.7 55.3 L58.4 50.4 L53.1 32.7 L50.1 24.9 L48.6 21.7 L46.3 19.3 L43.3 17.7 L39.6 16.7 L35.1 16.5 L30.9 16.8 L26.7 17.4 L22.6 18.8 L19.2 21.0 L17.0 24.0 L16.0 27.0 L16.0 30.9 L16.7 33.9 L17.8 36.9 L19.8 39.5 L23.9 43.9 L29.0 48.8 L34.0 53.8 L40.4 59.4 L47.8 65.2 L55.4 70.7 L63.9 75.6 L71.6 80.2 L79.5 83.9 L92.4 89.3 L106.5 96.0 L123.6 103.4 L140.7 110.1 L152.5 115.2 L167.6 122.2 L171.2 123.4 L174.7 123.7 L178.5 123.3 L182.2 122.5 L189.0 120.4 L195.3 117.8 L200.6 115.0 L206.1 111.3 L216.6 102.8 L231.0 91.2 L234.9 88.3 L237.7 86.6 L240.3 85.2 L242.1 84.3 L244.2 84.9 L247.1 87.8 L249.2 89.8 L250.9 90.4 L252.6 90.2 L254.7 89.0 L258.1 86.3 L262.0 83.9 L266.2 82.5 L271.2 82.4 L275.8 83.0 L280.7 84.4 L285.4 86.6 L289.5 88.9 L294.4 92.8 L298.8 97.5 L303.3 103.2 Z" fill="none" stroke="#CFCAC2" stroke-width="7" stroke-linejoin="round"/><path d="M333.6 146.1 L355.1 175.9 L380.1 211.4 L382.4 215.1 L383.5 218.9 L384.0 222.3 L383.7 225.6 L383.1 228.1 L379.2 237.7 L377.5 240.2 L375.2 242.0 L373.3 242.9 L369.9 243.5 L366.8 243.2 L363.6 241.8 L360.6 239.2 L357.8 234.2 L343.4 208.2 L340.5 205.4 L337.9 204.4 L334.0 203.4 L325.7 202.8 L321.5 201.3 L318.7 199.0 L316.7 196.1 L315.8 193.3 L313.0 178.8 L311.7 175.0 L309.4 171.7 L306.7 169.4 L303.1 167.4 L299.4 166.4 L289.7 165.6 L285.3 164.4 L282.3 162.7 L279.3 160.0 L277.2 156.5 L276.0 152.9 L275.6 149.5 L275.8 146.4 L276.6 143.8 L282.3 131.0 L283.2 128.5 L283.6 125.0 L283.2 122.6 L282.2 119.2 L280.5 116.2 L277.1 113.4 L272.9 110.8 L267.9 107.8 L263.5 105.7 L260.2 104.5 L255.5 103.3 L250.1 102.9 L245.8 102.8 L242.2 103.5 L239.2 104.5 L234.6 106.1 L229.7 108.4 L223.9 112.5 L219.4 116.7 L200.0 137.0 L199.0 138.2 L196.1 138.7 L169.9 139.2 L168.3 138.9 L166.6 137.5 L166.0 135.4 L165.8 133.7 L163.0 117.1 L159.8 86.2 L159.2 80.5 L159.2 77.7 L159.7 74.8 L160.4 71.8 L161.9 68.7 L163.4 65.7 L168.3 56.3 L168.9 54.9 L168.6 53.5 L167.9 52.2 L166.6 51.2 L165.1 50.6 L163.6 50.6 L161.8 51.6 L160.2 53.6 L153.3 63.7 L147.8 71.4 L144.2 75.9 L141.3 78.8 L138.8 80.6 L134.6 83.5 L130.3 85.4 L125.8 86.4 L118.1 87.0 L110.9 86.8 L105.4 86.0 L99.1 84.2 L92.1 81.7 L84.4 78.1 L79.5 75.5 L75.3 72.5 L71.4 69.2 L67.4 65.0 L63.3 59.8 L60.7 55.3 L58.4 50.4 L53.1 32.7 L50.1 24.9 L48.6 21.7 L46.3 19.3 L43.3 17.7 L39.6 16.7 L35.1 16.5 L30.9 16.8 L26.7 17.4 L22.6 18.8 L19.2 21.0 L17.0 24.0 L16.0 27.0 L16.0 30.9 L16.7 33.9 L17.8 36.9 L19.8 39.5 L23.9 43.9 L29.0 48.8 L34.0 53.8 L40.4 59.4 L47.8 65.2 L55.4 70.7 L63.9 75.6 L71.6 80.2 L79.5 83.9 L92.4 89.3 L106.5 96.0 L123.6 103.4 L140.7 110.1 L152.5 115.2 L167.6 122.2 L171.2 123.4 L174.7 123.7 L178.5 123.3 L182.2 122.5 L189.0 120.4 L195.3 117.8 L200.6 115.0 L206.1 111.3 L216.6 102.8 L231.0 91.2 L234.9 88.3 L237.7 86.6 L240.3 85.2 L242.1 84.3 L244.2 84.9 L247.1 87.8 L249.2 89.8 L250.9 90.4 L252.6 90.2 L254.7 89.0 L258.1 86.3 L262.0 83.9 L266.2 82.5 L271.2 82.4 L275.8 83.0 L280.7 84.4 L285.4 86.6 L289.5 88.9 L294.4 92.8 L298.8 97.5 L303.3 103.2 Z" fill="none" stroke="#0E0F10" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/><path d="M333.6 146.1 L355.1 175.9 L380.1 211.4 L382.4 215.1 L383.5 218.9 L384.0 222.3 L383.7 225.6 L383.1 228.1 L379.2 237.7 L377.5 240.2 L375.2 242.0 L373.3 242.9 L369.9 243.5 L366.8 243.2 L363.6 241.8 L360.6 239.2 L357.8 234.2 L343.4 208.2 L340.5 205.4 L337.9 204.4 L334.0 203.4 L325.7 202.8 L321.5 201.3 L318.7 199.0 L316.7 196.1 L315.8 193.3 L313.0 178.8 L311.7 175.0 L309.4 171.7 L306.7 169.4 L303.1 167.4 L299.4 166.4 L289.7 165.6 L285.3 164.4 L282.3 162.7 L279.3 160.0 L277.2 156.5 L276.0 152.9 L275.6 149.5 L275.8 146.4 L276.6 143.8 L282.3 131.0 L283.2 128.5 L283.6 125.0 L283.2 122.6 L282.2 119.2 L280.5 116.2 L277.1 113.4 L272.9 110.8 L267.9 107.8 L263.5 105.7 L260.2 104.5 L255.5 103.3 L250.1 102.9 L245.8 102.8 L242.2 103.5 L239.2 104.5 L234.6 106.1 L229.7 108.4 L223.9 112.5 L219.4 116.7 L200.0 137.0 L199.0 138.2 L196.1 138.7 L169.9 139.2 L168.3 138.9 L166.6 137.5 L166.0 135.4 L165.8 133.7 L163.0 117.1 L159.8 86.2 L159.2 80.5 L159.2 77.7 L159.7 74.8 L160.4 71.8 L161.9 68.7 L163.4 65.7 L168.3 56.3 L168.9 54.9 L168.6 53.5 L167.9 52.2 L166.6 51.2 L165.1 50.6 L163.6 50.6 L161.8 51.6 L160.2 53.6 L153.3 63.7 L147.8 71.4 L144.2 75.9 L141.3 78.8 L138.8 80.6 L134.6 83.5 L130.3 85.4 L125.8 86.4 L118.1 87.0 L110.9 86.8 L105.4 86.0 L99.1 84.2 L92.1 81.7 L84.4 78.1 L79.5 75.5 L75.3 72.5 L71.4 69.2 L67.4 65.0 L63.3 59.8 L60.7 55.3 L58.4 50.4 L53.1 32.7 L50.1 24.9 L48.6 21.7 L46.3 19.3 L43.3 17.7 L39.6 16.7 L35.1 16.5 L30.9 16.8 L26.7 17.4 L22.6 18.8 L19.2 21.0 L17.0 24.0 L16.0 27.0 L16.0 30.9 L16.7 33.9 L17.8 36.9 L19.8 39.5 L23.9 43.9 L29.0 48.8 L34.0 53.8 L40.4 59.4 L47.8 65.2 L55.4 70.7 L63.9 75.6 L71.6 80.2 L79.5 83.9 L92.4 89.3 L106.5 96.0 L123.6 103.4 L140.7 110.1 L152.5 115.2 L167.6 122.2 L171.2 123.4 L174.7 123.7 L178.5 123.3 L182.2 122.5 L189.0 120.4 L195.3 117.8 L200.6 115.0 L206.1 111.3 L216.6 102.8 L231.0 91.2 L234.9 88.3 L237.7 86.6 L240.3 85.2 L242.1 84.3 L244.2 84.9 L247.1 87.8 L249.2 89.8 L250.9 90.4 L252.6 90.2 L254.7 89.0 L258.1 86.3 L262.0 83.9 L266.2 82.5 L271.2 82.4 L275.8 83.0 L280.7 84.4 L285.4 86.6 L289.5 88.9 L294.4 92.8 L298.8 97.5 L303.3 103.2 Z" fill="none" stroke="#E8687A" stroke-width="5" stroke-dasharray="150.7 977.1" stroke-dashoffset="66.1"/><line x1="342.1" y1="140.0" x2="325.0" y2="152.1" stroke="#191A1C" stroke-width="3.2"/><line x1="342.1" y1="140.0" x2="325.0" y2="152.1" stroke="#CFCAC2" stroke-width="3.2" stroke-dasharray="2 2"/></svg></div>
+  <div class="cover-meta"><span><b>Sunday 29 March 2026</b></span><span>Suzuka Circuit · Suzuka</span><span>Race 14:00 JST</span></div>
+  <div class="cover-body">
+    <div><p class="stand">A second pole in a row for the winner in Shanghai. Four points split the Mercedes drivers, and the man who has won the last four races here starts 11th.</p><p class="intro">Kimi Antonelli took pole with a 1:28.778, 0.298 seconds clear of George Russell, with Oscar Piastri third. Russell leads Antonelli by four points after two rounds. Max Verstappen, winner at Suzuka in each of the last four years, starts 11th. The race is 53 laps on Sunday at 2pm.</p></div>
+    <ol class="story-list"><li><b>Four points<span class="k k-verified">Verified</span></b><span>Russell 51, Antonelli 47. Antonelli won last time out in China, his first Grand Prix win, and starts ahead of his team-mate again.</span></li><li><b>Verstappen&#x27;s Suzuka<span class="k k-verified">Verified</span></b><span>He has won the last four Japanese Grands Prix. This time he starts 11th.</span></li><li><b>McLaren&#x27;s best start yet<span class="k k-verified">Verified</span></b><span>Piastri&#x27;s third is McLaren&#x27;s highest grid slot of the season so far, with Norris fifth.</span></li></ol>
+  </div>
+  <div class="snap"><div><span class="p">P1</span><span class="n"><span class="stripe" style="background:#00A19C"></span>Russell</span><span class="pts">51</span></div><div><span class="p">P2</span><span class="n"><span class="stripe" style="background:#00A19C"></span>Antonelli</span><span class="pts">47</span></div><div><span class="p">P3</span><span class="n"><span class="stripe" style="background:#DC0000"></span>Leclerc</span><span class="pts">34</span></div><div><span class="p">P4</span><span class="n"><span class="stripe" style="background:#DC0000"></span>Hamilton</span><span class="pts">33</span></div><div><span class="p">P5</span><span class="n"><span class="stripe" style="background:#B6BABD"></span>Bearman</span><span class="pts">17</span></div></div>
+  <div class="run-foot"><span>JP Motorsport Journal · JP Race Day</span><span>Standings after Round 2 · Verified 8 December 2026</span><span class="num">1 / 4</span></div>
+</section>
+<section class="page">
+  <div class="run-head"><span class="brand">JP Race Day Programme</span><span>Japanese GP · Annual edition · Round 3</span><span>The Circuit File</span></div>
+  <div class="kicker">02 · The Circuit File</div>
+  <h2 class="page-title">Suzuka Circuit</h2>
+  <p class="page-dek" style="margin-bottom:3.5mm">Eighteen corners on a figure-of-eight, crossing over itself on a bridge: the Esses, Spoon, 130R and a final chicane.</p>
+  <div class="circ-grid">
+    <div class="map"><svg viewBox="-12 -12 424 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Suzuka International Racing Course track map"><path d="M333.6 146.1 L355.1 175.9 L380.1 211.4 L382.4 215.1 L383.5 218.9 L384.0 222.3 L383.7 225.6 L383.1 228.1 L379.2 237.7 L377.5 240.2 L375.2 242.0 L373.3 242.9 L369.9 243.5 L366.8 243.2 L363.6 241.8 L360.6 239.2 L357.8 234.2 L343.4 208.2 L340.5 205.4 L337.9 204.4 L334.0 203.4 L325.7 202.8 L321.5 201.3 L318.7 199.0 L316.7 196.1 L315.8 193.3 L313.0 178.8 L311.7 175.0 L309.4 171.7 L306.7 169.4 L303.1 167.4 L299.4 166.4 L289.7 165.6 L285.3 164.4 L282.3 162.7 L279.3 160.0 L277.2 156.5 L276.0 152.9 L275.6 149.5 L275.8 146.4 L276.6 143.8 L282.3 131.0 L283.2 128.5 L283.6 125.0 L283.2 122.6 L282.2 119.2 L280.5 116.2 L277.1 113.4 L272.9 110.8 L267.9 107.8 L263.5 105.7 L260.2 104.5 L255.5 103.3 L250.1 102.9 L245.8 102.8 L242.2 103.5 L239.2 104.5 L234.6 106.1 L229.7 108.4 L223.9 112.5 L219.4 116.7 L200.0 137.0 L199.0 138.2 L196.1 138.7 L169.9 139.2 L168.3 138.9 L166.6 137.5 L166.0 135.4 L165.8 133.7 L163.0 117.1 L159.8 86.2 L159.2 80.5 L159.2 77.7 L159.7 74.8 L160.4 71.8 L161.9 68.7 L163.4 65.7 L168.3 56.3 L168.9 54.9 L168.6 53.5 L167.9 52.2 L166.6 51.2 L165.1 50.6 L163.6 50.6 L161.8 51.6 L160.2 53.6 L153.3 63.7 L147.8 71.4 L144.2 75.9 L141.3 78.8 L138.8 80.6 L134.6 83.5 L130.3 85.4 L125.8 86.4 L118.1 87.0 L110.9 86.8 L105.4 86.0 L99.1 84.2 L92.1 81.7 L84.4 78.1 L79.5 75.5 L75.3 72.5 L71.4 69.2 L67.4 65.0 L63.3 59.8 L60.7 55.3 L58.4 50.4 L53.1 32.7 L50.1 24.9 L48.6 21.7 L46.3 19.3 L43.3 17.7 L39.6 16.7 L35.1 16.5 L30.9 16.8 L26.7 17.4 L22.6 18.8 L19.2 21.0 L17.0 24.0 L16.0 27.0 L16.0 30.9 L16.7 33.9 L17.8 36.9 L19.8 39.5 L23.9 43.9 L29.0 48.8 L34.0 53.8 L40.4 59.4 L47.8 65.2 L55.4 70.7 L63.9 75.6 L71.6 80.2 L79.5 83.9 L92.4 89.3 L106.5 96.0 L123.6 103.4 L140.7 110.1 L152.5 115.2 L167.6 122.2 L171.2 123.4 L174.7 123.7 L178.5 123.3 L182.2 122.5 L189.0 120.4 L195.3 117.8 L200.6 115.0 L206.1 111.3 L216.6 102.8 L231.0 91.2 L234.9 88.3 L237.7 86.6 L240.3 85.2 L242.1 84.3 L244.2 84.9 L247.1 87.8 L249.2 89.8 L250.9 90.4 L252.6 90.2 L254.7 89.0 L258.1 86.3 L262.0 83.9 L266.2 82.5 L271.2 82.4 L275.8 83.0 L280.7 84.4 L285.4 86.6 L289.5 88.9 L294.4 92.8 L298.8 97.5 L303.3 103.2 Z" fill="none" stroke="#191A1C" stroke-width="7" stroke-linejoin="round"/><path d="M333.6 146.1 L355.1 175.9 L380.1 211.4 L382.4 215.1 L383.5 218.9 L384.0 222.3 L383.7 225.6 L383.1 228.1 L379.2 237.7 L377.5 240.2 L375.2 242.0 L373.3 242.9 L369.9 243.5 L366.8 243.2 L363.6 241.8 L360.6 239.2 L357.8 234.2 L343.4 208.2 L340.5 205.4 L337.9 204.4 L334.0 203.4 L325.7 202.8 L321.5 201.3 L318.7 199.0 L316.7 196.1 L315.8 193.3 L313.0 178.8 L311.7 175.0 L309.4 171.7 L306.7 169.4 L303.1 167.4 L299.4 166.4 L289.7 165.6 L285.3 164.4 L282.3 162.7 L279.3 160.0 L277.2 156.5 L276.0 152.9 L275.6 149.5 L275.8 146.4 L276.6 143.8 L282.3 131.0 L283.2 128.5 L283.6 125.0 L283.2 122.6 L282.2 119.2 L280.5 116.2 L277.1 113.4 L272.9 110.8 L267.9 107.8 L263.5 105.7 L260.2 104.5 L255.5 103.3 L250.1 102.9 L245.8 102.8 L242.2 103.5 L239.2 104.5 L234.6 106.1 L229.7 108.4 L223.9 112.5 L219.4 116.7 L200.0 137.0 L199.0 138.2 L196.1 138.7 L169.9 139.2 L168.3 138.9 L166.6 137.5 L166.0 135.4 L165.8 133.7 L163.0 117.1 L159.8 86.2 L159.2 80.5 L159.2 77.7 L159.7 74.8 L160.4 71.8 L161.9 68.7 L163.4 65.7 L168.3 56.3 L168.9 54.9 L168.6 53.5 L167.9 52.2 L166.6 51.2 L165.1 50.6 L163.6 50.6 L161.8 51.6 L160.2 53.6 L153.3 63.7 L147.8 71.4 L144.2 75.9 L141.3 78.8 L138.8 80.6 L134.6 83.5 L130.3 85.4 L125.8 86.4 L118.1 87.0 L110.9 86.8 L105.4 86.0 L99.1 84.2 L92.1 81.7 L84.4 78.1 L79.5 75.5 L75.3 72.5 L71.4 69.2 L67.4 65.0 L63.3 59.8 L60.7 55.3 L58.4 50.4 L53.1 32.7 L50.1 24.9 L48.6 21.7 L46.3 19.3 L43.3 17.7 L39.6 16.7 L35.1 16.5 L30.9 16.8 L26.7 17.4 L22.6 18.8 L19.2 21.0 L17.0 24.0 L16.0 27.0 L16.0 30.9 L16.7 33.9 L17.8 36.9 L19.8 39.5 L23.9 43.9 L29.0 48.8 L34.0 53.8 L40.4 59.4 L47.8 65.2 L55.4 70.7 L63.9 75.6 L71.6 80.2 L79.5 83.9 L92.4 89.3 L106.5 96.0 L123.6 103.4 L140.7 110.1 L152.5 115.2 L167.6 122.2 L171.2 123.4 L174.7 123.7 L178.5 123.3 L182.2 122.5 L189.0 120.4 L195.3 117.8 L200.6 115.0 L206.1 111.3 L216.6 102.8 L231.0 91.2 L234.9 88.3 L237.7 86.6 L240.3 85.2 L242.1 84.3 L244.2 84.9 L247.1 87.8 L249.2 89.8 L250.9 90.4 L252.6 90.2 L254.7 89.0 L258.1 86.3 L262.0 83.9 L266.2 82.5 L271.2 82.4 L275.8 83.0 L280.7 84.4 L285.4 86.6 L289.5 88.9 L294.4 92.8 L298.8 97.5 L303.3 103.2 Z" fill="none" stroke="#F5F2EC" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/><path d="M333.6 146.1 L355.1 175.9 L380.1 211.4 L382.4 215.1 L383.5 218.9 L384.0 222.3 L383.7 225.6 L383.1 228.1 L379.2 237.7 L377.5 240.2 L375.2 242.0 L373.3 242.9 L369.9 243.5 L366.8 243.2 L363.6 241.8 L360.6 239.2 L357.8 234.2 L343.4 208.2 L340.5 205.4 L337.9 204.4 L334.0 203.4 L325.7 202.8 L321.5 201.3 L318.7 199.0 L316.7 196.1 L315.8 193.3 L313.0 178.8 L311.7 175.0 L309.4 171.7 L306.7 169.4 L303.1 167.4 L299.4 166.4 L289.7 165.6 L285.3 164.4 L282.3 162.7 L279.3 160.0 L277.2 156.5 L276.0 152.9 L275.6 149.5 L275.8 146.4 L276.6 143.8 L282.3 131.0 L283.2 128.5 L283.6 125.0 L283.2 122.6 L282.2 119.2 L280.5 116.2 L277.1 113.4 L272.9 110.8 L267.9 107.8 L263.5 105.7 L260.2 104.5 L255.5 103.3 L250.1 102.9 L245.8 102.8 L242.2 103.5 L239.2 104.5 L234.6 106.1 L229.7 108.4 L223.9 112.5 L219.4 116.7 L200.0 137.0 L199.0 138.2 L196.1 138.7 L169.9 139.2 L168.3 138.9 L166.6 137.5 L166.0 135.4 L165.8 133.7 L163.0 117.1 L159.8 86.2 L159.2 80.5 L159.2 77.7 L159.7 74.8 L160.4 71.8 L161.9 68.7 L163.4 65.7 L168.3 56.3 L168.9 54.9 L168.6 53.5 L167.9 52.2 L166.6 51.2 L165.1 50.6 L163.6 50.6 L161.8 51.6 L160.2 53.6 L153.3 63.7 L147.8 71.4 L144.2 75.9 L141.3 78.8 L138.8 80.6 L134.6 83.5 L130.3 85.4 L125.8 86.4 L118.1 87.0 L110.9 86.8 L105.4 86.0 L99.1 84.2 L92.1 81.7 L84.4 78.1 L79.5 75.5 L75.3 72.5 L71.4 69.2 L67.4 65.0 L63.3 59.8 L60.7 55.3 L58.4 50.4 L53.1 32.7 L50.1 24.9 L48.6 21.7 L46.3 19.3 L43.3 17.7 L39.6 16.7 L35.1 16.5 L30.9 16.8 L26.7 17.4 L22.6 18.8 L19.2 21.0 L17.0 24.0 L16.0 27.0 L16.0 30.9 L16.7 33.9 L17.8 36.9 L19.8 39.5 L23.9 43.9 L29.0 48.8 L34.0 53.8 L40.4 59.4 L47.8 65.2 L55.4 70.7 L63.9 75.6 L71.6 80.2 L79.5 83.9 L92.4 89.3 L106.5 96.0 L123.6 103.4 L140.7 110.1 L152.5 115.2 L167.6 122.2 L171.2 123.4 L174.7 123.7 L178.5 123.3 L182.2 122.5 L189.0 120.4 L195.3 117.8 L200.6 115.0 L206.1 111.3 L216.6 102.8 L231.0 91.2 L234.9 88.3 L237.7 86.6 L240.3 85.2 L242.1 84.3 L244.2 84.9 L247.1 87.8 L249.2 89.8 L250.9 90.4 L252.6 90.2 L254.7 89.0 L258.1 86.3 L262.0 83.9 L266.2 82.5 L271.2 82.4 L275.8 83.0 L280.7 84.4 L285.4 86.6 L289.5 88.9 L294.4 92.8 L298.8 97.5 L303.3 103.2 Z" fill="none" stroke="#C5283D" stroke-width="5" stroke-dasharray="150.7 977.1" stroke-dashoffset="66.1"/><line x1="342.1" y1="140.0" x2="325.0" y2="152.1" stroke="#F5F2EC" stroke-width="3.2"/><line x1="342.1" y1="140.0" x2="325.0" y2="152.1" stroke="#191A1C" stroke-width="3.2" stroke-dasharray="2 2"/><g transform="translate(339.2 172.7) rotate(54.2)"><path d="M-7 0 H5 M1 -4 L6 0 L1 4" fill="none" stroke="#6B6761" stroke-width="1.4"/></g><path d="M333.6 146.1 L355.1 175.9 L380.1 211.4 L382.4 215.1 L383.5 218.9 L384.0 222.3 L383.7 225.6 L383.1 228.1 L379.2 237.7 L377.5 240.2 L375.2 242.0 L373.3 242.9 L369.9 243.5 L366.8 243.2 L363.6 241.8 L360.6 239.2 L357.8 234.2 L343.4 208.2 L340.5 205.4 L337.9 204.4 L334.0 203.4 L325.7 202.8 L321.5 201.3 L318.7 199.0 L316.7 196.1 L315.8 193.3 L313.0 178.8 L311.7 175.0 L309.4 171.7 L306.7 169.4 L303.1 167.4 L299.4 166.4 L289.7 165.6 L285.3 164.4 L282.3 162.7 L279.3 160.0 L277.2 156.5 L276.0 152.9 L275.6 149.5 L275.8 146.4 L276.6 143.8 L282.3 131.0 L283.2 128.5 L283.6 125.0 L283.2 122.6 L282.2 119.2 L280.5 116.2 L277.1 113.4 L272.9 110.8 L267.9 107.8 L263.5 105.7 L260.2 104.5 L255.5 103.3 L250.1 102.9 L245.8 102.8 L242.2 103.5 L239.2 104.5 L234.6 106.1 L229.7 108.4 L223.9 112.5 L219.4 116.7 L200.0 137.0 L199.0 138.2 L196.1 138.7 L169.9 139.2 L168.3 138.9 L166.6 137.5 L166.0 135.4 L165.8 133.7 L163.0 117.1 L159.8 86.2 L159.2 80.5 L159.2 77.7 L159.7 74.8 L160.4 71.8 L161.9 68.7 L163.4 65.7 L168.3 56.3 L168.9 54.9 L168.6 53.5 L167.9 52.2 L166.6 51.2 L165.1 50.6 L163.6 50.6 L161.8 51.6 L160.2 53.6 L153.3 63.7 L147.8 71.4 L144.2 75.9 L141.3 78.8 L138.8 80.6 L134.6 83.5 L130.3 85.4 L125.8 86.4 L118.1 87.0 L110.9 86.8 L105.4 86.0 L99.1 84.2 L92.1 81.7 L84.4 78.1 L79.5 75.5 L75.3 72.5 L71.4 69.2 L67.4 65.0 L63.3 59.8 L60.7 55.3 L58.4 50.4 L53.1 32.7 L50.1 24.9 L48.6 21.7 L46.3 19.3 L43.3 17.7 L39.6 16.7 L35.1 16.5 L30.9 16.8 L26.7 17.4 L22.6 18.8 L19.2 21.0 L17.0 24.0 L16.0 27.0 L16.0 30.9 L16.7 33.9 L17.8 36.9 L19.8 39.5 L23.9 43.9 L29.0 48.8 L34.0 53.8 L40.4 59.4 L47.8 65.2 L55.4 70.7 L63.9 75.6 L71.6 80.2 L79.5 83.9 L92.4 89.3 L106.5 96.0 L123.6 103.4 L140.7 110.1 L152.5 115.2 L167.6 122.2 L171.2 123.4 L174.7 123.7 L178.5 123.3 L182.2 122.5 L189.0 120.4 L195.3 117.8 L200.6 115.0 L206.1 111.3 L216.6 102.8 L231.0 91.2 L234.9 88.3 L237.7 86.6 L240.3 85.2 L242.1 84.3 L244.2 84.9 L247.1 87.8 L249.2 89.8 L250.9 90.4 L252.6 90.2 L254.7 89.0 L258.1 86.3 L262.0 83.9 L266.2 82.5 L271.2 82.4 L275.8 83.0 L280.7 84.4 L285.4 86.6 L289.5 88.9 L294.4 92.8 L298.8 97.5 L303.3 103.2 Z" fill="none" stroke="#1F5FD6" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="0 1058.5 69.3 1127.8"/><path d="M333.6 146.1 L355.1 175.9 L380.1 211.4 L382.4 215.1 L383.5 218.9 L384.0 222.3 L383.7 225.6 L383.1 228.1 L379.2 237.7 L377.5 240.2 L375.2 242.0 L373.3 242.9 L369.9 243.5 L366.8 243.2 L363.6 241.8 L360.6 239.2 L357.8 234.2 L343.4 208.2 L340.5 205.4 L337.9 204.4 L334.0 203.4 L325.7 202.8 L321.5 201.3 L318.7 199.0 L316.7 196.1 L315.8 193.3 L313.0 178.8 L311.7 175.0 L309.4 171.7 L306.7 169.4 L303.1 167.4 L299.4 166.4 L289.7 165.6 L285.3 164.4 L282.3 162.7 L279.3 160.0 L277.2 156.5 L276.0 152.9 L275.6 149.5 L275.8 146.4 L276.6 143.8 L282.3 131.0 L283.2 128.5 L283.6 125.0 L283.2 122.6 L282.2 119.2 L280.5 116.2 L277.1 113.4 L272.9 110.8 L267.9 107.8 L263.5 105.7 L260.2 104.5 L255.5 103.3 L250.1 102.9 L245.8 102.8 L242.2 103.5 L239.2 104.5 L234.6 106.1 L229.7 108.4 L223.9 112.5 L219.4 116.7 L200.0 137.0 L199.0 138.2 L196.1 138.7 L169.9 139.2 L168.3 138.9 L166.6 137.5 L166.0 135.4 L165.8 133.7 L163.0 117.1 L159.8 86.2 L159.2 80.5 L159.2 77.7 L159.7 74.8 L160.4 71.8 L161.9 68.7 L163.4 65.7 L168.3 56.3 L168.9 54.9 L168.6 53.5 L167.9 52.2 L166.6 51.2 L165.1 50.6 L163.6 50.6 L161.8 51.6 L160.2 53.6 L153.3 63.7 L147.8 71.4 L144.2 75.9 L141.3 78.8 L138.8 80.6 L134.6 83.5 L130.3 85.4 L125.8 86.4 L118.1 87.0 L110.9 86.8 L105.4 86.0 L99.1 84.2 L92.1 81.7 L84.4 78.1 L79.5 75.5 L75.3 72.5 L71.4 69.2 L67.4 65.0 L63.3 59.8 L60.7 55.3 L58.4 50.4 L53.1 32.7 L50.1 24.9 L48.6 21.7 L46.3 19.3 L43.3 17.7 L39.6 16.7 L35.1 16.5 L30.9 16.8 L26.7 17.4 L22.6 18.8 L19.2 21.0 L17.0 24.0 L16.0 27.0 L16.0 30.9 L16.7 33.9 L17.8 36.9 L19.8 39.5 L23.9 43.9 L29.0 48.8 L34.0 53.8 L40.4 59.4 L47.8 65.2 L55.4 70.7 L63.9 75.6 L71.6 80.2 L79.5 83.9 L92.4 89.3 L106.5 96.0 L123.6 103.4 L140.7 110.1 L152.5 115.2 L167.6 122.2 L171.2 123.4 L174.7 123.7 L178.5 123.3 L182.2 122.5 L189.0 120.4 L195.3 117.8 L200.6 115.0 L206.1 111.3 L216.6 102.8 L231.0 91.2 L234.9 88.3 L237.7 86.6 L240.3 85.2 L242.1 84.3 L244.2 84.9 L247.1 87.8 L249.2 89.8 L250.9 90.4 L252.6 90.2 L254.7 89.0 L258.1 86.3 L262.0 83.9 L266.2 82.5 L271.2 82.4 L275.8 83.0 L280.7 84.4 L285.4 86.6 L289.5 88.9 L294.4 92.8 L298.8 97.5 L303.3 103.2 Z" fill="none" stroke="#1F5FD6" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="0 0.0 68.0 1127.8"/><path d="M333.6 146.1 L355.1 175.9 L380.1 211.4 L382.4 215.1 L383.5 218.9 L384.0 222.3 L383.7 225.6 L383.1 228.1 L379.2 237.7 L377.5 240.2 L375.2 242.0 L373.3 242.9 L369.9 243.5 L366.8 243.2 L363.6 241.8 L360.6 239.2 L357.8 234.2 L343.4 208.2 L340.5 205.4 L337.9 204.4 L334.0 203.4 L325.7 202.8 L321.5 201.3 L318.7 199.0 L316.7 196.1 L315.8 193.3 L313.0 178.8 L311.7 175.0 L309.4 171.7 L306.7 169.4 L303.1 167.4 L299.4 166.4 L289.7 165.6 L285.3 164.4 L282.3 162.7 L279.3 160.0 L277.2 156.5 L276.0 152.9 L275.6 149.5 L275.8 146.4 L276.6 143.8 L282.3 131.0 L283.2 128.5 L283.6 125.0 L283.2 122.6 L282.2 119.2 L280.5 116.2 L277.1 113.4 L272.9 110.8 L267.9 107.8 L263.5 105.7 L260.2 104.5 L255.5 103.3 L250.1 102.9 L245.8 102.8 L242.2 103.5 L239.2 104.5 L234.6 106.1 L229.7 108.4 L223.9 112.5 L219.4 116.7 L200.0 137.0 L199.0 138.2 L196.1 138.7 L169.9 139.2 L168.3 138.9 L166.6 137.5 L166.0 135.4 L165.8 133.7 L163.0 117.1 L159.8 86.2 L159.2 80.5 L159.2 77.7 L159.7 74.8 L160.4 71.8 L161.9 68.7 L163.4 65.7 L168.3 56.3 L168.9 54.9 L168.6 53.5 L167.9 52.2 L166.6 51.2 L165.1 50.6 L163.6 50.6 L161.8 51.6 L160.2 53.6 L153.3 63.7 L147.8 71.4 L144.2 75.9 L141.3 78.8 L138.8 80.6 L134.6 83.5 L130.3 85.4 L125.8 86.4 L118.1 87.0 L110.9 86.8 L105.4 86.0 L99.1 84.2 L92.1 81.7 L84.4 78.1 L79.5 75.5 L75.3 72.5 L71.4 69.2 L67.4 65.0 L63.3 59.8 L60.7 55.3 L58.4 50.4 L53.1 32.7 L50.1 24.9 L48.6 21.7 L46.3 19.3 L43.3 17.7 L39.6 16.7 L35.1 16.5 L30.9 16.8 L26.7 17.4 L22.6 18.8 L19.2 21.0 L17.0 24.0 L16.0 27.0 L16.0 30.9 L16.7 33.9 L17.8 36.9 L19.8 39.5 L23.9 43.9 L29.0 48.8 L34.0 53.8 L40.4 59.4 L47.8 65.2 L55.4 70.7 L63.9 75.6 L71.6 80.2 L79.5 83.9 L92.4 89.3 L106.5 96.0 L123.6 103.4 L140.7 110.1 L152.5 115.2 L167.6 122.2 L171.2 123.4 L174.7 123.7 L178.5 123.3 L182.2 122.5 L189.0 120.4 L195.3 117.8 L200.6 115.0 L206.1 111.3 L216.6 102.8 L231.0 91.2 L234.9 88.3 L237.7 86.6 L240.3 85.2 L242.1 84.3 L244.2 84.9 L247.1 87.8 L249.2 89.8 L250.9 90.4 L252.6 90.2 L254.7 89.0 L258.1 86.3 L262.0 83.9 L266.2 82.5 L271.2 82.4 L275.8 83.0 L280.7 84.4 L285.4 86.6 L289.5 88.9 L294.4 92.8 L298.8 97.5 L303.3 103.2 Z" fill="none" stroke="#1F5FD6" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="0 747.7 155.4 1127.8"/><line x1="252.2" y1="82.1" x2="260.9" y2="93.0" stroke="#1F5FD6" stroke-width="2"/><line x1="256.5" y1="87.6" x2="256.5" y2="45.6" stroke="#1F5FD6" stroke-width=".7"/><rect x="250.0" y="39.1" width="13" height="13" fill="#1F5FD6"/><text x="256.5" y="48.4" font-family="IBM Plex Mono, monospace" font-size="7.6" font-weight="600" fill="#FFFFFF" text-anchor="middle">D</text><line x1="381.3" y1="232.6" x2="400.4" y2="251.6" stroke="#C5283D" stroke-width=".8"/><circle cx="400.4" cy="251.6" r="7.2" fill="#C5283D"/><text x="400.4" y="254.5" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text><line x1="167.5" y1="51.9" x2="167.5" y2="9.9" stroke="#C5283D" stroke-width=".8"/><circle cx="167.5" cy="9.9" r="7.2" fill="#C5283D"/><text x="167.5" y="12.8" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">11</text><line x1="16.8" y1="24.6" x2="0.7" y2="63.4" stroke="#C5283D" stroke-width=".8"/><circle cx="0.7" cy="63.4" r="7.2" fill="#C5283D"/><text x="0.7" y="66.3" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">14</text><line x1="172.1" y1="123.5" x2="133.3" y2="139.5" stroke="#C5283D" stroke-width=".8"/><circle cx="133.3" cy="139.5" r="7.2" fill="#C5283D"/><text x="133.3" y="142.4" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#FFFFFF" text-anchor="middle">15</text></svg><div class="map-note"><span class="map-key"><span><i class="key-zone"></i>Straight Mode zone</span><span><b class="key-det">D</b> Overtake detection</span></span>Red: start/finish straight · Arrow: direction of travel · Corners 1, 11, 14 and 15 placed on the official outline; zone ends drawn from published corner references, so they are approximate. Outline: f1-circuits (MIT).</div></div>
+    <div><table class="facts"><tbody><tr><td>Circuit length</td><td>5.807 km<span class="k k-verified">Verified</span></td></tr><tr><td>Race laps</td><td>53<span class="k k-verified">Verified</span></td></tr><tr><td>Race distance</td><td>307.471 km<span class="k k-verified">Verified</span></td></tr><tr><td>Corners</td><td>18, clockwise<span class="k k-verified">Verified</span></td></tr><tr><td>First Grand Prix</td><td>1987<span class="k k-verified">Verified</span></td></tr><tr><td>Lap record (2003 layout)</td><td>1:30.965 (2025)<span class="k k-verified">Verified</span></td></tr></tbody></table><div class="aids"><b>Overtaking aids</b><span class="k k-verified">Verified</span><br>Two Straight Mode zones, fewer than at most circuits: the start/finish straight, and from the exit of Spoon to just before 130R. Overtake detection is at the penultimate corner, Turn 17, with the boost on the start/finish straight.</div></div>
+  </div>
+  <div class="key"><div><b>The Esses<span class="k k-analysis">Analysis</span></b>Turns 3 to 7: a flowing sequence where one mistake costs time through every corner after it.</div><div><b>Spoon<span class="k k-analysis">Analysis</span></b>The long double left-hander, Turns 13 and 14. A good exit sets up the run past the Straight Mode zone to 130R.</div><div><b>130R and the chicane<span class="k k-analysis">Analysis</span></b>130R (Turn 15) is one of F1&#x27;s fastest corners. The chicane after it is the last braking zone of the lap.</div><div><b>Pit lane<span class="k k-measured">Measured</span></b>About 23.5 seconds from pit entry to exit in recent years.</div></div>
+  <div class="callout">A figure-of-eight of high-speed corners that punishes the tyres more than most tracks; the FIA limited Straight Mode to two zones here.<span class="k k-analysis">Analysis</span></div>
+  <h3 class="sec" style="margin-top:3mm">Terms used in this programme</h3>
+  <div class="gloss"><div><b>Undercut</b>Pitting before a rival to use new tyres&#x27; extra pace to get ahead when they stop.</div><div><b>Overcut</b>Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic.</div><div><b>Pit window</b>The range of laps when a stop makes strategic sense.</div><div><b>Degradation</b>How quickly a tyre loses grip and lap time as it wears.</div><div><b>VSC</b>Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake.</div><div><b>Safety Car</b>A physical car leads the field at reduced speed, bunching everyone up behind it.</div><div><b>Straight Mode</b>2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS.</div><div><b>Overtake Mode</b>Extra electrical energy for a car within one second of the car ahead at the detection point.</div><div><b>Parc fermé</b>From qualifying until the race, cars cannot be changed without a penalty.</div></div>
+  <div class="legend" style="margin-top:2.5mm"><span><span class="k k-verified">Verified</span>official source</span><span><span class="k k-measured">Measured</span>computed from timing data or the outline</span><span><span class="k k-estimate">Estimate</span>sourced estimate</span><span><span class="k k-analysis">Analysis</span>our editorial view</span></div>
+  <div class="run-foot"><span>JP Motorsport Journal · JP Race Day</span><span>Facts: f1db · Verified 8 December 2026</span><span class="num">2 / 4</span></div>
+</section>
+<section class="page">
+  <div class="run-head"><span class="brand">JP Race Day Programme</span><span>Japanese GP · Annual edition · Round 3</span><span>The Strategy Desk</span></div>
+  <div class="kicker">03 · The Strategy Desk</div>
+  <h2 class="page-title">What a pit stop really costs</h2>
+  <p class="page-dek" style="margin-bottom:3.5mm">Time in the pit lane is not the same as time lost. What matters is the race time a stop costs compared with staying out, and that changes when the race is neutralised.</p>
+  <table class="loss-table"><thead><tr><th>Conditions</th><th>Time in pit lane</th><th>Net race-time loss</th><th>Saving vs green</th></tr></thead><tbody><tr><td>Green flag</td><td class="big">about 24 s<span class="k k-measured">Measured</span></td><td class="big">see note<span class="k k-estimate">Estimate</span></td><td class="big">—</td></tr><tr><td>Virtual Safety Car</td><td class="big">about 24 s<span class="k k-measured">Measured</span></td><td class="big">less than green<span class="k k-estimate">Estimate</span></td><td class="big">roughly 17–40%</td></tr><tr><td>Safety Car</td><td class="big">about 24 s<span class="k k-measured">Measured</span></td><td class="big">less again<span class="k k-estimate">Estimate</span></td><td class="big">roughly 35–60%</td></tr></tbody></table>
+  <ul class="notes"><li>Time in the pit lane is measured: the median from pit entry to pit exit at Suzuka was 23.8 s in 2023, 23.4 s in 2024, 23.5 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.</li><li>Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss.</li></ul>
+  <div class="tyre-plan"><h4>Tyre strategy<span class="k k-verified">Verified</span></h4>
+    <p class="tp-sum">Pirelli expects one stop: medium to hard, stopping between laps 15 and 21, is the most likely plan, with soft to hard very close on total race time. Two stops would cost about 10 seconds.</p>
+    <div class="tp-seqs"><div class="tp-seq"><span class="tp-lab"><b>One stop</b>Most likely</span><span class="tp-chips"><span class="tp-chip tp-M">Medium</span><span class="tp-arrow">→</span><span class="tp-chip tp-H">Hard</span></span><span class="tp-note">Stop between laps 15 and 21.</span></div><div class="tp-seq"><span class="tp-lab"><b>One stop</b>Very close</span><span class="tp-chips"><span class="tp-chip tp-S">Soft</span><span class="tp-arrow">→</span><span class="tp-chip tp-H">Hard</span></span><span class="tp-note">Stop between laps 13 and 19.</span></div><div class="tp-seq"><span class="tp-lab"><b>Two stops</b>About 10 s slower</span><span class="tp-chips"></span><span class="tp-note">Pirelli sees it as an option for a driver starting on the soft to gain places early.</span></div></div>
+    <div class="tp-foot"><div class="tp-deltas"><span class="tp-d-head">Pace gap per lap</span><span class="tp-d-lab">Not published by Pirelli for this race.</span></div><div class="tp-legend"><span><i class="tp-S"></i>Soft (C3)</span><span><i class="tp-M"></i>Medium (C2)</span><span><i class="tp-H"></i>Hard (C1)</span><span class="tp-src">Pirelli on race morning, as reported by GPblog and F1Technical.</span></div></div></div>
+  <div class="cols2">
+    <div class="panel"><h4>One stop or two?</h4><table class="hist"><tbody><tr><td class="num">2023</td><td><b>Two stops</b></td><td>Nine stopped twice of the top 10, one stopped once<span class="k k-measured">Measured</span></td></tr><tr><td class="num">2024</td><td><b>Two stops</b></td><td>Nine of the top 10 stopped twice, after a tyre change under a lap-1 red flag<span class="k k-measured">Measured</span></td></tr><tr><td class="num">2025</td><td><b>One stop</b></td><td>All of the top 10 stopped once<span class="k k-measured">Measured</span></td></tr></tbody></table><p>Pirelli has nominated C1 (hard), C2 (medium) and C3 (soft), the three hardest compounds of 2026.<span class="k k-verified">Verified</span></p></div>
+    <div class="panel"><h4>Undercut and overcut</h4><p>Undercut: pit first and use the new tyres&#x27; extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.</p><p>Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.</p><h4 style="margin-top:2.5mm">If the VSC or Safety Car comes out</h4><p>Safety Cars have historically been rare at Suzuka, so a cheap stop is less likely than at most tracks. If one comes inside the window, everyone will take it.<span class="k k-analysis">Analysis</span></p></div>
+  </div>
+  <div class="watch"><h4>What to Watch</h4><ol><li>The front row. Antonelli and Russell, four points apart.</li><li>Verstappen from 11th. He has won here four years running.</li><li>Two Straight Mode zones. Fewer chances to pass than at the first two rounds.</li></ol></div>
+  <div class="run-foot"><span>JP Motorsport Journal · JP Race Day</span><span>Pit times: f1db · Compounds and strategy: Pirelli · Verified 8 December 2026</span><span class="num">3 / 4</span></div>
+</section>
+<section class="page">
+  <div class="run-head"><span class="brand">JP Race Day Programme</span><span>Japanese GP · Annual edition · Round 3</span><span>The Viewer&#x27;s Briefing</span></div>
+  <div class="kicker">04 · The Viewer's Briefing</div>
+  <h2 class="page-title">Your race-day reference</h2>
+  <div class="brief-grid">
+    <div>
+      <div class="start-box"><span class="big">14:00 JST</span><span class="small">Lights out · Sunday 29 March 2026<br>JST (UTC+9), local time in Suzuka</span></div>
+      <h3 class="sec">Weekend schedule<span class="k k-verified">Verified</span></h3>
+      <table class="sched tight"><tbody><tr class=""><td>Fri 27 Mar</td><td>Practice 1</td><td class="t">11:30 JST</td></tr><tr class=""><td>Fri 27 Mar</td><td>Practice 2</td><td class="t">15:00 JST</td></tr><tr class=""><td>Sat 28 Mar</td><td>Practice 3</td><td class="t">11:30 JST</td></tr><tr class=""><td>Sat 28 Mar</td><td>Qualifying</td><td class="t">15:00 JST</td></tr><tr class="race"><td>Sun 29 Mar</td><td>Grand Prix (53 laps)</td><td class="t">14:00 JST</td></tr></tbody></table>
+      <h3 class="sec" style="margin-top:3mm">Starting grid</h3>
+      <table class="tight grid"><tbody><tr><td class="num">1</td><td><span class="stripe" style="background:#00A19C"></span>Kimi Antonelli</td><td class="num">2</td><td><span class="stripe" style="background:#00A19C"></span>George Russell</td></tr><tr><td class="num">3</td><td><span class="stripe" style="background:#FF8000"></span>Oscar Piastri</td><td class="num">4</td><td><span class="stripe" style="background:#DC0000"></span>Charles Leclerc</td></tr><tr><td class="num">5</td><td><span class="stripe" style="background:#FF8000"></span>Lando Norris</td><td class="num">6</td><td><span class="stripe" style="background:#DC0000"></span>Lewis Hamilton</td></tr><tr><td class="num">7</td><td><span class="stripe" style="background:#FF87BC"></span>Pierre Gasly</td><td class="num">8</td><td><span class="stripe" style="background:#3671C6"></span>Isack Hadjar</td></tr><tr><td class="num">9</td><td><span class="stripe" style="background:#A6192E"></span>Gabriel Bortoleto</td><td class="num">10</td><td><span class="stripe" style="background:#6C98FF"></span>Arvid Lindblad</td></tr><tr><td class="num">11</td><td><span class="stripe" style="background:#3671C6"></span>Max Verstappen</td><td class="num">12</td><td><span class="stripe" style="background:#B6BABD"></span>Esteban Ocon</td></tr><tr><td class="num">13</td><td><span class="stripe" style="background:#A6192E"></span>Nico Hülkenberg</td><td class="num">14</td><td><span class="stripe" style="background:#6C98FF"></span>Liam Lawson</td></tr><tr><td class="num">15</td><td><span class="stripe" style="background:#FF87BC"></span>Franco Colapinto</td><td class="num">16</td><td><span class="stripe" style="background:#00A3E0"></span>Carlos Sainz</td></tr><tr><td class="num">17</td><td><span class="stripe" style="background:#00A3E0"></span>Alexander Albon</td><td class="num">18</td><td><span class="stripe" style="background:#B6BABD"></span>Oliver Bearman</td></tr><tr><td class="num">19</td><td><span class="stripe" style="background:#C9A227"></span>Sergio Pérez</td><td class="num">20</td><td><span class="stripe" style="background:#C9A227"></span>Valtteri Bottas</td></tr><tr><td class="num">21</td><td><span class="stripe" style="background:#229971"></span>Fernando Alonso</td><td class="num">22</td><td><span class="stripe" style="background:#229971"></span>Lance Stroll</td></tr></tbody></table><p class="muted" style="font-size:7.2pt;margin-top:1mm">Formula 1&#x27;s official starting grid. No grid penalties. Pole: Antonelli, 1:28.778.</p>
+      <h3 class="sec" style="margin-top:3mm">Key battles</h3>
+      <table class="tight battles"><tbody><tr><td><b>The lead</b></td><td>Russell 51, Antonelli 47.</td></tr><tr><td><b>Ferrari</b></td><td>Leclerc 34, Hamilton 33; they start 4th and 6th.</td></tr><tr><td><b>Midfield</b></td><td>Bearman 17, fifth in the standings, starts 18th.</td></tr></tbody></table>
+    </div>
+    <div>
+      <h3 class="sec">Standings entering the race<span class="k k-verified">Verified</span></h3><table class="tight"><thead><tr><th class="num">Pos</th><th>Driver</th><th class="num">Pts</th></tr></thead><tbody><tr><td class="num">1</td><td><span class="stripe" style="background:#00A19C"></span>George Russell</td><td class="num">51</td></tr><tr><td class="num">2</td><td><span class="stripe" style="background:#00A19C"></span>Kimi Antonelli</td><td class="num">47</td></tr><tr><td class="num">3</td><td><span class="stripe" style="background:#DC0000"></span>Charles Leclerc</td><td class="num">34</td></tr><tr><td class="num">4</td><td><span class="stripe" style="background:#DC0000"></span>Lewis Hamilton</td><td class="num">33</td></tr><tr><td class="num">5</td><td><span class="stripe" style="background:#B6BABD"></span>Oliver Bearman</td><td class="num">17</td></tr><tr><td class="num">6</td><td><span class="stripe" style="background:#FF8000"></span>Lando Norris</td><td class="num">15</td></tr><tr><td class="num">7</td><td><span class="stripe" style="background:#FF87BC"></span>Pierre Gasly</td><td class="num">9</td></tr><tr><td class="num">8</td><td><span class="stripe" style="background:#3671C6"></span>Max Verstappen</td><td class="num">8</td></tr><tr><td class="num">9</td><td><span class="stripe" style="background:#6C98FF"></span>Liam Lawson</td><td class="num">8</td></tr><tr><td class="num">10</td><td><span class="stripe" style="background:#6C98FF"></span>Arvid Lindblad</td><td class="num">4</td></tr></tbody></table><table class="tight" style="margin-top:2mm"><thead><tr><th class="num">Pos</th><th>Constructor</th><th class="num">Pts</th></tr></thead><tbody><tr><td class="num">1</td><td><span class="stripe" style="background:#00A19C"></span>Mercedes</td><td class="num">98</td></tr><tr><td class="num">2</td><td><span class="stripe" style="background:#DC0000"></span>Ferrari</td><td class="num">67</td></tr><tr><td class="num">3</td><td><span class="stripe" style="background:#FF8000"></span>McLaren</td><td class="num">18</td></tr><tr><td class="num">4</td><td><span class="stripe" style="background:#B6BABD"></span>Haas</td><td class="num">17</td></tr><tr><td class="num">5</td><td><span class="stripe" style="background:#3671C6"></span>Red Bull</td><td class="num">12</td></tr></tbody></table>
+      <h3 class="sec" style="margin-top:3mm">Five things to watch</h3>
+      <ol class="five"><li>Antonelli&#x27;s second pole in a row.</li><li>Russell defending a four-point lead from second.</li><li>Piastri third: McLaren&#x27;s best grid slot of 2026.</li><li>Verstappen from 11th at a track he has won at four years in a row.</li><li>Gasly seventh: Alpine&#x27;s best grid slot of the season, matching China.</li></ol>
+    </div>
+  </div>
+  
+  <div class="sources"><div><b>Sources</b> (last verified 8 December 2026)</div><div>f1db: results, grid, timing, pit stops and standings (CC BY 4.0): <a href="https://github.com/f1db/f1db">github.com</a></div><div>f1-circuits, track outline (MIT): <a href="https://github.com/bacinger/f1-circuits">github.com</a></div><div>VSC and SC savings: FormulaDream; Race Sundays: <a href="https://www.formuladream.app/blog/f1-pit-stop-cost-measured">formuladream.app</a></div><div>2026 aero rules: Motor Sport: <a href="https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/">motorsportmagazine.com</a></div><div>Compounds: Formula1.com: <a href="https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-japanese-grand-prix.4V0p1BrC3PbEiWNzsivaSr">formula1.com</a></div><div>Pirelli strategy: GPblog; F1Technical: <a href="https://www.gpblog.com/en/news/verstappen-advantage-revealed-as-pirelli-confirm-tyre-strategies-for-japanese-gp">gpblog.com</a></div><div>Straight Mode zones: PlanetF1; Formula1.com circuit guide: <a href="https://www.planetf1.com/news/fia-japanese-grand-prix-2026-suzuka-active-aero">planetf1.com</a></div><div>Overtake detection: Formula1.com circuit guide: <a href="https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-suzuka-circuit.2BbgsRdkeux78UBGbmYiZV">formula1.com</a></div></div>
+  <div class="run-foot"><span>JP Motorsport Journal · JP Race Day</span><span><a href="https://jpmotorsportjournal.com">jpmotorsportjournal.com</a> · All times local to the circuit</span><span class="num">4 / 4</span></div>
+</section>
+</body></html>

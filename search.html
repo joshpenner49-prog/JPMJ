@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-race-week="annual">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search — JP Motorsport Journal</title>
+<meta name="description" content="Search JP Motorsport Journal: race recaps, verdicts, drivers and the 2027 calendar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Search — JP Motorsport Journal">
+<meta property="og:description" content="Search JP Motorsport Journal: race recaps, verdicts, drivers and the 2027 calendar.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:site_name" content="JP Motorsport Journal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Search — JP Motorsport Journal">
+<meta name="twitter:description" content="Search JP Motorsport Journal: race recaps, verdicts, drivers and the 2027 calendar.">
+<meta name="twitter:image" content="og-image.png">
+
+<link rel="icon" href="img/insignia.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#191A1C">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without blocking first paint; text shows in a size-matched fallback until they arrive -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="race-week.css">
+<link rel="stylesheet" href="search.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="masthead-meta">
+      <span>EST. 2026</span>
+      <span>SEASON 2026 · ALL 23 ROUNDS COMPLETE · SEE YOU IN 2027</span>
+    </div>
+    <a href="index.html" class="masthead-brand">
+      <span class="masthead-insignia"><span data-insignia data-size="64" data-theme="light" data-decorative><img src="img/insignia.svg" alt="" width="64" height="64"></span></span>
+      <span class="masthead-wordmark">JP Motorsport Journal</span>
+    </a>
+    <nav class="masthead-nav" aria-label="Primary">
+      <ul>
+        <li><a href="season-2027.html">2027 Season</a></li>
+        <li><a href="archive.html">Archive</a></li>
+        <li><a href="standings.html">Standings</a></li>
+        <li><a href="drivers.html">Drivers</a></li>
+        <li><a href="verdict.html">The Verdict</a></li>
+        <li><a href="lightsout.html">Lights Out</a></li>
+        <li><a href="raceday.html">JP Race Day</a></li>
+        <li class="nav-search"><a href="search.html" class="active" aria-current="page">Search</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="wrap sr" aria-labelledby="sr-h">
+    <div class="hero-eyebrow">Search</div>
+    <h1 id="sr-h">Find it on the Journal</h1>
+    <form class="sr-form" role="search" action="search.html" data-search-form>
+      <label class="visually-hidden" for="sr-q">Search the site</label>
+      <input id="sr-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try Verstappen, Monaco or Sprint" data-search-input>
+      <button type="submit">Search</button>
+    </form>
+    <p class="sr-status meta-mono" role="status" aria-live="polite" data-search-status></p>
+    <noscript><p class="sr-status">Search needs JavaScript. The <a href="archive.html">race archive</a> and <a href="verdict.html">verdicts</a> list every race.</p></noscript>
+    <ol class="sr-list" data-search-results></ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-wordmark">JP Motorsport Journal</a>
+      <p class="footer-tagline">Breaking news, deep-dive race recaps, and the strategy calls that decide championships — from the paddock to your feed. Written by one person who watches every session.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="#" data-cookie-settings>Cookie choices</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-meta">
+    <span>EST. 2026 · © 2026 JP MOTORSPORT JOURNAL</span>
+    <a href="mailto:joshpenner49@gmail.com">joshpenner49@gmail.com</a>
+    <span>LAST UPDATED DEC 6, 2026</span>
+  </div>
+  <div class="wrap footer-legal">
+    <p>Some links on this site may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
+    <p>Circuit outlines from <a href="https://github.com/bacinger/f1-circuits">f1-circuits</a> by Tomislav Bacinger (<a href="licenses/f1-circuits-LICENSE">MIT</a>). Results and driver statistics from <a href="https://github.com/f1db/f1db">f1db</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  </div>
+</footer>
+
+<script src="js/search.js" defer></script>
+<script src="script.js"></script>
+<script src="js/precision-mark.js" defer></script>
+<script src="analytics.js" defer></script>
+</body>
+</html>

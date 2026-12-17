@@ -1,0 +1,180 @@
+{
+  "season": 2026,
+  "after_round": 20,
+  "rounds_total": 23,
+  "drivers": [
+    {
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "points": 390
+    },
+    {
+      "name": "Max Verstappen",
+      "team": "Red Bull",
+      "points": 279
+    },
+    {
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 262
+    },
+    {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 261
+    },
+    {
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 249
+    },
+    {
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 246
+    },
+    {
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "points": 152
+    },
+    {
+      "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "points": 122
+    },
+    {
+      "name": "Liam Lawson",
+      "team": "Racing Bulls",
+      "points": 89
+    },
+    {
+      "name": "Pierre Gasly",
+      "team": "Alpine",
+      "points": 42
+    },
+    {
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "points": 38
+    },
+    {
+      "name": "Franco Colapinto",
+      "team": "Alpine",
+      "points": 27
+    },
+    {
+      "name": "Oliver Bearman",
+      "team": "Haas",
+      "points": 23
+    },
+    {
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "points": 14
+    },
+    {
+      "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "points": 14
+    },
+    {
+      "name": "Esteban Ocon",
+      "team": "Haas",
+      "points": 7
+    },
+    {
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "points": 7
+    },
+    {
+      "name": "Carlos Sainz",
+      "team": "Williams",
+      "points": 7
+    },
+    {
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 5
+    },
+    {
+      "name": "Yuki Tsunoda",
+      "team": "Racing Bulls",
+      "points": 1
+    },
+    {
+      "name": "Ryō Hirakawa",
+      "team": "Haas",
+      "points": 1
+    },
+    {
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "points": 0
+    },
+    {
+      "name": "Valtteri Bottas",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Sergio Pérez",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Rafael Câmara",
+      "team": "Haas",
+      "points": 0
+    }
+  ],
+  "constructors": [
+    {
+      "name": "Mercedes",
+      "points": 652
+    },
+    {
+      "name": "Ferrari",
+      "points": 510
+    },
+    {
+      "name": "Red Bull",
+      "points": 415
+    },
+    {
+      "name": "McLaren",
+      "points": 398
+    },
+    {
+      "name": "Racing Bulls",
+      "points": 114
+    },
+    {
+      "name": "Alpine",
+      "points": 69
+    },
+    {
+      "name": "Haas",
+      "points": 31
+    },
+    {
+      "name": "Audi",
+      "points": 28
+    },
+    {
+      "name": "Williams",
+      "points": 12
+    },
+    {
+      "name": "Aston Martin",
+      "points": 7
+    },
+    {
+      "name": "Cadillac",
+      "points": 0
+    }
+  ],
+  "race": "São Paulo Grand Prix",
+  "note": "Standings after Round 20 (São Paulo Grand Prix), from f1db. A snapshot for this edition: it never changes."
+}

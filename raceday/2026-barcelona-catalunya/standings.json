@@ -1,0 +1,165 @@
+{
+  "season": 2026,
+  "after_round": 6,
+  "rounds_total": 23,
+  "drivers": [
+    {
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "points": 156
+    },
+    {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 90
+    },
+    {
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 88
+    },
+    {
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 75
+    },
+    {
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "points": 60
+    },
+    {
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 58
+    },
+    {
+      "name": "Max Verstappen",
+      "team": "Red Bull",
+      "points": 43
+    },
+    {
+      "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "points": 29
+    },
+    {
+      "name": "Liam Lawson",
+      "team": "Racing Bulls",
+      "points": 26
+    },
+    {
+      "name": "Pierre Gasly",
+      "team": "Alpine",
+      "points": 26
+    },
+    {
+      "name": "Oliver Bearman",
+      "team": "Haas",
+      "points": 18
+    },
+    {
+      "name": "Franco Colapinto",
+      "team": "Alpine",
+      "points": 15
+    },
+    {
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "points": 13
+    },
+    {
+      "name": "Carlos Sainz",
+      "team": "Williams",
+      "points": 6
+    },
+    {
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 5
+    },
+    {
+      "name": "Esteban Ocon",
+      "team": "Haas",
+      "points": 3
+    },
+    {
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "points": 2
+    },
+    {
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "points": 1
+    },
+    {
+      "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "points": 0
+    },
+    {
+      "name": "Valtteri Bottas",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Sergio Pérez",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "points": 0
+    }
+  ],
+  "constructors": [
+    {
+      "name": "Mercedes",
+      "points": 244
+    },
+    {
+      "name": "Ferrari",
+      "points": 165
+    },
+    {
+      "name": "McLaren",
+      "points": 118
+    },
+    {
+      "name": "Red Bull",
+      "points": 72
+    },
+    {
+      "name": "Alpine",
+      "points": 41
+    },
+    {
+      "name": "Racing Bulls",
+      "points": 39
+    },
+    {
+      "name": "Haas",
+      "points": 21
+    },
+    {
+      "name": "Williams",
+      "points": 11
+    },
+    {
+      "name": "Audi",
+      "points": 2
+    },
+    {
+      "name": "Aston Martin",
+      "points": 1
+    },
+    {
+      "name": "Cadillac",
+      "points": 0
+    }
+  ],
+  "race": "Monaco Grand Prix",
+  "note": "Standings after Round 6 (Monaco Grand Prix), from f1db. A snapshot for this edition: it never changes."
+}

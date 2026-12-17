@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-race-week="singapore">
+<html lang="en" data-race-week="annual">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,44 +15,51 @@
 <meta name="twitter:description" content="Every 2026 Formula 1 Grand Prix, results and recaps in one place.">
 <meta name="twitter:image" content="og-image.png">
 
+<link rel="icon" href="img/insignia.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#191A1C">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Titillium+Web:wght@400;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without blocking first paint; text shows in a size-matched fallback until they arrive -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="race-week.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="top-strip">
-  <div class="wrap">
-    <span><span class="dot"></span>SEASON 2026 — 16 OF 23 ROUNDS COMPLETE</span>
-    <span>NEXT: SINGAPORE GP · OCT 9–11</span>
-  </div>
-</div>
-
-<header class="site-header">
-  <div class="wrap nav-row">
-    <a href="index.html" class="logo"><span class="mark">JP</span> MOTORSPORT JOURNAL</a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav class="main-nav">
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="masthead-meta">
+      <span>EST. 2026</span>
+      <span>SEASON 2026 · ALL 23 ROUNDS COMPLETE · SEE YOU IN 2027</span>
+    </div>
+    <a href="index.html" class="masthead-brand">
+      <span class="masthead-insignia"><span data-insignia data-size="64" data-theme="light" data-decorative><img src="img/insignia.svg" alt="" width="64" height="64"></span></span>
+      <span class="masthead-wordmark">JP Motorsport Journal</span>
+    </a>
+    <nav class="masthead-nav" aria-label="Primary">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="archive.html" class="active">Race Archive</a></li>
+        <li><a href="season-2027.html">2027 Season</a></li>
+        <li><a href="archive.html" class="active" aria-current="page">Archive</a></li>
         <li><a href="standings.html">Standings</a></li>
         <li><a href="drivers.html">Drivers</a></li>
         <li><a href="verdict.html">The Verdict</a></li>
         <li><a href="lightsout.html">Lights Out</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="raceday.html">JP Race Day</a></li>
+        <li class="nav-search"><a href="search.html">Search</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="hero wrap" style="grid-template-columns: 1fr; padding-bottom: 24px;">
     <div>
       <div class="hero-eyebrow">2026 season</div>
-      <div class="rw-tag"><span class="rw-dots"><span></span><span></span></span>Singapore Race Week</div>
+      <div class="rw-tag"><span class="rw-dots"><span></span><span></span></span>The 2026 Annual</div>
       <h1>Race Archive</h1>
       <p class="lede">All 23 rounds of the 2026 season. Click any completed race to open the podium and recap.</p>
     </div>
@@ -70,7 +77,7 @@
 
     <div class="race-list">
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-01" data-status="complete">
         <div class="race-row-head">
           <span class="round">01</span>
           <span class="gp">Australian GP<span class="circuit">Melbourne · Mar 6–8</span></span>
@@ -81,6 +88,7 @@
         <div class="race-detail">
           <p>Charles Leclerc flew off the line to lead into Turn 1, but the season opener became a Mercedes duel — Russell and Antonelli traded the lead lap after lap using the new regulations' Boost and Overtake Mode, with Russell finally making it stick. Antonelli's rookie weekend told its own story: a heavy FP3 crash at Turn 2, then almost no launch off the line on Sunday dropping him to seventh before he carved back through to second.</p>
           <p>Two Virtual Safety Car periods split the strategies — Mercedes pitted under both, Ferrari stayed out both times — and Max Verstappen, who'd qualified 20th, was named Driver of the Day for a recovery drive to sixth. Six cars failed to start or finish, including a late crash for Piastri and DNFs for both Aston Martins.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-albert-park.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Russell — 1:23:06.801</div>
             <div class="p2">🥈 Antonelli +2.974</div>
@@ -89,7 +97,7 @@
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-02" data-status="complete">
         <div class="race-row-head">
           <span class="round">02</span>
           <span class="gp">Chinese GP<span class="circuit">Shanghai · Mar 13–15</span></span>
@@ -100,6 +108,7 @@
         <div class="race-detail">
           <p>Antonelli took the youngest-ever pole in Shanghai, then briefly lost the lead to Hamilton off the line before retaking it before lap two was done. He was never headed again, surviving a nervy moment running deep at the Turn 14 hairpin with four laps to go to beat Russell by 5.5 seconds and become the second-youngest Grand Prix winner in history — and the first Italian winner since Fisichella in 2006.</p>
           <p>"I'm speechless, I'm about to cry, to be honest," Antonelli said afterward. Hamilton claimed Ferrari's first podium of the year in third, while Verstappen and both Aston Martins retired.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-shanghai.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Antonelli — 1:33:15.607</div>
             <div class="p2">🥈 Russell +5.515</div>
@@ -108,7 +117,7 @@
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-03" data-status="complete">
         <div class="race-row-head">
           <span class="round">03</span>
           <span class="gp">Japanese GP<span class="circuit">Suzuka · Mar 27–29</span></span>
@@ -119,15 +128,16 @@
         <div class="race-detail">
           <p>A messy start dropped Antonelli to sixth as Piastri seized the lead into Turn 1, and it looked like Suzuka would go McLaren's way. But a lap-22 Safety Car — triggered by a heavy Oliver Bearman crash at Spoon Curve — arrived just after the leaders had pitted, handing Antonelli a free stop and the track position he needed.</p>
           <p>From there he controlled the race to the flag, claiming his second win from his second pole of the year and becoming the youngest championship leader in F1 history in the process — a record that stood barely two weeks before he'd extend it further in Miami.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-suzuka.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Antonelli — 1:28:03.403</div>
             <div class="p2">🥈 Piastri +13.722</div>
-            <div class="p3">🥉 Leclerc +15.27</div>
+            <div class="p3">🥉 Leclerc +15.270</div>
           </div>
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-04" data-status="complete">
         <div class="race-row-head">
           <span class="round">04</span>
           <span class="gp">Miami GP<span class="circuit">Miami · May 1–3</span></span>
@@ -138,6 +148,7 @@
         <div class="race-detail">
           <p>With storms forecast, the start was moved three hours earlier — and Antonelli, on pole for a third straight weekend, survived a three-way scrap with Verstappen and Leclerc into Turn 1 before the Red Bull spun out of contention. The lead changed hands repeatedly as Norris, Piastri and Verstappen all took turns at the front during the pit-stop sequence, with two separate crashes for Hadjar and Gasly bringing out an early Safety Car.</p>
           <p>Antonelli held firm under late pressure from Norris to make it three wins from three poles — a feat no driver had managed to open a season before — while Russell could only manage fourth, dropping him nearly a full race win behind his teammate in the standings.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-miami.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Antonelli — 1:33:19.273</div>
             <div class="p2">🥈 Norris +3.264</div>
@@ -146,7 +157,7 @@
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-05" data-status="complete">
         <div class="race-row-head">
           <span class="round">05</span>
           <span class="gp">Canadian GP<span class="circuit">Montreal · May 22–24</span></span>
@@ -157,6 +168,7 @@
         <div class="race-detail">
           <p>An intra-Mercedes duel defined the early laps at Gilles-Villeneuve, Russell and Antonelli swapping the lead several times with contact narrowly avoided at the final chicane. The battle ended in heartbreak for Russell, who suffered a sudden power unit failure on lap 30 and had to stop on track — handing Antonelli a commanding lead he'd never relinquish.</p>
           <p>"Not really the way I wanted" to win, Antonelli admitted afterward, but a fourth straight victory stretched his championship lead to 43 points over his idled teammate, with Hamilton coming home a strong second ahead of Verstappen.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-montreal.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Antonelli — 1:28:15.758</div>
             <div class="p2">🥈 Hamilton +10.768</div>
@@ -165,7 +177,7 @@
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-06" data-status="complete">
         <div class="race-row-head">
           <span class="round">06</span>
           <span class="gp">Monaco GP<span class="circuit">Monte Carlo · Jun 5–7</span></span>
@@ -176,15 +188,16 @@
         <div class="race-detail">
           <p>Antonelli snatched pole by four-hundredths of a second and made it count, becoming the youngest ever Monaco winner at 19 years and 9 months — breaking a record Hamilton had held since 2008. Verstappen stalled off the line and retired without completing a lap, while home favorite Leclerc crashed out late at Anthony Noghes as the track surface broke up, triggering a red flag that suspended the race.</p>
           <p>Hamilton brought it home second for a record-equalling eighth Monaco podium, while Russell endured a miserable weekend of penalties that eventually cost him a drive-through. Five wins in a row now for Antonelli on the calendar's most unforgiving circuit — a statement result however you read it.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-monaco.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Antonelli — 2:23:31.243</div>
             <div class="p2">🥈 Hamilton +6.271</div>
-            <div class="p3">🥉 Gasly +20.369</div>
+            <div class="p3">🥉 Hadjar +23.394</div>
           </div>
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-07" data-status="complete">
         <div class="race-row-head">
           <span class="round">07</span>
           <span class="gp">Spanish GP<span class="circuit">Barcelona-Catalunya · Jun 12–14</span></span>
@@ -195,6 +208,7 @@
         <div class="race-detail">
           <p>Russell took pole and looked set to lead the Spanish Grand Prix from the front, but Ferrari's gamble on a three-stop strategy — sharpened by a perfectly timed Virtual Safety Car after Alonso's retirement — handed Hamilton a free pit stop and the race lead. He never looked back, ending a 686-day win drought for his first victory in Ferrari red.</p>
           <p>At 41, Hamilton became the oldest Grand Prix winner since Jack Brabham in 1970. Antonelli, running second, retired with an engine failure just four laps from the flag, and Leclerc failed to finish moments later with a loss of power steering — turning what looked like a Mercedes benefit into the first all-British podium since 1968.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-barcelona-catalunya.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Hamilton — 1:32:28.105</div>
             <div class="p2">🥈 Russell +19.561</div>
@@ -203,7 +217,7 @@
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-08" data-status="complete">
         <div class="race-row-head">
           <span class="round">08</span>
           <span class="gp">Austrian GP<span class="circuit">Spielberg · Jun 26–28</span></span>
@@ -214,6 +228,7 @@
         <div class="race-detail">
           <p>Russell made a clean getaway from pole and led every lap bar the pit windows, but it was far from comfortable — Verstappen recovered from a Saturday qualifying crash to hunt him down in the closing stint, eventually crossing the line just 1.611 seconds back after a tense late charge. Antonelli's afternoon was scrappier: he ran wide twice in the opening laps and had to fight back to the final podium spot, 0.375 seconds behind Verstappen.</p>
           <p>It was Russell's first win since the season-opening race in Australia, and it cut Antonelli's championship cushion down to 40 points — the first time all year the gap had genuinely tightened.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-red-bull-ring.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Russell — 1:26:37.979</div>
             <div class="p2">🥈 Verstappen +1.611</div>
@@ -222,7 +237,7 @@
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-09" data-status="complete">
         <div class="race-row-head">
           <span class="round">09</span>
           <span class="gp">British GP<span class="circuit">Silverstone · Jul 3–5</span></span>
@@ -233,6 +248,7 @@
         <div class="race-detail">
           <p>Ferrari's second win in three races, and it wasn't close on pace even if the finish looked tight — Leclerc converted strong Sprint-weekend form into a lights-to-flag win at Silverstone, his first of the season. Antonelli's home-soil-adjacent weekend stung the most: a wheel shield failure cost him a real shot at victory, leaving Leclerc unchallenged out front once the issue struck.</p>
           <p>Behind him, Russell and Hamilton went wheel-to-wheel for the remaining podium spots in a finish where under a second covered first to third at the flag — Hamilton's result now leaves him just 32 points off Antonelli's championship lead heading toward the summer's back half.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-silverstone.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Leclerc — 1:27:11.335</div>
             <div class="p2">🥈 Russell +0.427</div>
@@ -241,7 +257,7 @@
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-10" data-status="complete">
         <div class="race-row-head">
           <span class="round">10</span>
           <span class="gp">Belgian GP<span class="circuit">Spa-Francorchamps · Jul 17–19</span></span>
@@ -252,6 +268,7 @@
         <div class="race-detail">
           <p>Antonelli's sixth pole of the year got complicated fast — Verstappen snatched the lead at Eau Rouge on lap one before Antonelli reclaimed it down the Kemmel Straight, and his own teammate's race ended in the same corner sequence when Russell made contact with Hamilton and beached his Mercedes in the gravel, triggering a Safety Car.</p>
           <p>Leclerc briefly took the lead through the pit-stop sequence on a well-timed strategy call, but Antonelli hunted him down and made the pass stick with ten laps to go, crossing the line just 1.9 seconds clear. It was his sixth win of the season and stretched his championship lead to 45 points over Hamilton — with Russell's retirement pushing him 50 points back.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-spa-francorchamps.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Antonelli — 1:24:42.479</div>
             <div class="p2">🥈 Leclerc +1.952</div>
@@ -260,7 +277,7 @@
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-11" data-status="complete">
         <div class="race-row-head">
           <span class="round">11</span>
           <span class="gp">Hungarian GP<span class="circuit">Hungaroring · Jul 24–26</span></span>
@@ -270,16 +287,17 @@
         </div>
         <div class="race-detail">
           <p>Norris took pole outright before grid penalties for Hamilton and Antonelli reshuffled the front rows, and converted it into a lights-to-flag-adjacent win — his first of 2026 and his second straight at the Hungaroring. Piastri looked set for a McLaren one-two before contact with a backmarker and a gearbox failure ended his day.</p>
-          <p>Antonelli, starting seventh after his own penalty, fought back to third to protect his championship lead, while Hamilton's miserable run of penalties continued — a pit lane speeding infraction by just 0.1 km/h dropped him behind teammate Leclerc. Full write-up on the <a href="index.html" style="color: var(--blue);">home page</a>.</p>
+          <p>Antonelli, starting seventh after his own penalty, fought back to third to protect his championship lead, while Hamilton's miserable run of penalties continued — a pit lane speeding infraction by just 0.1 km/h dropped him behind teammate Leclerc. Full write-up on the <a href="index.html">home page</a>.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-hungaroring.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Norris — 1:39:56.180</div>
-            <div class="p2">🥈 Verstappen +15.08</div>
-            <div class="p3">🥉 Antonelli +18.72</div>
+            <div class="p2">🥈 Verstappen +15.080</div>
+            <div class="p3">🥉 Antonelli +18.728</div>
           </div>
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-12" data-status="complete">
         <div class="race-row-head">
           <span class="round">12</span>
           <span class="gp">Dutch GP<span class="circuit">Zandvoort · Aug 21–23</span></span>
@@ -290,6 +308,7 @@
         <div class="race-detail">
           <p>Norris made it back-to-back wins, but Zandvoort's likely-final Formula 1 weekend earned every bit of its drama first. The race was red-flagged after just one lap when home favourite Max Verstappen lost the rear of his Red Bull and crashed heavily — he was unhurt, but his run of three straight Zandvoort wins ended before it had really begun. Isack Hadjar sat this one out through injury, with Liam Lawson stepping into the Red Bull seat and Yuki Tsunoda covering his usual Racing Bulls car for the weekend.</p>
           <p>When the race resumed, Antonelli surged from Norris off the restart and led deep into the final third before Norris found the pace to retake him, eventually crossing the line 11.5 seconds clear as rain began falling. Russell completed the podium in third, with Hamilton fourth for Ferrari. Colapinto and Lawson both picked up 10-second penalties for failing to slow for yellow flags, and Sainz was penalized for causing a collision.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-zandvoort.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Norris — 2:04:44.859</div>
             <div class="p2">🥈 Antonelli +11.536</div>
@@ -298,7 +317,7 @@
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-13" data-status="complete">
         <div class="race-row-head">
           <span class="round">13</span>
           <span class="gp">Italian GP<span class="circuit">Monza · Sep 4–6</span></span>
@@ -308,16 +327,17 @@
         </div>
         <div class="race-detail">
           <p>Kimi Antonelli produced one of the most remarkable drives in modern F1, recovering from 19th on the grid to win his home Italian Grand Prix — the first Italian to do so since Ludovico Scarfiotti in 1966. The race was red-flagged early after Charles Leclerc crashed hard at the Parabolica; at the standing restart, Russell led from shock pole-sitter Pierre Gasly. Antonelli sliced through the field and passed teammate Russell for the lead on lap 50 of 53, holding on to win by 3.8 seconds.</p>
-          <p>Max Verstappen completed the podium in third, running the same alternative strategy as Antonelli through a Virtual Safety Car for Lance Stroll's retirement. McLaren's Norris and Piastri were fourth and fifth, while Ferrari's home weekend fell apart — Hamilton recovered only to sixth, and Leclerc was out before lap 2. Liam Lawson, again deputising for the injured Isack Hadjar at Red Bull, finished 14th; Yuki Tsunoda scored a point in tenth covering Lawson's usual Racing Bulls seat. Full write-up on the <a href="index.html" style="color: var(--blue);">home page</a>.</p>
+          <p>Max Verstappen completed the podium in third, running the same alternative strategy as Antonelli through a Virtual Safety Car for Lance Stroll's retirement. McLaren's Norris and Piastri were fourth and fifth, while Ferrari's home weekend fell apart — Hamilton recovered only to sixth, and Leclerc was out before lap 2. Liam Lawson, again deputising for the injured Isack Hadjar at Red Bull, finished 14th; Yuki Tsunoda scored a point in tenth covering Lawson's usual Racing Bulls seat. Full write-up on the <a href="index.html">home page</a>.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-monza.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Antonelli — Winner (red flag, standing restart)</div>
-            <div class="p2">🥈 Russell +3.8</div>
-            <div class="p3">🥉 Verstappen +14.7</div>
+            <div class="p2">🥈 Russell +3.857</div>
+            <div class="p3">🥉 Verstappen +14.718</div>
           </div>
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-14" data-status="complete">
         <div class="race-row-head">
           <span class="round">14</span>
           <span class="gp">Spanish GP<span class="circuit">Madrid · Sep 11–13</span></span>
@@ -327,16 +347,16 @@
         </div>
         <div class="race-detail">
           <p>Formula 1's first-ever race at MADRING went to Kimi Antonelli, but not through pace — Lando Norris led comfortably from pole until a Virtual Safety Car for Lance Stroll's stopped Aston Martin caught him just after he'd passed the pit entry. While the field pitted for free, Norris had to complete a lap at reduced speed before pitting once the track went green, handing Antonelli the net lead and, ultimately, the win.</p>
-          <p>Max Verstappen took second after a chaotic first lap — cutting Turn 1 to avoid Lewis Hamilton, being ordered by Red Bull to give the place back, then getting it straight back anyway when Hamilton retired with brake failure. Norris recovered to third. Charles Leclerc ran long on hards for fourth, ahead of George Russell in fifth and Liam Lawson — again deputising for the injured Isack Hadjar — in sixth. Full write-up on the <a href="index.html" style="color: var(--blue);">home page</a>.</p>
+          <p>Max Verstappen took second after a chaotic first lap — cutting Turn 1 to avoid Lewis Hamilton, being ordered by Red Bull to give the place back, then getting it straight back anyway when Hamilton retired with brake failure. Norris recovered to third. Charles Leclerc ran long on hards for fourth, ahead of George Russell in fifth and Liam Lawson — again deputising for the injured Isack Hadjar — in sixth. Full write-up on the <a href="index.html">home page</a>.</p>
           <div class="podium-mini">
             <div class="p1">🥇 Antonelli — Winner (VSC-decided)</div>
-            <div class="p2">🥈 Verstappen +4.3</div>
-            <div class="p3">🥉 Norris +5.0</div>
+            <div class="p2">🥈 Verstappen +4.351</div>
+            <div class="p3">🥉 Norris +5.089</div>
           </div>
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-15" data-status="complete">
         <div class="race-row-head">
           <span class="round">15</span>
           <span class="gp">Azerbaijan GP<span class="circuit">Baku · Sep 24–26</span></span>
@@ -346,16 +366,18 @@
         </div>
         <div class="race-detail">
           <p>George Russell converted pole into his third win of the season, holding off a late Max Verstappen charge by just 0.196 seconds through two Safety Car restarts. The bigger story was Isack Hadjar, back from a fractured wrist after missing three rounds — he qualified ahead of teammate Verstappen and drove a disciplined race to third, closing the Lawson/Tsunoda seat-cover saga that's run since Zandvoort.</p>
-          <p>Charles Leclerc took fourth ahead of a recovering Kimi Antonelli, who fought back from 16th after hitting the wall early. The race was littered with incident — Alex Albon triggered the first Safety Car, and a Franco Colapinto lock-up collected his own teammate Pierre Gasly and title contender Lando Norris. Full write-up on the <a href="index.html" style="color: var(--blue);">home page</a>.</p>
+          <p>Charles Leclerc took fourth ahead of a recovering Kimi Antonelli, who fought back from 16th after hitting the wall early. The race was littered with incident — Alex Albon triggered the first Safety Car, and a Franco Colapinto lock-up collected his own teammate Pierre Gasly and title contender Lando Norris. Full write-up on the <a href="index.html">home page</a>.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-baku.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
           <div class="podium-mini">
             <div class="p1">🥇 Russell — Winner</div>
             <div class="p2">🥈 Verstappen +0.196</div>
-            <div class="p3">🥉 Hadjar +10.7</div>
+            <div class="p3">🥉 Hadjar +10.704</div>
           </div>
+          <p class="row-links"><a class="link" href="verdict.html#verdict-15">Read JP's verdict (7.8)</a></p>
         </div>
       </div>
 
-      <div class="race-row" data-status="complete">
+      <div class="race-row" id="round-16" data-status="complete">
         <div class="race-row-head">
           <span class="round">16</span>
           <span class="gp">Bahrain GP<span class="circuit">Sepang, Malaysia · Oct 2–4</span></span>
@@ -365,82 +387,160 @@
         </div>
         <div class="race-detail">
           <p>Max Verstappen converted pole into his first win of 2026 in a race that started an hour and 40 minutes late after torrential rain, then had to be restarted when cars hit engine-software problems. The field split between slicks and intermediates, and the slick starters, including both Ferraris and Lando Norris, lost huge amounts of time early on.</p>
-          <p>Kimi Antonelli finished second and Lewis Hamilton recovered from near the back to third, passing Isack Hadjar with three laps left after a late Safety Car bunched the field. George Russell's engine failed under that Safety Car while he was running third, pushing Antonelli's championship lead to 84 points. Fernando Alonso's eighth was Aston Martin's best result of the season. Full write-up on the <a href="index.html" style="color: var(--blue);">home page</a>.</p>
+          <p>Kimi Antonelli finished second and Lewis Hamilton recovered from near the back to third, passing Isack Hadjar with three laps left after a late Safety Car bunched the field. George Russell's engine failed under that Safety Car while he was running third, pushing Antonelli's championship lead to 84 points. Fernando Alonso's eighth was Aston Martin's best result of the season. Full write-up on the <a href="index.html">home page</a>.</p>
           <div class="podium-mini">
             <div class="p1">🥇 Verstappen — Winner</div>
             <div class="p2">🥈 Antonelli +2.307</div>
             <div class="p3">🥉 Hamilton +4.919</div>
           </div>
+          <p class="row-links"><a class="link" href="verdict.html#verdict-16">Read JP's verdict (8.8)</a></p>
         </div>
       </div>
 
-      <div class="race-row upcoming" data-status="upcoming">
+      <div class="race-row" id="round-17" data-status="complete">
         <div class="race-row-head">
           <span class="round">17</span>
           <span class="gp">Singapore GP<span class="circuit">Marina Bay · Oct 9–11</span></span>
-          <span class="winner">—</span>
+          <span class="winner"><span class="crown">●</span>M. Verstappen</span>
           <span class="date">Oct 11, 2026</span>
-          <span class="chevron"></span>
+          <span class="chevron">+</span>
+        </div>
+        <div class="race-detail">
+          <p>Max Verstappen took a sprint-and-race double at Marina Bay. In Saturday's rain-delayed Sprint, George Russell crashed out of the lead at the end of the first lap and Verstappen won from Lewis Hamilton and Charles Leclerc, while Lando Norris and Oscar Piastri collided on the final lap. On Sunday he led every lap from pole for his first Singapore Grand Prix win, despite radio problems that left Red Bull relying on a pit board.</p>
+          <p>Leclerc finished second and Kimi Antonelli third, with Norris and Piastri fourth and fifth. Hamilton's early switch to softs on lap 18 dropped him from a podium place to sixth, and Russell recovered from 19th on the grid, after an engine penalty, to ninth, leaving Antonelli 102 points clear with six Grands Prix left. Full write-up on the <a href="index.html#recap">home page</a>.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-marina-bay.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
+          <div class="podium-mini">
+            <div class="p1">🥇 Verstappen — Winner</div>
+            <div class="p2">🥈 Leclerc +7.335</div>
+            <div class="p3">🥉 Antonelli +24.573</div>
+          </div>
+          <p class="row-links"><a class="link" href="verdict.html#verdict-17">Read JP's verdict (8.1)</a></p>
         </div>
       </div>
 
-      <div class="race-row upcoming" data-status="upcoming">
+      <div class="race-row" id="round-18" data-status="complete">
         <div class="race-row-head">
           <span class="round">18</span>
           <span class="gp">United States GP<span class="circuit">Austin · Oct 23–25</span></span>
-          <span class="winner">—</span>
+          <span class="winner"><span class="crown">●</span>K. Antonelli</span>
           <span class="date">Oct 25, 2026</span>
-          <span class="chevron"></span>
+          <span class="chevron">+</span>
+        </div>
+        <div class="race-detail">
+          <p>Kimi Antonelli won from pole in Austin for his ninth victory of the season, 13.078 seconds clear of Charles Leclerc. He made one stop, from mediums to hards on lap 24, while Leclerc and Max Verstappen both stopped twice. Antonelli passed Leclerc at Turn 12 on lap 33 and pulled away; Leclerc won the two-stop fight with Verstappen for second.</p>
+          <p>Lewis Hamilton recovered to fourth after passing Lando Norris on lap 51, ahead of Isack Hadjar and Oscar Piastri. George Russell was given a five-second penalty for leaving the track and keeping the place ahead of Piastri at Turn 12 on the opening lap, served it at his lap-22 stop and finished eighth. Antonelli leaves Austin 123 points clear with 125 left, two points short of the title. Full write-up on the <a href="index.html#recap">home page</a>.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-cota.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
+          <div class="podium-mini">
+            <div class="p1">🥇 Antonelli — Winner</div>
+            <div class="p2">🥈 Leclerc +13.078</div>
+            <div class="p3">🥉 Verstappen +17.485</div>
+          </div>
+          <p class="row-links"><a class="link" href="verdict.html#verdict-18">Read JP's verdict (8.5)</a> · <a class="link" href="raceday.html">JP Race Day programme</a></p>
         </div>
       </div>
 
-      <div class="race-row upcoming" data-status="upcoming">
+      <div class="race-row" id="round-19" data-status="complete">
         <div class="race-row-head">
           <span class="round">19</span>
           <span class="gp">Mexico City GP<span class="circuit">Mexico City · Oct 30–Nov 1</span></span>
-          <span class="winner">—</span>
+          <span class="winner"><span class="crown">●</span>M. Verstappen</span>
           <span class="date">Nov 1, 2026</span>
-          <span class="chevron"></span>
+          <span class="chevron">+</span>
+        </div>
+        <div class="race-detail">
+          <p>Kimi Antonelli finished third to become the 2026 World Champion, the youngest in Formula 1 history at 20 years and 68 days and Italy's first since Alberto Ascari in 1953. Max Verstappen won from fifth on the grid, his sixth Mexico City win, holding off Lewis Hamilton by 0.799 seconds after a late restart.</p>
+          <p>Pole-sitter Hamilton and Charles Leclerc ran each other off the road on the opening lap, and Leclerc was given a five-second penalty. Valtteri Bottas crashed heavily at Turn 1 on lap 44 after a front-left suspension failure, escaping with a bruised knee; the race was red-flagged and restarted with 25 laps to go. Leclerc finished fourth, Liam Lawson recovered from a pit-lane start to seventh and Ryō Hirakawa scored a point on his debut.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-mexico-city.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
+          <div class="podium-mini">
+            <div class="p1">🥇 Verstappen — Winner</div>
+            <div class="p2">🥈 Hamilton +0.799</div>
+            <div class="p3">🥉 Antonelli +4.006</div>
+          </div>
+          <p class="row-links"><a class="link" href="verdict.html#verdict-19">Read JP's verdict (8.6)</a> · <a class="link" href="raceday.html">JP Race Day programme</a></p>
         </div>
       </div>
 
-      <div class="race-row upcoming" data-status="upcoming">
+      <div class="race-row" id="round-20" data-status="complete">
         <div class="race-row-head">
           <span class="round">20</span>
           <span class="gp">São Paulo GP<span class="circuit">Interlagos · Nov 6–8</span></span>
-          <span class="winner">—</span>
+          <span class="winner"><span class="crown">●</span>L. Norris</span>
           <span class="date">Nov 8, 2026</span>
-          <span class="chevron"></span>
+          <span class="chevron">+</span>
+        </div>
+        <div class="race-detail">
+          <p>Lando Norris won a wet-dry-wet race from pole, 14.6 seconds clear, after Kimi Antonelli spun out of the lead at Turn 1 around lap 20. Max Verstappen started 21st after a power-unit penalty and finished second, with Isack Hadjar third for a Red Bull double podium.</p>
+          <p>George Russell's fourth and Antonelli's fifth sealed the Constructors' Championship for Mercedes. Both Ferraris recovered from engine penalties into the points, Charles Leclerc eighth despite a five-second penalty and Lewis Hamilton ninth. Valtteri Bottas did not start after a cross-threaded wheel nut.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-interlagos.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
+          <div class="podium-mini">
+            <div class="p1">🥇 Norris — Winner</div>
+            <div class="p2">🥈 Verstappen +14.602</div>
+            <div class="p3">🥉 Hadjar +24.485</div>
+          </div>
+          <p class="row-links"><a class="link" href="verdict.html#verdict-20">Read JP's verdict (8.7)</a> · <a class="link" href="raceday.html">JP Race Day programme</a></p>
         </div>
       </div>
 
-      <div class="race-row upcoming" data-status="upcoming">
+      <div class="race-row" id="round-21" data-status="complete">
         <div class="race-row-head">
           <span class="round">21</span>
           <span class="gp">Las Vegas GP<span class="circuit">Las Vegas · Nov 19–21</span></span>
-          <span class="winner">—</span>
+          <span class="winner"><span class="crown">●</span>M. Verstappen</span>
           <span class="date">Nov 21, 2026</span>
-          <span class="chevron"></span>
+          <span class="chevron">+</span>
+        </div>
+        <div class="race-detail">
+          <p>Max Verstappen won from pole, inherited after Kimi Antonelli's five-place grid penalty, in a race full of lead changes. A Safety Car around lap 19, after Sergio Pérez and Rafael Câmara collided at Turn 14, brought everyone into the pits, and from the restart George Russell and Antonelli took turns attacking for the lead until Russell locked up into the barrier at Turn 5 late on.</p>
+          <p>Lando Norris finished 0.639 seconds behind Verstappen and Oscar Piastri third from 17th on the grid, after both passed Antonelli on the final lap; the first four were covered by 2.574 seconds, and Formula 1 counted a record 352 overtakes. The Ferraris collided again, with Charles Leclerc given a ten-second penalty.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-las-vegas.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
+          <div class="podium-mini">
+            <div class="p1">🥇 Verstappen — Winner</div>
+            <div class="p2">🥈 Norris +0.639</div>
+            <div class="p3">🥉 Piastri +1.529</div>
+          </div>
+          <p class="row-links"><a class="link" href="verdict.html#verdict-21">Read JP's verdict (9.3)</a></p>
         </div>
       </div>
 
-      <div class="race-row upcoming" data-status="upcoming">
+      <div class="race-row" id="round-22" data-status="complete">
         <div class="race-row-head">
           <span class="round">22</span>
           <span class="gp">Qatar GP<span class="circuit">Lusail · Nov 27–29</span></span>
-          <span class="winner">—</span>
+          <span class="winner"><span class="crown">●</span>K. Antonelli</span>
           <span class="date">Nov 29, 2026</span>
-          <span class="chevron"></span>
+          <span class="chevron">+</span>
+        </div>
+        <div class="race-detail">
+          <p>Kimi Antonelli won by 31.476 seconds for his tenth win of the season, leading a Mercedes one-two. George Russell started from pole but picked up floor damage from debris on lap 2, and a long second stop to clear it handed Antonelli the lead. Pirelli's 27-lap limit on every set made it a two-stop race for the whole field.</p>
+          <p>Max Verstappen's fourth place sealed second in the Drivers' Championship, and Hamilton's sixth and Leclerc's seventh did the same for Ferrari in the Constructors'. McLaren outscored Red Bull 25 to 16 to draw level with them on 456 points for third. Arvid Lindblad, Fernando Alonso and the injured Lance Stroll retired.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-lusail.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
+          <div class="podium-mini">
+            <div class="p1">🥇 Antonelli — Winner</div>
+            <div class="p2">🥈 Russell +31.476</div>
+            <div class="p3">🥉 Piastri +33.017</div>
+          </div>
+          <p class="row-links"><a class="link" href="verdict.html#verdict-22">Read JP's verdict (7.4)</a></p>
         </div>
       </div>
 
-      <div class="race-row upcoming" data-status="upcoming">
+      <div class="race-row" id="round-23" data-status="complete">
         <div class="race-row-head">
           <span class="round">23</span>
           <span class="gp">Abu Dhabi GP<span class="circuit">Yas Marina · Dec 4–6</span></span>
-          <span class="winner">—</span>
+          <span class="winner"><span class="crown">●</span>M. Verstappen</span>
           <span class="date">Dec 6, 2026</span>
-          <span class="chevron"></span>
+          <span class="chevron">+</span>
+        </div>
+        <div class="race-detail">
+          <p>Max Verstappen won the season finale from fourth on the grid, passing Oscar Piastri for the lead on the penultimate lap: his fifth win of 2026 and a record sixth at Yas Marina. Kimi Antonelli was third. Isack Hadjar, on pole for the first time, finished eighth.</p>
+          <p>Lando Norris crossed the line fourth but was given a five-second penalty for leaving the track and gaining an advantage while racing George Russell, dropping him to fifth. That settled third in the Constructors' Championship by one point, Red Bull 485 to McLaren 484, and made Russell third in the Drivers' Championship.</p>
+          <p class="row-links race-3d"><a class="link" href="circuit-guide-yas-marina.html">Fly the lap in 3D<span aria-hidden="true"> →</span></a></p>
+          <div class="podium-mini">
+            <div class="p1">🥇 Verstappen — Winner</div>
+            <div class="p2">🥈 Piastri +1.672</div>
+            <div class="p3">🥉 Antonelli +2.315</div>
+          </div>
+          <p class="row-links"><a class="link" href="verdict.html#verdict-23">Read JP's verdict (8.6)</a> · <a class="link" href="raceday.html">JP Race Day programme</a></p>
         </div>
       </div>
 
@@ -449,18 +549,33 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <span><svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align: -2px; margin-right: 5px;"><rect width="16" height="16" fill="none"/><g fill="var(--ink-dim)"><rect x="0" y="0" width="4" height="4"/><rect x="8" y="0" width="4" height="4"/><rect x="4" y="4" width="4" height="4"/><rect x="12" y="4" width="4" height="4"/><rect x="0" y="8" width="4" height="4"/><rect x="8" y="8" width="4" height="4"/><rect x="4" y="12" width="4" height="4"/><rect x="12" y="12" width="4" height="4"/></g></svg>© 2026 JP Motorsport Journal</span>
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-wordmark">JP Motorsport Journal</a>
+      <p class="footer-tagline">Breaking news, deep-dive race recaps, and the strategy calls that decide championships — from the paddock to your feed. Written by one person who watches every session.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="#" data-cookie-settings>Cookie choices</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-meta">
+    <span>EST. 2026 · © 2026 JP MOTORSPORT JOURNAL</span>
     <a href="mailto:joshpenner49@gmail.com">joshpenner49@gmail.com</a>
-    <span>Last updated Oct 4, 2026</span>
+    <span>LAST UPDATED DEC 6, 2026</span>
   </div>
   <div class="wrap footer-legal">
-    <span>Some links on this site may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</span>
-    <span><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="#" data-cookie-settings>Cookie choices</a></span>
+    <p>Some links on this site may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
+    <p>Circuit outlines from <a href="https://github.com/bacinger/f1-circuits">f1-circuits</a> by Tomislav Bacinger (<a href="licenses/f1-circuits-LICENSE">MIT</a>). Results and driver statistics from <a href="https://github.com/f1db/f1db">f1db</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
   </div>
 </footer>
 
 <script src="script.js"></script>
+<script src="js/precision-mark.js" defer></script>
 <script src="analytics.js" defer></script>
 </body>
 </html>
