@@ -10,6 +10,7 @@ import os, subprocess, textwrap
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 GOLD, BLACK = "#C49A45", "#1B1A17"
+ANTIQUE = "#8E6A2C"   # the dark end of the Annual's gold: reads on cream (about 4:1) where bright gold fades (2:1)
 
 def badge(field=True, gold=GOLD, black=BLACK):
     f = f'<path d="M17.5 8.5 H82.5 L91.5 17.5 V82.5 L82.5 91.5 H17.5 L8.5 82.5 V17.5 Z" fill="{black}"/>' if field else ""
@@ -24,13 +25,15 @@ def badge(field=True, gold=GOLD, black=BLACK):
 <path d="M53 30 H66 Q76.5 30 76.5 41.5 Q76.5 53 66 53 H62 V73 H53 Z M62 37.5 V45.5 H65 Q68.5 45.5 68.5 41.5 Q68.5 37.5 65 37.5 Z" fill-rule="evenodd"/>
 </g>'''
 
-def badge_svg(field=True):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="75mm" height="75mm">\n<!-- JP Motorsport Journal badge, embroidery version. 75 x 75 mm. Threads: gold {GOLD}, black {BLACK}. -->\n{badge(field)}\n</svg>\n'
+def badge_svg(gold, garment):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="75mm" height="75mm">\n<!-- JP Motorsport Journal badge, embroidery version for the {garment} quarter-zip. 75 x 75 mm. One thread: {gold}. No fill: the garment shows through. -->\n{badge(False, gold)}\n</svg>\n'
 
-open(os.path.join(OUT, "JPMJ-badge-embroidery-75mm.svg"), "w").write(badge_svg(True))
-open(os.path.join(OUT, "JPMJ-badge-embroidery-75mm-no-fill.svg"), "w").write(badge_svg(False))
+for f in os.listdir(OUT):
+    if f.startswith("JPMJ-badge-embroidery"): os.remove(os.path.join(OUT, f))
+open(os.path.join(OUT, "JPMJ-badge-embroidery-75mm-ink.svg"), "w").write(badge_svg(GOLD, "ink"))
+open(os.path.join(OUT, "JPMJ-badge-embroidery-75mm-cream.svg"), "w").write(badge_svg(ANTIQUE, "cream"))
 
-def garment(view, body, shade, line, trim, show_badge=True):
+def garment(view, body, shade, line, trim, thread=GOLD):
     g = []
     for d in ('M118,62 L72,84 Q52,100 46,140 L28,330 L74,336 L104,170 Z', 'M282,62 L328,84 Q348,100 354,140 L372,330 L326,336 L296,170 Z'):
         g.append(f'<path d="{d}" fill="{body}" stroke="{line}" stroke-width="2"/>')
@@ -45,8 +48,7 @@ def garment(view, body, shade, line, trim, show_badge=True):
               f'<path d="M193,16 L193,152 L207,152 L207,16" fill="{shade}" stroke="{line}" stroke-width="1.5"/>',
               f'<line x1="200" y1="16" x2="200" y2="152" stroke="{trim}" stroke-width="2.5"/>',
               f'<rect x="196" y="40" width="8" height="12" rx="2" fill="{trim}"/><path d="M197,52 L203,52 L204,76 Q200,80 196,76 Z" fill="{trim}"/>']
-        if show_badge:
-            g.append(f'<g transform="translate(232,96) scale(.46)">{badge(True)}</g>')
+        g.append(f'<g transform="translate(232,96) scale(.46)">{badge(False, thread)}</g>')
     else:
         g += [f'<path d="M158,50 L156,22 Q200,14 244,22 L242,50 Q200,44 158,50 Z" fill="{shade}" stroke="{line}" stroke-width="2"/>']
     return "".join(g)
@@ -61,8 +63,8 @@ def dims(col):
 <g font-family="IBM Plex Mono" font-size="11" fill="{col}" font-weight="600">
 <text x="356" y="70">A</text><text x="212" y="200">B</text></g>'''
 
-def sheet(name, body, shade, line, trim, note):
-    front = garment("front", body, shade, line, trim)
+def sheet(name, body, shade, line, trim, note, thread, thread_name):
+    front = garment("front", body, shade, line, trim, thread)
     back = garment("back", body, shade, line, trim)
     return f'''<section class="page">
 <header><div><div class="kick">JP Motorsport Journal · Spec sheet</div><h1>Quarter-zip · <em>{name}</em></h1></div>
@@ -74,8 +76,8 @@ def sheet(name, body, shade, line, trim, note):
 <dt>Body colour</dt><dd><i style="background:{body}"></i>{name} ({body}). {note}</dd>
 <dt>Fabric</dt><dd>Heavyweight cotton fleece or loopback, around 400 gsm. Ribbed cuffs and hem in the body colour.</dd>
 <dt>Zip</dt><dd>Metal zip in gold or brass tone, with a matching gold pull. Placket in the body colour.</dd>
-<dt>Embroidery</dt><dd>JP badge, 75 × 75 mm, left chest (wearer's left). File: JPMJ-badge-embroidery-75mm.svg</dd>
-<dt>Thread</dt><dd><i style="background:{GOLD}"></i>Gold {GOLD} (metallic gold if available) · <i style="background:{BLACK}"></i>Black {BLACK}</dd>
+<dt>Embroidery</dt><dd>JP badge, 75 × 75 mm, left chest (wearer's left). No fill inside the frame: the garment shows through. File: JPMJ-badge-embroidery-75mm-{name.lower()}.svg</dd>
+<dt>Thread</dt><dd><i style="background:{thread}"></i>{thread_name} {thread}, one colour only</dd>
 <dt>Placement</dt><dd><b>A</b> Top of badge about 18 cm below the high point of the shoulder.<br><b>B</b> Inner edge of badge about 9 cm from the centre front (zip).<br>Typical left-chest positions; confirm on a sample size M.</dd>
 <dt>Other</dt><dd>No other logos, text or prints, front or back.</dd>
 </dl></aside></div>
@@ -84,19 +86,19 @@ def sheet(name, body, shade, line, trim, note):
 
 badge_page = f'''<section class="page">
 <header><div><div class="kick">JP Motorsport Journal · Embroidery artwork</div><h1>The JP badge · <em>75 mm</em></h1></div>
-<p>Two thread colours<br>Gold {GOLD} · Black {BLACK}</p></header>
+<p>One thread colour per garment<br>No fill · the garment shows through</p></header>
 <div class="bp">
-<figure class="act"><div class="ruler"><svg viewBox="0 0 100 100">{badge(True)}</svg><span>75 mm</span></div><figcaption>Full badge · for the cream quarter-zip<br>Actual size when printed at 100%</figcaption></figure>
-<figure class="act dark"><div class="ruler"><svg viewBox="0 0 100 100">{badge(False)}</svg><span>75 mm</span></div><figcaption>No black fill · for the ink quarter-zip<br>The garment shows through</figcaption></figure>
+<figure class="act cream"><div class="ruler"><svg viewBox="0 0 100 100">{badge(False, ANTIQUE)}</svg><span>75 mm</span></div><figcaption>Cream quarter-zip · antique gold {ANTIQUE}<br>Actual size when printed at 100%</figcaption></figure>
+<figure class="act dark"><div class="ruler"><svg viewBox="0 0 100 100">{badge(False)}</svg><span>75 mm</span></div><figcaption>Ink quarter-zip · gold {GOLD}<br>Actual size when printed at 100%</figcaption></figure>
 <aside><h2>Notes for the embroiderer</h2><ul>
 <li>Made from the vector logo, not traced: shapes are exact.</li>
 <li>Thin details were thickened so they stitch at this size: the speed lines and the arc are at least about 2 mm wide at their base.</li>
 <li>Satin stitch for the frame, the J and the P; fill or satin for the small blocks and lines.</li>
-<li>Gold thread should match the Annual's gold, as above. A metallic gold looks best on the ink colour.</li>
-<li>Black fill inside the frame is optional on the ink garment.</li>
+<li>No fill inside the frame on either garment: only the frame, J, P and details are stitched, in one thread.</li>
+<li>Ink: bright gold {GOLD}, metallic if available. Cream: a deeper antique gold {ANTIQUE} so the badge reads on the pale fabric; a bright gold would look faint.</li>
 <li>Please send a stitch-out photo before running the order.</li>
 </ul></aside></div>
-<footer><span>Files: JPMJ-badge-embroidery-75mm.svg · JPMJ-badge-embroidery-75mm-no-fill.svg · PNG previews</span><span>Embroidery artwork</span></footer>
+<footer><span>Files: JPMJ-badge-embroidery-75mm-cream.svg · JPMJ-badge-embroidery-75mm-ink.svg · PNG previews</span><span>Embroidery artwork</span></footer>
 </section>'''
 
 css = textwrap.dedent('''
@@ -120,15 +122,15 @@ aside ul{padding-left:4mm;font-size:9.5pt;line-height:1.5;color:#2E2B25} aside l
 footer{display:flex;justify-content:space-between;border-top:1px solid #D9CDB2;margin-top:5mm;padding-top:3mm;font:500 7.5pt 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#6B6455}
 .bp{flex:1;display:grid;grid-template-columns:92mm 92mm 1fr;gap:6mm;min-height:0}
 .act svg{width:75mm;height:75mm}
-.act.dark{background:#1F1E1B} .act.dark figcaption{color:#CFC6B2} .act.dark .ruler span{color:#E2BE6E;border-color:#E2BE6E}
+.act.cream{background:#EFE7D6} .act.dark{background:#1F1E1B} .act.dark figcaption{color:#CFC6B2} .act.dark .ruler span{color:#E2BE6E;border-color:#E2BE6E}
 .ruler{display:flex;flex-direction:column;align-items:center} .ruler span{font:600 7.5pt 'IBM Plex Mono',monospace;color:#7A5C22;margin-top:2mm;border-top:1px solid #7A5C22;width:75mm;text-align:center;padding-top:1mm}
 ''')
 html = f'''<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>{css}</style></head><body>
 {badge_page}
-{sheet("Ink", "#1F1E1B", "#151412", "#0A0A09", "#C9A04A", "The everyday one.")}
-{sheet("Cream", "#EFE7D6", "#E2D8C2", "#9C8E72", "#B8892E", "Match the Annual's paper: warm off-white, not bright white.")}
+{sheet("Ink", "#1F1E1B", "#151412", "#0A0A09", "#C9A04A", "The everyday one.", GOLD, "Gold (metallic if available)")}
+{sheet("Cream", "#EFE7D6", "#E2D8C2", "#9C8E72", "#B8892E", "Match the Annual's paper: warm off-white, not bright white.", ANTIQUE, "Antique gold")}
 </body></html>'''
 open(os.path.join(OUT, "spec.html"), "w").write(html)
 
@@ -138,7 +140,7 @@ const p=await b.newPage({viewport:{width:1123,height:794}});await p.goto('file:/
 await p.pdf({path:out+'/JPMJ-quarter-zip-spec-pack.pdf',width:'297mm',height:'210mm',printBackground:true});
 const q=await b.newPage({viewport:{width:1123,height:794},deviceScaleFactor:2});await q.goto('file://'+out+'/spec.html');await q.evaluate(()=>document.fonts.ready);await q.waitForTimeout(500);
 const pages=await q.$$('.page');const names=['badge','ink','cream'];for(let i=0;i<pages.length;i++)await pages[i].screenshot({path:out+'/sheet-'+names[i]+'.png'});
-for(const f of ['JPMJ-badge-embroidery-75mm','JPMJ-badge-embroidery-75mm-no-fill']){const r=await b.newPage({viewport:{width:1000,height:1000},deviceScaleFactor:2});
+for(const f of ['JPMJ-badge-embroidery-75mm-cream','JPMJ-badge-embroidery-75mm-ink']){const r=await b.newPage({viewport:{width:1000,height:1000},deviceScaleFactor:2});
 await r.setContent('<html><body style="margin:0;background:transparent"><img src="file://'+out+'/'+f+'.svg" style="width:1000px;height:1000px;display:block"></body></html>');await r.waitForTimeout(200);
 await r.screenshot({path:out+'/'+f+'.png',omitBackground:true});}
 await b.close()})();'''

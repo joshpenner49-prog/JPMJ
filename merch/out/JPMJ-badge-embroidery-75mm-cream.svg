@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="75mm" height="75mm">
-<!-- JP Motorsport Journal badge, embroidery version. 75 x 75 mm. Threads: gold #C49A45, black #1B1A17. -->
-<path d="M16 4 H84 L96 16 V84 L84 96 H16 L4 84 V16 Z M17.5 8.5 L8.5 17.5 V82.5 L17.5 91.5 H82.5 L91.5 82.5 V17.5 L82.5 8.5 Z" fill="#C49A45" fill-rule="evenodd"/><path d="M17.5 8.5 H82.5 L91.5 17.5 V82.5 L82.5 91.5 H17.5 L8.5 82.5 V17.5 Z" fill="#1B1A17"/>
-<g fill="#C49A45">
+<!-- JP Motorsport Journal badge, embroidery version for the cream quarter-zip. 75 x 75 mm. One thread: #8E6A2C. No fill: the garment shows through. -->
+<path d="M16 4 H84 L96 16 V84 L84 96 H16 L4 84 V16 Z M17.5 8.5 L8.5 17.5 V82.5 L17.5 91.5 H82.5 L91.5 82.5 V17.5 L82.5 8.5 Z" fill="#8E6A2C" fill-rule="evenodd"/>
+<g fill="#8E6A2C">
 <path d="M11.5 49 Q20 33 42 27.2 Q25 38 11.5 49 Z"/>
 <path d="M10.5 52 L28 50.2 L10.5 54.6 Z"/>
 <path d="M24.8 36.4 H30.3 L28 41.2 H22.5 Z"/><path d="M35.8 36.4 H40.4 L38.1 41.2 H33.5 Z"/>
