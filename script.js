@@ -4,6 +4,18 @@
   if (t && /^(garage|annual)$/.test(t)) document.documentElement.setAttribute("data-race-week", t);
 })();
 
+/* ---------- festive layer: comes off by itself on data-festive-until (local date); ?festive=off|christmas previews ---------- */
+(function () {
+  const html = document.documentElement;
+  const q = new URLSearchParams(location.search).get("festive");
+  if (q === "off") { html.removeAttribute("data-festive"); return; }
+  if (q === "christmas") { html.setAttribute("data-festive", q); return; }
+  const until = html.getAttribute("data-festive-until");
+  if (!html.hasAttribute("data-festive") || !/^\d{4}-\d{2}-\d{2}$/.test(until || "")) return;
+  const [y, m, d] = until.split("-").map(Number);
+  if (new Date() >= new Date(y, m - 1, d)) html.removeAttribute("data-festive");
+})();
+
 /* ---------- offline reading: register the service worker at the site root ---------- */
 (function () {
   const src = document.currentScript && document.currentScript.src;

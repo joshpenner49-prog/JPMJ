@@ -7,13 +7,14 @@
   python3 tools/set_theme.py --show     # what each page uses now
 
 Templates in tools/ and the driver template are switched too, so regenerated
-pages match. The slug must have a block in race-week.css.
+pages match. The slug must have a block in race-week.css. A festive layer
+(tools/set_festive.py) is kept as it is.
 """
 import glob, os, re, sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TAG = re.compile(r'<html lang="en"( data-race-week="[^"]*")?>')
+TAG = re.compile(r'<html lang="en"( data-race-week="[^"]*")?((?: data-festive[-a-z]*="[^"]*")*)>')
 
 
 def pages():
@@ -36,7 +37,7 @@ def main():
     n = 0
     for f in pages():
         s = open(f, encoding="utf-8").read()
-        new = TAG.sub(f'<html lang="en" data-race-week="{slug}">', s, count=1)
+        new = TAG.sub(lambda m: f'<html lang="en" data-race-week="{slug}"{m.group(2)}>', s, count=1)
         if new != s:
             open(f, "w", encoding="utf-8").write(new); n += 1
     print(f"{slug}: {n} pages switched")

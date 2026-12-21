@@ -27,6 +27,19 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.addInitScript(() => { try { localStorage.setItem('jp-analytics-consent', 'denied'); } catch (e) {} });
   const p = await ctx.newPage();
+  // festive layer: on, lights drawn, ?festive=off previews without it, and it comes off on its date
+  await p.goto(U + 'index.html', { waitUntil: 'networkidle' });
+  const fest = await p.$eval('html', e => [e.dataset.festive, e.dataset.festiveUntil]);
+  ok('festive layer on until a date', fest[0] === 'christmas' && /^\d{4}-\d{2}-\d{2}$/.test(fest[1] || ''), fest.join(' '));
+  ok('festive lights drawn', (await p.$eval('.masthead', m => getComputedStyle(m, '::before').backgroundImage)).startsWith('url('));
+  await p.goto(U + 'index.html?festive=off', { waitUntil: 'networkidle' });
+  ok('festive preview off', (await p.$eval('html', e => e.hasAttribute('data-festive'))) === false);
+  {
+    const c2 = await b.newContext(); await c2.addInitScript(() => { const D = Date; Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(2027, 0, 2, 12); } }; });
+    const p2 = await c2.newPage(); await p2.goto(U + 'index.html', { waitUntil: 'load' });
+    ok('festive layer comes off on its date', (await p2.$eval('html', e => e.hasAttribute('data-festive'))) === false);
+    await c2.close();
+  }
   // every internal link on every page resolves
   const links = new Set();
   for (const pg of PAGES) {
@@ -68,7 +81,7 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   ok('lead circuit is Yas Marina', /5\.281/.test(await p.textContent('.lead')) && /Yas Marina/.test(await p.textContent('.lead')));
   ok('annual cover shown', await p.isVisible('.annual-cover') && /Season one, in the books/.test(await p.textContent('.annual-cover h1')));
   ok('annual: 23 winners', (await p.$$eval('.an-win', e => e.length)) === 23);
-  ok('ticker duplicated for scrolling', (await p.$$eval('.ticker-item', e => e.length)) === 16);
+  ok('ticker duplicated for scrolling', (await p.$$eval('.ticker-item', e => e.length)) === 22);
   ok('home standings 10 rows', (await p.$$eval('.intel-table tbody tr', e => e.length)) === 10);
   ok('vegas sign hidden', !(await p.isVisible('.vegas-stage')));
   ok('odds board hidden', !(await p.isVisible('.odds-board')));
