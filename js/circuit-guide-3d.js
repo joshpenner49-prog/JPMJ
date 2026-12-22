@@ -3,9 +3,19 @@
    One engine for every circuit: the page names a data file built by
    tools/build_circuit3d.py (real outline from f1-circuits, smoothed
    Copernicus elevation, water mask, official corner numbering).
-   Drag to orbit, scroll or pinch to zoom, tap a corner to fly to it,
-   "Ride the lap" for an onboard camera. Without WebGL the page keeps
-   its 2D outline (drawn below from the same data).
+
+   The track is a smooth spline through the real outline, resampled
+   every 2 m. The ground is a terrain mesh built from the track's own
+   elevation, so the circuit sits in its landscape (with the sea, lakes
+   and rivers from the water mask). "Ride the lap" puts the camera at a
+   driver's eye height with the Halo in view.
+
+   Real: the line of the track, its length, corner numbering, heights
+   and water. Drawn for feel, not surveyed: the 14 m width, kerbs,
+   verges, street-circuit walls and the pace of the ride.
+
+   Drag to orbit, scroll or pinch to zoom, tap a corner to fly to it.
+   Without WebGL the page keeps its 2D outline (drawn from the same data).
    three.js is vendored in js/vendor (MIT, licenses/three-LICENSE).
    ============================================================ */
 import * as THREE from "./vendor/three.module.min.js";
@@ -13,20 +23,89 @@ import * as THREE from "./vendor/three.module.min.js";
 const root = document.querySelector("[data-circuit-guide]");
 const SRC = root && root.dataset.circuitGuide;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const TRACK_HALF = 7; // metres: a 14 m wide ribbon
+const HALF = 7;        // half the drawn track width, m
+const KERB = 1.5;      // kerb width, m
+const VERGE = 18;      // verge beyond the kerb line, m
+const DS = 2;          // resample step along the lap, m
+const EYE = 1.0;       // driver's eye above the track, m
+
+// ground style by circuit (what surrounds the track, not survey data)
+const STYLE = {
+  "bh-2002": "sand", "qa-2004": "sand", "ae-2009": "sand", "sa-2021": "street",
+  "mc-1929": "street", "az-2016": "street", "sg-2008": "street", "us-2023": "street", "us-2022": "street",
+};
+const PALETTE = {
+  grass: { near: 0x4F7A36, far: 0x5E7546, verge: "grass", water: 0x2C5670, sky: [0x8FB3D1, 0xDCE5EA] },
+  sand: { near: 0xC8AD82, far: 0xD4BE97, verge: "runoff", water: 0x2D6A82, sky: [0x9CBBD6, 0xEEE6D6] },
+  street: { near: 0x8C8E90, far: 0x6E7175, verge: "pavement", water: 0x2A5873, sky: [0x8EAECB, 0xDDE3E7] },
+};
 
 const $ = (s, el = root) => el.querySelector(s);
 const ordinalDir = (d) => (d === "left" ? "Left-hander" : "Right-hander");
+const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 if (root && SRC) {
-  fetch(SRC).then((r) => r.json()).then(init).catch(() => root.classList.add("cg-failed"));
+  fetch(SRC).then((r) => r.json()).then(init).catch((e) => { console.error(e); root.classList.add("cg-failed"); });
+}
+
+/* ---------- the lap as an even, smooth sequence of samples ---------- */
+function buildLap(data) {
+  const raw = data.points;
+  const n = raw.length;
+  // light smoothing of the outline (removes 10 m step jitter, keeps corner shapes)
+  let xy = raw.map((p) => [p[0], p[1]]);
+  for (let pass = 0; pass < 2; pass++) {
+    xy = xy.map((_, i) => {
+      const a = xy[(i - 1 + n) % n], b = xy[i], c = xy[(i + 1) % n];
+      return [0.25 * a[0] + 0.5 * b[0] + 0.25 * c[0], 0.25 * a[1] + 0.5 * b[1] + 0.25 * c[1]];
+    });
+  }
+  // heavier smoothing of height (about ±40 m), so the road has no bumps
+  let h = raw.map((p) => p[2]);
+  for (let pass = 0; pass < 8; pass++) h = h.map((_, i) => 0.25 * h[(i - 1 + n) % n] + 0.5 * h[i] + 0.25 * h[(i + 1) % n]);
+
+  const curve = new THREE.CatmullRomCurve3(xy.map((p, i) => new THREE.Vector3(p[0], h[i], p[1])), true, "centripetal");
+  const len = curve.getLength();
+  const M = Math.round(len / DS);
+  curve.arcLengthDivisions = M * 3;
+  curve.updateArcLengths();
+  const sp = curve.getSpacedPoints(M); sp.pop(); // closed: last equals first
+  const ds = len / M;
+  const X = new Float64Array(M), Y = new Float64Array(M), H = new Float64Array(M);
+  sp.forEach((v, i) => { X[i] = v.x; Y[i] = v.z; H[i] = v.y; });
+  // unit tangent and left normal in the plan
+  const TX = new Float64Array(M), TY = new Float64Array(M);
+  for (let i = 0; i < M; i++) {
+    const a = (i - 1 + M) % M, b = (i + 1) % M;
+    const dx = X[b] - X[a], dy = Y[b] - Y[a], l = Math.hypot(dx, dy) || 1;
+    TX[i] = dx / l; TY[i] = dy / l;
+  }
+  // signed curvature (1/m, + = turning left) over ±8 m
+  const K = new Float64Array(M), w = 4;
+  for (let i = 0; i < M; i++) {
+    const a = (i - w + M) % M, b = (i + w) % M;
+    const ha = Math.atan2(TY[a], TX[a]), hb = Math.atan2(TY[b], TX[b]);
+    K[i] = Math.atan2(Math.sin(hb - ha), Math.cos(hb - ha)) / (2 * w * ds);
+  }
+  // illustrative pace: corner speed from grip, then braking and traction limits
+  const V = new Float64Array(M);
+  const VMAX = 90, ALAT = 40;
+  for (let i = 0; i < M; i++) V[i] = Math.min(VMAX, Math.sqrt(ALAT / Math.max(1e-4, Math.abs(K[i]))));
+  for (let rep = 0; rep < 2; rep++) {
+    for (let k = 1; k < 2 * M; k++) { // accelerate out of corners
+      const i = k % M, p = (i - 1 + M) % M, acc = Math.max(4, 14 - 0.11 * V[p]);
+      V[i] = Math.min(V[i], Math.sqrt(V[p] * V[p] + 2 * acc * ds));
+    }
+    for (let k = 2 * M; k > 0; k--) { // brake into them
+      const i = k % M, nx = (i + 1) % M, dec = 26 + 0.18 * V[nx];
+      V[i] = Math.min(V[i], Math.sqrt(V[nx] * V[nx] + 2 * dec * ds));
+    }
+  }
+  return { M, ds, len, X, Y, H, TX, TY, K, V, nData: n };
 }
 
 function init(data) {
-  // k: position in the list (selection); t: the label shown ("9" or "9a")
   data.corners.forEach((c, k) => { c.k = k; c.t = c.label || String(c.n); });
-  const pts = data.points.map(([x, y, z]) => ({ x, y, z }));
-  const N = pts.length;
   drawProfile(data);
   drawFallback(data);
   fillFacts(data);
@@ -35,145 +114,286 @@ function init(data) {
   const canvas = $(".cg-canvas");
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
   } catch (e) { return; }
   root.classList.add("cg-3d");
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const lap = buildLap(data);
+  const { M, ds, X, Y, H, TX, TY, K, V } = lap;
+  const style = STYLE[data.id] || "grass";
+  const pal = PALETTE[style];
+  const minZ = data.elev_min;
+  const sOfData = (i) => (i / lap.nData) * lap.len; // data point index -> metres along the lap
+  data.corners.forEach((c) => { c.s = sOfData(c.i); });
+
+  let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+  for (let i = 0; i < M; i++) { bx0 = Math.min(bx0, X[i]); bx1 = Math.max(bx1, X[i]); by0 = Math.min(by0, Y[i]); by1 = Math.max(by1, Y[i]); }
+  const cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2;
+  const span = Math.max(bx1 - bx0, by1 - by0);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x111315);
-  const camera = new THREE.PerspectiveCamera(38, 1, 2, 30000);
+  const horizon = new THREE.Color(pal.sky[1]);
+  scene.background = horizon.clone();
+  scene.fog = new THREE.Fog(horizon, span * 1.6, span * 4);
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, span * 12);
 
-  scene.add(new THREE.HemisphereLight(0xdfe6ea, 0x1a1c1e, 1.4));
-  const sun = new THREE.DirectionalLight(0xfff2dc, 1.6);
-  sun.position.set(-2000, 3000, 1500);
+  scene.add(new THREE.HemisphereLight(0xE8EEF2, 0x4A4A3E, 1.25));
+  const sun = new THREE.DirectionalLight(0xFFF1DC, 2.0);
+  sun.position.set(-0.45, 0.8, 0.35);
   scene.add(sun);
 
-  // ---------- geometry helpers ----------
-  let EX = 1; // vertical exaggeration
-  const world = new THREE.Group();
-  scene.add(world);
-  const minZ = data.elev_min;
-  const P = (p, lift = 0) => new THREE.Vector3(p.x, (p.z - minZ) * EX + lift, -p.y);
-  const tangent = (i) => {
-    const a = pts[(i - 1 + N) % N], b = pts[(i + 1) % N];
-    const t = new THREE.Vector2(b.x - a.x, b.y - a.y).normalize();
+  // sky dome that follows the camera
+  const sky = (() => {
+    const g = new THREE.SphereGeometry(1, 32, 16), col = [], top = new THREE.Color(pal.sky[0]), bot = horizon;
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const t = Math.max(0, p.getY(i)); const c = bot.clone().lerp(top, Math.pow(t, 0.6)); col.push(c.r, c.g, c.b); }
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+    m.renderOrder = -1; m.frustumCulled = false;
+    return m;
+  })();
+  scene.add(sky);
+
+  /* ---------- textures (procedural, tiny) ---------- */
+  const rnd = (() => { let s = 1234567; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+  function tex(w, h, paint, rep = true) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    paint(c.getContext("2d"), w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping;
     return t;
+  }
+  const noise = (g, w, h, base, amp, n = 4000) => { g.fillStyle = base; g.fillRect(0, 0, w, h); for (let k = 0; k < n; k++) { const v = (rnd() - 0.5) * amp; g.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(0,0,0,${-v})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); } };
+  const T = {
+    asphalt: tex(256, 256, (g, w, h) => noise(g, w, h, "#45474B", 0.22, 9000)),
+    grass: tex(128, 256, (g, w, h) => { noise(g, w, h, "#4C7A33", 0.16, 3000); g.fillStyle = "rgba(255,255,255,0.07)"; g.fillRect(0, 0, w, h / 2); }),
+    runoff: tex(128, 128, (g, w, h) => noise(g, w, h, "#7B7E80", 0.16, 2500)),
+    pavement: tex(128, 128, (g, w, h) => { noise(g, w, h, "#9A9C9C", 0.12, 2000); g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(0, h - 2, w, 2); }),
+    kerb: tex(16, 64, (g, w, h) => { g.fillStyle = "#C8202E"; g.fillRect(0, 0, w, h / 2); g.fillStyle = "#F2EFEA"; g.fillRect(0, h / 2, w, h / 2); }),
+    wall: tex(64, 64, (g, w, h) => { noise(g, w, h, "#C9C6BF", 0.1, 600); g.fillStyle = "rgba(0,0,0,0.18)"; g.fillRect(0, 0, 2, h); }),
+    ground: tex(256, 256, (g, w, h) => noise(g, w, h, "#FFFFFF", 0.22, 7000)),
+  };
+  T.kerb.magFilter = THREE.NearestFilter;
+
+  const mat = {
+    asphalt: new THREE.MeshStandardMaterial({ map: T.asphalt, roughness: 0.92 }),
+    line: new THREE.MeshStandardMaterial({ color: 0xF2F0EA, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+    kerb: new THREE.MeshStandardMaterial({ map: T.kerb, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }),
+    verge: new THREE.MeshStandardMaterial({ map: T[pal.verge], roughness: 1 }),
+    wall: new THREE.MeshStandardMaterial({ map: T.wall, roughness: 0.9, side: THREE.DoubleSide }),
+    ground: new THREE.MeshStandardMaterial({ map: T.ground, vertexColors: true, roughness: 1 }),
+    halo: new THREE.MeshBasicMaterial({ color: 0xC5283D, transparent: true, opacity: 0.22, depthWrite: false }),
+    pin: new THREE.MeshBasicMaterial({ color: 0xE3C46F, transparent: true, opacity: 0.6 }),
   };
 
-  let bbox = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
-  pts.forEach((p) => { bbox.x0 = Math.min(bbox.x0, p.x); bbox.x1 = Math.max(bbox.x1, p.x); bbox.y0 = Math.min(bbox.y0, p.y); bbox.y1 = Math.max(bbox.y1, p.y); });
-  const cx = (bbox.x0 + bbox.x1) / 2, cy = (bbox.y0 + bbox.y1) / 2;
-  const span = Math.max(bbox.x1 - bbox.x0, bbox.y1 - bbox.y0);
-  scene.fog = new THREE.Fog(0x111315, span * 1.6, span * 3.6);
+  /* ---------- world builders ---------- */
+  let EX = 1; // vertical exaggeration
+  const wy = (h, lift = 0) => (h - minZ) * EX + lift;
+  const world = new THREE.Group(); scene.add(world);
 
-  // ribbon between two lateral offsets, closed loop
-  function ribbon(off0, off1, lift, color, opts = {}) {
-    const pos = [], idx = [];
-    for (let i = 0; i <= N; i++) {
-      const p = pts[i % N], t = tangent(i % N), n = { x: -t.y, y: t.x };
-      for (const o of [off0, off1]) {
-        const v = P({ x: p.x + n.x * o, y: p.y + n.y * o, z: p.z }, lift);
-        pos.push(v.x, v.y, v.z);
+  // a strip along the lap between lateral offsets o0..o1 (+ = left), with lifts; mask picks samples
+  function strip(o0, o1, lift0, lift1, material, vLen, mask) {
+    const pos = [], uv = [], idx = [];
+    let run = -1;
+    for (let k = 0; k <= M; k++) {
+      const i = k % M, on = !mask || mask[i];
+      if (!on) { run = -1; continue; }
+      const nx = -TY[i], ny = TX[i];
+      const base = pos.length / 3;
+      // on the inside of a tight corner, stop short of the centre of the turn so the strip never folds
+      const lim = 0.9 / Math.max(1e-6, Math.abs(K[i])), sg = Math.sign(K[i]);
+      const cl = (o) => (Math.sign(o) === sg && Math.abs(o) > lim ? sg * lim : o);
+      for (const [o, l, u] of [[cl(o0), lift0, 0], [cl(o1), lift1, 1]]) {
+        pos.push(X[i] + nx * o, wy(H[i], l), -(Y[i] + ny * o));
+        uv.push(u, (k * ds) / vLen);
       }
-      if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+      if (run >= 0) idx.push(run, run + 1, base, run + 1, base + 1, base);
+      run = base;
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setIndex(idx); g.computeVertexNormals();
-    const m = new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0, side: THREE.DoubleSide, ...opts });
-    return new THREE.Mesh(g, m);
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    // wind the triangles so flat strips face the sky (lit from above, not below)
+    if (idx.length && Math.abs(lift1 - lift0) < 0.5) {
+      const a = new THREE.Vector3().fromArray(pos, idx[0] * 3), b = new THREE.Vector3().fromArray(pos, idx[1] * 3), c = new THREE.Vector3().fromArray(pos, idx[2] * 3);
+      if (b.sub(a).cross(c.sub(a)).y < 0) for (let k = 0; k < idx.length; k += 3) { const t = idx[k + 1]; idx[k + 1] = idx[k + 2]; idx[k + 2] = t; }
+    }
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return new THREE.Mesh(g, material);
   }
-  // vertical skirt from the track edge down to the ground: shows height when exaggerated
-  function skirt(off, color) {
-    const pos = [], idx = [];
-    for (let i = 0; i <= N; i++) {
-      const p = pts[i % N], t = tangent(i % N), n = { x: -t.y, y: t.x };
-      const top = P({ x: p.x + n.x * off, y: p.y + n.y * off, z: p.z }, 0.2);
-      pos.push(top.x, top.y, top.z, top.x, -0.5, top.z);
-      if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setIndex(idx); g.computeVertexNormals();
-    return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, roughness: 1, side: THREE.DoubleSide }));
+  [mat.asphalt, mat.line, mat.kerb, mat.verge].forEach((m) => { m.side = THREE.DoubleSide; });
+
+  // spatial hash of the samples, for terrain and wall checks
+  const CELL = 25, hash = new Map();
+  for (let i = 0; i < M; i++) {
+    const key = Math.floor(X[i] / CELL) + "," + Math.floor(Y[i] / CELL);
+    (hash.get(key) || hash.set(key, []).get(key)).push(i);
+  }
+  function near(x, y, r, fn) {
+    const c0 = Math.floor((x - r) / CELL), c1 = Math.floor((x + r) / CELL), d0 = Math.floor((y - r) / CELL), d1 = Math.floor((y + r) / CELL);
+    for (let a = c0; a <= c1; a++) for (let b = d0; b <= d1; b++) { const l = hash.get(a + "," + b); if (l) for (const i of l) fn(i); }
   }
 
-  // ground with the water mask painted in
-  const groundSize = span * 10;
-  function groundTexture() {
-    const c = document.createElement("canvas"); c.width = c.height = 2048;
-    const g = c.getContext("2d");
-    g.fillStyle = "#1A1E1C"; g.fillRect(0, 0, 2048, 2048);
-    const toPx = (x, y) => [((x - (cx - groundSize / 2)) / groundSize) * 2048, ((cy + groundSize / 2 - y) / groundSize) * 2048];
-    if (data.water) {
-      const w = data.water;
-      // one pixel per mask cell, then a single scaled, blurred draw (cell-by-cell
-      // blurred fills stall the page where there is a lot of sea, e.g. Monaco)
-      const cols = w.rows[0].length, nr = w.rows.length;
-      const m = document.createElement("canvas"); m.width = cols; m.height = nr;
-      const mg = m.getContext("2d"), img = mg.createImageData(cols, nr);
-      w.rows.forEach((row, r) => {
-        for (let k = 0; k < row.length; k++) if (row[k] === "1") {
-          const o = (r * cols + k) * 4; img.data[o] = 0x1C; img.data[o + 1] = 0x3A; img.data[o + 2] = 0x52; img.data[o + 3] = 255;
+  // kerbs on the inside of corners tighter than ~150 m radius, run on a little either side
+  const kerbL = new Uint8Array(M), kerbR = new Uint8Array(M);
+  for (let i = 0; i < M; i++) if (Math.abs(K[i]) > 1 / 150) for (let d = -7; d <= 7; d++) (K[i] > 0 ? kerbL : kerbR)[(i + d + M) % M] = 1;
+  // street circuits: walls, except where another part of the lap runs close by
+  const wallL = new Uint8Array(M), wallR = new Uint8Array(M);
+  if (style === "street") {
+    for (let i = 0; i < M; i++) for (const [side, arr] of [[1, wallL], [-1, wallR]]) {
+      const o = (HALF + 3.5) * side, x = X[i] - TY[i] * o, y = Y[i] + TX[i] * o;
+      let clear = true;
+      near(x, y, HALF + 6, (j) => { const gap = Math.min(Math.abs(j - i), M - Math.abs(j - i)); if (gap > 15 && Math.hypot(X[j] - x, Y[j] - y) < HALF + 6) clear = false; });
+      arr[i] = clear ? 1 : 0;
+    }
+  }
+
+  /* ---------- terrain: grid shaped by the track's own heights ---------- */
+  function buildTerrain() {
+    const margin = Math.max(450, span * 0.4);
+    const x0 = bx0 - margin, y0 = by0 - margin, ex = bx1 - bx0 + 2 * margin, ey = by1 - by0 + 2 * margin;
+    const G = innerWidth < 700 ? 200 : 300;
+    const c = Math.max(ex, ey) / G, nx = Math.ceil(ex / c) + 1, ny = Math.ceil(ey / c) + 1, NV = nx * ny;
+    const hBase = new Float64Array(NV), off = new Float64Array(NV), dist = new Float64Array(NV), fixed = new Uint8Array(NV);
+    const step = 25; // coarse nearest-sample search, every 50 m
+    const corridor = HALF + KERB + VERGE + 2;
+    for (let gy = 0; gy < ny; gy++) for (let gx = 0; gx < nx; gx++) {
+      const v = gy * nx + gx, x = x0 + gx * c, y = y0 + gy * c;
+      let best = Infinity, bi = 0;
+      for (let i = 0; i < M; i += step) { const d = (X[i] - x) ** 2 + (Y[i] - y) ** 2; if (d < best) { best = d; bi = i; } }
+      let d = Math.sqrt(best), hn = H[bi];
+      if (d < 150) {
+        let cmin = Infinity; best = Infinity;
+        near(x, y, 110, (i) => { const dd = Math.hypot(X[i] - x, Y[i] - y); if (dd < best) { best = dd; hn = H[i]; } if (dd < corridor) cmin = Math.min(cmin, H[i]); });
+        d = best;
+        if (cmin < Infinity) { hBase[v] = cmin; off[v] = -0.9; }
+        else { hBase[v] = hn; off[v] = -0.9 * (1 - smoothstep(corridor, 110, d)); }
+        fixed[v] = d < corridor + 8 ? 1 : 0;
+      } else hBase[v] = hn;
+      dist[v] = d;
+    }
+    // smooth the far field so hills roll away from the track instead of stepping
+    const tmp = new Float64Array(NV);
+    for (let pass = 0; pass < 24; pass++) {
+      for (let gy = 0; gy < ny; gy++) for (let gx = 0; gx < nx; gx++) {
+        const v = gy * nx + gx;
+        if (fixed[v]) { tmp[v] = hBase[v]; continue; }
+        const l = gx > 0 ? hBase[v - 1] : hBase[v], r = gx < nx - 1 ? hBase[v + 1] : hBase[v], u = gy > 0 ? hBase[v - nx] : hBase[v], dn = gy < ny - 1 ? hBase[v + nx] : hBase[v];
+        tmp[v] = (l + r + u + dn + hBase[v]) / 5;
+      }
+      hBase.set(tmp);
+    }
+    // water from the Copernicus mask
+    const W = data.water;
+    // 0..1, blended between mask cells so shorelines are smooth rather than stepped
+    let cell = () => 0;
+    if (W) {
+      // blur the 30 m mask cells (two box passes) so coastlines come out rounded
+      const nr = W.rows.length, nc = W.rows[0].length;
+      let a = new Float32Array(nr * nc);
+      W.rows.forEach((row, r) => { for (let k = 0; k < nc; k++) a[r * nc + k] = row[k] === "1" ? 1 : 0; });
+      for (let pass = 0; pass < 2; pass++) {
+        const b = new Float32Array(nr * nc);
+        for (let r = 0; r < nr; r++) for (let k = 0; k < nc; k++) {
+          let sum = 0, n = 0;
+          for (let dr = -1; dr <= 1; dr++) for (let dk = -1; dk <= 1; dk++) { const rr = r + dr, kk = k + dk; if (rr >= 0 && rr < nr && kk >= 0 && kk < nc) { sum += a[rr * nc + kk]; n++; } }
+          b[r * nc + k] = sum / n;
         }
-      });
-      mg.putImageData(img, 0, 0);
-      const [px, py] = toPx(w.x0, w.y0);
-      g.filter = "blur(3px)"; g.imageSmoothingEnabled = true;
-      g.drawImage(m, px, py, (cols * w.dx / groundSize) * 2048, (nr * w.dy / groundSize) * 2048);
-      g.filter = "none";
+        a = b;
+      }
+      cell = (k, r) => (r >= 0 && r < nr && k >= 0 && k < nc ? a[r * nc + k] : 0);
     }
-    // faint 500 m grid
-    g.strokeStyle = "rgba(255,255,255,0.035)"; g.lineWidth = 1;
-    for (let m = -groundSize; m <= groundSize; m += 500) {
-      const [a] = toPx(cx + m, 0), [, b] = toPx(0, cy + m);
-      g.beginPath(); g.moveTo(a, 0); g.lineTo(a, 2048); g.stroke();
-      g.beginPath(); g.moveTo(0, b); g.lineTo(2048, b); g.stroke();
+    const wetness = (x, y) => {
+      if (!W) return 0;
+      const fk = (x - W.x0) / W.dx - 0.5, fr = (W.y0 - y) / W.dy - 0.5, k = Math.floor(fk), r = Math.floor(fr), a = fk - k, b = fr - r;
+      const f = (cell(k, r) * (1 - a) + cell(k + 1, r) * a) * (1 - b) + (cell(k, r + 1) * (1 - a) + cell(k + 1, r + 1) * a) * b;
+      return smoothstep(0.38, 0.62, f);
+    };
+    const pos = new Float32Array(NV * 3), col = new Float32Array(NV * 3), uv = new Float32Array(NV * 2);
+    const cNear = new THREE.Color(pal.near), cFar = new THREE.Color(pal.far), cWater = new THREE.Color(pal.water), tmpC = new THREE.Color();
+    let edgeMin = Infinity;
+    for (let gy = 0; gy < ny; gy++) for (let gx = 0; gx < nx; gx++) {
+      const v = gy * nx + gx, x = x0 + gx * c, y = y0 + gy * c;
+      const wet = dist[v] > HALF + KERB + 4 ? wetness(x, y) : 0;
+      const o = Math.min(off[v], off[v] * (1 - wet) - 1.6 * wet);
+      pos[v * 3] = x; pos[v * 3 + 1] = wy(hBase[v], o); pos[v * 3 + 2] = -y;
+      uv[v * 2] = x / 24; uv[v * 2 + 1] = y / 24;
+      tmpC.copy(cNear).lerp(cFar, smoothstep(40, 420, dist[v])).multiplyScalar(0.94 + rnd() * 0.1).lerp(cWater, wet);
+      col[v * 3] = tmpC.r; col[v * 3 + 1] = tmpC.g; col[v * 3 + 2] = tmpC.b;
+      if (gx === 0 || gy === 0 || gx === nx - 1 || gy === ny - 1) edgeMin = Math.min(edgeMin, hBase[v]);
     }
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-    return tex;
+    const idx = [];
+    for (let gy = 0; gy < ny - 1; gy++) for (let gx = 0; gx < nx - 1; gx++) { const a = gy * nx + gx; idx.push(a, a + 1, a + nx, a + 1, a + nx + 1, a + nx); }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    const grp = new THREE.Group();
+    grp.add(new THREE.Mesh(g, mat.ground));
+    // beyond the grid: a wide plain at the grid edge's height, lost in the haze
+    const plain = new THREE.Mesh(new THREE.CircleGeometry(span * 14, 48), new THREE.MeshStandardMaterial({ color: cFar.clone().multiplyScalar(0.97), roughness: 1 }));
+    plain.rotation.x = -Math.PI / 2; plain.position.set(cx, wy(edgeMin, -3), -cy);
+    grp.add(plain);
+    return grp;
   }
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(groundSize, groundSize),
-    new THREE.MeshStandardMaterial({ map: groundTexture(), roughness: 1 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(cx, -0.6, -cy);
-  scene.add(ground);
 
-  let trackGroup, halo, pins, ride = null;
-  const markers = [];
-  function buildTrack() {
+  let trackGroup, haloRibbon, pins, terrain;
+  function buildWorld() {
     if (trackGroup) { world.remove(trackGroup); trackGroup.traverse((o) => o.geometry && o.geometry.dispose()); }
+    if (terrain) { world.remove(terrain); terrain.traverse((o) => o.geometry && o.geometry.dispose()); }
+    terrain = buildTerrain(); world.add(terrain);
     trackGroup = new THREE.Group();
-    halo = ribbon(-34, 34, -0.05, 0xC5283D, { transparent: true, opacity: 0.16, depthWrite: false }); // readable from afar; hidden onboard
-    trackGroup.add(halo);
-    pins = new THREE.Group(); trackGroup.add(pins);
-    trackGroup.add(ribbon(-TRACK_HALF, TRACK_HALF, 0.15, 0x4A4D52));
-    trackGroup.add(ribbon(TRACK_HALF - 0.9, TRACK_HALF, 0.25, 0xECE8E1));
-    trackGroup.add(ribbon(-TRACK_HALF, -TRACK_HALF + 0.9, 0.25, 0xECE8E1));
-    if (EX > 1) { trackGroup.add(skirt(TRACK_HALF, 0x2A2C30)); trackGroup.add(skirt(-TRACK_HALF, 0x2A2C30)); }
-    // start/finish straight marker: chequered strip at the outline's first point
-    const t = tangent(0), n = { x: -t.y, y: t.x }, p0 = pts[0];
-    const cTex = (() => { const c = document.createElement("canvas"); c.width = 64; c.height = 16; const g = c.getContext("2d"); for (let i = 0; i < 16; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? "#111" : "#F5F2EC"; g.fillRect(i * 4, j * 4, 4, 4); } const tx = new THREE.CanvasTexture(c); tx.magFilter = THREE.NearestFilter; return tx; })();
-    const flag = new THREE.Mesh(new THREE.PlaneGeometry(TRACK_HALF * 2, 3.5), new THREE.MeshBasicMaterial({ map: cTex, side: THREE.DoubleSide }));
-    const fp = P(p0, 0.4);
-    flag.position.copy(fp); flag.rotation.x = -Math.PI / 2;
-    flag.rotation.z = Math.atan2(n.y, n.x);
+    const add = (m) => { trackGroup.add(m); return m; };
+    add(strip(-HALF, HALF, 0, 0, mat.asphalt, 7));
+    add(strip(HALF - 0.45, HALF - 0.2, 0.03, 0.03, mat.line, 10));
+    add(strip(-HALF + 0.2, -HALF + 0.45, 0.03, 0.03, mat.line, 10));
+    add(strip(HALF, HALF + KERB, 0.05, 0.08, mat.kerb, 2.4, kerbL));
+    add(strip(-HALF - KERB, -HALF, 0.08, 0.05, mat.kerb, 2.4, kerbR));
+    add(strip(HALF, HALF + KERB + VERGE, -0.03, -0.12, mat.verge, 16));
+    add(strip(-HALF - KERB - VERGE, -HALF, -0.12, -0.03, mat.verge, 16));
+    add(strip(HALF + KERB + VERGE, HALF + KERB + VERGE + 1.5, -0.12, -1.6, mat.verge, 16));
+    add(strip(-HALF - KERB - VERGE - 1.5, -HALF - KERB - VERGE, -1.6, -0.12, mat.verge, 16));
+    if (style === "street") {
+      add(strip(HALF + 3.5, HALF + 3.5, -0.4, 1.1, mat.wall, 4, wallL));
+      add(strip(-HALF - 3.5, -HALF - 3.5, -0.4, 1.1, mat.wall, 4, wallR));
+    }
+    // start / finish: a white line and a chequered strip across the track
+    const cTex = tex(64, 8, (g) => { for (let i = 0; i < 16; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? "#111" : "#F5F2EC"; g.fillRect(i * 4, j * 4, 4, 4); } }, false);
+    cTex.magFilter = THREE.NearestFilter;
+    const sfMat = new THREE.MeshBasicMaterial({ map: cTex, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, side: THREE.DoubleSide });
+    const flag = new THREE.Mesh(new THREE.BufferGeometry(), sfMat);
+    {
+      const nx0 = -TY[0], ny0 = TX[0], q = [];
+      for (const [o, a] of [[-HALF, -0.8], [HALF, -0.8], [-HALF, 0.8], [HALF, 0.8]]) q.push(X[0] + nx0 * o + TX[0] * a, wy(H[0], 0.05), -(Y[0] + ny0 * o + TY[0] * a));
+      const g = flag.geometry; g.setAttribute("position", new THREE.Float32BufferAttribute(q, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 1, 1], 2)); g.setIndex([0, 1, 2, 1, 3, 2]); g.computeVertexNormals();
+    }
     trackGroup.add(flag);
-    // corner pins
-    data.corners.forEach((c) => {
-      const base = P(pts[c.i], 0.3);
-      const h = 60;
-      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, h, 6), new THREE.MeshBasicMaterial({ color: 0xE3C46F, transparent: true, opacity: 0.55 }));
-      pin.position.set(base.x, base.y + h / 2, base.z);
+    // overview aids: a wide translucent band and corner pins, hidden onboard
+    haloRibbon = add(strip(-34, 34, 0.6, 0.6, mat.halo, 50));
+    pins = new THREE.Group(); trackGroup.add(pins);
+    data.corners.forEach((cn) => {
+      const i = Math.round(cn.s / ds) % M, hgt = 60;
+      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, hgt, 6), mat.pin);
+      pin.position.set(X[i], wy(H[i], hgt / 2), -Y[i]);
       pins.add(pin);
     });
-    halo.visible = pins.visible = !ride;
+    haloRibbon.visible = pins.visible = !ride;
     world.add(trackGroup);
   }
-  buildTrack();
+  let ride = null;
+  const tBuild = performance.now();
+  buildWorld();
+  const buildMs = Math.round(performance.now() - tBuild);
 
-  // ---------- HTML labels ----------
+  /* ---------- HTML labels ---------- */
+  const markers = [];
   const overlay = $(".cg-labels");
   data.corners.forEach((c) => {
     const b = document.createElement("button");
@@ -187,16 +407,29 @@ function init(data) {
   sfLabel.className = "cg-label cg-label--sf"; sfLabel.textContent = "Start / finish straight";
   overlay.appendChild(sfLabel);
 
-  // ---------- camera rig: orbit around a target ----------
-  // overview distance that fits the whole lap whatever the stage's shape
-  const fitRadius = () => span * 1.2 * Math.max(1, 1.7 / Math.max(0.5, canvas.clientWidth / Math.max(1, canvas.clientHeight)));
-  const rig = { target: new THREE.Vector3(cx, 0, -cy), theta: -0.6, phi: 0.95, radius: fitRadius() };
-  let anim = null; // {from, to, t0, dur}
-  const OVERVIEW = () => ({ target: new THREE.Vector3(cx, 0, -cy), theta: rig.theta, phi: 0.95, radius: fitRadius() });
+  // the driver's view: the Halo in front of the eyes, drawn over the scene while riding
+  const stage = $(".cg-stage");
+  const haloSvg = document.createElement("div");
+  haloSvg.className = "cg-cockpit"; haloSvg.setAttribute("aria-hidden", "true");
+  haloSvg.innerHTML = `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="cgHalo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2C30"/><stop offset="1" stop-color="#0B0C0E"/></linearGradient></defs>
+    <path d="M-10 21 Q80 3 170 21 L170 29 Q80 12 -10 29 Z" fill="url(#cgHalo)"/>
+    <path d="M77.4 90 L78.9 13.2 Q80 12.4 81.1 13.2 L82.6 90 Z" fill="url(#cgHalo)"/>
+    <path d="M-10 90 L-10 78 Q40 70 80 69 Q120 70 170 78 L170 90 Z" fill="#0E0F11"/></svg>`;
+  stage.appendChild(haloSvg);
+  const rideNote = document.createElement("span");
+  rideNote.className = "cg-ride-note"; rideNote.textContent = "Illustrative pace · kerbs and verges drawn for feel";
+  $(".cg-ride-hud").appendChild(rideNote);
 
+  /* ---------- camera rig: orbit around a target ---------- */
+  const fitRadius = () => span * 1.2 * Math.max(1, 1.7 / Math.max(0.5, canvas.clientWidth / Math.max(1, canvas.clientHeight)));
+  const midH = wy((minZ + data.elev_max) / 2);
+  const rig = { target: new THREE.Vector3(cx, midH, -cy), theta: -0.6, phi: 0.95, radius: fitRadius() };
+  let anim = null;
+  const OVERVIEW = () => ({ target: new THREE.Vector3(cx, wy((minZ + data.elev_max) / 2), -cy), theta: rig.theta, phi: 0.95, radius: fitRadius() });
   function applyRig() {
     const { target, theta, phi, radius } = rig;
     camera.position.set(target.x + radius * Math.sin(phi) * Math.sin(theta), target.y + radius * Math.cos(phi), target.z + radius * Math.sin(phi) * Math.cos(theta));
+    camera.up.set(0, 1, 0);
     camera.lookAt(target);
   }
   function flyTo(to, dur = 1100) {
@@ -204,7 +437,6 @@ function init(data) {
   }
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  // pointer: drag to orbit, wheel / pinch to zoom
   const ptrs = new Map(); let lastPinch = 0; let interacted = false;
   canvas.addEventListener("pointerdown", (e) => { canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); stopRide(); anim = null; interacted = true; });
   canvas.addEventListener("pointermove", (e) => {
@@ -212,7 +444,7 @@ function init(data) {
     const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (ptrs.size === 1) {
       rig.theta -= (e.clientX - prev.x) * 0.006;
-      rig.phi = Math.min(1.45, Math.max(0.12, rig.phi - (e.clientY - prev.y) * 0.005));
+      rig.phi = Math.min(1.38, Math.max(0.12, rig.phi - (e.clientY - prev.y) * 0.005));
     } else if (ptrs.size === 2) {
       const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
       if (lastPinch) zoom(lastPinch / d);
@@ -223,17 +455,27 @@ function init(data) {
   canvas.addEventListener("pointerup", endPtr); canvas.addEventListener("pointercancel", endPtr);
   canvas.addEventListener("wheel", (e) => { e.preventDefault(); stopRide(); anim = null; zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
   canvas.addEventListener("dblclick", () => flyTo(OVERVIEW()));
-  function zoom(f) { rig.radius = Math.min(span * 4, Math.max(120, rig.radius * f)); }
+  function zoom(f) { rig.radius = Math.min(span * 4, Math.max(60, rig.radius * f)); }
 
-  // ---------- corner selection ----------
+  /* ---------- sampling the lap ---------- */
+  const at = (s, lift, out) => {
+    s = ((s % lap.len) + lap.len) % lap.len;
+    const f = s / ds, i = Math.floor(f) % M, j = (i + 1) % M, t = f - Math.floor(f);
+    out.set(X[i] + (X[j] - X[i]) * t, wy(H[i] + (H[j] - H[i]) * t, lift), -(Y[i] + (Y[j] - Y[i]) * t));
+    return out;
+  };
+  const idxAt = (s) => Math.floor((((s % lap.len) + lap.len) % lap.len) / ds) % M;
+
+  /* ---------- corner selection ---------- */
   let selected = null;
   function selectCorner(n) {
     stopRide();
     const c = data.corners[n]; if (!c) return;
     selected = n;
-    const p = pts[c.i], t = tangent(c.i);
+    const i = idxAt(c.s);
+    const tgt = at(c.s, 0, new THREE.Vector3());
     // look along the direction of travel, from behind and above
-    flyTo({ target: P(p), theta: Math.atan2(-t.x, t.y) + Math.PI, phi: 0.9, radius: 520 });
+    flyTo({ target: tgt, theta: Math.atan2(-TX[i], TY[i]), phi: 1.02, radius: 300 });
     showCorner(c);
     markers.forEach((m) => m.el.classList.toggle("is-on", m.c.k === n));
     root.querySelectorAll(".cg-chip").forEach((ch) => ch.setAttribute("aria-pressed", String(+ch.dataset.n === n)));
@@ -247,7 +489,6 @@ function init(data) {
     $(".cg-turn-elev").textContent = data.elevation === false ? "" : `About ${Math.round(c.elev)} m above sea level`;
     const next = data.corners[(c.k + 1) % data.corners.length];
     $(".cg-turn-next").textContent = `Next: Turn ${next.t}${next.dir_unsure ? "" : `, ${next.dir}`}`;
-    // JP's own note on the corner, when he has written one
     const note = data.notes && data.notes[c.t];
     $(".cg-jp-note").hidden = !note;
     if (note) $(".cg-jp-note p").textContent = note;
@@ -257,50 +498,67 @@ function init(data) {
     const a = b.dataset.cg;
     if (a === "overview") { stopRide(); selected = null; markers.forEach((m) => m.el.classList.remove("is-on")); root.querySelectorAll(".cg-chip").forEach((ch) => ch.setAttribute("aria-pressed", "false")); $(".cg-panel-corner").hidden = true; $(".cg-panel-intro").hidden = false; flyTo(OVERVIEW()); }
     if (a === "ride") ride ? stopRide() : startRide();
-    if (a === "height") { EX = EX === 1 ? 10 : 1; b.setAttribute("aria-pressed", String(EX > 1)); b.querySelector("span").textContent = EX > 1 ? "×10" : "×1"; buildTrack(); }
+    if (a === "height") { EX = EX === 1 ? 10 : 1; b.setAttribute("aria-pressed", String(EX > 1)); b.querySelector("span").textContent = EX > 1 ? "×10" : "×1"; buildWorld(); }
     if (a === "corner") selectCorner(+b.dataset.n);
   });
 
-  // ---------- ride the lap: onboard-style chase camera ----------
-  const curv = pts.map((_, i) => { const a = tangent(i - 2 < 0 ? i - 2 + N : i - 2), b = tangent((i + 2) % N); return Math.abs(Math.atan2(a.x * b.y - a.y * b.x, a.x * b.x + a.y * b.y)); });
+  /* ---------- ride the lap: the driver's eye ---------- */
+  const eye = new THREE.Vector3(), look = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  const qTarget = new THREE.Quaternion(), mLook = new THREE.Matrix4(), qRoll = new THREE.Quaternion(), zAxis = new THREE.Vector3(0, 0, 1);
   function startRide() {
-    anim = null; ride = { s: selected !== null ? data.corners[selected].i - 12 : 0, last: performance.now() };
-    if (ride.s < 0) ride.s += N;
+    anim = null;
+    const s0 = selected !== null ? data.corners[selected].s - 260 : -60;
+    ride = { s: (s0 + lap.len) % lap.len, last: performance.now(), v: V[idxAt(s0)], roll: 0, fov: camera.fov };
     root.classList.add("cg-riding");
-    halo.visible = false; pins.visible = false;
+    haloRibbon.visible = false; pins.visible = false;
     $(".cg-panel-corner").hidden = true; $(".cg-panel-intro").hidden = false;
     const btn = root.querySelector('[data-cg="ride"]'); btn.setAttribute("aria-pressed", "true"); btn.querySelector("span").textContent = "Stop";
+    scene.fog.near = 350; scene.fog.far = Math.max(2600, span * 1.4);
+    // start already in place, looking down the road
+    at(ride.s, EYE, eye); at(ride.s + 30, EYE - 0.35, look);
+    camera.position.copy(eye); camera.up.set(0, 1, 0); camera.lookAt(look);
   }
   function stopRide() {
     if (!ride) return; ride = null;
     root.classList.remove("cg-riding");
-    halo.visible = true; pins.visible = true;
+    haloRibbon.visible = true; pins.visible = true;
+    scene.fog.near = span * 1.6; scene.fog.far = span * 4;
+    camera.fov = 38; camera.updateProjectionMatrix();
     const btn = root.querySelector('[data-cg="ride"]'); btn.setAttribute("aria-pressed", "false"); btn.querySelector("span").textContent = "Ride the lap";
-    // hand the camera back to the orbit rig where the ride stopped
-    const d = new THREE.Vector3(); camera.getWorldDirection(d);
-    rig.target.copy(camera.position).addScaledVector(d, 300); rig.radius = 300;
-    rig.theta = Math.atan2(camera.position.x - rig.target.x, camera.position.z - rig.target.z);
-    rig.phi = Math.acos(Math.min(1, Math.max(-1, (camera.position.y - rig.target.y) / 300)));
+    // hand the camera back to the orbit rig, a little above and behind where the ride stopped
+    const d = new THREE.Vector3(); camera.getWorldDirection(d); d.y = 0; d.normalize();
+    rig.target.copy(camera.position).addScaledVector(d, 120); rig.radius = 260; rig.phi = 1.05;
+    rig.theta = Math.atan2(-d.x, -d.z);
   }
-  const sample = (s) => { const i = Math.floor(s) % N, f = s - Math.floor(s); const a = P(pts[i]), b = P(pts[(i + 1) % N]); return a.lerp(b, f); };
-  const ridePos = new THREE.Vector3(), rideLook = new THREE.Vector3();
   function stepRide(now) {
-    const dt = Math.min(0.05, (now - ride.last) / 1000); ride.last = now;
-    const i = Math.floor(ride.s) % N;
-    // illustrative pace: quicker on straights, slower through corners (not real speed)
-    const pace = 26 * (1 - Math.min(0.6, curv[i] * 3.2)); // points per second (10 m each)
-    ride.s = (ride.s + pace * dt) % N;
-    const eye = sample((ride.s - 3 + N) % N), look = sample((ride.s + 9) % N);
-    eye.y += 9; look.y += 2;
-    ridePos.lerp(eye, 0.2); rideLook.lerp(look, 0.2);
-    camera.position.copy(ridePos); camera.lookAt(rideLook);
-    setProfileMarker(Math.floor(ride.s));
-    const next = data.corners.find((k) => k.i > ride.s) || data.corners[0];
-    $(".cg-ride-next").textContent = `Next: Turn ${next.t}${next.dir_unsure ? "" : ` · ${next.dir}`}`;
+    const dt = Math.min(0.1, (now - ride.last) / 1000); ride.last = now;
+    const i = idxAt(ride.s);
+    // ease towards the target speed so changes of pace never jump
+    ride.v += (V[i] - ride.v) * (1 - Math.exp(-dt * 6));
+    ride.s = (ride.s + ride.v * dt) % lap.len;
+    const ahead = Math.min(55, 16 + ride.v * 0.42);
+    at(ride.s, EYE, eye);
+    at(ride.s + ahead, EYE - 0.45, look);
+    camera.position.copy(eye);
+    mLook.lookAt(eye, look, up);
+    qTarget.setFromRotationMatrix(mLook);
+    // a touch of roll from the car leaning in corners
+    const rollTo = REDUCED ? 0 : Math.max(-0.045, Math.min(0.045, -K[i] * ride.v * ride.v * 0.00055));
+    ride.roll += (rollTo - ride.roll) * (1 - Math.exp(-dt * 4));
+    qRoll.setFromAxisAngle(zAxis, ride.roll);
+    qTarget.multiply(qRoll);
+    camera.quaternion.slerp(qTarget, 1 - Math.exp(-dt * 12));
+    // a wider view as speed builds
+    const fovTo = 70 + (REDUCED ? 0 : Math.min(8, ride.v / 12));
+    if (Math.abs(camera.fov - fovTo) > 0.05) { camera.fov += (fovTo - camera.fov) * (1 - Math.exp(-dt * 3)); camera.updateProjectionMatrix(); }
+    setProfileMarker((ride.s / lap.len) * lap.nData);
+    const next = data.corners.find((k) => k.s > ride.s + 5) || data.corners[0];
+    const dist = ((next.s - ride.s) + lap.len) % lap.len;
+    $(".cg-ride-next").textContent = `Turn ${next.t}${next.dir_unsure ? "" : ` · ${next.dir}`} in ${dist < 100 ? Math.round(dist / 10) * 10 : Math.round(dist / 50) * 50} m`;
   }
 
-  // ---------- render loop ----------
-  const v = new THREE.Vector3();
+  /* ---------- render loop ---------- */
+  const v = new THREE.Vector3(), labelP = new THREE.Vector3();
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {
@@ -310,10 +568,11 @@ function init(data) {
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
   applyRig();
-  ridePos.copy(camera.position); rideLook.copy(rig.target);
+  let last = performance.now();
   function frame(now) {
     requestAnimationFrame(frame);
-    if (!visible) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!visible) { if (ride) ride.last = now; return; }
     resize();
     if (ride) stepRide(now);
     else {
@@ -325,12 +584,18 @@ function init(data) {
         rig.phi = anim.from.phi + (anim.to.phi - anim.from.phi) * e;
         rig.radius = anim.from.radius + (anim.to.radius - anim.from.radius) * e;
         if (t >= 1) anim = null;
-      } else if (!interacted && !REDUCED && selected === null) rig.theta += 0.0006;
+      } else if (!interacted && !REDUCED && selected === null) rig.theta += 0.035 * dt;
+      if (camera.fov !== 38) { camera.fov += (38 - camera.fov) * Math.min(1, dt * 6); if (Math.abs(camera.fov - 38) < 0.05) camera.fov = 38; camera.updateProjectionMatrix(); }
       applyRig();
-      ridePos.copy(camera.position); const d = new THREE.Vector3(); camera.getWorldDirection(d); rideLook.copy(camera.position).addScaledVector(d, 100);
+      // the red band helps read the lap from afar; it fades away as you come close
+      mat.halo.opacity = 0.3 * smoothstep(700, 3200, rig.radius);
     }
+    // depth range to suit the view: close-up onboard, wide from the sky
+    const nr = ride ? 0.25 : Math.max(1, rig.radius * 0.004), fr = ride ? 12000 : span * 12;
+    if (camera.near !== nr || camera.far !== fr) { camera.near = nr; camera.far = fr; camera.updateProjectionMatrix(); }
+    sky.position.copy(camera.position); sky.scale.setScalar(camera.far * 0.9);
     renderer.render(scene, camera);
-    // project labels
+    if (ride) return; // labels are hidden onboard
     const w = canvas.clientWidth, h = canvas.clientHeight;
     const place = (el, p3) => {
       v.copy(p3).project(camera);
@@ -338,10 +603,11 @@ function init(data) {
       el.style.opacity = show ? "" : "0"; el.style.pointerEvents = show ? "" : "none";
       el.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h}px) translate(-50%, -100%)`;
     };
-    markers.forEach((m) => place(m.el, P(pts[m.c.i], 62)));
-    place(sfLabel, P(pts[0], 14));
+    markers.forEach((m) => place(m.el, at(m.c.s, 62, labelP)));
+    place(sfLabel, at(0, 14, labelP));
   }
   requestAnimationFrame(frame);
+  if (/[?&]cgdebug/.test(location.search)) window.__cg = { buildMs, THREE, scene, camera, lap, rig, terrain: () => terrain, track: () => trackGroup, wy, stop: () => { interacted = true; } };
 }
 
 // ---------- 2D pieces built from the same data ----------

@@ -58,7 +58,7 @@ def about(cfg, d):
         parts.append(f"The corner numbers come from {src}.")
     else:
         parts.append("The corner numbers have not been checked against an official map yet.")
-    parts.append("The ride's camera pace is illustrative, not real lap speed.")
+    parts.append("The ground around the track is shaped from the track's own heights rather than surveyed, and the 14 m track width, kerbs, verges, barriers and the Halo in the onboard view are drawn for feel. The ride's pace is illustrative, not real lap speed.")
     return " ".join(parts)
 
 
