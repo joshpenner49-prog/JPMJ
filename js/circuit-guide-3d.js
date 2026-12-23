@@ -480,7 +480,9 @@ function init(data) {
     markers.forEach((m) => m.el.classList.toggle("is-on", m.c.k === n));
     root.querySelectorAll(".cg-chip").forEach((ch) => ch.setAttribute("aria-pressed", String(+ch.dataset.n === n)));
     setProfileMarker(c.i);
+    window.dispatchEvent(new CustomEvent("cg:selected", { detail: { k: n } }));
   }
+  window.addEventListener("cg:pick", (e) => selectCorner(e.detail.k));
   function showCorner(c) {
     $(".cg-panel-corner").hidden = false;
     $(".cg-panel-intro").hidden = true;
@@ -496,7 +498,7 @@ function init(data) {
   root.addEventListener("click", (e) => {
     const b = e.target.closest("[data-cg]"); if (!b) return;
     const a = b.dataset.cg;
-    if (a === "overview") { stopRide(); selected = null; markers.forEach((m) => m.el.classList.remove("is-on")); root.querySelectorAll(".cg-chip").forEach((ch) => ch.setAttribute("aria-pressed", "false")); $(".cg-panel-corner").hidden = true; $(".cg-panel-intro").hidden = false; flyTo(OVERVIEW()); }
+    if (a === "overview") { stopRide(); selected = null; markers.forEach((m) => m.el.classList.remove("is-on")); root.querySelectorAll(".cg-chip").forEach((ch) => ch.setAttribute("aria-pressed", "false")); $(".cg-panel-corner").hidden = true; $(".cg-panel-intro").hidden = false; flyTo(OVERVIEW()); window.dispatchEvent(new CustomEvent("cg:selected", { detail: { k: null } })); }
     if (a === "ride") ride ? stopRide() : startRide();
     if (a === "height") { EX = EX === 1 ? 10 : 1; b.setAttribute("aria-pressed", String(EX > 1)); b.querySelector("span").textContent = EX > 1 ? "×10" : "×1"; buildWorld(); }
     if (a === "corner") selectCorner(+b.dataset.n);
@@ -552,6 +554,7 @@ function init(data) {
     const fovTo = 70 + (REDUCED ? 0 : Math.min(8, ride.v / 12));
     if (Math.abs(camera.fov - fovTo) > 0.05) { camera.fov += (fovTo - camera.fov) * (1 - Math.exp(-dt * 3)); camera.updateProjectionMatrix(); }
     setProfileMarker((ride.s / lap.len) * lap.nData);
+    window.dispatchEvent(new CustomEvent("cg:pos", { detail: { f: ride.s / lap.len } }));
     const next = data.corners.find((k) => k.s > ride.s + 5) || data.corners[0];
     const dist = ((next.s - ride.s) + lap.len) % lap.len;
     $(".cg-ride-next").textContent = `Turn ${next.t}${next.dir_unsure ? "" : ` · ${next.dir}`} in ${dist < 100 ? Math.round(dist / 10) * 10 : Math.round(dist / 50) * 50} m`;

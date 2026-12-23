@@ -147,3 +147,42 @@
 .cg-ob-chips .cg-chip:hover, .cg-ob-chips .cg-chip:focus-visible { border-color: #E3C46F; outline: none; }
 .cg-ob-chips .cg-chip[aria-pressed="true"] { background: #E3C46F; border-color: #E3C46F; color: #111315; }
 .cg-ob-chips .cg-chip[aria-pressed="true"] span { color: #111315; }
+
+/* ============================================================
+   BROADCAST TRACK MAP (js/track-map.js)
+   ============================================================ */
+.cg-map { position: absolute; inset: 0; display: none; padding: 18px; background: radial-gradient(120% 90% at 50% 40%, #1A1D22 0%, #0C0D10 70%); }
+.cg-stage[data-view="map"] .cg-map { display: block; }
+.cg-stage[data-view="map"] .cg-canvas, .cg-stage[data-view="map"] .cg-labels, .cg-stage[data-view="map"] .cg-hint, .cg-stage[data-view="map"] .cg-fallback { display: none; }
+.cg-actions:has(.cg-view) { flex-wrap: wrap; }
+.cg-view { display: inline-flex; }
+.cg-view .btn { border-radius: 0; }
+.cg-view .btn + .btn { margin-left: -1px; }
+.cg-view .btn[aria-pressed="true"] { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+.cg:not(.cg-3d) .cg-view { display: none; }
+.cg-stage[data-view="map"] ~ * [data-cg="height"], .cg:has(.cg-stage[data-view="map"]) [data-cg="height"] { display: none; }
+.tm { width: 100%; height: 100%; display: block; overflow: visible; }
+.tm path, .tm line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.tm-casing { stroke: #2B2F36; }
+.tm-track { stroke: #D9D4CA; }
+.tm-done { stroke: #E3C46F; }
+.tm-sf { stroke: #C5283D; stroke-linecap: butt !important; }
+.tm .tm-dir { fill: #E3C46F; stroke: none; }
+.tm-c circle { fill: #111315; stroke: rgba(227, 196, 111, 0.85); }
+.tm-c text { fill: #F5F2EC; font-family: var(--mono); font-weight: 600; }
+.tm-c[role="button"] { cursor: pointer; }
+.tm-c[role="button"]:hover circle, .tm-c:focus-visible circle { stroke: #F5F2EC; }
+.tm-c:focus { outline: none; }
+.tm-c.is-on circle { fill: #E3C46F; stroke: #E3C46F; }
+.tm-c.is-on text { fill: #111315; }
+.tm-car-glow { fill: rgba(227, 196, 111, 0.28); }
+.tm-car-dot { fill: #E3C46F; stroke: #111315; }
+/* picture-in-picture over the onboard lap, as on a broadcast */
+.cg-ob-map { position: absolute; top: 14px; right: 14px; width: 24%; aspect-ratio: 1; padding: 8px; background: rgba(12, 13, 16, 0.72); border: 1px solid rgba(227, 196, 111, 0.35); pointer-events: none; }
+.cg-ob-map[hidden] { display: none; }
+.tm--pip .tm-c { display: none; }
+.tm--pip .tm-c.is-on { display: inline; }
+@media (max-width: 700px) {
+  .cg-map { padding: 10px; }
+  .cg-ob-map { width: 30%; top: 8px; right: 8px; padding: 4px; }
+}
