@@ -186,3 +186,14 @@
   .cg-map { padding: 10px; }
   .cg-ob-map { width: 30%; top: 8px; right: 8px; padding: 4px; }
 }
+/* YouTube onboard: a click-to-load slot (nothing is fetched from YouTube before play) */
+.cg-ob-yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cg-ob-ytgo {
+  position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  border: 0; cursor: pointer; color: #F5F2EC; font: 500 18px var(--serif);
+  background: radial-gradient(90% 80% at 50% 45%, #1C1F24 0%, #0B0C0E 75%);
+}
+.cg-ob-ytgo b { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: #C5283D; font-size: 26px; padding-left: 5px; transition: transform 0.15s; }
+.cg-ob-ytgo:hover b, .cg-ob-ytgo:focus-visible b { transform: scale(1.06); }
+.cg-ob-ytgo span { font: 500 11px var(--mono); letter-spacing: 0.04em; color: rgba(245, 242, 236, 0.6); }
+.cg-ob-ytgo.is-loading b { opacity: 0.6; }

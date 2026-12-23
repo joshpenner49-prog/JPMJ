@@ -75,11 +75,23 @@ def onboard(cid, short, d):
     times = [ob["line"][0]] + [ob["corners"][k] for k in labels if k in ob["corners"]] + [ob["line"][1]]
     if times != sorted(times):
         raise SystemExit(f"{cid}: onboard times must run in lap order, line to line")
-    if not os.path.exists(os.path.join(ROOT, ob["video"]["src"])):
-        raise SystemExit(f"{cid}: onboard video missing: {ob['video']['src']}")
+    v = ob["video"]
+    if v.get("youtube"):
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", v["youtube"]):
+            raise SystemExit(f"{cid}: onboard YouTube id looks wrong: {v['youtube']}")
+    elif not os.path.exists(os.path.join(ROOT, v["src"])):
+        raise SystemExit(f"{cid}: onboard video missing: {v['src']}")
     e = lambda v: html.escape(str(v))
     poster = f' poster="{e(ob["video"]["poster"])}"' if ob["video"].get("poster") else ""
     how = " · ".join(e(ob[k]) for k in ("mode", "camera") if ob.get(k))
+    if v.get("youtube"):
+        # nothing loads from YouTube until the visitor presses play
+        player = (f'        <div class="cg-ob-video cg-ob-yt" data-yt="{e(v["youtube"])}">\n'
+                  f'          <button type="button" class="cg-ob-ytgo"><b>&#9654;</b> Play the onboard lap<span>Plays from YouTube when you press play</span></button>\n'
+                  f'        </div>')
+    else:
+        player = (f'        <video class="cg-ob-video" controls playsinline preload="metadata"{poster}>\n'
+                  f'          <source src="{e(v["src"])}" type="video/mp4">\n        </video>')
     block = f'''    <div class="cg-ob" data-onboard="data/onboard/{cid}.json" hidden>
       <div class="cg-ob-head">
         <span class="cat-label">Onboard lap</span>
@@ -87,9 +99,7 @@ def onboard(cid, short, d):
         <p class="meta-mono">Driven and recorded by JP in {e(ob["game"])}{" · " + how if how else ""}</p>
       </div>
       <div class="cg-ob-stage">
-        <video class="cg-ob-video" controls playsinline preload="metadata"{poster}>
-          <source src="{e(ob["video"]["src"])}" type="video/mp4">
-        </video>
+{player}
         <div class="cg-ob-card" hidden>
           <span class="cat-label">Corner</span>
           <div class="cg-turn"><span class="cg-turn-num">Turn <b class="cg-ob-n"></b></span><span class="cg-ob-dir"></span></div>
