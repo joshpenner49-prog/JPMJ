@@ -6,7 +6,7 @@
    (fonts, analytics, Substack) are left alone.
    Bump VERSION to drop old caches.
    ============================================================ */
-const VERSION = "jpmj-v1";
+const VERSION = "jpmj-v2";
 const CORE = [
   "./", "index.html", "offline.html", "season-2027.html", "standings.html", "search.html",
   "styles.css", "race-week.css", "season.css", "search.css",
@@ -28,7 +28,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  if (/\.(pdf|zip)$/i.test(url.pathname)) return; // big downloads: straight from the network
+  if (/\.(pdf|zip|mp4|webm|mov)$/i.test(url.pathname)) return; // big downloads and video (range requests): straight from the network
   e.respondWith(
     fetch(req).then((res) => {
       if (res.ok && res.type === "basic") {

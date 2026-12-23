@@ -62,6 +62,51 @@ def about(cfg, d):
     return " ".join(parts)
 
 
+def onboard(cid, short, d):
+    """JP's recorded lap for this circuit, when data/onboard/<id>.json exists."""
+    path = os.path.join(ROOT, "data", "onboard", cid + ".json")
+    if not os.path.exists(path):
+        return "", ""
+    ob = json.load(open(path, encoding="utf-8"))
+    labels = [c.get("label") or str(c["n"]) for c in d["corners"]]
+    bad = [k for k in ob["corners"] if k not in labels]
+    if bad:
+        raise SystemExit(f"{cid}: onboard corners not on this circuit: {bad}")
+    times = [ob["line"][0]] + [ob["corners"][k] for k in labels if k in ob["corners"]] + [ob["line"][1]]
+    if times != sorted(times):
+        raise SystemExit(f"{cid}: onboard times must run in lap order, line to line")
+    if not os.path.exists(os.path.join(ROOT, ob["video"]["src"])):
+        raise SystemExit(f"{cid}: onboard video missing: {ob['video']['src']}")
+    e = lambda v: html.escape(str(v))
+    poster = f' poster="{e(ob["video"]["poster"])}"' if ob["video"].get("poster") else ""
+    how = " · ".join(e(ob[k]) for k in ("mode", "camera") if ob.get(k))
+    block = f'''    <div class="cg-ob" data-onboard="data/onboard/{cid}.json" hidden>
+      <div class="cg-ob-head">
+        <span class="cat-label">Onboard lap</span>
+        <h2 class="cg-ob-h">A lap of {e(short)}</h2>
+        <p class="meta-mono">Driven and recorded by JP in {e(ob["game"])}{" · " + how if how else ""}</p>
+      </div>
+      <div class="cg-ob-stage">
+        <video class="cg-ob-video" controls playsinline preload="metadata"{poster}>
+          <source src="{e(ob["video"]["src"])}" type="video/mp4">
+        </video>
+        <div class="cg-ob-card" hidden>
+          <span class="cat-label">Corner</span>
+          <div class="cg-turn"><span class="cg-turn-num">Turn <b class="cg-ob-n"></b></span><span class="cg-ob-dir"></span></div>
+          <p class="cg-ob-note" hidden></p>
+          <button type="button" class="btn btn--red">&#9654; Continue</button>
+        </div>
+      </div>
+      <div class="cg-ob-bar">
+        <label class="cg-ob-toggle"><input type="checkbox" class="cg-ob-stop" checked> Stop at each corner</label>
+        <div class="cg-ob-chips" role="group" aria-label="Play from a corner"></div>
+      </div>
+      <p class="cg-ob-legal">Recorded in {e(ob["game"])}. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.</p>
+    </div>
+'''
+    return block, '<script src="js/onboard.js" defer></script>\n'
+
+
 def page(tpl, cid, cfg, d):
     f = d["f1db"]
     short = cfg["short"]
@@ -76,7 +121,8 @@ def page(tpl, cid, cfg, d):
         "ABOUT": "<b>About this guide.</b> " + about(cfg, d),
         "ROBOTS": "" if cfg.get("live") else NOINDEX,
     }
-    out = tpl
+    ob_html, ob_js = onboard(cid, short, d)
+    out = tpl.replace("{{ONBOARD}}", ob_html).replace("{{ONBOARD_JS}}", ob_js)
     for k, v in vals.items():
         safe = v if k in ("ABOUT", "ROBOTS") else html.escape(v, quote=False).replace('"', "&quot;")
         out = out.replace("{{" + k + "}}", safe)
@@ -113,7 +159,7 @@ def hub(tpl, items):
             f'<span class="cgh-meta meta-mono">{f["length_km"]:.3f} km · {len(d["corners"])} corners · '
             f'{round(d["elev_max"] - d["elev_min"])} m height range</span></a></li>')
     head = tpl[:tpl.index("<main")]
-    foot = tpl[tpl.index("</main>"):]
+    foot = tpl[tpl.index("</main>"):].replace("{{ONBOARD_JS}}", "")
     head = (head.replace("{{SHORT}} 3D Circuit Guide", "3D Circuit Guides")
                 .replace("{{SHORT}} in 3D: spin the real circuit, fly to every corner and ride the lap. A JP Motorsport Journal circuit guide.",
                          "Formula 1 circuits in 3D: spin each real track, fly to every corner and ride the lap.")

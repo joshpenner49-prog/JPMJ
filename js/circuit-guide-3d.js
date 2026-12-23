@@ -557,6 +557,16 @@ function init(data) {
     $(".cg-ride-next").textContent = `Turn ${next.t}${next.dir_unsure ? "" : ` · ${next.dir}`} in ${dist < 100 ? Math.round(dist / 10) * 10 : Math.round(dist / 50) * 50} m`;
   }
 
+  /* ---------- onboard video: a marker that follows JP's recorded lap ---------- */
+  const obMark = new THREE.Mesh(new THREE.SphereGeometry(9, 20, 12), new THREE.MeshBasicMaterial({ color: 0xE3C46F, fog: false }));
+  obMark.visible = false; scene.add(obMark);
+  const obP = new THREE.Vector3();
+  window.addEventListener("cg:onboard", (e) => {
+    const f = e.detail.f;
+    at(f * lap.len, 9, obP); obMark.position.copy(obP); obMark.visible = !ride;
+    if (!ride) setProfileMarker(f * lap.nData);
+  });
+
   /* ---------- render loop ---------- */
   const v = new THREE.Vector3(), labelP = new THREE.Vector3();
   function resize() {
@@ -593,6 +603,7 @@ function init(data) {
     // depth range to suit the view: close-up onboard, wide from the sky
     const nr = ride ? 0.25 : Math.max(1, rig.radius * 0.004), fr = ride ? 12000 : span * 12;
     if (camera.near !== nr || camera.far !== fr) { camera.near = nr; camera.far = fr; camera.updateProjectionMatrix(); }
+    if (obMark.visible) obMark.scale.setScalar(Math.max(1, camera.position.distanceTo(obMark.position) / 900));
     sky.position.copy(camera.position); sky.scale.setScalar(camera.far * 0.9);
     renderer.render(scene, camera);
     if (ride) return; // labels are hidden onboard

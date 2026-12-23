@@ -68,7 +68,7 @@
   </section>
 
   <section class="wrap cg" data-circuit-guide="data/circuit3d/{{ID}}.json" aria-label="{{SHORT}} in 3D">
-    <div class="cg-layout">
+{{ONBOARD}}    <div class="cg-layout">
       <div class="cg-stage">
         <canvas class="cg-canvas" aria-label="3D model of {{NAME}}. Drag to turn it, scroll or pinch to zoom, or use the corner buttons below."></canvas>
         <div class="cg-labels" aria-hidden="false"></div>
@@ -153,6 +153,6 @@
 <script src="script.js"></script>
 <script src="js/precision-mark.js" defer></script>
 <script type="module" src="js/circuit-guide-3d.js"></script>
-<script src="analytics.js" defer></script>
+{{ONBOARD_JS}}<script src="analytics.js" defer></script>
 </body>
 </html>
