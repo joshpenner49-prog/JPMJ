@@ -1,0 +1,117 @@
+{
+ "src": "PATH/TO/JP-original-clip.mp4",
+ "in": 0.1,
+ "out": 87.0,
+ "line": [
+  4.0,
+  84.5
+ ],
+ "ref_t": 14.0,
+ "corners": {
+  "1": 8.1,
+  "2": 10.2,
+  "3": 19.1,
+  "4": 22.6,
+  "5": 26.6,
+  "6": 33.0,
+  "7": 35.3,
+  "8": 36.7,
+  "9": 51.4,
+  "10": 53.2,
+  "11": 63.2,
+  "12": 68.3,
+  "13": 73.2,
+  "14": 76.3
+ },
+ "dirs": {
+  "1": "right",
+  "2": "left",
+  "3": "right",
+  "4": "left",
+  "5": "right",
+  "6": "right",
+  "7": "left",
+  "8": "right",
+  "9": "left",
+  "10": "right",
+  "11": "right",
+  "12": "right",
+  "13": "left",
+  "14": "right"
+ },
+ "name": "Albert Park Circuit",
+ "short": "Albert Park",
+ "facts": "MELBOURNE  \u00b7  5.278 KM  \u00b7  14 CORNERS",
+ "sub": "ROUND 3 OF THE 2027 SEASON",
+ "endline": "ALBERT PARK CIRCUIT  \u00b7  ONBOARD LAP",
+ "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
+ "gears": {
+  "2": 4,
+  "3": 2,
+  "4": 3,
+  "5": 5,
+  "6": 5,
+  "7": 5,
+  "8": 5,
+  "10": 5,
+  "11": 2,
+  "12": 5,
+  "13": 2,
+  "14": 3
+ },
+ "_gears": "Gear through each corner in JP's lap (F1 26): 2-8 and 10-14 read off the wheel display; 1 and 9 are hidden by the glove (ask JP).",
+ "_line": "Line crossed at 4.0 s (JP). The lap ends at 84.5 s, where the frame matches the start frame.",
+ "halo": {
+  "arch": [
+   [
+    310,
+    613
+   ],
+   [
+    395,
+    560
+   ],
+   [
+    450,
+    530
+   ],
+   [
+    530,
+    500
+   ],
+   [
+    640,
+    478
+   ],
+   [
+    750,
+    500
+   ],
+   [
+    830,
+    523
+   ],
+   [
+    885,
+    560
+   ],
+   [
+    970,
+    613
+   ]
+  ],
+  "wm_px": 13,
+  "est_px": 10,
+  "gap": 6,
+  "left_end": 562,
+  "mark": "jp-letters.png",
+  "mark_px": 18,
+  "mark_wide": 1.15,
+  "italic": 0.25,
+  "mark_x": 649,
+  "mark_n": 0,
+  "num_px": 19,
+  "num_x": 798,
+  "num_n": 0
+ }
+}
