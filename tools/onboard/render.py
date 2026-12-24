@@ -36,18 +36,19 @@ def detail(num):
     if not g: return cfg['short'].upper()
     return f"{ORD.get(g, str(g) + 'TH')} GEAR  ·  {speed_band(g)}"
 def caption_layer(num, dirn):
-    im = Image.new('RGBA', (560, 132), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, 6, 131], fill=(255, 255, 255, 255))
-    d.rectangle([6, 0, 559, 131], fill=(8, 8, 9, 205))
-    spaced(d, (28, 18), 'TURN', mono(15), (255, 255, 255, 190), 4)
-    d.text((26, 34), str(num), font=serif(78), fill=(255, 255, 255, 255))
-    nx = 26 + d.textlength(str(num), font=serif(78)) + 18
-    d.line([nx, 52, nx, 108], fill=(255, 255, 255, 90), width=1)
-    spaced(d, (nx + 18, 60), dirn.upper(), mono(20), (255, 255, 255, 255), 3)
-    spaced(d, (nx + 18, 88), detail(num), monor(13), (255, 255, 255, 175), 2)
-    w = int(max(nx + 18 + spaced_w(d, dirn.upper(), mono(20), 3), nx + 18 + spaced_w(d, detail(num), monor(13), 2)) + 30)
-    im2 = Image.new('RGBA', im.size, (0, 0, 0, 0)); im2.paste(im.crop((0, 0, w, 132)), (0, 0))
-    m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rectangle([0, 0, w, 131], fill=255)
+    # sized to read on a phone: the gear / speed line is the one people squint at
+    BH = 164
+    im = Image.new('RGBA', (760, BH), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 7, BH - 1], fill=(255, 255, 255, 255))
+    d.rectangle([7, 0, 759, BH - 1], fill=(8, 8, 9, 215))
+    spaced(d, (32, 20), 'TURN', mono(18), (255, 255, 255, 200), 4)
+    d.text((30, 40), str(num), font=serif(96), fill=(255, 255, 255, 255))
+    nx = 30 + d.textlength(str(num), font=serif(96)) + 22
+    d.line([nx, 62, nx, 138], fill=(255, 255, 255, 110), width=2)
+    spaced(d, (nx + 22, 66), dirn.upper(), mono(26), (255, 255, 255, 255), 3)
+    spaced(d, (nx + 22, 104), detail(num), mono(22), (255, 255, 255, 225), 2)
+    w = int(max(nx + 22 + spaced_w(d, dirn.upper(), mono(26), 3), nx + 22 + spaced_w(d, detail(num), mono(22), 2)) + 34)
+    im2 = Image.new('RGBA', im.size, (0, 0, 0, 0)); im2.paste(im.crop((0, 0, w, BH)), (0, 0))
     return im2, w
 
 def centered(d, y, text, font, fill, sp=0):

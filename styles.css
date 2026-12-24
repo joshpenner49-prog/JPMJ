@@ -1083,3 +1083,20 @@ footer.site-footer {
   .signoff-cover { max-width: 320px; }
   .signoff-cover--page { position: static; }
 }
+
+/* ===== Onboard laps promo (homepage) ===== */
+.ob-promo { background: var(--c-surface); color: var(--c-text); border-top: 1px solid var(--c-rule); border-bottom: 1px solid var(--c-rule); }
+.ob-promo-in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
+.ob-promo-media { position: relative; display: block; border: 1px solid var(--c-rule); }
+.ob-promo-media img { display: block; width: 100%; height: auto; }
+.ob-promo-play { position: absolute; left: 16px; bottom: 16px; width: 48px; height: 48px; display: grid; place-items: center; background: var(--red); color: #fff; font-size: 18px; }
+.ob-promo-kicker { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 10px; }
+.ob-promo-h { font: 400 clamp(30px, 4vw, 44px)/1.05 var(--serif); margin: 0 0 14px; color: var(--c-text); }
+.ob-promo-dek { font: 400 16px/1.6 var(--sans); color: var(--c-muted); margin: 0 0 22px; max-width: 46ch; }
+.ob-promo-actions { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
+.ob-promo-go { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: #fff; background: var(--red); padding: 12px 18px; text-decoration: none; }
+.ob-promo-go:hover, .ob-promo-go:focus-visible { background: #a91f33; }
+.ob-promo-more { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--c-text); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .ob-promo-in { grid-template-columns: 1fr; gap: 22px; padding-top: 28px; padding-bottom: 32px; }
+}
