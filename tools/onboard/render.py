@@ -1,4 +1,4 @@
-# Edit an onboard lap for the site: title card, corner captions, the JP halo decal and an end card.
+# Edit an onboard lap for the site: title card, corner captions, the halo decals and an end card.
 #   python3 tools/onboard/render.py tools/onboard/<id>.json out.mp4 [--preview t1,t2,...]
 # Needs ffmpeg, numpy, opencv-python-headless and Pillow. Fonts are the site's own (SIL OFL, see fonts/OFL*.txt).
 import json, subprocess, sys, math
@@ -89,7 +89,9 @@ def decal_layer():
     return im
 DEC = decal_layer()
 DEC_A = np.array(DEC).astype(np.float32) / 255.0
-DEC_CX, DEC_CY = cfg['decal'][0], cfg['decal'][1]   # in the reference frame
+DEC_CX, DEC_CY = cfg.get('decal', [640, 479])       # single JP mark (older edits), in the reference frame
+sys.path.insert(0, HERE); import halo
+HALO_A = halo.build(cfg) if 'halo' in cfg else None  # full halo livery, when the config has a 'halo' block
 
 REF = None
 def halo_offset(fr):
@@ -134,7 +136,9 @@ ease = lambda u: 1 - (1 - max(0, min(1, u))) ** 3
 def frame_at(t, fr, off):
     out = fr.copy() if fr is not None else np.zeros((H, W, 3), np.uint8)
     lead = LINE[0] - T0
-    if fr is not None and off is not None: put_decal(out, *off)
+    if fr is not None and off is not None:
+        if HALO_A is not None: out = halo.apply(out, HALO_A, *off)
+        else: put_decal(out, *off)
     # title: darken + card until just after the line
     if t < lead + 0.6:
         k = 1 - ease((t - (lead - 0.4)) / 1.0) if t > lead - 0.4 else 1.0

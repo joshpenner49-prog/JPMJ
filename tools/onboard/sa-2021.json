@@ -7,10 +7,6 @@
   null
  ],
  "ref_t": 6.0,
- "decal": [
-  640,
-  479
- ],
  "corners": {
   "1": 10.1,
   "2": 12.1,
@@ -76,28 +72,75 @@
  "endline": "JEDDAH CORNICHE CIRCUIT  \u00b7  ONBOARD LAP",
  "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
  "gears": {
+  "1": 2,
   "2": 2,
   "3": 4,
+  "4": 3,
   "5": 3,
   "6": 5,
   "7": 5,
   "8": 5,
   "9": 5,
+  "10": 5,
   "11": 5,
   "12": 5,
   "13": 4,
   "14": 5,
   "15": 7,
+  "16": 4,
   "17": 4,
   "18": 5,
   "19": 7,
   "20": 7,
   "21": 8,
+  "22": 6,
   "23": 6,
   "24": 6,
   "25": 7,
-  "26": 7
+  "26": 7,
+  "27": 3
  },
- "_gears": "Gear through each corner in JP's lap (F1 26), read off the wheel display: 2,3,5-9,11-15,17-21,23-26. Still to come from JP: 1,4,10,16,22,27. T13 read as 4th just after turn-in.",
- "_line": "Line crossed at 4.1 s (chequered strip passes under the car). The clip ends about a second before the car returns to the line, so the lap end is not in the footage."
+ "_gears": "Gear through each corner in JP's lap (F1 26): 2,3,5-9,11-15,17-21,23-26 read off the wheel display; 1,4,10,16,22,27 from JP.",
+ "_line": "Line crossed at 4.1 s (chequered strip passes under the car). The clip ends about a second before the car returns to the line, so the lap end is not in the footage.",
+ "halo": {
+  "arm": [
+   [
+    862,
+    540
+   ],
+   [
+    930,
+    594
+   ],
+   [
+    995,
+    660
+   ],
+   [
+    1042,
+    716
+   ]
+  ],
+  "wm_s0": 14,
+  "wm_px": 15,
+  "k": [
+   0.9,
+   1.2
+  ],
+  "n_off": 0,
+  "est_px": 7.5,
+  "gap": 9,
+  "mark": "jp-letters.png",
+  "mono": [
+   640,
+   481
+  ],
+  "mono_px": 10,
+  "num": [
+   640,
+   531
+  ],
+  "num_px": 8.5,
+  "num_vertical": false
+ }
 }
