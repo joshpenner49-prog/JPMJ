@@ -34,6 +34,7 @@
     video.addEventListener("seeked", hooks.onSeek);
     return {
       ready: Promise.resolve(),
+      loaded: () => true,
       time: () => video.currentTime,
       paused: () => video.paused || video.ended,
       play: () => video.play().catch(() => {}),
@@ -75,9 +76,13 @@
       }).catch(() => { go.disabled = false; go.classList.remove("is-loading"); go.querySelector("span").textContent = "YouTube could not be reached"; });
       return ready;
     };
-    go.addEventListener("click", () => start().then(() => yt.playVideo()));
+    // a corner picked on the map before YouTube loads: play from there when the visitor presses play
+    let cue = null;
+    go.addEventListener("click", () => start().then(() => { if (cue != null) yt.seekTo(cue, true); yt.playVideo(); }));
     return {
       get ready() { return start(); },
+      loaded: () => !!yt,
+      cueAt: (t, label) => { cue = t; const sp = go.querySelector("span"); if (sp) sp.textContent = label ? `Starts just before Turn ${label}` : "Plays from YouTube when you press play"; },
       time: () => (yt && yt.getCurrentTime ? yt.getCurrentTime() : 0),
       paused: () => state !== 1,
       play: () => start().then(() => yt.playVideo()),
@@ -126,14 +131,21 @@
       return b;
     });
 
-    function showCard(k) {
+    function gearText(k) {
+      const g = ob.gears && ob.gears[k.label];
+      return g ? `${g}${["", "st", "nd", "rd"][g] || "th"} gear · ${g <= 3 ? "low" : g <= 5 ? "medium" : "high"} speed` : "";
+    }
+    function showCard(k, quiet) {
       card.querySelector(".cg-ob-n").textContent = k.label;
       card.querySelector(".cg-ob-dir").textContent = k.c.dir_unsure ? "" : (k.c.dir === "left" ? "Left-hander" : "Right-hander");
+      // gear from JP's lap; speed type by a fixed rule: 2nd-3rd low, 4th-5th medium, 6th+ high
+      const gp = card.querySelector(".cg-ob-gear");
+      gp.hidden = !gearText(k); gp.textContent = gearText(k);
       const note = cd.notes && cd.notes[k.label];
       const p = card.querySelector(".cg-ob-note");
       p.hidden = !note; if (note) p.textContent = note;
       card.hidden = false;
-      card.querySelector("button").focus({ preventScroll: true });
+      if (!quiet) card.querySelector("button").focus({ preventScroll: true });
     }
     function hideCard() { card.hidden = true; }
     card.querySelector("button").addEventListener("click", () => { hideCard(); player.play(); });
@@ -150,6 +162,40 @@
       window.dispatchEvent(new CustomEvent("cg:onboard", { detail: { f } }));
       let on = -1; corners.forEach((k, i) => { if (k.t <= last + 0.05) on = i; });
       chips.forEach((b, i) => b.setAttribute("aria-pressed", String(i === on)));
+    }
+    // a corner picked on the track map or in the 3D guide: show it on the onboard too
+    const byLabel = (n) => { const c = cd.corners[n]; return c && corners.find((k) => k.c === c); };
+    window.addEventListener("cg:selected", (e) => {
+      const k = e.detail.k == null ? null : byLabel(e.detail.k);
+      if (!k) return;
+      if (player.loaded()) {
+        player.pause();
+        Promise.resolve(player.seek(k.t)).then(() => { last = k.t; showCard(k, true); tick(); });
+      } else if (player.cueAt) {       // YouTube not loaded yet: nothing is fetched until play
+        player.cueAt(Math.max(0, k.t - 2.5), k.label);
+      }
+      watchBtn(k);
+    });
+    // "Watch it onboard" in the corner panel: scroll up to the lap and play into the corner
+    function watchBtn(k) {
+      const panel = document.querySelector(".cg-panel-corner"); if (!panel) return;
+      let b = panel.querySelector(".cg-ob-watch");
+      if (!b) {
+        b = document.createElement("button"); b.type = "button"; b.className = "btn cg-ob-watch";
+        panel.appendChild(b);
+        b.addEventListener("click", () => {
+          const kk = byLabel(+b.dataset.n); if (!kk) return;
+          box.scrollIntoView({ behavior: "smooth", block: "start" });
+          hideCard();
+          const t0 = Math.max(0, kk.t - 2.5);
+          Promise.resolve(player.seek(t0)).then(() => { last = t0; player.play(); });
+        });
+      }
+      b.dataset.n = String(cd.corners.indexOf(k.c));
+      let gp = panel.querySelector(".cg-ob-pgear");
+      if (!gp) { gp = document.createElement("p"); gp.className = "cg-ob-pgear"; panel.insertBefore(gp, b); }
+      gp.hidden = !gearText(k); gp.textContent = gearText(k) ? `${gearText(k)} in JP's lap` : "";
+      b.innerHTML = `&#9654; Watch Turn ${k.label} onboard`;
     }
     function loop() { tick(); if (!player.paused()) player.frame(loop); else looping = false; }
     box.hidden = false;

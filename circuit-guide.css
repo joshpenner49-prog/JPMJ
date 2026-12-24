@@ -124,6 +124,7 @@
 .cg-ob-card .cat-label { color: #E3C46F; }
 .cg-ob-card .cg-turn { margin: 4px 0 8px; }
 .cg-ob-note { margin: 0 0 12px; font-size: 14.5px; line-height: 1.55; color: rgba(245, 242, 236, 0.9); }
+.cg-ob-gear { margin: 2px 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245, 242, 236, 0.75); }
 .cg-ob-bar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; padding: 14px 22px; border-top: 1px solid var(--c-rule); }
 .cg-ob-toggle { display: inline-flex; gap: 8px; align-items: center; font: 600 12px var(--mono); color: var(--c-text); cursor: pointer; white-space: nowrap; }
 .cg-ob-toggle input { accent-color: #C49A45; width: 16px; height: 16px; }
@@ -197,3 +198,7 @@
 .cg-ob-ytgo:hover b, .cg-ob-ytgo:focus-visible b { transform: scale(1.06); }
 .cg-ob-ytgo span { font: 500 11px var(--mono); letter-spacing: 0.04em; color: rgba(245, 242, 236, 0.6); }
 .cg-ob-ytgo.is-loading b { opacity: 0.6; }
+/* corner panel: jump to this corner in JP's onboard lap */
+.cg-ob-watch { margin-top: 14px; width: 100%; justify-content: center; background: transparent; color: #f5f2ec; border: 1px solid rgba(245, 242, 236, 0.35); }
+.cg-ob-watch:hover, .cg-ob-watch:focus-visible { border-color: #f5f2ec; background: rgba(245, 242, 236, 0.08); }
+.cg-ob-pgear { margin: 14px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245, 242, 236, 0.8); }

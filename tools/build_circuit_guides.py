@@ -72,6 +72,10 @@ def onboard(cid, short, d):
     bad = [k for k in ob["corners"] if k not in labels]
     if bad:
         raise SystemExit(f"{cid}: onboard corners not on this circuit: {bad}")
+    gears = ob.get("gears", {})
+    badg = [k for k, g in gears.items() if k not in labels or not (isinstance(g, int) and 1 <= g <= 8)]
+    if badg:
+        raise SystemExit(f"{cid}: onboard gears must be 1-8 for corners on this circuit: {badg}")
     times = [ob["line"][0]] + [ob["corners"][k] for k in labels if k in ob["corners"]] + [ob["line"][1]]
     if times != sorted(times):
         raise SystemExit(f"{cid}: onboard times must run in lap order, line to line")
@@ -92,6 +96,7 @@ def onboard(cid, short, d):
     else:
         player = (f'        <video class="cg-ob-video" controls playsinline preload="metadata"{poster}>\n'
                   f'          <source src="{e(v["src"])}" type="video/mp4">\n        </video>')
+    gear_note = " Gears are the ones JP used on this lap; speed type follows the gear (2nd&ndash;3rd low, 4th&ndash;5th medium, 6th and up high)." if gears else ""
     block = f'''    <div class="cg-ob" data-onboard="data/onboard/{cid}.json" hidden>
       <div class="cg-ob-head">
         <span class="cat-label">Onboard lap</span>
@@ -103,6 +108,7 @@ def onboard(cid, short, d):
         <div class="cg-ob-card" hidden>
           <span class="cat-label">Corner</span>
           <div class="cg-turn"><span class="cg-turn-num">Turn <b class="cg-ob-n"></b></span><span class="cg-ob-dir"></span></div>
+          <p class="cg-ob-gear" hidden></p>
           <p class="cg-ob-note" hidden></p>
           <button type="button" class="btn btn--red">&#9654; Continue</button>
         </div>
@@ -111,7 +117,7 @@ def onboard(cid, short, d):
         <label class="cg-ob-toggle"><input type="checkbox" class="cg-ob-stop" checked> Stop at each corner</label>
         <div class="cg-ob-chips" role="group" aria-label="Play from a corner"></div>
       </div>
-      <p class="cg-ob-legal">Recorded in {e(ob["game"])}. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.</p>
+      <p class="cg-ob-legal">Recorded in {e(ob["game"])}. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.{gear_note}</p>
     </div>
 '''
     return block, '<script src="js/onboard.js" defer></script>\n'

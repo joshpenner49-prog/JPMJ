@@ -28,17 +28,24 @@ def spaced(d, xy, text, font, fill, sp):
 def spaced_w(d, text, font, sp): return sum(d.textlength(c, font=font) + sp for c in text) - sp
 
 # ---------- static layers ----------
+ORD = {1: '1ST', 2: '2ND', 3: '3RD'}
+def speed_band(g):   # fixed rule from JP's gear: 2nd-3rd low, 4th-5th medium, 6th+ high
+    return 'LOW SPEED' if g <= 3 else 'MEDIUM SPEED' if g <= 5 else 'HIGH SPEED'
+def detail(num):
+    g = cfg.get('gears', {}).get(str(num))
+    if not g: return cfg['short'].upper()
+    return f"{ORD.get(g, str(g) + 'TH')} GEAR  ·  {speed_band(g)}"
 def caption_layer(num, dirn):
-    im = Image.new('RGBA', (420, 132), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    im = Image.new('RGBA', (560, 132), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, 6, 131], fill=(255, 255, 255, 255))
-    d.rectangle([6, 0, 300, 131], fill=(8, 8, 9, 205))
+    d.rectangle([6, 0, 559, 131], fill=(8, 8, 9, 205))
     spaced(d, (28, 18), 'TURN', mono(15), (255, 255, 255, 190), 4)
     d.text((26, 34), str(num), font=serif(78), fill=(255, 255, 255, 255))
     nx = 26 + d.textlength(str(num), font=serif(78)) + 18
     d.line([nx, 52, nx, 108], fill=(255, 255, 255, 90), width=1)
     spaced(d, (nx + 18, 60), dirn.upper(), mono(20), (255, 255, 255, 255), 3)
-    spaced(d, (nx + 18, 88), cfg['short'].upper(), monor(12), (255, 255, 255, 140), 2)
-    w = int(max(nx + 18 + spaced_w(d, dirn.upper(), mono(20), 3), nx + 18 + spaced_w(d, cfg['short'].upper(), monor(12), 2)) + 30)
+    spaced(d, (nx + 18, 88), detail(num), monor(13), (255, 255, 255, 175), 2)
+    w = int(max(nx + 18 + spaced_w(d, dirn.upper(), mono(20), 3), nx + 18 + spaced_w(d, detail(num), monor(13), 2)) + 30)
     im2 = Image.new('RGBA', im.size, (0, 0, 0, 0)); im2.paste(im.crop((0, 0, w, 132)), (0, 0))
     m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rectangle([0, 0, w, 131], fill=255)
     return im2, w
