@@ -6,7 +6,7 @@
    (fonts, analytics, Substack) are left alone.
    Bump VERSION to drop old caches.
    ============================================================ */
-const VERSION = "jpmj-v8";
+const VERSION = "jpmj-v9";
 const CORE = [
   "./", "index.html", "offline.html", "season-2027.html", "standings.html", "search.html",
   "styles.css", "race-week.css", "season.css", "search.css",
