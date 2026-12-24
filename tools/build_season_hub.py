@@ -91,8 +91,14 @@ def main():
                         f'<time class="sh-s-time" datetime="{esc(s["start"])}" data-end="{esc(s["end"])}">{tt} <small>{z}</small></time></li>')
         meta = " · ".join(x for x in [e["circuit_official"], e["location"] if e["location"] and e["location"] not in (e["circuit_official"] or "") else None,
                                       f'{e["length_km"]:.3f} km' if e["length_km"] else None] if x)
-        guide = (f'<a class="sh-guide" href="circuit-guide-{g[0]["slug"]}.html">3D guide<span aria-hidden="true"> →</span></a>'
-                 if g and not e["test"] else "")
+        lap = bool(g) and not e["test"] and os.path.exists(os.path.join(ROOT, "data", "onboard", f'{g[1]["id"]}.json'))
+        if lap:
+            badges.append('<span class="sh-badge sh-badge--onboard"><span aria-hidden="true">&#9654;</span> Onboard lap</span>')
+        href = f'circuit-guide-{g[0]["slug"]}.html' if g else ""
+        guide = ("" if not g or e["test"] else
+                 f'<a class="sh-guide" href="{href}">3D guide + JP\'s onboard lap<span aria-hidden="true"> →</span></a>'
+                 f'<a class="sh-guide sh-guide--lap" href="{href}#onboard">Ride JP\'s lap<span aria-hidden="true"> →</span></a>'
+                 if lap else f'<a class="sh-guide" href="{href}">3D guide<span aria-hidden="true"> →</span></a>')
         rnd = "T" if e["test"] else f'{e["round"]:02d}'
         rows.append(f'''      <li class="sh-ev{' sh-ev--test' if e['test'] else ''}" data-start="{esc(e['sessions'][0]['start'] if e['sessions'] else '')}" data-end="{esc(e['sessions'][-1]['end'] if e['sessions'] else '')}" id="ev-{esc(e['slug'])}">
         <div class="sh-ev-round meta-mono" aria-hidden="true">{rnd}</div>

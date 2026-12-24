@@ -45,6 +45,7 @@
 .sh-badge { font: 600 10px var(--mono); text-transform: uppercase; letter-spacing: 0.12em; padding: 3px 7px; border: 1px solid var(--charcoal); }
 .sh-badge--sprint { background: var(--charcoal); color: var(--ivory); }
 .sh-badge--new { border-color: var(--red); color: var(--red); }
+.sh-badge--onboard { background: var(--charcoal); color: var(--gold, #C9A24B); border-color: var(--charcoal); }
 .sh-ev-side { display: grid; gap: 8px; justify-items: start; }
 .sh-guide { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--red); text-decoration: none; }
 .sh-guide:hover, .sh-guide:focus-visible { text-decoration: underline; }

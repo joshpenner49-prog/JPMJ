@@ -115,7 +115,7 @@ def onboard(cid, short, d):
         player = (f'        <video class="cg-ob-video" controls playsinline preload="metadata"{poster}>\n'
                   f'          <source src="{e(v["src"])}" type="video/mp4">\n        </video>')
     gear_note = " Gears are the ones JP used on this lap; speed type follows the gear (2nd&ndash;3rd low, 4th&ndash;5th medium, 6th and up high)." if gears else ""
-    block = f'''    <div class="cg-ob" data-onboard="data/onboard/{cid}.json" hidden>
+    block = f'''    <div class="cg-ob" id="onboard" data-onboard="data/onboard/{cid}.json" hidden>
       <div class="cg-ob-head">
         <span class="cat-label">Onboard lap</span>
         <h2 class="cg-ob-h">A lap of {e(short)}</h2>
@@ -130,9 +130,10 @@ def onboard(cid, short, d):
           <p class="cg-ob-note" hidden></p>
           <button type="button" class="btn btn--red">&#9654; Continue</button>
         </div>
+        <button type="button" class="cg-ob-again btn btn--red" hidden>&#8635; Watch again</button>
       </div>
       <div class="cg-ob-bar">
-        <label class="cg-ob-toggle"><input type="checkbox" class="cg-ob-stop" checked> Stop at each corner</label>
+        <label class="cg-ob-toggle"><input type="checkbox" class="cg-ob-stop"> Stop at each corner</label>
         <div class="cg-ob-chips" role="group" aria-label="Play from a corner"></div>
       </div>
       <p class="cg-ob-legal">Recorded in {e(ob["game"])}. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.{gear_note}</p>

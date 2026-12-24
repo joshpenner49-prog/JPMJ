@@ -199,3 +199,9 @@
 .cg-ob-ytgo span { font: 500 11px var(--mono); letter-spacing: 0.04em; color: rgba(245, 242, 236, 0.6); }
 .cg-ob-ytgo.is-loading b { opacity: 0.6; }
 .cg-ob-pgear { margin: 14px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245, 242, 236, 0.8); }
+
+/* onboard: clean poster until the lap plays; replay at the end; deep-link target */
+.cg-ob { scroll-margin-top: 72px; }
+.cg-ob-stage.is-idle .cg-ob-map { display: none; }
+.cg-ob-again { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; }
+.cg-ob-again[hidden] { display: none; }

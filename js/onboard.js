@@ -136,9 +136,15 @@
       return Math.max(0, prev, k.t - 2.5);
     };
     let last = 0, looping = false;
+    // aim: a corner picked on the map / 3D, where the lap stops once even with "Stop at each corner" off.
+    // hl: the corner whose button stays lit after a jump, until the car reaches it.
+    let aim = null, hl = null;
+    const stage = $(".cg-ob-stage"), again = $(".cg-ob-again");
+    stage.classList.add("is-idle");            // the poster shows clean; the track map joins when the lap plays
+    again.addEventListener("click", () => { again.hidden = true; hl = null; Promise.resolve(player.seek(0)).then(() => { last = 0; player.play(); }); });
     const hooks = {
-      onPlay: () => { if (!card.hidden) hideCard(); if (!looping) { looping = true; player.frame(loop); } },
-      onEnded: () => hideCard(),
+      onPlay: () => { stage.classList.remove("is-idle"); again.hidden = true; if (!card.hidden) hideCard(); if (!looping) { looping = true; player.frame(loop); } },
+      onEnded: () => { hideCard(); again.hidden = false; },
       onSeek: () => { last = player.time(); tick(); },
     };
     const yt = $(".cg-ob-yt");
@@ -151,7 +157,7 @@
       b.setAttribute("aria-label", `Play from Turn ${k.label}`);
       b.addEventListener("click", () => {
         hideCard();
-        const t0 = leadIn(k);
+        const t0 = leadIn(k); hl = k; aim = null;
         Promise.resolve(player.seek(t0)).then(() => { last = t0; player.play(); });
       });
       chipsBox.appendChild(b);
@@ -180,14 +186,17 @@
     function tick() {
       const t = player.time();
       // stop at a corner the car has just reached; a jump (seek, scrub) never stops
-      if (stopBox.checked && !player.paused() && t > last && t - last < 0.6) {
+      if (!player.paused() && t > last && t - last < 0.6) {
         const k = corners.find((q) => q.t > last && q.t <= t);
-        if (k) { player.pause(); player.seek(k.t); last = k.t; showCard(k); }
+        if (k && (stopBox.checked || k === aim)) { player.pause(); player.seek(k.t); last = k.t; aim = null; showCard(k); }
         else last = t;
       } else last = t;
+      if (aim && last > aim.t + 0.1) aim = null;
+      if (hl && last >= hl.t - 0.01) hl = null;
       const f = frac(last);
       window.dispatchEvent(new CustomEvent("cg:onboard", { detail: { f } }));
       let on = -1; corners.forEach((k, i) => { if (k.t <= last + 0.05) on = i; });
+      if (hl) on = corners.indexOf(hl);
       chips.forEach((b, i) => b.setAttribute("aria-pressed", String(i === on)));
     }
     // With an onboard lap, it replaces the 3D ride-along: "Ride the lap" and every corner pick
@@ -195,7 +204,7 @@
     function goTo(k) {
       box.scrollIntoView({ behavior: "smooth", block: "start" });
       hideCard();
-      const t0 = k ? leadIn(k) : 0;
+      const t0 = k ? leadIn(k) : 0; aim = k; hl = k; again.hidden = true;
       Promise.resolve(player.seek(t0)).then(() => { last = t0; player.play(); });
     }
     const byIndex = (n) => { const c = cd.corners[n]; return c && corners.find((k) => k.c === c); };
@@ -222,5 +231,8 @@
     }
     function loop() { tick(); if (!player.paused()) player.frame(loop); else looping = false; }
     box.hidden = false;
+    // #onboard deep link (calendar cards, social posts): the section only appears once the lap data has loaded
+    const toHash = () => { if (location.hash === "#onboard") requestAnimationFrame(() => box.scrollIntoView({ block: "start" })); };
+    toHash(); window.addEventListener("hashchange", toHash);
   }
 })();
