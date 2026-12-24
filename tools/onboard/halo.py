@@ -74,9 +74,17 @@ def build(cfg):
     A = np.maximum(A, arc.lay(nb, arc.s_at_x(hz['num_x']), hz.get('num_n', 0)))
     return cv2.GaussianBlur(A, (0, 0), 0.4)
 
-def apply(fr, A, dx=0, dy=0, op=0.92, bright=185):
-    a = cv2.warpAffine(A, np.float32([[1, 0, dx], [0, 1, dy]]), (W, H))
-    g = cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    on = cv2.GaussianBlur(np.clip((bright - g) / 40, 0, 1), (0, 0), 0.8)   # gloves in front hide the paint
-    a = (a * on * op)[..., None]
+KER = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (37, 37))   # wider than the hoop: glare along it never survives
+KD = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))
+def apply(fr, A, M=None, op=0.92, bright=200):
+    """M: 2x3 warp from track.py (or a (dx, dy) shift)."""
+    if M is None: M = np.float32([[1, 0, 0], [0, 1, 0]])
+    elif len(M) == 2 and np.ndim(M) == 1: M = np.float32([[1, 0, M[0]], [0, 1, M[1]]])
+    a = cv2.warpAffine(A, M, (W, H))
+    g = cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY)
+    # a glove in front hides the paint: big bright blobs only. Sun glare on the hoop is as bright
+    # as a glove but a thin streak, so the opening removes it and the paint stays on.
+    glove = cv2.morphologyEx((g > bright).astype(np.uint8), cv2.MORPH_OPEN, KER)
+    glove = cv2.GaussianBlur(cv2.dilate(glove, KD).astype(np.float32), (0, 0), 2.0)
+    a = (a * (1 - np.clip(glove, 0, 1)) * op)[..., None]
     return (fr * (1 - a) + 240 * a).astype(np.uint8)

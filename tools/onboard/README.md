@@ -47,12 +47,18 @@ the black and white car, a few seconds either side of the line. Night race = nig
   160 px tall `<code>.png` (headless Chromium screenshot of the SVG).
 - Preview: `python3 tools/onboard/render.py <id>.json prev.png --preview 1.5,20,40`.
   Check the title card, captions and that the halo text sits on the hoop.
-- Render: `python3 tools/onboard/render.py <id>.json out.mp4`. It reports decal tracking
-  misses, which should be 0. Re-render every published lap if the livery changes.
+- Render: `python3 tools/onboard/render.py <id>.json out.mp4`. It runs twice over the clip:
+  first it tracks the halo (`track.py`: the hoop's edges at 13 points, glove-spoiled points
+  thrown out, then smoothed over the whole lap so the paint never jumps), then it composes and
+  encodes at the clip's own 59.94 fps. It reports how many frames it had to fill in from their
+  neighbours; a handful is fine. Check a few frames with the halo in glare and with a glove near
+  it. Re-render every published lap if the livery changes.
 
 ## 5. Onto the site
-- Stream in ~1 MB pieces (Netlify: files over ~10 MB can stall a drag-and-drop deploy):
-  `ffmpeg -i out.mp4 -c:v libx264 -preset slow -crf 28 -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -g 120 -keyint_min 120 -sc_threshold 0 -c:a aac -b:a 96k -f hls -hls_time 4 -hls_playlist_type vod -hls_segment_type fmp4 -hls_fmp4_init_filename init.mp4 -hls_segment_filename media/onboard/<slug>/s%03d.m4s media/onboard/<slug>/index.m3u8`
+- Stream in small pieces (Netlify: files over ~10 MB can stall a drag-and-drop deploy):
+  `ffmpeg -i out.mp4 -c:v libx264 -preset slow -crf 22 -maxrate 5000k -bufsize 10000k -pix_fmt yuv420p -g 120 -keyint_min 120 -sc_threshold 0 -c:a aac -b:a 128k -f hls -hls_time 4 -hls_playlist_type vod -hls_segment_type fmp4 -hls_fmp4_init_filename init.mp4 -hls_segment_filename media/onboard/<slug>/s%03d.m4s media/onboard/<slug>/index.m3u8`
+- The clips arrive already compressed (720p, about 2 Mbps), so the stream keeps as much of
+  that as it can: do not lower these settings to save space.
 - Poster: a frame from the title card, saved as `media/onboard/<slug>/poster.jpg`.
 - `data/onboard/<id>.json`: `video.hls`, `video.poster`, game/mode/camera, `line` and
   `corners` in edited-video seconds (source minus `in`), `gears`.

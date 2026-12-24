@@ -7,7 +7,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 cfg = json.load(open(sys.argv[1])); OUT = sys.argv[2]
 PREVIEW = [float(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 and sys.argv[3] == '--preview' else None
-W, H, FPS = 1280, 720, 60
+W, H, FPS = 1280, 720, 60000 / 1001   # the clips are 59.94 fps: no repeated frames
+FPS_S = '60000/1001'
 HERE = __import__('os').path.dirname(__import__('os').path.abspath(__file__))
 FD = HERE + '/fonts/'
 serif = lambda s: ImageFont.truetype(FD + 'DMSerifDisplay-Regular.ttf', s)
@@ -107,6 +108,7 @@ DEC = decal_layer()
 DEC_A = np.array(DEC).astype(np.float32) / 255.0
 DEC_CX, DEC_CY = cfg.get('decal', [640, 479])       # single JP mark (older edits), in the reference frame
 sys.path.insert(0, HERE); import halo
+import track
 HALO_A = halo.build(cfg) if 'halo' in cfg else None  # full halo livery, when the config has a 'halo' block
 
 REF = None
@@ -153,7 +155,7 @@ def frame_at(t, fr, off):
     out = fr.copy() if fr is not None else np.zeros((H, W, 3), np.uint8)
     lead = LINE[0] - T0
     if fr is not None and off is not None:
-        if HALO_A is not None: out = halo.apply(out, HALO_A, *off)
+        if HALO_A is not None: out = halo.apply(out, HALO_A, off)
         else: put_decal(out, *off)
     # title: darken + card until just after the line
     if t < lead + 0.6:
@@ -186,35 +188,50 @@ if PREVIEW:
         fr = None
         if t < T1 - T0:
             cap.set(cv2.CAP_PROP_POS_MSEC, (T0 + t) * 1000); _, fr = cap.read()
-        off = halo_offset(fr) if fr is not None else None
-        tiles.append(frame_at(t, fr, off if off is not None else (0, 0)))
+        off = (0, 0)
+        if fr is not None and HALO_A is not None:   # walk the tracker in over the 15 frames before
+            trk = track.Tracker(cfg['halo']['arch'], rf); cap.set(cv2.CAP_PROP_POS_MSEC, (T0 + t - 0.25) * 1000); m = None
+            for _ in range(16): _, fr = cap.read(); m = trk.measure(fr) or m
+            off = track.warp(*m) if m else track.warp(0, 0)
+        elif fr is not None: off = halo_offset(fr) or (0, 0)
+        tiles.append(frame_at(t, fr, off))
     for i, im in enumerate(tiles): cv2.imwrite(OUT.replace('.png', f'-{i}.png'), im)
     sys.exit()
 
-dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(T0), '-to', str(T1), '-i', SRC, '-vf', f'fps={FPS},scale={W}:{H}',
+dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(T0), '-to', str(T1), '-i', SRC, '-vf', f'fps={FPS_S},scale={W}:{H}',
                         '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
 aud = OUT + '.wav'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(T0), '-to', str(T1), '-i', SRC, '-af',
                 f'afade=t=in:d=0.6,afade=t=out:st={T1 - T0 - 1.2}:d=1.2,apad=pad_dur={END_CARD}', '-ac', '2', '-ar', '48000', aud], check=True)
-enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', FPS_S, '-i', '-',
                         '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
-n = 0; last = (0, 0); offs = []; fr = None; total = int(round(DUR * FPS)); misses = 0
+# pass 1: track the halo over the whole lap, then smooth it (track.py)
+WARPS = None; misses = 0
+if HALO_A is not None:
+    trk = track.Tracker(cfg['halo']['arch'], rf); raw = []
+    d1 = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(T0), '-to', str(T1), '-i', SRC, '-vf', f'fps={FPS_S},scale={W}:{H}',
+                           '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
+    while True:
+        buf = d1.stdout.read(W * H * 3)
+        if len(buf) < W * H * 3: break
+        raw.append(trk.measure(np.frombuffer(buf, np.uint8).reshape(H, W, 3)))
+    d1.wait(); WARPS, misses = track.smooth(raw)
+# pass 2: compose and encode
+n = 0; last = (0, 0); fr = None; total = int(round(DUR * FPS)); k = -1
 while n < total:
     t = n / FPS
     if t < T1 - T0:
         buf = dec.stdout.read(W * H * 3)
         if len(buf) == W * H * 3:
-            fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
-            o = halo_offset(fr)
-            if o is None: o = last; misses += 1
-            # light smoothing of the track, no lag on big moves
-            o = (0.5 * o[0] + 0.5 * last[0], 0.5 * o[1] + 0.5 * last[1]) if abs(o[1] - last[1]) < 3 else o
-            last = o
-        else:
-            fr = fr  # hold last frame if the decoder ends a frame early
+            fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3); k += 1
+            if WARPS is not None: last = WARPS[min(k, len(WARPS) - 1)]
+            else:
+                o = halo_offset(fr)
+                if o is None: o = last; misses += 1
+                last = o
     else:
         fr = None
     enc.stdin.write(frame_at(t, fr, last).tobytes()); n += 1
 enc.stdin.close(); enc.wait(); dec.stdout.close(); dec.kill(); dec.wait()
-print('frames', n, 'decal track misses', misses)
+print('frames', n, 'halo frames re-estimated from neighbours', misses)
