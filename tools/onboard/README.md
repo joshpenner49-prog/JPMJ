@@ -38,6 +38,10 @@ the black and white car, a few seconds either side of the line. Night race = nig
   Keep the `halo` block exactly as in `sa-2021.json`. It fits the T-cam of the black and
   white car; only re-trace `arch` if the camera or car changes. Gloves passing in front
   hide the paint.
+- Title card flag (JP, 24 Dec 2026): set `"flag": "<iso code>"` (bh, sa, au, jp, cn...).
+  Flags are public-domain Wikipedia renders at their true proportions, from the
+  `svg-country-flags` npm package: copy `<code>.svg` into `flags/` and render it to a
+  160 px tall `<code>.png` (headless Chromium screenshot of the SVG).
 - Preview: `python3 tools/onboard/render.py <id>.json prev.png --preview 1.5,20,40`.
   Check the title card, captions and that the halo text sits on the hoop.
 - Render: `python3 tools/onboard/render.py <id>.json out.mp4`. It reports decal tracking

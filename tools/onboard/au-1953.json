@@ -46,6 +46,7 @@
  "endline": "ALBERT PARK CIRCUIT  \u00b7  ONBOARD LAP",
  "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
  "gears": {
+  "1": 4,
   "2": 4,
   "3": 2,
   "4": 3,
@@ -53,13 +54,14 @@
   "6": 5,
   "7": 5,
   "8": 5,
+  "9": 6,
   "10": 5,
   "11": 2,
   "12": 5,
   "13": 2,
   "14": 3
  },
- "_gears": "Gear through each corner in JP's lap (F1 26): 2-8 and 10-14 read off the wheel display; 1 and 9 are hidden by the glove (ask JP).",
+ "_gears": "Gear through each corner in JP's lap (F1 26): 2-8 and 10-14 read off the wheel display; 1 and 9 from JP.",
  "_line": "Line crossed at 4.0 s (JP). The lap ends at 84.5 s, where the frame matches the start frame.",
  "halo": {
   "arch": [
@@ -113,5 +115,6 @@
   "num_px": 19,
   "num_x": 798,
   "num_n": 0
- }
+ },
+ "flag": "au"
 }

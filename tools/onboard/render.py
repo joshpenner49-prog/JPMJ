@@ -66,9 +66,16 @@ def title_layer():
     mk = jp_mark(46); im.alpha_composite(mk, ((W - mk.width) // 2, 196))
     centered(d, 268, 'JP MOTORSPORT JOURNAL  ·  ONBOARD LAP', mono(16), (255, 255, 255, 210), 5)
     centered(d, 300, cfg['name'], serif(64), (255, 255, 255, 255))
-    d.line([(W / 2 - 60, 398), (W / 2 + 60, 398)], fill=(255, 255, 255, 160), width=1)
-    centered(d, 416, cfg['facts'], mono(16), (255, 255, 255, 220), 4)
-    centered(d, 446, cfg['sub'], monor(14), (255, 255, 255, 150), 3)
+    if cfg.get('flag'):   # national flag (flags/<code>.png, public domain, true proportions) in place of the rule
+        fl = Image.open(f"{HERE}/flags/{cfg['flag']}.png").convert('RGBA'); fh = 26
+        fl = fl.resize((round(fl.width * fh / fl.height), fh), Image.LANCZOS)
+        fx, fy = (W - fl.width) // 2, 389
+        d.rectangle([fx - 1, fy - 1, fx + fl.width, fy + fh], outline=(255, 255, 255, 120), width=1)
+        im.alpha_composite(fl, (fx, fy)); y0 = 432
+    else:
+        d.line([(W / 2 - 60, 398), (W / 2 + 60, 398)], fill=(255, 255, 255, 160), width=1); y0 = 416
+    centered(d, y0, cfg['facts'], mono(16), (255, 255, 255, 220), 4)
+    centered(d, y0 + 30, cfg['sub'], monor(14), (255, 255, 255, 150), 3)
     return im
 
 def end_layer():
