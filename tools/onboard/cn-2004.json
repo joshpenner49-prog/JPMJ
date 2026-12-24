@@ -1,0 +1,124 @@
+{
+ "src": "PATH/TO/JP-original-clip.mp4",
+ "in": 0.1,
+ "out": 98.7,
+ "line": [
+  3.0,
+  97.7
+ ],
+ "ref_t": 24.0,
+ "corners": {
+  "1": 9.4,
+  "2": 12.3,
+  "3": 16.3,
+  "4": 20.0,
+  "5": 25.6,
+  "6": 29.4,
+  "7": 36.9,
+  "8": 42.7,
+  "9": 46.3,
+  "10": 49.8,
+  "11": 57.8,
+  "12": 60.2,
+  "13": 64.7,
+  "14": 83.2,
+  "15": 86.6,
+  "16": 91.6
+ },
+ "dirs": {
+  "1": "right",
+  "2": "right",
+  "3": "left",
+  "4": "left",
+  "5": "right",
+  "6": "right",
+  "7": "left",
+  "8": "right",
+  "9": "left",
+  "10": "left",
+  "11": "left",
+  "12": "right",
+  "13": "right",
+  "14": "right",
+  "15": "right",
+  "16": "left"
+ },
+ "name": "Shanghai International Circuit",
+ "short": "Shanghai",
+ "facts": "SHANGHAI  \u00b7  5.451 KM  \u00b7  16 CORNERS",
+ "sub": "ROUND 5 OF THE 2027 SEASON",
+ "endline": "SHANGHAI INTERNATIONAL CIRCUIT  \u00b7  ONBOARD LAP",
+ "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
+ "gears": {
+  "2": 2,
+  "3": 2,
+  "4": 2,
+  "5": 7,
+  "6": 2,
+  "7": 6,
+  "9": 3,
+  "10": 3,
+  "11": 2,
+  "12": 2,
+  "13": 4,
+  "14": 2,
+  "15": 2,
+  "16": 4
+ },
+ "_gears": "Gear through each corner in JP's lap (F1 26): all but 1 and 8 read off the wheel display; 1 and 8 hidden by the glove (ask JP).",
+ "_line": "Line at 3.0 s (JP; the line is in the shadow of the grandstand bridge and can't be seen). The lap ends at 97.7 s, where the frame matches the start frame.",
+ "halo": {
+  "arch": [
+   [
+    310,
+    613
+   ],
+   [
+    395,
+    560
+   ],
+   [
+    450,
+    530
+   ],
+   [
+    530,
+    500
+   ],
+   [
+    640,
+    478
+   ],
+   [
+    750,
+    500
+   ],
+   [
+    830,
+    523
+   ],
+   [
+    885,
+    560
+   ],
+   [
+    970,
+    613
+   ]
+  ],
+  "wm_px": 13,
+  "est_px": 10,
+  "gap": 6,
+  "left_end": 562,
+  "mark": "jp-letters.png",
+  "mark_px": 18,
+  "mark_wide": 1.15,
+  "italic": 0.25,
+  "mark_x": 649,
+  "mark_n": 0,
+  "num_px": 19,
+  "num_x": 798,
+  "num_n": 0
+ },
+ "flag": "cn"
+}
