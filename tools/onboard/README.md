@@ -22,13 +22,19 @@ the black and white car, a few seconds either side of the line. Night race = nig
   4th–5th medium, 6th and up high.
 
 ## 4. Edit
-- Copy `bh-2002.json` to `<id>.json`. Set `src`, `in`/`out`, `line`, `corners`, `gears`,
-  names and facts (from `data/season-<year>.json` and the guide data). Set `decal` and
-  `ref_t` if the halo sits differently.
+- Copy `sa-2021.json` to `<id>.json`. Set `src`, `in`/`out`, `line`, `corners`, `gears`,
+  names and facts (from `data/season-<year>.json` and the guide data). `ref_t` is a frame
+  on a straight that the halo tracking measures against.
+- Every lap gets the halo livery (JP's mockup, approved 23 Dec 2026): along the top of the
+  hoop, `JP MOTORSPORT JOURNAL | EST. 2026` on the left, the italic JP mark in the centre,
+  `#88` on the right, all white, in Inter (`halo.py`, the `halo` block of the config).
+  Keep the `halo` block exactly as in `sa-2021.json`. It fits the T-cam of the black and
+  white car; only re-trace `arch` if the camera or car changes. Gloves passing in front
+  hide the paint.
 - Preview: `python3 tools/onboard/render.py <id>.json prev.png --preview 1.5,20,40`.
-  Check the title card, captions and the halo decal.
+  Check the title card, captions and that the halo text sits on the hoop.
 - Render: `python3 tools/onboard/render.py <id>.json out.mp4`. It reports decal tracking
-  misses, which should be 0.
+  misses, which should be 0. Re-render every published lap if the livery changes.
 
 ## 5. Onto the site
 - Stream in ~1 MB pieces (Netlify: files over ~10 MB can stall a drag-and-drop deploy):
