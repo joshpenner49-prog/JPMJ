@@ -1,0 +1,54 @@
+{
+ "src": "PATH/TO/JP-original-clip.mp4",
+ "in": 23.0,
+ "out": 119.6,
+ "line": [
+  27.0,
+  117.98
+ ],
+ "ref_t": 30.0,
+ "decal": [
+  640,
+  479
+ ],
+ "corners": {
+  "1": 36.0,
+  "2": 39.5,
+  "3": 42.7,
+  "4": 49.9,
+  "5": 54.8,
+  "6": 57.2,
+  "7": 59.6,
+  "8": 63.8,
+  "9": 71.7,
+  "10": 74.0,
+  "11": 86.1,
+  "12": 92.2,
+  "13": 96.6,
+  "14": 109.5,
+  "15": 112.1
+ },
+ "dirs": {
+  "1": "right",
+  "2": "left",
+  "3": "right",
+  "4": "right",
+  "5": "left",
+  "6": "right",
+  "7": "left",
+  "8": "right",
+  "9": "left",
+  "10": "left",
+  "11": "left",
+  "12": "right",
+  "13": "right",
+  "14": "right",
+  "15": "right"
+ },
+ "name": "Bahrain International Circuit",
+ "short": "Sakhir",
+ "facts": "SAKHIR  \u00b7  5.412 KM  \u00b7  15 CORNERS",
+ "sub": "ROUND 1 OF THE 2027 SEASON",
+ "endline": "BAHRAIN INTERNATIONAL CIRCUIT  \u00b7  ONBOARD LAP",
+ "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1."
+}
