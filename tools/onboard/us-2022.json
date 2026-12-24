@@ -59,6 +59,7 @@
   "1": 2,
   "2": 3,
   "3": 4,
+  "4": 6,
   "5": 5,
   "6": 5,
   "7": 4,
@@ -75,7 +76,7 @@
   "18": 4,
   "19": 6
  },
- "_gears": "Gear through each corner in JP's lap (F1 26): all but 4 read off the wheel display; 4 is hidden by the glove (ask JP).",
+ "_gears": "Gear through each corner in JP's lap (F1 26): all but 4 read off the wheel display; 4 from JP.",
  "_line": "Line crossed at 3.3 s (the chequered strip passes under the car; JP: around 3 s). The lap ends at 92.2 s, where the frame matches the start frame.",
  "halo": {
   "arch": [
