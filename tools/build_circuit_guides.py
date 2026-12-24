@@ -149,8 +149,10 @@ def page(tpl, cid, cfg, d):
         "LENGTH": f"{f['length_km']:.3f}", "LAPS": str(f["laps"]), "SEASON": str(f["season"]),
         "HEIGHT": f"About {round(d['elev_max'] - d['elev_min'])} m" if d.get("elevation") is not False else "No data",
         "EYEBROW": "" if cfg.get("live") else "Prototype",
-        "LEDE": cfg.get("lede") or (f"{d['place']}, Round {f['round']} of the {f['season']} season. Spin the real circuit, "
-                                    "fly to any corner, or ride a lap from the cockpit's point of view."),
+        # the coming season's round when the circuit is on it; otherwise when it was last raced
+        "LEDE": cfg.get("lede") or ((f"{d['place']}, Round {d['_cal'][1]} of the {d['_cal'][0]} season. " if d.get("_cal")
+                                     else f"{d['place']}. Last raced in {f['season']}. ")
+                                    + "Spin the real circuit, fly to any corner, or ride a lap from the cockpit's point of view."),
         "INTRO": cfg.get("intro") or f"{len(d['corners'])} corners over {f['length_km']:.3f} km. Pick a corner to fly to it, or ride the lap.",
         "ABOUT": "<b>About this guide.</b> " + about(cfg, d),
         "ROBOTS": "" if cfg.get("live") else NOINDEX,
