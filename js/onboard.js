@@ -130,6 +130,11 @@
       return 1;
     };
 
+    // run-up to a corner: 2.5 s, but never back past the previous corner's stop (Jeddah's come close together)
+    const leadIn = (k) => {
+      const i = corners.indexOf(k), prev = i > 0 ? corners[i - 1].t + 0.05 : 0;
+      return Math.max(0, prev, k.t - 2.5);
+    };
     let last = 0, looping = false;
     const hooks = {
       onPlay: () => { if (!card.hidden) hideCard(); if (!looping) { looping = true; player.frame(loop); } },
@@ -146,7 +151,8 @@
       b.setAttribute("aria-label", `Play from Turn ${k.label}`);
       b.addEventListener("click", () => {
         hideCard();
-        Promise.resolve(player.seek(Math.max(0, k.t - 2.5))).then(() => { last = Math.max(0, k.t - 2.5); player.play(); });
+        const t0 = leadIn(k);
+        Promise.resolve(player.seek(t0)).then(() => { last = t0; player.play(); });
       });
       chipsBox.appendChild(b);
       return b;
@@ -189,7 +195,7 @@
     function goTo(k) {
       box.scrollIntoView({ behavior: "smooth", block: "start" });
       hideCard();
-      const t0 = k ? Math.max(0, k.t - 2.5) : 0;
+      const t0 = k ? leadIn(k) : 0;
       Promise.resolve(player.seek(t0)).then(() => { last = t0; player.play(); });
     }
     const byIndex = (n) => { const c = cd.corners[n]; return c && corners.find((k) => k.c === c); };
