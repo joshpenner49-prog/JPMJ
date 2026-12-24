@@ -56,16 +56,21 @@
   function attachStream(video) {
     const url = video.dataset.hls;
     if (!url) return Promise.resolve();
-    if (video.canPlayType("application/vnd.apple.mpegurl")) { video.preload = "auto"; video.src = url; return Promise.resolve(); }
+    // hls.js (Media Source) first wherever the browser has it: Chrome's newer built-in HLS can
+    // play the sound while the picture stays frozen until full screen. Built-in HLS only where
+    // there is no Media Source (older iPhones), which is Safari's own, reliable player.
+    const mse = !!(window.ManagedMediaSource || window.MediaSource);
+    const native = () => { video.preload = "auto"; video.src = url; };
+    if (!mse && video.canPlayType("application/vnd.apple.mpegurl")) { native(); return Promise.resolve(); }
     hlsLib = hlsLib || new Promise((res, rej) => {
       const sc = document.createElement("script"); sc.src = "js/vendor/hls.light.min.js";
       sc.onload = () => res(window.Hls); sc.onerror = rej; document.head.appendChild(sc);
     });
     return hlsLib.then((Hls) => {
-      if (!Hls || !Hls.isSupported()) { video.src = url; return; }
+      if (!Hls || !Hls.isSupported()) { native(); return; }
       const h = new Hls({ maxBufferLength: 20 });
       h.loadSource(url); h.attachMedia(video);
-    });
+    }).catch(() => native());
   }
   let ytApi = null;
   const loadYT = () => ytApi || (ytApi = new Promise((res, rej) => {
