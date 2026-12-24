@@ -21,6 +21,13 @@ the black and white car, a few seconds either side of the line. Night race = nig
 - Ask JP for the rest. Never guess. Speed type follows the gear: 2nd–3rd low,
   4th–5th medium, 6th and up high.
 
+## 3b. Corner names (JP, 24 Dec 2026)
+- Where corners have well-known names (Copse, Maggotts, Becketts at Silverstone; Eau Rouge,
+  Raidillon at Spa; Tarzan at Zandvoort; Parabolica at Monza, and so on), show the name with
+  the number: in the onboard captions, the corner card and the guide.
+- Only names from a reliable source (the circuit's own or F1's material), checked per corner.
+  Never guess a name or carry one over from an older layout. If unsure, ask JP.
+
 ## 4. Edit
 - Copy `sa-2021.json` to `<id>.json`. Set `src`, `in`/`out`, `line`, `corners`, `gears`,
   names and facts (from `data/season-<year>.json` and the guide data). `ref_t` is a frame
