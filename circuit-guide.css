@@ -205,3 +205,5 @@
 .cg-ob-stage.is-idle .cg-ob-map { display: none; }
 .cg-ob-again { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; }
 .cg-ob-again[hidden] { display: none; }
+.cg-turn-name { font: italic 400 22px/1.15 var(--serif); color: #E3C46F; }
+.cg-turn-name[hidden] { display: none; }

@@ -37,17 +37,25 @@ def detail(num):
     return f"{ORD.get(g, str(g) + 'TH')} GEAR  ·  {speed_band(g)}"
 def caption_layer(num, dirn):
     # sized to read on a phone: the gear / speed line is the one people squint at
-    BH = 164
-    im = Image.new('RGBA', (760, BH), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    nm = cfg.get('names', {}).get(str(num))   # verified corner name (README 3b)
+    dy = 10 if nm else 0                      # a named corner gets a taller top row
+    BH = 164 + dy
+    im = Image.new('RGBA', (900, BH), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, 7, BH - 1], fill=(255, 255, 255, 255))
-    d.rectangle([7, 0, 759, BH - 1], fill=(8, 8, 9, 215))
-    spaced(d, (32, 20), 'TURN', mono(18), (255, 255, 255, 200), 4)
-    d.text((30, 40), str(num), font=serif(96), fill=(255, 255, 255, 255))
+    d.rectangle([7, 0, 899, BH - 1], fill=(8, 8, 9, 215))
+    spaced(d, (32, 20 + dy), 'TURN', mono(18), (255, 255, 255, 200), 4)
+    topw = 32 + spaced_w(d, 'TURN', mono(18), 4)
+    if nm:   # the name, bigger and bright, after a short rule
+        tx = topw + 16
+        d.line([tx, 30, tx + 18, 30], fill=(255, 255, 255, 150), width=2)
+        spaced(d, (tx + 30, 14), nm.upper(), mono(26), (255, 255, 255, 255), 3)
+        topw = tx + 30 + spaced_w(d, nm.upper(), mono(26), 3)
+    d.text((30, 40 + dy), str(num), font=serif(96), fill=(255, 255, 255, 255))
     nx = 30 + d.textlength(str(num), font=serif(96)) + 22
-    d.line([nx, 62, nx, 138], fill=(255, 255, 255, 110), width=2)
-    spaced(d, (nx + 22, 66), dirn.upper(), mono(26), (255, 255, 255, 255), 3)
-    spaced(d, (nx + 22, 104), detail(num), mono(22), (255, 255, 255, 225), 2)
-    w = int(max(nx + 22 + spaced_w(d, dirn.upper(), mono(26), 3), nx + 22 + spaced_w(d, detail(num), mono(22), 2)) + 34)
+    d.line([nx, 62 + dy, nx, 138 + dy], fill=(255, 255, 255, 110), width=2)
+    spaced(d, (nx + 22, 66 + dy), dirn.upper(), mono(26), (255, 255, 255, 255), 3)
+    spaced(d, (nx + 22, 104 + dy), detail(num), mono(22), (255, 255, 255, 225), 2)
+    w = int(max(nx + 22 + spaced_w(d, dirn.upper(), mono(26), 3), nx + 22 + spaced_w(d, detail(num), mono(22), 2), topw) + 34)
     im2 = Image.new('RGBA', im.size, (0, 0, 0, 0)); im2.paste(im.crop((0, 0, w, BH)), (0, 0))
     return im2, w
 

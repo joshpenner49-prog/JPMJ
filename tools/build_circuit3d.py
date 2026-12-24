@@ -185,7 +185,7 @@ def main(f1c, demdir, cid):
         "numbering_checked": cfg["numbering_checked"], "elevation": has_elev,
         "outline_length_m": round(L), "step_m": STEP * out_step,
         "elev_min": round(float(Z.min()), 1), "elev_max": round(float(Z.max()), 1),
-        "points": pts, "corners": corners, "notes": cfg.get("notes") or {}, "water": water, "straight_mode_zones": cfg["straight_mode_zones"],
+        "points": pts, "corners": corners, "notes": cfg.get("notes") or {}, "corner_names": cfg.get("corner_names") or {}, "water": water, "straight_mode_zones": cfg["straight_mode_zones"],
     }
     path = os.path.join(ROOT, "data", "circuit3d", f"{cid}.json")
     with open(path, "w", encoding="utf-8") as f:

@@ -125,7 +125,7 @@ def onboard(cid, short, d):
 {player}
         <div class="cg-ob-card" hidden>
           <span class="cat-label">Corner</span>
-          <div class="cg-turn"><span class="cg-turn-num">Turn <b class="cg-ob-n"></b></span><span class="cg-ob-dir"></span></div>
+          <div class="cg-turn"><span class="cg-turn-num">Turn <b class="cg-ob-n"></b></span><span class="cg-turn-name cg-ob-name" hidden></span><span class="cg-ob-dir"></span></div>
           <p class="cg-ob-gear" hidden></p>
           <p class="cg-ob-note" hidden></p>
           <button type="button" class="btn btn--red">&#9654; Continue</button>

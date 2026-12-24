@@ -55,6 +55,7 @@
  "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
  "gears": {
   "1": 7,
+  "2": 5,
   "3": 5,
   "4": 5,
   "5": 5,
@@ -72,7 +73,7 @@
   "17": 2,
   "18": 3
  },
- "_gears": "Gear through each corner in JP's lap (F1 26): all but 2 read off the wheel display; 2 is hidden by the glove (ask JP).",
+ "_gears": "Gear through each corner in JP's lap (F1 26): all but 2 read off the wheel display; 2 from JP.",
  "_line": "Line crossed at 4.85 s (the line passes under the car; JP: just before 5 s). The lap ends at 95.2 s, where the frame matches the start frame.",
  "halo": {
   "arch": [
@@ -127,5 +128,20 @@
   "num_x": 798,
   "num_n": 0
  },
- "flag": "jp"
+ "flag": "jp",
+ "names": {
+  "3": "S Curves",
+  "4": "S Curves",
+  "5": "S Curves",
+  "6": "S Curves",
+  "7": "Dunlop",
+  "8": "Degner 1",
+  "9": "Degner 2",
+  "11": "Hairpin",
+  "13": "Spoon",
+  "14": "Spoon",
+  "15": "130R",
+  "16": "Casio Triangle",
+  "17": "Casio Triangle"
+ }
 }

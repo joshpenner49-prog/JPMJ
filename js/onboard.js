@@ -159,7 +159,7 @@
       const b = document.createElement("button");
       b.type = "button"; b.className = "cg-chip";
       b.innerHTML = `<b>T${k.label}</b>${k.c.dir_unsure ? "" : `<span>${k.c.dir === "left" ? "L" : "R"}</span>`}`;
-      b.setAttribute("aria-label", `Play from Turn ${k.label}`);
+      b.setAttribute("aria-label", `Play from Turn ${k.label}${(cd.corner_names || {})[k.label] ? `, ${cd.corner_names[k.label]}` : ""}`);
       b.addEventListener("click", () => {
         hideCard();
         const t0 = leadIn(k); hl = k; aim = null;
@@ -175,6 +175,8 @@
     }
     function showCard(k, quiet) {
       card.querySelector(".cg-ob-n").textContent = k.label;
+      const nm = card.querySelector(".cg-ob-name"), cname = (cd.corner_names || {})[k.label];
+      if (nm) { nm.hidden = !cname; nm.textContent = cname || ""; }
       card.querySelector(".cg-ob-dir").textContent = k.c.dir_unsure ? "" : (k.c.dir === "left" ? "Left-hander" : "Right-hander");
       // gear from JP's lap; speed type by a fixed rule: 2nd-3rd low, 4th-5th medium, 6th+ high
       const gp = card.querySelector(".cg-ob-gear");

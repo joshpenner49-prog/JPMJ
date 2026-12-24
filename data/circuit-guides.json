@@ -446,6 +446,8 @@
     },
     "jp-1962": {
       "name": "Suzuka Circuit",
+      "corner_names": {"3": "S Curves", "4": "S Curves", "5": "S Curves", "6": "S Curves", "7": "Dunlop", "8": "Degner 1", "9": "Degner 2", "11": "Hairpin", "13": "Spoon", "14": "Spoon", "15": "130R", "16": "Casio Triangle", "17": "Casio Triangle"},
+      "_corner_names": "Confirmed by JP (25 Dec 2026). formula1.com's Suzuka page names the 'S' Curves, the two Degners, the Hairpin and 130R, without turn numbers.",
       "place": "Suzuka, Japan",
       "f1db": {
         "season": 2026,

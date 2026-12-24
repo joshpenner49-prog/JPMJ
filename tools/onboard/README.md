@@ -27,6 +27,9 @@ the black and white car, a few seconds either side of the line. Night race = nig
   the number: in the onboard captions, the corner card and the guide.
 - Only names from a reliable source (the circuit's own or F1's material), checked per corner.
   Never guess a name or carry one over from an older layout. If unsure, ask JP.
+- Where they go: `corner_names` for the circuit in `data/circuit-guides.json` (copied into
+  `data/circuit3d/<id>.json`, which the guide and the onboard card read) and `names` in the
+  onboard edit config (the video caption). Suzuka is the first (confirmed by JP, 25 Dec 2026).
 
 ## 4. Edit
 - Copy `sa-2021.json` to `<id>.json`. Set `src`, `in`/`out`, `line`, `corners`, `gears`,

@@ -487,6 +487,8 @@ function init(data) {
     $(".cg-panel-corner").hidden = false;
     $(".cg-panel-intro").hidden = true;
     $(".cg-turn-n").textContent = c.t;
+    const nm = $(".cg-turn-name"), cname = (data.corner_names || {})[c.t];   // verified names only (data/circuit-guides.json)
+    if (nm) { nm.hidden = !cname; nm.textContent = cname || ""; }
     $(".cg-turn-dir").textContent = c.dir_unsure ? "" : ordinalDir(c.dir);
     $(".cg-turn-elev").textContent = data.elevation === false ? "" : `About ${Math.round(c.elev)} m above sea level`;
     const next = data.corners[(c.k + 1) % data.corners.length];
