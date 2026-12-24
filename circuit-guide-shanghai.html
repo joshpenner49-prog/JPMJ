@@ -63,11 +63,34 @@
       <div class="hero-eyebrow">3D Circuit Guide · Prototype</div>
       <h1>Shanghai</h1>
       <span class="rw-rule" aria-hidden="true"></span>
-      <p class="lede">Shanghai, China, Round 5 of the 2027 season. Spin the real circuit, fly to any corner, or ride a lap from the cockpit's point of view.</p>
+      <p class="lede">Shanghai, China, Round 5 of the 2027 season. Spin the real circuit, pick any corner, or ride JP's onboard lap.</p>
     </div>
   </section>
 
   <section class="wrap cg" data-circuit-guide="data/circuit3d/cn-2004.json" aria-label="Shanghai in 3D">
+    <div class="cg-ob" id="onboard" data-onboard="data/onboard/cn-2004.json" hidden>
+      <div class="cg-ob-head">
+        <span class="cat-label">Onboard lap</span>
+        <h2 class="cg-ob-h">A lap of Shanghai</h2>
+        <p class="meta-mono">Driven and recorded by JP in EA Sports F1 26 · Time Trial · T-cam</p>
+      </div>
+      <div class="cg-ob-stage">
+        <video class="cg-ob-video" controls playsinline preload="none" poster="media/onboard/shanghai/poster.jpg" data-hls="media/onboard/shanghai/index.m3u8"></video>
+        <div class="cg-ob-card" hidden>
+          <span class="cat-label">Corner</span>
+          <div class="cg-turn"><span class="cg-turn-num">Turn <b class="cg-ob-n"></b></span><span class="cg-turn-name cg-ob-name" hidden></span><span class="cg-ob-dir"></span></div>
+          <p class="cg-ob-gear" hidden></p>
+          <p class="cg-ob-note" hidden></p>
+          <button type="button" class="btn btn--red">&#9654; Continue</button>
+        </div>
+        <button type="button" class="cg-ob-again btn btn--red" hidden>&#8635; Watch again</button>
+      </div>
+      <div class="cg-ob-bar">
+        <label class="cg-ob-toggle"><input type="checkbox" class="cg-ob-stop"> Stop at each corner</label>
+        <div class="cg-ob-chips" role="group" aria-label="Play from a corner"></div>
+      </div>
+      <p class="cg-ob-legal">Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1. Gears are the ones JP used on this lap; speed type follows the gear (2nd&ndash;3rd low, 4th&ndash;5th medium, 6th and up high).</p>
+    </div>
     <div class="cg-layout">
       <div class="cg-stage">
         <canvas class="cg-canvas" aria-label="3D model of Shanghai International Circuit. Drag to turn it, scroll or pinch to zoom, or use the corner buttons below."></canvas>
@@ -154,6 +177,7 @@
 <script src="js/precision-mark.js" defer></script>
 <script type="module" src="js/circuit-guide-3d.js"></script>
 <script src="js/track-map.js" defer></script>
+<script src="js/onboard.js" defer></script>
 <script src="analytics.js" defer></script>
 </body>
 </html>
