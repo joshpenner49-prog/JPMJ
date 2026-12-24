@@ -1,0 +1,134 @@
+{
+ "src": "PATH/TO/JP-original-clip.mp4",
+ "in": 0.1,
+ "out": 95.2,
+ "line": [
+  3.3,
+  92.2
+ ],
+ "ref_t": 34.0,
+ "corners": {
+  "1": 8.1,
+  "2": 11.4,
+  "3": 13.1,
+  "4": 20.4,
+  "5": 22.5,
+  "6": 25.0,
+  "7": 27.6,
+  "8": 29.9,
+  "9": 37.3,
+  "10": 40.0,
+  "11": 49.7,
+  "12": 52.7,
+  "13": 56.7,
+  "14": 59.1,
+  "15": 60.5,
+  "16": 62.7,
+  "17": 81.9,
+  "18": 86.6,
+  "19": 89.0
+ },
+ "dirs": {
+  "1": "right",
+  "2": "left",
+  "3": "right",
+  "4": "left",
+  "5": "right",
+  "6": "left",
+  "7": "left",
+  "8": "left",
+  "9": "right",
+  "10": "left",
+  "11": "left",
+  "12": "right",
+  "13": "left",
+  "14": "left",
+  "15": "right",
+  "16": "left",
+  "17": "left",
+  "18": "left",
+  "19": "right"
+ },
+ "name": "Miami International Autodrome",
+ "short": "Miami",
+ "facts": "MIAMI GARDENS  \u00b7  5.412 KM  \u00b7  19 CORNERS",
+ "sub": "ROUND 6 OF THE 2027 SEASON",
+ "endline": "MIAMI INTERNATIONAL AUTODROME  \u00b7  ONBOARD LAP",
+ "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
+ "gears": {
+  "1": 2,
+  "2": 3,
+  "3": 4,
+  "5": 5,
+  "6": 5,
+  "7": 4,
+  "8": 3,
+  "9": 7,
+  "10": 8,
+  "11": 2,
+  "12": 2,
+  "13": 3,
+  "14": 2,
+  "15": 2,
+  "16": 2,
+  "17": 2,
+  "18": 4,
+  "19": 6
+ },
+ "_gears": "Gear through each corner in JP's lap (F1 26): all but 4 read off the wheel display; 4 is hidden by the glove (ask JP).",
+ "_line": "Line crossed at 3.3 s (the chequered strip passes under the car; JP: around 3 s). The lap ends at 92.2 s, where the frame matches the start frame.",
+ "halo": {
+  "arch": [
+   [
+    310,
+    613
+   ],
+   [
+    395,
+    560
+   ],
+   [
+    450,
+    530
+   ],
+   [
+    530,
+    500
+   ],
+   [
+    640,
+    478
+   ],
+   [
+    750,
+    500
+   ],
+   [
+    830,
+    523
+   ],
+   [
+    885,
+    560
+   ],
+   [
+    970,
+    613
+   ]
+  ],
+  "wm_px": 13,
+  "est_px": 10,
+  "gap": 6,
+  "left_end": 562,
+  "mark": "jp-letters.png",
+  "mark_px": 18,
+  "mark_wide": 1.15,
+  "italic": 0.25,
+  "mark_x": 649,
+  "mark_n": 0,
+  "num_px": 19,
+  "num_x": 798,
+  "num_n": 0
+ },
+ "flag": "us"
+}
