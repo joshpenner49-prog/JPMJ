@@ -83,8 +83,24 @@ def onboard(cid, short, d):
     if v.get("youtube"):
         if not re.fullmatch(r"[A-Za-z0-9_-]{11}", v["youtube"]):
             raise SystemExit(f"{cid}: onboard YouTube id looks wrong: {v['youtube']}")
+    elif v.get("hls"):
+        # streamed in small pieces (Netlify: single files over ~10 MB can stall a drag-and-drop deploy)
+        pl = os.path.join(ROOT, v["hls"])
+        if not os.path.exists(pl):
+            raise SystemExit(f"{cid}: onboard stream missing: {v['hls']}")
+        base = os.path.dirname(pl)
+        parts = [ln.strip() for ln in open(pl) if ln.strip() and not ln.startswith("#")]
+        parts += re.findall(r'URI="([^"]+)"', open(pl).read())
+        for part in parts:
+            fp = os.path.join(base, part)
+            if not os.path.exists(fp):
+                raise SystemExit(f"{cid}: onboard stream piece missing: {part}")
+            if os.path.getsize(fp) > 8_000_000:
+                raise SystemExit(f"{cid}: onboard stream piece over 8 MB: {part}")
     elif not os.path.exists(os.path.join(ROOT, v["src"])):
         raise SystemExit(f"{cid}: onboard video missing: {v['src']}")
+    if v.get("poster") and not os.path.exists(os.path.join(ROOT, v["poster"])):
+        raise SystemExit(f"{cid}: onboard poster missing: {v['poster']}")
     e = lambda v: html.escape(str(v))
     poster = f' poster="{e(ob["video"]["poster"])}"' if ob["video"].get("poster") else ""
     how = " · ".join(e(ob[k]) for k in ("mode", "camera") if ob.get(k))
@@ -93,6 +109,8 @@ def onboard(cid, short, d):
         player = (f'        <div class="cg-ob-video cg-ob-yt" data-yt="{e(v["youtube"])}">\n'
                   f'          <button type="button" class="cg-ob-ytgo"><b>&#9654;</b> Play the onboard lap<span>Plays from YouTube when you press play</span></button>\n'
                   f'        </div>')
+    elif v.get("hls"):
+        player = (f'        <video class="cg-ob-video" controls playsinline preload="none"{poster} data-hls="{e(v["hls"])}"></video>')
     else:
         player = (f'        <video class="cg-ob-video" controls playsinline preload="metadata"{poster}>\n'
                   f'          <source src="{e(v["src"])}" type="video/mp4">\n        </video>')

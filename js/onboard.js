@@ -32,16 +32,40 @@
     video.addEventListener("play", hooks.onPlay);
     video.addEventListener("ended", hooks.onEnded);
     video.addEventListener("seeked", hooks.onSeek);
+    // a streamed lap (data-hls) starts loading on the first play or seek, never on page load
+    let ready = null, pending = null;
+    const ensure = () => ready || (ready = attachStream(video).then(() => new Promise((res) => {
+      if (video.readyState >= 1) return res();
+      video.addEventListener("loadedmetadata", () => res(), { once: true });
+    })).then(() => { if (pending != null) { video.currentTime = pending; pending = null; } }));
+    // the video's own play button, pressed before the stream is attached
+    if (video.dataset.hls) video.addEventListener("play", () => { if (!ready) ensure().then(() => video.play()).catch(() => {}); });
     return {
       ready: Promise.resolve(),
       loaded: () => true,
-      time: () => video.currentTime,
+      time: () => (pending != null ? pending : video.currentTime),
       paused: () => video.paused || video.ended,
-      play: () => video.play().catch(() => {}),
+      play: () => ensure().then(() => video.play()).catch(() => {}),
       pause: () => video.pause(),
-      seek: (t) => { video.currentTime = t; },
+      seek: (t) => { if (video.readyState >= 1) { video.currentTime = t; return Promise.resolve(); } pending = t; return ensure(); },
       frame: (fn) => (video.requestVideoFrameCallback ? video.requestVideoFrameCallback(fn) : requestAnimationFrame(fn)),
     };
+  }
+  // HLS: Safari plays it natively; other browsers get hls.js (vendored, loaded on demand)
+  let hlsLib = null;
+  function attachStream(video) {
+    const url = video.dataset.hls;
+    if (!url) return Promise.resolve();
+    if (video.canPlayType("application/vnd.apple.mpegurl")) { video.preload = "auto"; video.src = url; return Promise.resolve(); }
+    hlsLib = hlsLib || new Promise((res, rej) => {
+      const sc = document.createElement("script"); sc.src = "js/vendor/hls.light.min.js";
+      sc.onload = () => res(window.Hls); sc.onerror = rej; document.head.appendChild(sc);
+    });
+    return hlsLib.then((Hls) => {
+      if (!Hls || !Hls.isSupported()) { video.src = url; return; }
+      const h = new Hls({ maxBufferLength: 20 });
+      h.loadSource(url); h.attachMedia(video);
+    });
   }
   let ytApi = null;
   const loadYT = () => ytApi || (ytApi = new Promise((res, rej) => {
