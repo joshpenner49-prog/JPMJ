@@ -1,0 +1,45 @@
+# Onboard laps: from JP's clip to the circuit guide
+
+JP records each lap in EA Sports F1 26 (Xbox): Time Trial, T-cam, HUD off, music off,
+the black and white car, a few seconds either side of the line. Night race = night.
+
+## 1. Clip in
+- JP sends the raw clip and the second he crosses the line to start the lap.
+- Check it: which circuit, one clean lap, line to line, no HUD.
+
+## 2. Corner times (measured, then checked by eye)
+- `python3 tools/onboard/corners_flow.py clip.mp4` measures how the scene turns, frame by frame.
+- Turning events are matched in order to the circuit's corners and their direction
+  (`data/circuit3d/<id>.json`); merged corners are split by their yaw peaks.
+- The stop time is each corner's turn-in. Check every one on a contact sheet of frames
+  before using it.
+- The lap ends where the frame matches the start frame (image difference). That also gives
+  the line-to-line time, which is our measurement, not the game's lap time.
+
+## 3. Gears
+- Read the lowest gear through each corner off the wheel display where it can be seen.
+- Ask JP for the rest. Never guess. Speed type follows the gear: 2nd–3rd low,
+  4th–5th medium, 6th and up high.
+
+## 4. Edit
+- Copy `bh-2002.json` to `<id>.json`. Set `src`, `in`/`out`, `line`, `corners`, `gears`,
+  names and facts (from `data/season-<year>.json` and the guide data). Set `decal` and
+  `ref_t` if the halo sits differently.
+- Preview: `python3 tools/onboard/render.py <id>.json prev.png --preview 1.5,20,40`.
+  Check the title card, captions and the halo decal.
+- Render: `python3 tools/onboard/render.py <id>.json out.mp4`. It reports decal tracking
+  misses, which should be 0.
+
+## 5. Onto the site
+- Stream in ~1 MB pieces (Netlify: files over ~10 MB can stall a drag-and-drop deploy):
+  `ffmpeg -i out.mp4 -c:v libx264 -preset slow -crf 28 -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -g 120 -keyint_min 120 -sc_threshold 0 -c:a aac -b:a 96k -f hls -hls_time 4 -hls_playlist_type vod -hls_segment_type fmp4 -hls_fmp4_init_filename init.mp4 -hls_segment_filename media/onboard/<slug>/s%03d.m4s media/onboard/<slug>/index.m3u8`
+- Poster: a frame from the title card, saved as `media/onboard/<slug>/poster.jpg`.
+- `data/onboard/<id>.json`: `video.hls`, `video.poster`, game/mode/camera, `line` and
+  `corners` in edited-video seconds (source minus `in`), `gears`.
+- `python3 tools/build_circuit_guides.py` checks everything: corners, lap order, gears,
+  every stream piece. Then `node tools/site_check.js`.
+- Test with a VP9 copy: Playwright's Chromium has no H.264. Covers Ride, a map corner,
+  a 3D corner button, and phone width.
+
+With an onboard, "Ride the lap" and every corner pick go to the onboard. Without one,
+the 3D ride-along stays.
