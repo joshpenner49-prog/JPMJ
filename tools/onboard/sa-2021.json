@@ -103,44 +103,56 @@
  "_gears": "Gear through each corner in JP's lap (F1 26): 2,3,5-9,11-15,17-21,23-26 read off the wheel display; 1,4,10,16,22,27 from JP.",
  "_line": "Line crossed at 4.1 s (chequered strip passes under the car). The clip ends about a second before the car returns to the line, so the lap end is not in the footage.",
  "halo": {
-  "arm": [
+  "arch": [
    [
-    862,
-    540
+    310,
+    613
    ],
    [
-    930,
-    594
+    395,
+    560
    ],
    [
-    995,
-    660
+    450,
+    530
    ],
    [
-    1042,
-    716
+    530,
+    500
+   ],
+   [
+    640,
+    478
+   ],
+   [
+    750,
+    500
+   ],
+   [
+    830,
+    523
+   ],
+   [
+    885,
+    560
+   ],
+   [
+    970,
+    613
    ]
   ],
-  "wm_s0": 14,
-  "wm_px": 15,
-  "k": [
-   0.9,
-   1.2
-  ],
-  "n_off": 0,
-  "est_px": 7.5,
-  "gap": 9,
+  "wm_px": 13,
+  "est_px": 10,
+  "gap": 6,
+  "left_end": 562,
   "mark": "jp-letters.png",
-  "mono": [
-   640,
-   481
-  ],
-  "mono_px": 10,
-  "num": [
-   640,
-   531
-  ],
-  "num_px": 8.5,
-  "num_vertical": false
+  "mark_px": 18,
+  "mark_wide": 1.15,
+  "italic": 0.25,
+  "mark_x": 649,
+  "mark_n": 0,
+  "num_px": 19,
+  "num_x": 798,
+  "num_n": 0
  }
 }
