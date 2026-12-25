@@ -68,6 +68,27 @@ def main():
                '<p class="an-fine">The first printed copies are being checked now. The book goes on sale here once they pass.</p>'
                '<a class="an-notify" href="https://joshpenner2.substack.com/" rel="noopener">Get the newsletter to hear when it\'s out<span aria-hidden="true"> →</span></a>')
     contents = "".join(f"<li>{esc(c)}</li>" for c in d["contents"])
+    # the vault: a 3D copy of the book that opens as you scroll (js/annual-vault.js).
+    # Captions are the book's own contents lines; pages are 640 px previews from the print file.
+    vault = ""
+    inside = os.path.join(ROOT, "img", "annual-2026-inside")
+    if os.path.isdir(inside):
+        foot = foot.replace('<script src="script.js"></script>', '<script src="script.js"></script>\n<script type="module" src="js/annual-vault.js"></script>')
+        c = d["contents"]
+        caps = [(0.0, 0.16, "In print · Edition " + d["edition"], d["title"], d["subtitle"]),
+                (0.2, 0.42, "Inside", c[0], ""), (0.42, 0.6, "Inside", c[1], ""), (0.6, 0.84, "Inside", c[3], "")]
+        cap_html = "".join(f'<div class="an-vault-cap" data-at="{a}" data-to="{b}"><span class="an-vault-k">{esc(k)}</span><p class="an-vault-h">{esc(h)}</p>' + (f'<p class="an-vault-p">{esc(t)}</p>' if t else "") + "</div>" for a, b, k, h, t in caps)
+        end = (f'<a class="an-buy" href="{esc(d["buy_url"])}" rel="noopener">Buy the book on Lulu<span aria-hidden="true"> →</span></a>' if live else "")
+        vault = f'''
+  <section class="an-vault" data-annual-vault data-dir="img/annual-2026-inside" data-pages="p1,p2,p3,p4,p5,p6,p9,p10" data-last="p33" aria-label="A 3D copy of {esc(d["title"])} that opens as you scroll">
+    <div class="an-vault-stick">
+      <canvas class="an-vault-canvas" aria-hidden="true"></canvas>
+      <div class="an-vault-vign" aria-hidden="true"></div>
+      {cap_html}
+      <div class="an-vault-cap an-vault-end" data-at="0.86" data-to="1.01"><span class="an-vault-k">Yours to keep</span><p class="an-vault-h">{esc(d["title"])}</p><p class="an-vault-p">{esc(d["pages"])} pages · {esc(d["format"].split(",")[0])}</p>{end}</div>
+    </div>
+  </section>
+'''
     body = f'''<main id="main" tabindex="-1">
   <section class="wrap an-shop" aria-labelledby="an-h">
     <figure class="an-cover">
@@ -89,7 +110,7 @@ def main():
       <ul class="an-contents">{contents}</ul>
     </div>
   </section>
-'''
+{vault}'''
     out = os.path.join(ROOT, "the-annual.html")
     open(out, "w", encoding="utf-8").write(head + body + foot)
     write_home_promo(d, live)
