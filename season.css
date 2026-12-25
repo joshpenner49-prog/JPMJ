@@ -93,3 +93,48 @@
 @media (prefers-reduced-motion: no-preference) {
   .sh-team, .sh-guide { transition: border-color 0.15s, color 0.15s; }
 }
+
+/* ---------- Season globe (js/season-globe.js) ----------
+   A dark, full-bleed band: the one night scene on a paper page. */
+.sg { position: relative; margin: 32px 0 8px; min-height: 640px; height: 86vh; max-height: 900px; background: #09080a; color: #efe2c2; overflow: hidden; isolation: isolate; }
+.sg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.sg-canvas:active { cursor: grabbing; }
+.sg-intro { position: absolute; left: max(40px, calc((100vw - 1200px) / 2)); top: 56px; width: min(380px, 40vw); z-index: 2; pointer-events: none; }
+.sg-kick { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.2em; color: #d9b26a; }
+.sg h2 { margin: 12px 0 14px; font: 400 clamp(40px, 4.6vw, 64px)/0.95 var(--serif); color: #efe2c2; }
+.sg-intro p { margin: 0; color: #b9b0a0; font-size: 15.5px; line-height: 1.55; }
+.sg-stats { display: flex; gap: 26px; margin: 22px 0; font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: #8f8676; }
+.sg-stats b { display: block; font: 400 32px/1 var(--serif); letter-spacing: 0; color: #efe2c2; margin-bottom: 4px; }
+.sg-fly { pointer-events: auto; min-height: 44px; padding: 0 22px; border-radius: 99px; border: 0; background: #d9b26a; color: #111; font: 700 14px var(--sans); cursor: pointer; }
+.sg-fly:focus-visible, .sg-list button:focus-visible, .sg-guide:focus-visible { outline: 2px solid #efe2c2; outline-offset: 3px; }
+.sg-card { position: absolute; right: max(40px, calc((100vw - 1200px) / 2)); top: 56px; width: 300px; z-index: 2; background: rgba(17,15,18,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #2c282c; border-radius: 18px; padding: 20px; transition: opacity .3s, transform .3s; }
+.sg-card--hide { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.sg-r { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.2em; color: #d9b26a; }
+.sg-card h3 { margin: 8px 0 2px; font: 400 26px/1.05 var(--serif); color: #efe2c2; }
+.sg-c { color: #8f8676; font-size: 13.5px; }
+.sg-card svg { display: block; width: 100%; height: 150px; margin: 10px 0; }
+.sg-card path { fill: none; stroke: #d9b26a; stroke-width: 3.2; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(217,178,106,.45)); }
+.sg-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: #8f8676; }
+.sg-facts b { display: block; font: 400 21px/1.1 var(--serif); letter-spacing: 0; color: #efe2c2; margin-top: 3px; }
+.sg-when { margin-top: 12px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: #b9b0a0; }
+.sg-guide { display: inline-block; margin-top: 12px; color: #d9b26a; font: 600 13.5px var(--sans); text-decoration: none; }
+.sg-guide:hover { text-decoration: underline; }
+.sg-list { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 2; display: flex; gap: 8px; overflow-x: auto; padding: 4px max(40px, calc((100vw - 1200px) / 2)); scrollbar-width: none; }
+.sg-list::-webkit-scrollbar { display: none; }
+.sg-list button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid #2c282c; background: rgba(17,15,18,.75); color: #b9b0a0; font: 600 12.5px var(--sans); cursor: pointer; white-space: nowrap; }
+.sg-list button b { font: 500 11px var(--mono); color: #8f8676; margin-right: 7px; }
+.sg-list button[aria-pressed="true"] { border-color: #d9b26a; color: #efe2c2; background: rgba(217,178,106,.14); }
+.sg-tag { position: absolute; z-index: 1; pointer-events: none; transform: translate(14px, -50%); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.16em; color: #efe2c2; text-shadow: 0 1px 6px #000; transition: opacity .3s; }
+/* before the globe loads (or with no WebGL) the band is a plain dark intro plus the round list */
+.sg:not(.sg--live) .sg-fly, .sg--off .sg-fly { display: none; }
+.sg--off { height: auto; min-height: 0; padding-bottom: 80px; }
+@media (max-width: 860px) {
+  .sg { height: auto; min-height: 0; padding-bottom: 28px; display: flex; flex-direction: column; }
+  .sg-intro { order: -1; }
+  .sg-canvas { position: relative; height: 92vw; min-height: 320px; max-height: 520px; }
+  .sg-intro { position: relative; left: auto; top: auto; width: auto; padding: 36px 20px 0; pointer-events: auto; }
+  .sg-card { position: relative; right: auto; top: auto; width: auto; margin: 0 20px; }
+  .sg-card--hide { display: none; }
+  .sg-list { position: relative; bottom: auto; margin-top: 16px; padding: 4px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .sg-card { transition: none; } }

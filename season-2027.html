@@ -91,6 +91,25 @@
     </aside>
   </section>
 
+  <section class="sg" data-season-globe data-src="data/season-2027-globe.json" data-onboard="bahrain,jeddah,albert-park,suzuka,shanghai,miami" aria-labelledby="sg-h">
+    <canvas class="sg-canvas" aria-label="Globe of the 2027 season: every circuit joined in race order. Drag to turn it."></canvas>
+    <div class="sg-tag" data-sg-tag aria-hidden="true"></div>
+    <div class="sg-intro">
+      <div class="sg-kick">The season on one planet</div>
+      <h2 id="sg-h">24 races.<br>One planet.</h2>
+      <p>Follow the 2027 calendar round by round, from Bahrain to Yas Marina. Press Fly the season, or pick a round.</p>
+      <div class="sg-stats"><div><b>24</b>Rounds</div><div><b>22</b>Countries</div><div><b data-sg-km>…</b>Travel, roughly</div></div>
+      <button type="button" class="sg-fly" data-sg-fly>Fly the season</button>
+    </div>
+    <div class="sg-card sg-card--hide" data-sg-card aria-live="polite">
+      <div class="sg-r" data-sg-r></div><h3 data-sg-gp></h3><div class="sg-c" data-sg-c></div>
+      <svg viewBox="-110 -110 220 220" aria-hidden="true"><path data-sg-path/></svg>
+      <div class="sg-facts" data-sg-facts></div><div class="sg-when" data-sg-when></div>
+      <a class="sg-guide" data-sg-guide hidden></a>
+    </div>
+    <div class="sg-list" data-sg-list role="group" aria-label="Rounds"><button type="button" data-i="0" aria-pressed="false"><b>01</b>Sakhir</button><button type="button" data-i="1" aria-pressed="false"><b>02</b>Jeddah</button><button type="button" data-i="2" aria-pressed="false"><b>03</b>Melbourne</button><button type="button" data-i="3" aria-pressed="false"><b>04</b>Suzuka</button><button type="button" data-i="4" aria-pressed="false"><b>05</b>Shanghai</button><button type="button" data-i="5" aria-pressed="false"><b>06</b>Miami Gardens</button><button type="button" data-i="6" aria-pressed="false"><b>07</b>Montréal</button><button type="button" data-i="7" aria-pressed="false"><b>08</b>Monte Carlo</button><button type="button" data-i="8" aria-pressed="false"><b>09</b>Portimão</button><button type="button" data-i="9" aria-pressed="false"><b>10</b>Silverstone</button><button type="button" data-i="10" aria-pressed="false"><b>11</b>Spielberg</button><button type="button" data-i="11" aria-pressed="false"><b>12</b>Spa-Francorchamps</button><button type="button" data-i="12" aria-pressed="false"><b>13</b>Budapest</button><button type="button" data-i="13" aria-pressed="false"><b>14</b>Monza</button><button type="button" data-i="14" aria-pressed="false"><b>15</b>Madrid</button><button type="button" data-i="15" aria-pressed="false"><b>16</b>Baku</button><button type="button" data-i="16" aria-pressed="false"><b>17</b>Istanbul</button><button type="button" data-i="17" aria-pressed="false"><b>18</b>Marina Bay</button><button type="button" data-i="18" aria-pressed="false"><b>19</b>Austin</button><button type="button" data-i="19" aria-pressed="false"><b>20</b>Mexico City</button><button type="button" data-i="20" aria-pressed="false"><b>21</b>São Paulo</button><button type="button" data-i="21" aria-pressed="false"><b>22</b>Las Vegas</button><button type="button" data-i="22" aria-pressed="false"><b>23</b>Lusail</button><button type="button" data-i="23" aria-pressed="false"><b>24</b>Yas Marina</button></div>
+  </section>
+
   <section class="wrap sh-cal" aria-labelledby="sh-cal-h">
     <div class="sh-head">
       <h2 id="sh-cal-h">Calendar</h2>
@@ -492,6 +511,7 @@
 </footer>
 
 <script src="js/season-hub.js"></script>
+<script type="module" src="js/season-globe.js"></script>
 <script src="script.js"></script>
 <script src="js/precision-mark.js" defer></script>
 <script src="js/track-map.js" defer></script>

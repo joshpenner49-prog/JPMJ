@@ -63,6 +63,7 @@ def main():
         if cfg.get("f1_event") and cfg.get("slug") and os.path.exists(p):
             by_event[cfg["f1_event"]] = (cfg, json.load(open(p, encoding="utf-8")))
 
+    onboard_slugs = []
     events = season["events"]
     races = [e for e in events if not e["test"]]
     sprints = sum(e["sprint"] for e in races)
@@ -92,6 +93,8 @@ def main():
         meta = " · ".join(x for x in [e["circuit_official"], e["location"] if e["location"] and e["location"] not in (e["circuit_official"] or "") else None,
                                       f'{e["length_km"]:.3f} km' if e["length_km"] else None] if x)
         lap = bool(g) and not e["test"] and os.path.exists(os.path.join(ROOT, "data", "onboard", f'{g[1]["id"]}.json'))
+        if lap:
+            onboard_slugs.append(g[0]["slug"])
         if lap:
             badges.append('<span class="sh-badge sh-badge--onboard"><span aria-hidden="true">&#9654;</span> Onboard lap</span>')
         href = f'circuit-guide-{g[0]["slug"]}.html' if g else ""
@@ -148,6 +151,34 @@ def main():
                 .replace(f'<li><a href="season-{year}.html">', f'<li><a href="season-{year}.html" class="active" aria-current="page">'))
     foot = foot.replace('<script type="module" src="js/circuit-guide-3d.js"></script>\n', "")
     foot = foot.replace('<script src="script.js"></script>', '<script src="js/season-hub.js"></script>\n<script src="script.js"></script>')
+    globe_file = os.path.join(ROOT, "data", f"season-{year}-globe.json")
+    globe = ""
+    if os.path.exists(globe_file):
+        foot = foot.replace('<script src="js/season-hub.js"></script>', '<script src="js/season-hub.js"></script>\n<script type="module" src="js/season-globe.js"></script>')
+        # the race countries, counting the three US rounds (and Abu Dhabi's UAE) once each
+        nation = {"Miami": "United States", "Las Vegas": "United States", "Abu Dhabi": "United Arab Emirates"}
+        n_countries = len({nation.get(e["country"], e["country"]) for e in races})
+        chips = "".join(f'<button type="button" data-i="{i}" aria-pressed="false"><b>{e["round"]:02d}</b>{esc(e["location"] if e["location"] != e["country"] else e["circuit"])}</button>' for i, e in enumerate(races))
+        globe = f'''
+  <section class="sg" data-season-globe data-src="data/season-{year}-globe.json" data-onboard="{",".join(onboard_slugs)}" aria-labelledby="sg-h">
+    <canvas class="sg-canvas" aria-label="Globe of the {year} season: every circuit joined in race order. Drag to turn it."></canvas>
+    <div class="sg-tag" data-sg-tag aria-hidden="true"></div>
+    <div class="sg-intro">
+      <div class="sg-kick">The season on one planet</div>
+      <h2 id="sg-h">{len(races)} races.<br>One planet.</h2>
+      <p>Follow the {year} calendar round by round, from {esc(first["location"])} to {esc(last["location"])}. Press Fly the season, or pick a round.</p>
+      <div class="sg-stats"><div><b>{len(races)}</b>Rounds</div><div><b>{n_countries}</b>Countries</div><div><b data-sg-km>…</b>Travel, roughly</div></div>
+      <button type="button" class="sg-fly" data-sg-fly>Fly the season</button>
+    </div>
+    <div class="sg-card sg-card--hide" data-sg-card aria-live="polite">
+      <div class="sg-r" data-sg-r></div><h3 data-sg-gp></h3><div class="sg-c" data-sg-c></div>
+      <svg viewBox="-110 -110 220 220" aria-hidden="true"><path data-sg-path/></svg>
+      <div class="sg-facts" data-sg-facts></div><div class="sg-when" data-sg-when></div>
+      <a class="sg-guide" data-sg-guide hidden></a>
+    </div>
+    <div class="sg-list" data-sg-list role="group" aria-label="Rounds">{chips}</div>
+  </section>
+'''
     gen = dt.date.fromisoformat(season["fetched"])
     body = f'''<main id="main" tabindex="-1">
   <div class="countdown-strip">
@@ -183,7 +214,7 @@ def main():
       <ul>{news}</ul>
     </aside>
   </section>
-
+{globe}
   <section class="wrap sh-cal" aria-labelledby="sh-cal-h">
     <div class="sh-head">
       <h2 id="sh-cal-h">Calendar</h2>
