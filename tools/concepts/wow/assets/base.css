@@ -26,3 +26,9 @@ a{color:inherit}
 .btn:focus-visible,.back:focus-visible,button:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
 .note{font:13px/1.5 var(--sans);color:var(--dim)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* JP insignia (from the site's styles.css; built by assets/precision-mark.js) */
+[data-insignia]{display:block;position:relative;max-width:100%;aspect-ratio:1/1;flex:none}
+.pm-insignia{touch-action:pan-y}
+.pm-insignia .pm-stack{position:absolute;inset:0;display:block;transform-style:preserve-3d}
+.pm-insignia .pm-stack>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pm-insignia .pm-shadow{position:absolute;left:14%;right:14%;bottom:-7%;height:14%;border-radius:50%;display:block}

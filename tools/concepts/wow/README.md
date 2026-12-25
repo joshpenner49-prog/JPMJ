@@ -1,6 +1,6 @@
 # Wow concepts (December 2026)
 
-Eight interactive concept pages for a future redesign, grouped into three packages on `index.html`:
+Twelve interactive concept pages for a future redesign. `index.html` groups them: homepage round 2 (canvas, departures, scroll, portal),
 Cinema (lights, kinetic, pitwall), Atlas (globe, season, ghost) and Collector (paddock, vault).
 They are previews only and are not linked from the site; `/tools/*` is blocked by `netlify.toml`.
 
@@ -14,3 +14,7 @@ Kept here: the pages, shared CSS/JS and the small data files. Not kept (large or
 - `assets/thumbs/*.jpg`: screenshots for the gallery.
 `season.json` comes from `data/season-2027.json`, `data/circuits.json`, the 3D data and the
 f1-circuits outlines; `land.json` is a dot grid sampled from world-atlas land-50m (public domain).
+- `assets/painted-suzuka.mp4` (canvas.html): painted frame stacked over the real frame, made with
+  `python3 mk.py clean-suzuka.mp4 12 10 painted-suzuka.mp4` (Kuwahara filter in `kuw.py`).
+- `assets/precision-mark.js`: copy of `js/precision-mark.js` (the real insignia).
+JP's picks (Dec 25): pitwall, globe, season, ghost, vault. Homepage still open.

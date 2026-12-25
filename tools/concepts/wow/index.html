@@ -38,6 +38,7 @@
 .c .go{position:absolute;right:16px;bottom:16px;background:rgba(9,8,10,.7);backdrop-filter:blur(8px);color:var(--ink);font:600 13px var(--sans);padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.14)}
 .c.wide{grid-column:1/-1}
 .c.wide .im{aspect-ratio:1280/560}
+.pick{position:absolute;left:16px;top:16px;background:var(--gold);color:#111;font:700 11px var(--mono);letter-spacing:.16em;padding:7px 11px;border-radius:99px}
 .how{max-width:1400px;margin:0 auto;padding:10vh 5vw 14vh}
 .how h2{margin:0 0 18px;font:400 clamp(34px,4vw,56px)/1 var(--serif)}
 .how ol{margin:0;padding-left:1.2em;color:var(--dim);font-size:17px;max-width:70ch}
@@ -49,9 +50,20 @@
 <section class="hero">
   <video autoplay muted loop playsinline src="assets/bahrain-t1.mp4"></video>
   <span class="k">JP MOTORSPORT JOURNAL · CONCEPT LAB</span>
-  <h1>Eight ways to say wow.</h1>
-  <p>Working concepts built from your own onboard laps, real track data and the printed Annual. They're grouped into three packages, each a full direction for the site. Open any of them: they all work on a phone.</p>
-  <div class="jump"><a class="btn" href="#cinema">Cinema</a><a class="btn ghost" href="#atlas">Atlas</a><a class="btn ghost" href="#collector">Collector</a></div>
+  <h1>Twelve ways to say wow.</h1>
+  <p>Working concepts built from your own onboard laps, real track data and the printed Annual. New at the top: four more homepage ideas. Below them are the first eight, with your picks marked. Open any of them: they all work on a phone.</p>
+  <div class="jump"><a class="btn" href="#home2">Homepage, round 2</a><a class="btn ghost" href="#cinema">Cinema</a><a class="btn ghost" href="#atlas">Atlas</a><a class="btn ghost" href="#collector">Collector</a></div>
+</section>
+
+<section class="pk" id="home2">
+  <header><div><span class="k">ROUND 2 · HOMEPAGE ONLY</span><h2>The front door</h2></div>
+    <p>Four new homepage ideas, all with your real JP insignia. <b>Departures</b> mixes the start lights from Lights out with the flip clock from Paddock Club. The other three are new directions.</p></header>
+  <div class="grid">
+    <a class="c" href="canvas.html"><div class="im"><img src="assets/thumbs/canvas.jpg" alt="Living painting concept"><span class="go">Open →</span></div><div class="tx"><h3>The living painting</h3><p>Your Suzuka onboard plays as a moving oil painting. Drag a finger or the mouse across it to wipe the paint away and reveal the real footage underneath. The paint slowly flows back.</p><div class="for">INSPIRED BY THE INTERACTIVE PAINTING IN THAT AD</div></div></a>
+    <a class="c" href="departures.html"><div class="im"><img src="assets/thumbs/departures.jpg" alt="Departures concept"><span class="go">Open →</span></div><div class="tx"><h3>Departures</h3><p>A giant split-flap board. The five start lights come on and go out, then every letter clatters round to spell out the next race, the countdown and the latest headlines, which keep rotating. There's an optional clack sound.</p><div class="for">LIGHTS OUT + PADDOCK CLUB, COMBINED</div></div></a>
+    <a class="c" href="scroll.html"><div class="im"><img src="assets/thumbs/scroll.jpg" alt="Scroll the lap concept"><span class="go">Open →</span></div><div class="tx"><h3>Scroll the lap</h3><p>The whole homepage is a lap of Suzuka in 3D. Scrolling drives the car, and each part of the site waits at a named corner: news at Turn 1, onboards at the S Curves, The Annual at 130R.</p><div class="for">THE CRAZY ONE</div></div></a>
+    <a class="c" href="portal.html"><div class="im"><img src="assets/thumbs/portal.jpg" alt="Portal concept"><span class="go">Open →</span></div><div class="tx"><h3>Portal</h3><p>Your 3D insignia alone in the dark, tilting with the pointer. Scroll and it rushes at you, and its octagon opens into a window onto the Bahrain onboard at night that grows to fill the screen.</p><div class="for">THE LOGO IS THE HERO</div></div></a>
+  </div>
 </section>
 
 <section class="pk" id="cinema">
@@ -60,7 +72,7 @@
   <div class="grid">
     <a class="c wide" href="lights.html"><div class="im"><img src="assets/thumbs/lights.jpg" alt="Lights out concept"><span class="go">Open →</span></div><div class="tx"><h3>Lights out</h3><p>Five red lights, a random hold, then they go out and the page cuts to your Suzuka lap. Scroll and the footage shrinks into a frame while the circuit draws itself in gold, with the car tracked corner by corner.</p><div class="for">FOR: HOMEPAGE</div></div></a>
     <a class="c" href="kinetic.html"><div class="im"><img src="assets/thumbs/kinetic.jpg" alt="Kinetic concept"><span class="go">Open →</span></div><div class="tx"><h3>Kinetic</h3><p>A giant JP monogram filled with your Bahrain onboard. Scroll and you dive through the letter into the footage, then a sideways calendar strip and a magazine long-read.</p><div class="for">FOR: HOMEPAGE · FEATURES</div></div></a>
-    <a class="c" href="pitwall.html"><div class="im"><img src="assets/thumbs/pitwall.jpg" alt="Pit wall concept"><span class="go">Open →</span></div><div class="tx"><h3>Pit wall</h3><p>Your lap with a team-style data wall: live map, corner name and gear, countdown to the next corner, and the real elevation profile, all synced.</p><div class="for">FOR: ONBOARD LAPS · CIRCUIT GUIDES</div></div></a>
+    <a class="c" href="pitwall.html"><div class="im"><span class="pick">YOUR PICK</span><img src="assets/thumbs/pitwall.jpg" alt="Pit wall concept"><span class="go">Open →</span></div><div class="tx"><h3>Pit wall</h3><p>Your lap with a team-style data wall: live map, corner name and gear, countdown to the next corner, and the real elevation profile, all synced.</p><div class="for">FOR: ONBOARD LAPS · CIRCUIT GUIDES</div></div></a>
   </div>
 </section>
 
@@ -68,9 +80,9 @@
   <header><div><span class="k">PACKAGE B</span><h2>Atlas</h2></div>
     <p>The season as a world you can explore: maps, a globe and 3D tracks. <b>Best for making the season hub and circuit guides feel like nothing else out there.</b></p></header>
   <div class="grid">
-    <a class="c wide" href="globe.html"><div class="im"><img src="assets/thumbs/globe.jpg" alt="Globe concept"><span class="go">Open →</span></div><div class="tx"><h3>Globe</h3><p>All 24 rounds on a 3D Earth, joined by flight arcs in race order. Press Fly the season to travel round to round, or tap any race for its outline, dates and facts.</p><div class="for">FOR: SEASON 2027 HUB</div></div></a>
-    <a class="c" href="season.html"><div class="im"><img src="assets/thumbs/season.jpg" alt="Season line concept"><span class="go">Open →</span></div><div class="tx"><h3>The season in one line</h3><p>One glowing gold line that morphs from circuit to circuit as you scroll through the calendar, with each round set big beside it.</p><div class="for">FOR: SEASON 2027 · CALENDAR</div></div></a>
-    <a class="c" href="ghost.html"><div class="im"><img src="assets/thumbs/ghost.jpg" alt="Ghost lap concept"><span class="go">Open →</span></div><div class="tx"><h3>Ghost lap</h3><p>Suzuka in 3D from the real elevation, with a glowing ghost car running your lap in sync with the onboard. Chase, helicopter and orbit cameras.</p><div class="for">FOR: CIRCUIT GUIDES</div></div></a>
+    <a class="c wide" href="globe.html"><div class="im"><span class="pick">YOUR PICK</span><img src="assets/thumbs/globe.jpg" alt="Globe concept"><span class="go">Open →</span></div><div class="tx"><h3>Globe</h3><p>All 24 rounds on a 3D Earth, joined by flight arcs in race order. Press Fly the season to travel round to round, or tap any race for its outline, dates and facts.</p><div class="for">FOR: SEASON 2027 HUB</div></div></a>
+    <a class="c" href="season.html"><div class="im"><span class="pick">YOUR PICK</span><img src="assets/thumbs/season.jpg" alt="Season line concept"><span class="go">Open →</span></div><div class="tx"><h3>The season in one line</h3><p>One glowing gold line that morphs from circuit to circuit as you scroll through the calendar, with each round set big beside it.</p><div class="for">FOR: SEASON 2027 · CALENDAR</div></div></a>
+    <a class="c" href="ghost.html"><div class="im"><span class="pick">YOUR PICK</span><img src="assets/thumbs/ghost.jpg" alt="Ghost lap concept"><span class="go">Open →</span></div><div class="tx"><h3>Ghost lap</h3><p>Suzuka in 3D from the real elevation, with a glowing ghost car running your lap in sync with the onboard. Chase, helicopter and orbit cameras.</p><div class="for">FOR: CIRCUIT GUIDES</div></div></a>
   </div>
 </section>
 
@@ -79,7 +91,7 @@
     <p>Luxury print energy: foil, paper and objects you want to own. <b>Best if the journal and The Annual are the brand, and you want the site to feel like a members' club.</b></p></header>
   <div class="grid">
     <a class="c" href="paddock.html"><div class="im"><img src="assets/thumbs/paddock.jpg" alt="Paddock Club concept"><span class="go">Open →</span></div><div class="tx"><h3>Paddock Club</h3><p>A light homepage on cream paper with a shimmering gold-foil masthead, a flip-clock countdown to Bahrain, race week in the visitor's own time, and your five best-rated races of 2026.</p><div class="for">FOR: HOMEPAGE</div></div></a>
-    <a class="c" href="vault.html"><div class="im"><img src="assets/thumbs/vault.jpg" alt="The vault concept"><span class="go">Open →</span></div><div class="tx"><h3>The vault</h3><p>The Annual as a real 3D book under a spotlight with drifting gold dust. Turn it with your finger, then scroll and it opens, turning real pages from the print file.</p><div class="for">FOR: THE ANNUAL PAGE · SHOP</div></div></a>
+    <a class="c" href="vault.html"><div class="im"><span class="pick">YOUR PICK</span><img src="assets/thumbs/vault.jpg" alt="The vault concept"><span class="go">Open →</span></div><div class="tx"><h3>The vault</h3><p>The Annual as a real 3D book under a spotlight with drifting gold dust. Turn it with your finger, then scroll and it opens, turning real pages from the print file.</p><div class="for">FOR: THE ANNUAL PAGE · SHOP</div></div></a>
   </div>
 </section>
 
