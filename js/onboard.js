@@ -32,14 +32,23 @@
     video.addEventListener("play", hooks.onPlay);
     video.addEventListener("ended", hooks.onEnded);
     video.addEventListener("seeked", hooks.onSeek);
-    // a streamed lap (data-hls) starts loading on the first play or seek, never on page load
+    // a streamed lap (data-hls) is attached (playlist only, a few KB) as the player nears the
+    // screen, so the video's own controls work from the start; the picture itself only loads
+    // on the first play or seek, never on page load
     let ready = null, pending = null;
-    const ensure = () => ready || (ready = attachStream(video).then(() => new Promise((res) => {
+    const attach = () => video._obAttach || (video._obAttach = attachStream(video));
+    if (video.dataset.hls && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); attach(); } }, { rootMargin: "600px" });
+      io.observe(video);
+    } else if (video.dataset.hls) attach();
+    const ensure = () => ready || (ready = attach().then(() => { if (video._obStart) video._obStart(); }).then(() => new Promise((res) => {
       if (video.readyState >= 1) return res();
       video.addEventListener("loadedmetadata", () => res(), { once: true });
     })).then(() => { if (pending != null) { video.currentTime = pending; pending = null; } }));
     // the video's own play button, pressed before the stream is attached
     if (video.dataset.hls) video.addEventListener("play", () => { if (!ready) ensure().then(() => video.play()).catch(() => {}); });
+    // a click on the picture before anything is attached (some browsers grey the controls out)
+    if (video.dataset.hls) video.addEventListener("pointerdown", () => { if (!ready) ensure(); });
     return {
       ready: Promise.resolve(),
       loaded: () => true,
@@ -60,7 +69,7 @@
     // play the sound while the picture stays frozen until full screen. Built-in HLS only where
     // there is no Media Source (older iPhones), which is Safari's own, reliable player.
     const mse = !!(window.ManagedMediaSource || window.MediaSource);
-    const native = () => { video.preload = "auto"; video.src = url; };
+    const native = () => { video.preload = "none"; video.src = url; video._obStart = () => { video.preload = "auto"; }; };
     if (!mse && video.canPlayType("application/vnd.apple.mpegurl")) { native(); return Promise.resolve(); }
     hlsLib = hlsLib || new Promise((res, rej) => {
       const sc = document.createElement("script"); sc.src = "js/vendor/hls.light.min.js";
@@ -68,8 +77,11 @@
     });
     return hlsLib.then((Hls) => {
       if (!Hls || !Hls.isSupported()) { native(); return; }
-      const h = new Hls({ maxBufferLength: 20 });
+      const h = new Hls({ maxBufferLength: 20, autoStartLoad: false });
       h.loadSource(url); h.attachMedia(video);
+      let started = false;
+      video._obStart = () => { if (!started) { started = true; h.startLoad(-1); } };
+      video.addEventListener("play", video._obStart);
     }).catch(() => native());
   }
   let ytApi = null;
