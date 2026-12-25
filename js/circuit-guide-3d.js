@@ -562,15 +562,54 @@ function init(data) {
     $(".cg-ride-next").textContent = `Turn ${next.t}${next.dir_unsure ? "" : ` · ${next.dir}`} in ${dist < 100 ? Math.round(dist / 10) * 10 : Math.round(dist / 50) * 50} m`;
   }
 
-  /* ---------- onboard video: a marker that follows JP's recorded lap ---------- */
-  const obMark = new THREE.Mesh(new THREE.SphereGeometry(9, 20, 12), new THREE.MeshBasicMaterial({ color: 0xE3C46F, fog: false }));
-  obMark.visible = false; scene.add(obMark);
-  const obP = new THREE.Vector3();
+  /* ---------- onboard video: a ghost car that follows JP's recorded lap ----------
+     While the onboard plays, a glowing ghost with a light trail runs where JP is
+     (position interpolated between his turn-ins, see js/onboard.js). The Follow
+     buttons put the camera behind it (Chase) or above it (Helicopter); a drag on
+     the model hands the camera back. */
+  const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, "#fff"); gr.addColorStop(0.3, "rgba(255,226,160,.9)"); gr.addColorStop(1, "rgba(255,200,100,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const obMark = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffe2a0, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, fog: false }));
+  obMark.visible = false; obMark.renderOrder = 3; scene.add(obMark);
+  const TRAIL = 64, trailPos = new Float32Array(TRAIL * 3), trailG = new THREE.BufferGeometry();
+  trailG.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
+  const trail = new THREE.Line(trailG, new THREE.LineBasicMaterial({ color: 0xffe3a6, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  trail.visible = false; trail.frustumCulled = false; trail.renderOrder = 2; scene.add(trail);
+  const obP = new THREE.Vector3(), trP = new THREE.Vector3();
+  let obS = null, follow = null;
+  const fLookNow = new THREE.Vector3();
+  const followBar = document.createElement("div");
+  followBar.className = "cg-follow"; followBar.hidden = true; followBar.setAttribute("role", "group"); followBar.setAttribute("aria-label", "Follow JP's lap");
+  followBar.innerHTML = '<span>Follow JP</span><button type="button" data-f="chase" aria-pressed="false">Chase</button><button type="button" data-f="heli" aria-pressed="false">Helicopter</button>';
+  stage.appendChild(followBar);
+  function setFollow(m) {
+    if (!m && follow) {
+      // hand the camera back to the orbit rig exactly where the follow left it
+      const off = camera.position.clone().sub(fLookNow); rig.target.copy(fLookNow); rig.radius = Math.max(60, off.length());
+      rig.phi = Math.acos(Math.max(-1, Math.min(1, off.y / rig.radius))); rig.theta = Math.atan2(off.x, off.z);
+    }
+    // following happens in the 3D model, so switch the stage from the flat map if needed
+    if (m && stage.dataset.view === "map") { const b = root.querySelector('[data-view="3d"]'); if (b) b.click(); }
+    follow = m; if (m) { stopRide(); anim = null; interacted = true; }
+    followBar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === m)));
+    window.dispatchEvent(new CustomEvent("cg:follow", { detail: { mode: m } }));
+  }
+  followBar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setFollow(follow === b.dataset.f ? null : b.dataset.f); });
+  canvas.addEventListener("pointerdown", () => { if (follow) setFollow(null); });
   window.addEventListener("cg:onboard", (e) => {
-    const f = e.detail.f;
-    at(f * lap.len, 9, obP); obMark.position.copy(obP); obMark.visible = !ride;
+    const f = e.detail.f; obS = f * lap.len; followBar.hidden = false;
+    at(obS, 9, obP); obMark.position.copy(obP); obMark.visible = trail.visible = !ride;
+    for (let k = 0; k < TRAIL; k++) { at(Math.max(0, obS - k * 9), 6, trP); trailPos.set([trP.x, trP.y, trP.z], k * 3); }
+    trailG.attributes.position.needsUpdate = true;
     if (!ride) setProfileMarker(f * lap.nData);
   });
+  const fEye = new THREE.Vector3(), fLook = new THREE.Vector3();
+  function stepFollow(dt) {
+    const k = 1 - Math.exp(-dt * (follow === "chase" ? 5 : 2.5));
+    if (follow === "chase") { at(obS - 70, 30, fEye); at(obS + 110, 4, fLook); }
+    else { at(obS, 0, fLook); fEye.copy(fLook).add(new THREE.Vector3(-260, 380, 260)); }
+    camera.position.lerp(fEye, REDUCED ? 1 : k); fLookNow.lerp(fLook, REDUCED ? 1 : k); camera.lookAt(fLookNow);
+  }
 
   /* ---------- render loop ---------- */
   const v = new THREE.Vector3(), labelP = new THREE.Vector3();
@@ -590,6 +629,7 @@ function init(data) {
     if (!visible) { if (ride) ride.last = now; return; }
     resize();
     if (ride) stepRide(now);
+    else if (follow && obS !== null) { stepFollow(dt); mat.halo.opacity = 0; }
     else {
       if (anim) {
         const t = Math.min(1, (now - anim.t0) / anim.dur), e = ease(t);
@@ -606,9 +646,9 @@ function init(data) {
       mat.halo.opacity = 0.3 * smoothstep(700, 3200, rig.radius);
     }
     // depth range to suit the view: close-up onboard, wide from the sky
-    const nr = ride ? 0.25 : Math.max(1, rig.radius * 0.004), fr = ride ? 12000 : span * 12;
+    const nr = ride ? 0.25 : follow ? 2 : Math.max(1, rig.radius * 0.004), fr = ride ? 12000 : span * 12;
     if (camera.near !== nr || camera.far !== fr) { camera.near = nr; camera.far = fr; camera.updateProjectionMatrix(); }
-    if (obMark.visible) obMark.scale.setScalar(Math.max(1, camera.position.distanceTo(obMark.position) / 900));
+    if (obMark.visible) obMark.scale.setScalar(16 * Math.max(1, camera.position.distanceTo(obMark.position) / 450));
     sky.position.copy(camera.position); sky.scale.setScalar(camera.far * 0.9);
     renderer.render(scene, camera);
     if (ride) return; // labels are hidden onboard

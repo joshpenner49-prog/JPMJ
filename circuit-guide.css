@@ -252,3 +252,17 @@
   .cg-pw-ely { bottom: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .cg-pw-box i { transition: none; } }
+
+/* ghost lap: follow JP's lap in the 3D model (js/circuit-guide-3d.js) */
+.cg-follow { position: absolute; right: 12px; top: 12px; z-index: 4; display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 12px; border-radius: 99px; background: rgba(11, 12, 14, 0.78); border: 1px solid rgba(227, 196, 111, 0.35); }
+.cg-follow[hidden] { display: none; }
+.cg-follow span { font: 600 10.5px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: #E3C46F; margin-right: 2px; }
+.cg-follow button { min-height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid rgba(236, 232, 225, 0.25); background: transparent; color: #ECE8E1; font: 600 12px var(--sans); cursor: pointer; }
+.cg-follow button[aria-pressed="true"] { background: #E3C46F; border-color: #E3C46F; color: #111; }
+.cg-follow button:focus-visible { outline: 2px solid #E3C46F; outline-offset: 2px; }
+.cg-riding .cg-follow { display: none; }
+/* while following, the onboard video floats as a mini player if its own spot is scrolled away */
+.cg-ob-float .cg-ob-stage { position: fixed; right: 16px; bottom: 16px; width: min(360px, 46vw); aspect-ratio: 16 / 9; z-index: 60; box-shadow: 0 16px 50px rgba(0, 0, 0, .55); border: 1px solid rgba(227, 196, 111, .45); }
+.cg-ob-float .cg-ob-stage .cg-ob-card, .cg-ob-float .cg-ob-stage .cg-ob-again { display: none; }
+.cg-ob-float .cg-ob-video { position: absolute; inset: 0; height: 100%; }
+@media (max-width: 720px) { .cg-ob-float .cg-ob-stage { width: 56vw; right: 10px; bottom: 10px; } }

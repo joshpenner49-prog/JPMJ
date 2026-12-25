@@ -111,5 +111,26 @@
       video.currentTime = Math.max(0, tt - 0.3); video.play().catch(function () {});
     });
     tick();
+
+    // ghost lap: while the 3D model follows JP (js/circuit-guide-3d.js), the video floats
+    // as a mini player whenever its own spot is scrolled out of view
+    var ph = document.createElement("div"); ph.className = "cg-ob-ph"; ph.setAttribute("aria-hidden", "true");
+    stage.parentNode.insertBefore(ph, stage);
+    var following = false, spotVisible = true;
+    function update() {
+      var want = following && !spotVisible;
+      if (want === ob.classList.contains("cg-ob-float")) return;
+      if (want) ph.style.height = stage.offsetHeight + "px"; else ph.style.height = "";
+      ob.classList.toggle("cg-ob-float", want);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.target === (ob.classList.contains("cg-ob-float") ? ph : stage)) spotVisible = e.isIntersecting; });
+        update();
+      }, { threshold: 0.25 }).observe(stage);
+      // the placeholder only has a size while floating; observe it with the same observer settings
+      new IntersectionObserver(function (es) { if (ob.classList.contains("cg-ob-float")) { spotVisible = es[0].isIntersecting; update(); } }, { threshold: 0.25 }).observe(ph);
+    }
+    window.addEventListener("cg:follow", function (e) { following = !!e.detail.mode; update(); });
   }
 })();
