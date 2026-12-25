@@ -1100,3 +1100,51 @@ footer.site-footer {
 @media (max-width: 760px) {
   .ob-promo-in { grid-template-columns: 1fr; gap: 22px; padding-top: 28px; padding-bottom: 32px; }
 }
+
+/* ---------- Homepage: Next race hero (js/home-next.js) ---------- */
+.nr { position: relative; overflow: hidden; background: radial-gradient(70% 90% at 75% 50%, #17130d, #0a090b 70%); color: #efe2c2; min-height: min(78vh, 760px); display: flex; align-items: center; }
+.nr-map { position: absolute; right: 6vw; top: 50%; transform: translateY(-50%); width: min(46vw, 64vh, 600px); height: auto; overflow: visible; }
+.nr-map path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.nr-bg { stroke: rgba(217, 178, 106, .12); stroke-width: 7; }
+.nr-ln { stroke: url(#nr-g); stroke-width: 2.6; filter: drop-shadow(0 0 6px rgba(217, 178, 106, .6)); }
+.nr-dot { fill: #fff; filter: drop-shadow(0 0 6px #fff); }
+.nr-t { position: relative; z-index: 1; padding-top: 64px; padding-bottom: 64px; width: 100%; }
+.nr-k { font: 600 11.5px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #d9b26a; }
+.nr-h { margin: 12px 0 10px; font: 400 clamp(56px, 8vw, 120px)/.9 var(--serif); color: #fff; }
+.nr-p { margin: 0; color: #cfc6b4; font-size: 17px; max-width: 40ch; }
+.nr-cl { margin-top: 26px; font: 600 10.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: #9d9482; }
+.nr-cd { display: flex; gap: 22px; margin-top: 8px; min-height: 1em; }
+.nr-cd div { font: 600 10.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: #9d9482; }
+.nr-cd b { display: block; font: 400 clamp(48px, 6vw, 86px)/1 var(--serif); letter-spacing: 0; color: #efe2c2; font-variant-numeric: tabular-nums; }
+.nr-cd .nr-live { font: 400 clamp(40px, 5vw, 70px)/1 var(--serif); letter-spacing: 0; text-transform: none; color: #ff5a4e; }
+.nr-f { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 16px; font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #9d9482; }
+.nr-f b { color: #efe2c2; font-weight: 600; }
+.nr-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.nr-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 99px; background: #d9b26a; color: #0a090b; font: 700 14px var(--sans); text-decoration: none; border: 1px solid #d9b26a; }
+.nr-btn:hover { background: #efe2c2; }
+.nr-ghost { background: none; color: #efe2c2; }
+.nr-ghost:hover { background: rgba(217, 178, 106, .15); }
+.nr-btn:focus-visible { outline: 2px solid #efe2c2; outline-offset: 3px; }
+@media (max-width: 800px) {
+  .nr { display: block; min-height: 0; }
+  .nr-map { position: relative; right: auto; top: auto; transform: none; display: block; width: min(78vw, 42vh); margin: 36px auto 0; }
+  .nr-t { padding-top: 22px; padding-bottom: 44px; }
+  .nr-cd b { font-size: 44px; }
+}
+
+/* ---------- Homepage: the door intro (js/home-next.js) ---------- */
+html.door-pending body::before { content: ""; position: fixed; inset: 0; z-index: 9998; background: #050506; }
+html.door-on, html.door-on body { overflow: hidden; }
+html.door-on body::before { display: none; }
+.door { position: fixed; inset: 0; z-index: 10000; background: #050506; --s: 300px; }
+.door-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(217, 178, 106, .16), transparent 45%); pointer-events: none; }
+.door-badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer; will-change: transform, opacity; }
+.door-badge [data-insignia] { width: var(--s); }
+.door-badge:focus-visible { outline: 2px solid #d9b26a; outline-offset: 12px; border-radius: 12px; }
+.door-word { position: absolute; left: 0; right: 0; top: calc(50% + var(--s) / 2 + 4vh); margin: 0; text-align: center; font: 500 12px var(--mono); letter-spacing: .3em; color: #d9b26a; pointer-events: none; }
+.door-hint { position: absolute; left: 0; right: 0; bottom: 10vh; margin: 0; text-align: center; font: 500 11px var(--mono); letter-spacing: .24em; color: #9d9482; pointer-events: none; animation: door-bob 2s ease-in-out infinite; }
+@keyframes door-bob { 50% { transform: translateY(-6px); color: #efe2c2; } }
+.door-skip { position: absolute; right: 18px; top: 16px; min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid rgba(239, 226, 194, .2); background: rgba(9, 8, 10, .6); color: #cfc6b4; font: 600 13px var(--sans); cursor: pointer; }
+.door-skip:hover { color: #fff; border-color: #d9b26a; }
+.nr--live + .countdown-strip { display: none; }
+html.door-on .jp-consent, html.door-pending .jp-consent { visibility: hidden; }
