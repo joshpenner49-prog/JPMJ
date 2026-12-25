@@ -1,0 +1,28 @@
+/* Shared look for the JPMJ concept pages: the site's own type and gold, at night */
+:root{
+  --ink:#f3ecdc; --dim:#a79f8c; --faint:#5d574b;
+  --bg:#09080a; --panel:#131114; --line:#2a2620;
+  --gold:#d9b26a; --gold2:#b88a35; --champ:#efe2c2; --red:#e2252b;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Manrope',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.serif{font-family:var(--serif);font-weight:400}
+.mono{font-family:var(--mono)}
+.back{position:fixed;z-index:50;top:14px;left:14px;font:500 13px var(--sans);color:var(--ink);text-decoration:none;
+  background:rgba(12,11,12,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);
+  padding:9px 14px;border-radius:99px}
+.back:hover{border-color:var(--gold)}
+.mark{display:inline-flex;align-items:center;gap:10px;font:700 13px var(--sans);letter-spacing:.02em}
+.mark b{font:400 22px/1 var(--serif);color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid var(--gold);
+  color:var(--bg);background:var(--gold);font:700 14px var(--sans);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn:focus-visible,.back:focus-visible,button:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+.note{font:13px/1.5 var(--sans);color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
