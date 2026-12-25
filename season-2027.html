@@ -110,6 +110,27 @@
     <div class="sg-list" data-sg-list role="group" aria-label="Rounds"><button type="button" data-i="0" aria-pressed="false"><b>01</b>Sakhir</button><button type="button" data-i="1" aria-pressed="false"><b>02</b>Jeddah</button><button type="button" data-i="2" aria-pressed="false"><b>03</b>Melbourne</button><button type="button" data-i="3" aria-pressed="false"><b>04</b>Suzuka</button><button type="button" data-i="4" aria-pressed="false"><b>05</b>Shanghai</button><button type="button" data-i="5" aria-pressed="false"><b>06</b>Miami Gardens</button><button type="button" data-i="6" aria-pressed="false"><b>07</b>Montréal</button><button type="button" data-i="7" aria-pressed="false"><b>08</b>Monte Carlo</button><button type="button" data-i="8" aria-pressed="false"><b>09</b>Portimão</button><button type="button" data-i="9" aria-pressed="false"><b>10</b>Silverstone</button><button type="button" data-i="10" aria-pressed="false"><b>11</b>Spielberg</button><button type="button" data-i="11" aria-pressed="false"><b>12</b>Spa-Francorchamps</button><button type="button" data-i="12" aria-pressed="false"><b>13</b>Budapest</button><button type="button" data-i="13" aria-pressed="false"><b>14</b>Monza</button><button type="button" data-i="14" aria-pressed="false"><b>15</b>Madrid</button><button type="button" data-i="15" aria-pressed="false"><b>16</b>Baku</button><button type="button" data-i="16" aria-pressed="false"><b>17</b>Istanbul</button><button type="button" data-i="17" aria-pressed="false"><b>18</b>Marina Bay</button><button type="button" data-i="18" aria-pressed="false"><b>19</b>Austin</button><button type="button" data-i="19" aria-pressed="false"><b>20</b>Mexico City</button><button type="button" data-i="20" aria-pressed="false"><b>21</b>São Paulo</button><button type="button" data-i="21" aria-pressed="false"><b>22</b>Las Vegas</button><button type="button" data-i="22" aria-pressed="false"><b>23</b>Lusail</button><button type="button" data-i="23" aria-pressed="false"><b>24</b>Yas Marina</button></div>
   </section>
 
+  <section class="sl wrap" data-season-line data-src="data/season-2027-globe.json" data-onboard="bahrain,jeddah,albert-park,suzuka,shanghai,miami" aria-labelledby="sl-h" tabindex="-1">
+    <div class="sl-info">
+      <h2 id="sl-h" class="sh-kicker">The season in one line</h2>
+      <div data-sl-swap>
+        <div class="sl-r" data-sl-r aria-hidden="true">01</div>
+        <h3 class="sl-gp" data-sl-gp>Bahrain Grand Prix</h3>
+        <div class="sl-c" data-sl-c></div>
+        <div class="sl-facts" data-sl-facts></div>
+        <div class="sl-when meta-mono" data-sl-when></div>
+        <a class="sl-guide" data-sl-guide hidden></a>
+      </div>
+    </div>
+    <div class="sl-art">
+      <svg viewBox="-115 -115 230 230" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="sl-gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9a14f"/><stop offset=".5" stop-color="#8a6420"/><stop offset="1" stop-color="#191A1C"/></linearGradient></defs>
+        <path class="sl-glow" data-sl-glow/><path class="sl-line" data-sl-line/><path class="sl-tail" data-sl-tail/><circle class="sl-comet" data-sl-comet r="2.4" cx="-999"/>
+      </svg>
+    </div>
+    <div class="sl-rail" data-sl-rail role="group" aria-label="Pick a round (or use the arrow keys)"></div>
+  </section>
+
   <section class="wrap sh-cal" aria-labelledby="sh-cal-h">
     <div class="sh-head">
       <h2 id="sh-cal-h">Calendar</h2>
@@ -512,6 +533,7 @@
 
 <script src="js/season-hub.js"></script>
 <script type="module" src="js/season-globe.js"></script>
+<script src="js/season-line.js" defer></script>
 <script src="script.js"></script>
 <script src="js/precision-mark.js" defer></script>
 <script src="js/track-map.js" defer></script>

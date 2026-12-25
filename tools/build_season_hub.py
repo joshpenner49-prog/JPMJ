@@ -154,7 +154,7 @@ def main():
     globe_file = os.path.join(ROOT, "data", f"season-{year}-globe.json")
     globe = ""
     if os.path.exists(globe_file):
-        foot = foot.replace('<script src="js/season-hub.js"></script>', '<script src="js/season-hub.js"></script>\n<script type="module" src="js/season-globe.js"></script>')
+        foot = foot.replace('<script src="js/season-hub.js"></script>', '<script src="js/season-hub.js"></script>\n<script type="module" src="js/season-globe.js"></script>\n<script src="js/season-line.js" defer></script>')
         # the race countries, counting the three US rounds (and Abu Dhabi's UAE) once each
         nation = {"Miami": "United States", "Las Vegas": "United States", "Abu Dhabi": "United Arab Emirates"}
         n_countries = len({nation.get(e["country"], e["country"]) for e in races})
@@ -177,6 +177,27 @@ def main():
       <a class="sg-guide" data-sg-guide hidden></a>
     </div>
     <div class="sg-list" data-sg-list role="group" aria-label="Rounds">{chips}</div>
+  </section>
+
+  <section class="sl wrap" data-season-line data-src="data/season-{year}-globe.json" data-onboard="{",".join(onboard_slugs)}" aria-labelledby="sl-h" tabindex="-1">
+    <div class="sl-info">
+      <h2 id="sl-h" class="sh-kicker">The season in one line</h2>
+      <div data-sl-swap>
+        <div class="sl-r" data-sl-r aria-hidden="true">01</div>
+        <h3 class="sl-gp" data-sl-gp>{esc(first["name"])}</h3>
+        <div class="sl-c" data-sl-c></div>
+        <div class="sl-facts" data-sl-facts></div>
+        <div class="sl-when meta-mono" data-sl-when></div>
+        <a class="sl-guide" data-sl-guide hidden></a>
+      </div>
+    </div>
+    <div class="sl-art">
+      <svg viewBox="-115 -115 230 230" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="sl-gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9a14f"/><stop offset=".5" stop-color="#8a6420"/><stop offset="1" stop-color="#191A1C"/></linearGradient></defs>
+        <path class="sl-glow" data-sl-glow/><path class="sl-line" data-sl-line/><path class="sl-tail" data-sl-tail/><circle class="sl-comet" data-sl-comet r="2.4" cx="-999"/>
+      </svg>
+    </div>
+    <div class="sl-rail" data-sl-rail role="group" aria-label="Pick a round (or use the arrow keys)"></div>
   </section>
 '''
     gen = dt.date.fromisoformat(season["fetched"])
