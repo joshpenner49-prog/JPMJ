@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Front page · JPMJ homepage concept</title>
+<meta name="claude:search" content="A dark homepage for a Formula 1 journal, made to sit behind the JP insignia door: the Bahrain onboard playing behind the masthead, the latest headlines, JP's verdict on the Abu Dhabi finale, the six onboard laps, the countdown to the 2027 opener and the printed Annual.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 4vw;background:rgba(9,8,10,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font:400 19px var(--serif);color:var(--champ);text-decoration:none}
+.top nav{display:flex;gap:22px;font:600 13px var(--sans)}
+.top nav a{color:var(--ink);text-decoration:none}
+@media(max-width:800px){.top nav{display:none}}
+.hero{position:relative;height:78vh;min-height:520px;overflow:hidden;display:flex;align-items:flex-end}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,8,10,.2),rgba(9,8,10,.1) 45%,var(--bg))}
+.hero .t{position:relative;z-index:1;padding:0 4vw 6vh;max-width:900px}
+.k{font:500 11.5px var(--mono);letter-spacing:.22em;color:var(--gold)}
+.hero h1{margin:12px 0 14px;font:400 clamp(44px,7vw,108px)/.92 var(--serif);color:#fff}
+.hero p{margin:0;color:#e6dfcf;font-size:17px;max-width:52ch}
+.row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.wrap{max-width:1300px;margin:0 auto;padding:0 4vw}
+.tick{display:flex;gap:40px;overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;font:500 12px var(--mono);letter-spacing:.08em;color:var(--dim)}
+.tick div{display:flex;gap:40px;animation:tk 60s linear infinite}
+.tick b{color:var(--gold);font-weight:500;margin-right:8px}
+@keyframes tk{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;padding:8vh 0 4vh}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ver{border:1px solid var(--line);border-radius:20px;padding:28px;background:linear-gradient(150deg,#16130f,#0f0e10)}
+.ver .s{font:400 clamp(80px,10vw,140px)/.85 var(--serif);color:var(--champ)}
+.ver .s small{font-size:.3em;color:var(--dim)}
+.ver q{display:block;margin:18px 0 10px;font:400 clamp(22px,2.4vw,32px)/1.25 var(--serif);color:var(--ink)}
+.ver p{color:var(--dim);margin:0}
+.news h2,.sec h2{margin:8px 0 18px;font:400 clamp(30px,3.4vw,46px)/1 var(--serif);color:var(--champ)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.it b{display:block;font:500 11px var(--mono);letter-spacing:.16em;color:var(--gold);margin-bottom:5px}
+.it span{font:400 20px/1.3 var(--serif)}
+.sec{padding:5vh 0}
+.laps{display:grid;grid-template-columns:repeat(6,minmax(180px,1fr));gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.lap{scroll-snap-align:start;text-decoration:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);transition:border-color .3s,transform .4s}
+.lap:hover{border-color:var(--gold);transform:translateY(-4px)}
+.lap img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.lap div{padding:12px 14px}
+.lap b{display:block;font:500 10.5px var(--mono);letter-spacing:.16em;color:var(--gold)}
+.lap span{font:400 20px var(--serif);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:4vh 0 12vh}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--panel);display:flex;gap:24px;align-items:center}
+.box img{width:120px;border-radius:3px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.box h3{margin:8px 0;font:400 32px/1 var(--serif);color:var(--champ)}
+.box p{margin:0;color:var(--dim)}
+.cd{display:flex;gap:16px;margin-top:14px}
+.cd div{font:500 10px var(--mono);letter-spacing:.16em;color:var(--dim)}
+.cd b{display:block;font:400 44px/1 var(--serif);letter-spacing:0;color:var(--ink)}
+</style>
+</head>
+<body>
+<a class="back" href="index.html" style="top:auto;bottom:16px">← All concepts</a>
+<header class="top"><a class="brand" href="#"><span data-insignia data-size="38" data-theme="light" data-decorative></span>JP Motorsport Journal</a>
+  <nav><a href="#">2027 Season</a><a href="#">Onboard</a><a href="#">Circuit guides</a><a href="#">The Verdict</a><a href="#">The Annual</a></nav></header>
+<section class="hero">
+  <video autoplay muted loop playsinline src="assets/bahrain-t1.mp4"></video>
+  <div class="t"><span class="k">ONBOARD · BAHRAIN · INTO TURN 1</span><h1>Ride JP's lap of the 2027 opener.</h1>
+    <p>Six onboard laps of 2027, with every corner named and every gear JP used.</p>
+    <div class="row"><a class="btn" href="#">Ride the lap</a><a class="btn ghost" href="#laps">All six laps</a></div></div>
+</section>
+<div class="tick" aria-label="Latest headlines"><div id="tk"></div></div>
+<div class="wrap">
+  <section class="grid">
+    <div class="ver"><span class="k">JP'S VERDICT · ROUND 23 · ABU DHABI GP</span><div class="s">8.6<small>/10</small></div>
+      <q>A race that capped off one of the closest seasons in the history of F1.</q>
+      <p>Verstappen's late pass on Piastri for the lead capped a comeback masterclass. The last JP's Verdict of 2026.</p>
+      <div class="row"><a class="btn ghost" href="#">Read the full verdict</a></div></div>
+    <div class="news"><span class="k">THE LATEST</span><h2>From the paddock</h2>
+      <div class="it"><b>FERRARI</b><span>Fred Vasseur resigns as Team Principal; Benedetto Vigna takes interim charge</span></div>
+      <div class="it"><b>ASTON MARTIN</b><span>Jonathan Wheatley is Team Principal from 1 January</span></div>
+      <div class="it"><b>CHAMPION</b><span>Kimi Antonelli lifts the trophy at the FIA Awards in Shanghai</span></div>
+      <div class="it"><b>FINAL</b><span>Antonelli champion on 442, Verstappen second on 341, Russell third on 294</span></div></div>
+  </section>
+  <section class="sec" id="laps"><span class="k">ONBOARD · 2027</span><h2>Six laps, ridden by JP</h2>
+    <div class="laps" id="laps-row"></div></section>
+  <section class="two">
+    <div class="box"><div><span class="k">SEASON 2027 · ROUND 1</span><h3>Bahrain Grand Prix</h3><p>Lights out in Sakhir, 14 March.</p><div class="cd" id="cd"></div></div></div>
+    <div class="box"><img src="assets/annual-cover.jpg" alt="The Annual 2026 cover"><div><span class="k">IN PRINT · EDITION 001</span><h3>The 2026 Annual</h3><p>Season one, in the books.</p><div class="row"><a class="btn" href="#">Buy the book</a></div></div></div>
+  </section>
+</div>
+<script src="assets/precision-mark.js"></script>
+<script>
+{
+  const T = [["FERRARI", "Fred Vasseur resigns as Team Principal with immediate effect"], ["ASTON MARTIN", "Jonathan Wheatley is Team Principal from 1 January"], ["CHAMPION", "Kimi Antonelli lifts the World Championship trophy"],
+    ["RECAP", "Verstappen wins the Abu Dhabi finale with a penultimate-lap pass on Piastri"], ["2027", "24 rounds and 10 Sprints, opening in Bahrain on 14 March"], ["IN PRINT", "The 2026 Annual is now on sale in print"]];
+  const one = T.map(([k, v]) => `<span><b>${k}</b>${v}</span>`).join("");
+  document.getElementById("tk").innerHTML = one + one;
+  const L = [["01", "Bahrain", "bahrain"], ["02", "Jeddah", "jeddah"], ["03", "Melbourne", "albert-park"], ["04", "Suzuka", "suzuka"], ["05", "Shanghai", "shanghai"], ["06", "Miami", "miami"]];
+  document.getElementById("laps-row").innerHTML = L.map(([r, n, s]) => `<a class="lap" href="#"><img src="assets/posters/${s}.jpg" alt="" loading="lazy"><div><b>ROUND ${r}</b><span>${n}</span></div></a>`).join("");
+  const race = new Date("2027-03-14T18:00:00+03:00");
+  const tick = () => { const s = Math.max(0, Math.floor((race - Date.now()) / 1000)); document.getElementById("cd").innerHTML = [["DAYS", Math.floor(s / 86400)], ["HRS", Math.floor(s / 3600) % 24], ["MIN", Math.floor(s / 60) % 60]].map(([k, v]) => `<div><b>${String(v).padStart(2, "0")}</b>${k}</div>`).join(""); };
+  tick(); setInterval(tick, 30000);
+}
+</script>
+</body>
+</html>
