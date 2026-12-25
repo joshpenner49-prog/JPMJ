@@ -1,0 +1,187 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "utc_offset": 3,
+  "short_name": "Qatar GP",
+  "slug": "qatar",
+  "circuit_id": "qa-2004",
+  "location": "Lusail, Qatar",
+  "timezone_label": "AST (UTC+3), local time at Lusail",
+  "tz_abbr": "AST",
+  "filename": "JP-Race-Day-Qatar-GP-2026.pdf",
+  "cover": {
+    "headline": "Russell on pole",
+    "standfirst": "Two stops are compulsory: no set of tyres may run more than 27 laps. Verstappen, second in the championship, starts sixth.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "George Russell took pole with a 1:21.695, 0.128 seconds ahead of the champion, Kimi Antonelli. Max Verstappen won in Las Vegas and is second in the standings; he starts sixth. Pirelli has limited every set to 27 laps, so the 57-lap race needs at least two stops. Lights out at 7pm.",
+  "storylines": [
+    {
+      "title": "Two stops, by rule",
+      "text": "No set may run more than 27 laps, counted across the weekend and including Safety Car laps.",
+      "kind": "verified"
+    },
+    {
+      "title": "The fight for second",
+      "text": "Verstappen 304, Hamilton 267, Russell 264, Norris 264, with two races left.",
+      "kind": "verified"
+    },
+    {
+      "title": "Verstappen from sixth",
+      "text": "He won in Las Vegas from pole; here he qualified 0.637 seconds off Russell.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, Turn 3 to Turn 4, Turn 10 to Turn 12, and Turn 15 to Turn 16. Overtake detection is on the exit of Turn 16, with activation at the start of the start/finish straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 4760,
+        "to_m": 450
+      },
+      {
+        "name": "Turn 3 to Turn 4",
+        "from_m": 1080,
+        "to_m": 1410
+      },
+      {
+        "name": "Turn 10 to Turn 12",
+        "from_m": 2920,
+        "to_m": 3480
+      },
+      {
+        "name": "Turn 15 to Turn 16",
+        "from_m": 4290,
+        "to_m": 4660
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4740
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 530
+      },
+      {
+        "n": "6",
+        "at_m": 1940
+      },
+      {
+        "n": "10",
+        "at_m": 2890
+      },
+      {
+        "n": "16",
+        "at_m": 4696
+      }
+    ],
+    "map_note": "Corners 1, 6, 10 and 16 and the detection point placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turn 1",
+        "text": "The end of the main straight, the longest flat-out run of the lap: the clearest overtaking spot.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The sweepers",
+        "text": "Long, fast corners one after another load the tyres for seconds at a time. This is why the 27-lap limit exists.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turn 16",
+        "text": "A fast right onto the main straight: the detection point is on its exit.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 29 seconds from pit entry to exit in 2023, 2024 and 2025, one of the longest of the year.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "With tyre life capped and the corners this fast, the race is about managing stints.",
+    "dek": "Sixteen corners, clockwise, most of them fast and flowing, under floodlights."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Lusail was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss. Safety Car laps count towards the 27-lap limit."
+    ],
+    "history_note": "The 2023 race ran with an 18-lap limit after sidewall cuts, and 2025 with a 25-lap limit.",
+    "tyres": "Pirelli has nominated C1 (hard), C2 (medium) and C3 (soft), its three hardest compounds, and limited every set to 27 laps (25 last year).",
+    "compounds": {
+      "S": "C3",
+      "M": "C2",
+      "H": "C1"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli's simulations make medium–hard–hard the fastest two-stop. It advises against the soft.",
+      "strategies": [
+        {
+          "label": "Two stops",
+          "tag": "Fastest",
+          "sequence": [
+            "M",
+            "H",
+            "H"
+          ]
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli, as reported by Sky Sport Italia; dry race assumed."
+    },
+    "one_vs_two": "Two stops at least: one stop is impossible under the 27-lap limit. Three is possible if wear is high or kerbs cut the tyres.",
+    "pit_window": "Pirelli projects a first stop between laps 15 and 21 for two sets of hards, 16 and 22 for those finishing on mediums.",
+    "neutralisation": "A Safety Car does not stop the lap count on a set: laps behind it count towards the 27.",
+    "what_to_watch": [
+      "Russell from pole, Antonelli alongside.",
+      "Verstappen from sixth, defending second in the championship.",
+      "When the stops come: the limit leaves little room."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "Second place",
+        "text": "Verstappen 304, Hamilton 267."
+      },
+      {
+        "title": "Behind them",
+        "text": "Russell 264, Norris 264, Leclerc 250."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 666, Ferrari 517, Red Bull 440."
+      }
+    ],
+    "five_things": [
+      "Russell from pole by 0.128 seconds.",
+      "Antonelli alongside him.",
+      "Norris and Piastri on the second row.",
+      "Verstappen from sixth.",
+      "Two stops minimum for everyone."
+    ]
+  },
+  "sources": {
+    "pirelli_compounds": {
+      "label": "Compounds and 27-lap limit: RACER",
+      "url": "https://racer.com/2026/11/23/pirelli-confirms-tire-limits-in-qatar-again-guaranteeing-two-stop-race"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: Sky Sport Italia",
+      "url": "https://sport.sky.it/formula-1/2026/11/29/f1-gp-qatar-2026-losail-strategie-pirelli"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide; PlanetF1",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-lusail-international-circuit.5QWk6JkgFRrObe3OR2mROI"
+    }
+  }
+}

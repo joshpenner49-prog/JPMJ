@@ -1,0 +1,171 @@
+{
+  "season": 2026,
+  "after_round": 16,
+  "rounds_total": 23,
+  "drivers": [
+    {
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "points": 325
+    },
+    {
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 236
+    },
+    {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 221
+    },
+    {
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 197
+    },
+    {
+      "name": "Max Verstappen",
+      "team": "Red Bull",
+      "points": 196
+    },
+    {
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 189
+    },
+    {
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "points": 128
+    },
+    {
+      "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "points": 96
+    },
+    {
+      "name": "Liam Lawson",
+      "team": "Racing Bulls",
+      "points": 69
+    },
+    {
+      "name": "Pierre Gasly",
+      "team": "Alpine",
+      "points": 41
+    },
+    {
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "points": 38
+    },
+    {
+      "name": "Franco Colapinto",
+      "team": "Alpine",
+      "points": 27
+    },
+    {
+      "name": "Oliver Bearman",
+      "team": "Haas",
+      "points": 23
+    },
+    {
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "points": 10
+    },
+    {
+      "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "points": 9
+    },
+    {
+      "name": "Esteban Ocon",
+      "team": "Haas",
+      "points": 7
+    },
+    {
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "points": 7
+    },
+    {
+      "name": "Carlos Sainz",
+      "team": "Williams",
+      "points": 7
+    },
+    {
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 5
+    },
+    {
+      "name": "Yuki Tsunoda",
+      "team": "Racing Bulls",
+      "points": 1
+    },
+    {
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "points": 0
+    },
+    {
+      "name": "Valtteri Bottas",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Sergio Pérez",
+      "team": "Cadillac",
+      "points": 0
+    }
+  ],
+  "constructors": [
+    {
+      "name": "Mercedes",
+      "points": 561
+    },
+    {
+      "name": "Ferrari",
+      "points": 418
+    },
+    {
+      "name": "McLaren",
+      "points": 317
+    },
+    {
+      "name": "Red Bull",
+      "points": 306
+    },
+    {
+      "name": "Racing Bulls",
+      "points": 94
+    },
+    {
+      "name": "Alpine",
+      "points": 68
+    },
+    {
+      "name": "Haas",
+      "points": 30
+    },
+    {
+      "name": "Audi",
+      "points": 19
+    },
+    {
+      "name": "Williams",
+      "points": 12
+    },
+    {
+      "name": "Aston Martin",
+      "points": 7
+    },
+    {
+      "name": "Cadillac",
+      "points": 0
+    }
+  ],
+  "race": "Bahrain Grand Prix",
+  "includes_sprint": true,
+  "note": "Standings after Round 16 (Bahrain Grand Prix), plus this weekend's Sprint, from f1db. A snapshot for this edition: it never changes."
+}

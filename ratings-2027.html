@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-race-week="annual" data-festive="christmas" data-festive-until="2027-01-02">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JP's Driver Ratings 2027 — JP Motorsport Journal</title>
+<meta name="description" content="JP rates every Formula 1 driver out of 10 after each 2027 race: the season averages and every score.\">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JP's Driver Ratings 2027 — JP Motorsport Journal">
+<meta property="og:description" content="JP rates every Formula 1 driver out of 10 after each 2027 race: the season averages and every score.\">
+<meta property="og:image" content="og-image.png">
+<meta property="og:site_name" content="JP Motorsport Journal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JP's Driver Ratings 2027 — JP Motorsport Journal">
+<meta name="twitter:description" content="JP rates every Formula 1 driver out of 10 after each 2027 race: the season averages and every score.\">
+<meta name="twitter:image" content="og-image.png">
+
+<link rel="icon" href="img/insignia.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#191A1C">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without blocking first paint; text shows in a size-matched fallback until they arrive -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="race-week.css">
+<link rel="stylesheet" href="ratings.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="masthead-meta">
+      <span>EST. 2026</span>
+      <span>SEASON 2026 · ALL 23 ROUNDS COMPLETE · SEE YOU IN 2027</span>
+    </div>
+    <a href="index.html" class="masthead-brand">
+      <span class="masthead-insignia"><span data-insignia data-size="64" data-theme="light" data-decorative><img src="img/insignia.svg" alt="" width="64" height="64"></span></span>
+      <span class="masthead-wordmark">JP Motorsport Journal</span>
+    </a>
+    <nav class="masthead-nav" aria-label="Primary">
+      <ul>
+        <li><a href="season-2027.html">2027 Season</a></li>
+        <li><a href="archive.html">Archive</a></li>
+        <li><a href="standings.html">Standings</a></li>
+        <li><a href="drivers.html">Drivers</a></li>
+        <li><a href="verdict.html">The Verdict</a></li>
+        <li><a href="lightsout.html">Lights Out</a></li>
+        <li><a href="raceday.html">JP Race Day</a></li>
+        <li class="nav-search"><a href="search.html">Search</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" data-ratings="data/ratings-2027.json">
+  <section class="wrap rt-hero" aria-labelledby="rt-h">
+    <div class="hero-eyebrow">2027 · Driver ratings</div>
+    <h1 id="rt-h">JP's driver ratings</h1>
+    <p class="lede">Every driver, scored out of 10 after every race of 2027. The season average decides the order.</p>
+    <p class="rt-status meta-mono" role="status" data-ratings-status>Loading the ratings…</p>
+  </section>
+  <section class="wrap rt-sec" aria-labelledby="rt-avg-h">
+    <div class="sh-head"><h2 id="rt-avg-h">Season average</h2></div>
+    <ol class="rt-bars" data-ratings-bars></ol>
+  </section>
+  <section class="wrap rt-sec" aria-labelledby="rt-grid-h">
+    <div class="sh-head"><h2 id="rt-grid-h">Every race</h2>
+      <div class="rt-key" aria-hidden="true"><span>Score</span><i style="background:#6aabf1"></i><i style="background:#338ced"></i><i style="background:#2370cd"></i><i style="background:#1757ac"></i><i style="background:#0e3d7e"></i><span>1–4.5 · 5–6 · 6.5–7.5 · 8–8.5 · 9–10</span></div>
+    </div>
+    <div class="rt-scroll" tabindex="0" role="region" aria-label="Ratings by race, scrolls sideways">
+      <table class="rt-grid" data-ratings-grid><caption class="visually-hidden">JP's rating for each driver at each 2027 race</caption></table>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-wordmark">JP Motorsport Journal</a>
+      <p class="footer-tagline">Breaking news, deep-dive race recaps, and the strategy calls that decide championships — from the paddock to your feed. Written by one person who watches every session.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="#" data-cookie-settings>Cookie choices</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-meta">
+    <span>EST. 2026 · © 2026 JP MOTORSPORT JOURNAL</span>
+    <a href="mailto:joshpenner49@gmail.com">joshpenner49@gmail.com</a>
+    <span>LAST UPDATED DEC 6, 2026</span>
+  </div>
+  <div class="wrap footer-legal">
+    <p>Some links on this site may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
+    <p>Circuit outlines from <a href="https://github.com/bacinger/f1-circuits">f1-circuits</a> by Tomislav Bacinger (<a href="licenses/f1-circuits-LICENSE">MIT</a>). Results and driver statistics from <a href="https://github.com/f1db/f1db">f1db</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  </div>
+</footer>
+
+<script src="js/ratings.js" defer></script>
+<script src="script.js"></script>
+<script src="js/precision-mark.js" defer></script>
+<script src="analytics.js" defer></script>
+</body>
+</html>

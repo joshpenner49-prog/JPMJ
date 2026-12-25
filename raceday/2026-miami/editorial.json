@@ -1,0 +1,205 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "utc_offset": -4,
+  "short_name": "Miami GP",
+  "slug": "miami",
+  "circuit_id": "us-2022",
+  "location": "Miami Gardens, Florida",
+  "timezone_label": "EDT (UTC−4), local time in Miami",
+  "tz_abbr": "EDT",
+  "filename": "JP-Race-Day-Miami-GP-2026.pdf",
+  "cover": {
+    "headline": "Beat the storm",
+    "standfirst": "The start is brought forward three hours to dodge the weather. Antonelli is on pole for the third race running, and Verstappen starts alongside him.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Kimi Antonelli took pole with a 1:27.798, 0.166 seconds ahead of Max Verstappen, with Charles Leclerc third. Antonelli has won the last two races and leads George Russell, fifth on the grid, by seven points. Lando Norris won Saturday's Sprint. The race is 57 laps, now starting at 1pm because of the forecast.",
+  "storylines": [
+    {
+      "title": "Earlier start",
+      "text": "The race was moved forward three hours, from 4pm to 1pm, because of the forecast for the afternoon.",
+      "kind": "verified"
+    },
+    {
+      "title": "Antonelli's run",
+      "text": "Winner in China and Japan, on pole for the third race in a row, and seven points clear: 75 to Russell's 68.",
+      "kind": "verified"
+    },
+    {
+      "title": "McLaren wake up",
+      "text": "Norris won the Sprint with Piastri second, McLaren's first win in any format this year. Norris starts fourth, Piastri seventh.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Three Straight Mode zones: the start/finish straight to Turn 1, from after Turn 8 to Turn 11, and the back straight from Turn 16 to Turn 17. Overtake detection is at 4,908 m, with activation at 5,057 m, before the main straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish to Turn 1",
+        "from_m": 5180,
+        "to_m": 200
+      },
+      {
+        "name": "Turn 8 to Turn 11",
+        "from_m": 1620,
+        "to_m": 2930
+      },
+      {
+        "name": "Turn 16 to Turn 17",
+        "from_m": 3500,
+        "to_m": 4700
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4908
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 250
+      },
+      {
+        "n": "8",
+        "at_m": 1520
+      },
+      {
+        "n": "11",
+        "at_m": 2995
+      },
+      {
+        "n": "17",
+        "at_m": 4765
+      }
+    ],
+    "map_note": "Corners 1, 8, 11 and 17 placed on the official outline. Overtake detection from the FIA competition notes; zone ends drawn from corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turn 1",
+        "text": "A heavy stop at the end of the main straight, with a Straight Mode zone leading into it.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turn 11",
+        "text": "The slowest corner on the lap, at the end of a long Straight Mode run. A good place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The back straight",
+        "text": "About 1.3 km from Turn 16 to the Turn 17 hairpin: the longest full-throttle run of the lap.",
+        "kind": "measured",
+        "source": "outline"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 22.5 seconds from pit entry to exit in each of the last three years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Low-grip asphalt that gains grip quickly. Long straights reward low drag and energy use; the tight middle sector rewards traction.",
+    "dek": "Nineteen corners, anticlockwise, around Hard Rock Stadium: three long straights and a tight, twisty middle sector."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Miami was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Miami has been a one-stop race every year: only one car in the top 10 has stopped twice since 2023.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli after the Sprint: one stop is the quickest option. Medium to hard comes first, stopping between laps 22 and 28; soft to hard and medium to soft follow. Two stops would cost about 10 seconds.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Pirelli's quickest",
+          "sequence": [
+            "M",
+            "H"
+          ],
+          "note": "Stop between laps 22 and 28."
+        },
+        {
+          "label": "One stop",
+          "tag": "Alternative",
+          "sequence": [
+            "S",
+            "H"
+          ],
+          "note": "Stop between laps 16 and 22."
+        },
+        {
+          "label": "One stop",
+          "tag": "Alternative",
+          "sequence": [
+            "M",
+            "S"
+          ],
+          "note": "Stop between laps 32 and 38."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli after the Sprint, as reported by F1Technical, 2 May 2026."
+    },
+    "one_vs_two": "Tyre wear is low here and one stop has been the rule. The weather is the wild card.",
+    "pit_window": "Pirelli's window for medium to hard: laps 22 to 28.",
+    "neutralisation": "There has been a Safety Car in every Miami Grand Prix so far, and with rain about, teams will want to keep their plans flexible.",
+    "what_to_watch": [
+      "The weather. The start was moved to beat it; rain would rip up every strategy.",
+      "Antonelli and Verstappen. A new front row, and Verstappen's best start of 2026.",
+      "McLaren. Sprint winners: can they carry that into Sunday?"
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 75, Russell 68."
+      },
+      {
+        "title": "Ferrari",
+        "text": "Leclerc 55, Hamilton 43; they start 3rd and 6th."
+      },
+      {
+        "title": "McLaren",
+        "text": "Norris 33, Piastri 28."
+      }
+    ],
+    "five_things": [
+      "Antonelli on pole for the third race in a row.",
+      "Verstappen second: his best grid slot of 2026.",
+      "Norris, the Sprint winner, from fourth.",
+      "Russell from fifth, seven points behind his team-mate.",
+      "Hadjar from the pit lane after being disqualified from qualifying."
+    ]
+  },
+  "sources": {
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-miami-grand-prix.3IDiDRC753kNe02Qwia4V1"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy after the Sprint: F1Technical",
+      "url": "https://www.f1technical.net/news/28492"
+    },
+    "start": {
+      "label": "Earlier start: Pirelli",
+      "url": "https://press.pirelli.com/antonelli-wins-again-in-miami-three-consecutive-victories-for-the-italian/"
+    },
+    "zones": {
+      "label": "Overtake detection and activation: FIA competition notes",
+      "url": "https://www.fia.com/documents"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+ "_about": "JP's onboard lap of Suzuka (2027 car, EA Sports F1 26, Time Trial, T-cam), edited with tools/onboard/render.py. Times are seconds in the edited video: the line, then each corner's turn-in, found from the footage and checked frame by frame. The lap ends where the frame matches the start frame. Gears: read off the wheel and JP's, see tools/onboard/jp-1962.json.",
+ "video": {
+  "hls": "media/onboard/suzuka/index.m3u8",
+  "poster": "media/onboard/suzuka/poster.jpg"
+ },
+ "game": "EA Sports F1 26",
+ "mode": "Time Trial",
+ "camera": "T-cam",
+ "line": [
+  4.75,
+  95.1
+ ],
+ "corners": {
+  "1": 12.1,
+  "2": 13.6,
+  "3": 19.0,
+  "4": 21.0,
+  "5": 23.4,
+  "6": 26.0,
+  "7": 29.7,
+  "8": 37.7,
+  "9": 40.4,
+  "10": 46.0,
+  "11": 48.5,
+  "12": 54.4,
+  "13": 63.0,
+  "14": 66.2,
+  "15": 79.7,
+  "16": 85.9,
+  "17": 88.0,
+  "18": 90.3
+ },
+ "gears": {
+  "1": 7,
+  "2": 5,
+  "3": 5,
+  "4": 5,
+  "5": 5,
+  "6": 5,
+  "7": 5,
+  "8": 6,
+  "9": 3,
+  "10": 6,
+  "11": 2,
+  "12": 5,
+  "13": 5,
+  "14": 4,
+  "15": 7,
+  "16": 2,
+  "17": 2,
+  "18": 3
+ }
+}

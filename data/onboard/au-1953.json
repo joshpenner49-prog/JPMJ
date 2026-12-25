@@ -1,0 +1,46 @@
+{
+ "_about": "JP's onboard lap of Albert Park (2027 car, EA Sports F1 26, Time Trial, T-cam), edited with tools/onboard/render.py. Times are seconds in the edited video: the line, then each corner's turn-in, found from the footage and checked frame by frame. The lap ends where the frame matches the start frame. Gears: read off the wheel and JP's, see tools/onboard/au-1953.json.",
+ "video": {
+  "hls": "media/onboard/albert-park/index.m3u8",
+  "poster": "media/onboard/albert-park/poster.jpg"
+ },
+ "game": "EA Sports F1 26",
+ "mode": "Time Trial",
+ "camera": "T-cam",
+ "line": [
+  3.9,
+  84.4
+ ],
+ "corners": {
+  "1": 8.0,
+  "2": 10.1,
+  "3": 19.0,
+  "4": 22.5,
+  "5": 26.5,
+  "6": 32.9,
+  "7": 35.2,
+  "8": 36.6,
+  "9": 51.3,
+  "10": 53.1,
+  "11": 63.1,
+  "12": 68.2,
+  "13": 73.1,
+  "14": 76.2
+ },
+ "gears": {
+  "1": 4,
+  "2": 4,
+  "3": 2,
+  "4": 3,
+  "5": 5,
+  "6": 5,
+  "7": 5,
+  "8": 5,
+  "9": 6,
+  "10": 5,
+  "11": 2,
+  "12": 5,
+  "13": 2,
+  "14": 3
+ }
+}

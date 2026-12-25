@@ -1,0 +1,32 @@
+# Netlify reads this when the site deploys from GitHub (branch redesign/premium).
+# The site is plain files: no build step, published from the repo root.
+[build]
+  publish = "."
+  command = ""
+
+# Working files live in the repo but are not part of the site (the old zips left them out).
+[[redirects]]
+  from = "/tools/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.github/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/.claude/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README*"
+  to = "/404"
+  status = 404
+  force = true

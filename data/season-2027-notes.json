@@ -1,0 +1,17 @@
+{
+  "_about": "Calendar changes for 2027, worked out from data/season-2027.json against f1db's race history (github.com/f1db/f1db, CC BY 4.0) on 2026-12-15. Edit only with a source.",
+  "events": [
+    {"slug": "bahrain", "badge": "Back at Sakhir"},
+    {"slug": "saudi-arabia", "badge": "Back"},
+    {"slug": "portugal", "badge": "Returns"},
+    {"slug": "turkey", "badge": "Returns"}
+  ],
+  "changes": [
+    {"title": "Bahrain is back at Sakhir.", "text": "The season opens at the Bahrain International Circuit. In 2026 the Bahrain Grand Prix was run at Sepang, in Malaysia."},
+    {"title": "Portugal returns.", "text": "Portimão's Algarve International Circuit is round 9, its first Grand Prix since 2021."},
+    {"title": "Türkiye returns.", "text": "Istanbul Park is round 17, also back for the first time since 2021."},
+    {"title": "Saudi Arabia is back.", "text": "Jeddah is round 2, after no race there in 2026."},
+    {"title": "Off the calendar.", "text": "Barcelona-Catalunya and Zandvoort, both raced in 2026, are not on the 2027 schedule."},
+    {"title": "Ten Sprints.", "text": "Up from six in 2026, including the first Sprint at Monaco."}
+  ]
+}

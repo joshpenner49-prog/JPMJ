@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll the lap · JPMJ homepage concept</title>
+<meta name="claude:search" content="A homepage concept where scrolling drives you round Suzuka in 3D. It opens on a high view of the whole circuit with the JP insignia, then swoops down behind a glowing car; as you scroll, the car runs the lap and each part of the site (latest news, onboard laps, circuit guides, the 2027 season, verdicts and The Annual) appears at a named corner. Crossing the line finishes the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#060608}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.track{height:1400vh}
+.top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:16px 4vw;z-index:3}
+.brand{display:flex;align-items:center;gap:12px;font:400 19px var(--serif);color:var(--champ)}
+.meter{font:500 11px var(--mono);letter-spacing:.18em;color:var(--dim);text-align:right}
+.meter b{display:block;font:400 26px var(--serif);letter-spacing:0;color:var(--champ)}
+.intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;z-index:2;padding:0 6vw}
+.intro h1{margin:22px 0 10px;font:400 clamp(44px,7.6vw,120px)/.92 var(--serif);color:var(--champ)}
+.intro p{margin:0;color:var(--dim);font-size:17px}
+.intro .s{margin-top:34px;font:500 11px var(--mono);letter-spacing:.24em;color:var(--gold);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.panel{position:fixed;right:5vw;top:50%;width:min(470px,90vw);transform:translateY(-50%);z-index:2;pointer-events:none;opacity:0;transition:opacity .25s}
+.panel.on{pointer-events:auto}
+.panel .card{background:rgba(12,11,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(217,178,106,.25);border-radius:20px;padding:26px 28px}
+.panel .k{font:500 11.5px var(--mono);letter-spacing:.2em;color:var(--gold)}
+.panel h2{margin:10px 0 12px;font:400 clamp(32px,3.4vw,48px)/1 var(--serif);color:var(--champ)}
+.panel p{margin:0 0 10px;color:#d9d0bd}
+.panel ul{list-style:none;margin:0 0 6px;padding:0}
+.panel li{padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font:400 18px/1.3 var(--serif)}
+.panel li b{display:block;font:500 10.5px var(--mono);letter-spacing:.16em;color:var(--gold);margin-bottom:3px}
+.panel .btn{margin-top:10px}
+.panel.left{right:auto;left:5vw}
+.corner{position:fixed;left:5vw;bottom:7vh;z-index:2;pointer-events:none}
+.corner .n{font:400 92px/.8 var(--serif);color:var(--champ)}
+.corner .nm{font:400 26px var(--serif);color:var(--gold);margin-top:6px}
+.prog{position:fixed;left:0;bottom:0;height:3px;background:var(--gold);z-index:3}
+@media(max-width:760px){.panel,.panel.left{left:4vw;right:4vw;width:auto;top:auto;bottom:16vh;transform:none}.corner{top:84px;bottom:auto}.corner .n{font-size:56px}.corner .nm{font-size:18px}.meter{display:none}}
+</style>
+</head>
+<body>
+<a class="back" href="index.html" style="top:auto;bottom:16px">← All concepts</a>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="top"><div class="brand"><span data-insignia data-size="40" data-theme="light" data-decorative></span>JP Motorsport Journal</div>
+  <div class="meter"><b id="km">0.00</b>KM OF 5.807</div></div>
+<div class="intro" id="intro"><span data-insignia data-size="120" data-theme="light" data-decorative></span>
+  <h1>Take a lap of the site.</h1><p>Scroll to drive Suzuka. Everything JPMJ does is waiting at a corner.</p><span class="s">SCROLL TO START ↓</span></div>
+<div class="corner" id="corner"><div class="n" id="cn"></div><div class="nm" id="cnm"></div></div>
+
+<div class="panel" data-at="1">
+  <div class="card"><span class="k">TURN 1 · THE LATEST</span><h2>From the paddock</h2><ul>
+    <li><b>FERRARI</b>Fred Vasseur resigns as Team Principal with immediate effect</li>
+    <li><b>ASTON MARTIN</b>Jonathan Wheatley is Team Principal from 1 January</li>
+    <li><b>CHAMPION</b>Kimi Antonelli lifts the trophy at the FIA Awards</li></ul><a class="btn ghost" href="#">All the news</a></div></div>
+<div class="panel left" data-at="5">
+  <div class="card"><span class="k">S CURVES · ONBOARD</span><h2>Ride six laps of 2027</h2><p>Bahrain, Jeddah, Melbourne, Suzuka, Shanghai and Miami, with every corner, name and gear.</p><a class="btn" href="#">Ride the lap</a></div></div>
+<div class="panel" data-at="8">
+  <div class="card"><span class="k">DEGNER · CIRCUIT GUIDES</span><h2>Every circuit, in 3D</h2><p>Real layouts and elevation for all 24 rounds, with the overtaking spots and the braking zones.</p><a class="btn ghost" href="#">Open the guides</a></div></div>
+<div class="panel left" data-at="11">
+  <div class="card"><span class="k">HAIRPIN · SEASON 2027</span><h2>Bahrain, 14 March</h2><p id="cd">24 rounds and 10 Sprints. Lights out in Sakhir opens the year.</p><a class="btn ghost" href="#">See the calendar</a></div></div>
+<div class="panel" data-at="13">
+  <div class="card"><span class="k">SPOON · JP'S VERDICTS</span><h2>Monza scored 9.0</h2><p>"From 19th to the top step at Monza: the drive of the season." Every 2026 race, rated.</p><a class="btn ghost" href="#">Every verdict</a></div></div>
+<div class="panel left" data-at="15">
+  <div class="card"><span class="k">130R · IN PRINT</span><h2>The Annual, Edition 001</h2><p>The whole 2026 season in one bound book.</p><a class="btn" href="#">Order a copy</a></div></div>
+<div class="panel" data-at="end">
+  <div class="card"><span class="k">CHEQUERED FLAG</span><h2>Lap complete.</h2><p>That's the journal. See you in Bahrain.</p><a class="btn" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Go again</a></div></div>
+<div class="prog" id="prog"></div>
+<div class="track"></div>
+
+<script src="assets/precision-mark.js"></script>
+<script type="module">
+import * as THREE from "./assets/three.module.js";
+{
+  const $ = (s) => document.querySelector(s);
+  const T = await (await fetch("assets/suzuka.json")).json();
+  const R = new THREE.WebGLRenderer({ canvas: $("#c"), antialias: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x060608); scene.fog = new THREE.FogExp2(0x060608, 0.03);
+  const cam = new THREE.PerspectiveCamera(55, 1, 0.05, 200);
+  scene.add(new THREE.HemisphereLight(0x9aa6ff, 0x1a1208, 0.6));
+  const sun = new THREE.DirectionalLight(0xffe3b0, 1.4); sun.position.set(6, 10, 4); scene.add(sun);
+
+  // Suzuka from the site's 3D data: 1 unit = 100 m, height ×2.5
+  const S = 0.01, EX = 2.5;
+  const cx = T.pts.reduce((a, p) => a + p[0], 0) / T.pts.length, cy = T.pts.reduce((a, p) => a + p[1], 0) / T.pts.length;
+  const P = T.pts.map(([x, y, e]) => new THREE.Vector3((x - cx) * S, (e - T.emin) * S * EX, -(y - cy) * S));
+  const N = P.length, half = 0.075, L = [], Rr = [], pos = [], idx = [];
+  for (let i = 0; i < N; i++) {
+    const t = P[(i + 1) % N].clone().sub(P[(i - 1 + N) % N]).normalize(), n = new THREE.Vector3(-t.z, 0, t.x).normalize();
+    const l = P[i].clone().addScaledVector(n, half), r = P[i].clone().addScaledVector(n, -half); L.push(l); Rr.push(r); pos.push(l.x, l.y, l.z, r.x, r.y, r.z);
+    const a = i * 2, b = ((i + 1) % N) * 2; idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); rg.setIndex(idx); rg.computeVertexNormals();
+  scene.add(new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ color: 0x1b1a1e, roughness: 0.75, metalness: 0.1, side: THREE.DoubleSide })));
+  const edgeM = new THREE.LineBasicMaterial({ color: 0xd9b26a });
+  [L, Rr].forEach((E) => scene.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(E), edgeM)));
+  const cp = [], ci = [];
+  for (let i = 0; i < N; i++) { const p = P[i]; cp.push(p.x, p.y - 0.004, p.z, p.x, 0, p.z); const a = i * 2, b = ((i + 1) % N) * 2; ci.push(a, b, a + 1, b, b + 1, a + 1); }
+  const cg = new THREE.BufferGeometry(); cg.setAttribute("position", new THREE.Float32BufferAttribute(cp, 3)); cg.setIndex(ci);
+  scene.add(new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: 0xd9b26a, transparent: true, opacity: 0.035, side: THREE.DoubleSide, depthWrite: false })));
+  const grid = new THREE.GridHelper(60, 120, 0x2a2418, 0x15130f); grid.position.y = -0.01; scene.add(grid);
+  const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, "#fff"); gr.addColorStop(0.3, "rgba(255,226,160,.9)"); gr.addColorStop(1, "rgba(255,200,100,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const car = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false })); car.scale.setScalar(0.2); scene.add(car);
+  const light = new THREE.PointLight(0xffd690, 2.2, 2.5); scene.add(light);
+  const TR = 80, trailG = new THREE.BufferGeometry(); trailG.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(TR * 3), 3));
+  scene.add(new THREE.Line(trailG, new THREE.LineBasicMaterial({ color: 0xffe3a6, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })));
+
+  const at = (d) => { const f = ((d / T.len) * N + N) % N, i = Math.floor(f), j = (i + 1) % N; return P[i].clone().lerp(P[j], f - i); };
+  const corner = (n) => T.corners.find((c) => c.n === n);
+  // each panel sits around its corner's distance; the last one at the line
+  const panels = [...document.querySelectorAll(".panel")].map((el) => ({ el, d: el.dataset.at === "end" ? T.len : corner(+el.dataset.at).at }));
+
+  function size() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+  addEventListener("resize", size); size();
+
+  // scroll: first 6% is the swoop from the overview, the rest is the lap
+  let sp = 0;
+  const camPos = new THREE.Vector3(0, 22, 18), look = new THREE.Vector3(), tmp = new THREE.Vector3();
+  const overview = new THREE.Vector3(0, 20, 16);
+  (function loop() {
+    const max = document.documentElement.scrollHeight - innerHeight, target = max > 0 ? scrollY / max : 0;
+    sp += (target - sp) * 0.08;
+    const intro = Math.min(1, sp / 0.06), lap = Math.max(0, (sp - 0.06) / 0.94), dist = lap * T.len;
+    $("#intro").style.opacity = Math.max(0, 1 - intro * 2.2);
+    const p = at(dist), ahead = at(dist + 45), dir = ahead.clone().sub(p).normalize();
+    car.position.copy(p).add(new THREE.Vector3(0, 0.06, 0)); light.position.copy(car.position).add(new THREE.Vector3(0, 0.3, 0));
+    const arr = trailG.attributes.position.array; for (let k = 0; k < TR; k++) { const q = at(Math.max(0, dist - k * 6)); arr.set([q.x, q.y + 0.05, q.z], k * 3); } trailG.attributes.position.needsUpdate = true;
+    const chase = p.clone().addScaledVector(dir, -1.4).add(new THREE.Vector3(0, 0.6, 0));
+    const e = intro * intro * (3 - 2 * intro);
+    camPos.copy(overview.clone().lerp(chase, e));
+    look.copy(new THREE.Vector3(0, 0, 0).lerp(ahead, e));
+    cam.position.copy(camPos); cam.lookAt(look); scene.fog.density = 0.004 + 0.026 * e;
+    // panels fade in and out around their corners
+    panels.forEach(({ el, d }) => { const k = (dist - d + 260) / 520; const o = k < 0 || k > 1.25 ? 0 : Math.min(1, Math.min(k, 1.25 - k) * 4);
+      el.style.opacity = o; el.classList.toggle("on", o > 0.5); });
+    let c = null; T.corners.forEach((k) => { if (k.at <= dist + 20 && dist - k.at < 300) c = k; });
+    $("#cn").textContent = c && lap > 0 ? c.n : ""; $("#cnm").textContent = c && lap > 0 ? (T.names[c.n] || "") : "";
+    $("#km").textContent = (dist / 1000).toFixed(2); $("#prog").style.width = lap * 100 + "%";
+    R.render(scene, cam); requestAnimationFrame(loop);
+  })();
+  const s = Math.max(0, Math.floor((new Date("2027-03-14T18:00:00+03:00") - Date.now()) / 86400000));
+  $("#cd").textContent = `24 rounds and 10 Sprints. Lights out in Sakhir is ${s} days away.`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The season, around the world · JPMJ concept</title>
+<meta name="claude:search" content="A concept page for a motorsport season guide: a dark 3D globe made of dots shows all 24 circuits of the 2027 calendar as glowing gold markers joined by flight arcs in race order. Press Fly the season to travel round to round, or pick any round to spin the globe there and see its track outline, dates and facts. Drag to turn the globe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#050507;overflow:hidden;height:100vh}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab;touch-action:none}
+canvas#c:active{cursor:grabbing}
+.head{position:fixed;top:70px;left:5vw;max-width:25ch;pointer-events:none;z-index:2}
+.head .k{font:500 12px var(--mono);letter-spacing:.22em;color:var(--gold)}
+.head h1{margin:10px 0 10px;font:400 clamp(34px,3.6vw,56px)/.98 var(--serif);color:var(--champ)}
+.head p{margin:0;color:var(--dim)}
+.stats{display:flex;gap:22px;margin-top:22px;white-space:nowrap}
+.stats div{font:500 11px/1.5 var(--mono);letter-spacing:.14em;color:var(--dim)}
+.stats b{display:block;font:400 26px/1 var(--serif);letter-spacing:0;color:var(--ink)}
+.card{position:fixed;right:4vw;top:50%;transform:translateY(-50%);width:min(380px,90vw);background:rgba(16,14,17,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(217,178,106,.22);border-radius:20px;padding:24px;transition:opacity .4s,transform .4s}
+.card.hide{opacity:0;transform:translateY(-46%);pointer-events:none}
+.card .r{font:500 12px var(--mono);letter-spacing:.18em;color:var(--gold)}
+.card h2{margin:8px 0 4px;font:400 32px/1.05 var(--serif)}
+.card .c{color:var(--dim);font-size:15px}
+.card svg{width:100%;height:190px;margin:14px 0 6px;overflow:visible}
+.card svg path{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linejoin:round}
+.card .f{display:flex;gap:22px;flex-wrap:wrap}
+.card .f div{font:500 11px/1.5 var(--mono);letter-spacing:.12em;color:var(--dim)}
+.card .f b{display:block;font:400 24px/1 var(--serif);letter-spacing:0;color:var(--ink)}
+.card .when{margin:14px 0 16px;font:500 12px var(--mono);letter-spacing:.14em;color:var(--champ)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:0 4vw 18px;display:flex;gap:12px;align-items:flex-end}
+.list{flex:1;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.list button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid #2a262a;background:rgba(18,16,19,.8);color:var(--dim);font:600 13px var(--sans);cursor:pointer;white-space:nowrap}
+.list button b{font:500 11px var(--mono);color:var(--faint);margin-right:6px}
+.list button.on{border-color:var(--gold);color:var(--ink);background:rgba(217,178,106,.14)}
+.list button.on b{color:var(--gold)}
+.tag{position:fixed;pointer-events:none;font:500 11px var(--mono);letter-spacing:.14em;color:var(--champ);transform:translate(14px,-50%);white-space:nowrap;text-shadow:0 2px 8px #000}
+@media(max-width:860px){
+  .head{top:64px;right:5vw;max-width:none}.head h1{font-size:34px}.head p{display:none}.stats{margin-top:10px}.stats b{font-size:22px}
+  .card{top:auto;bottom:84px;right:4vw;left:4vw;width:auto;transform:none;padding:16px}
+  .card.hide{transform:translateY(20px)}
+  .card svg{height:64px;margin:4px 0}.card h2{font-size:24px}.card .when{margin:8px 0 10px}.card .btn{min-height:40px}
+}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← All concepts</a>
+<canvas id="c" aria-label="A 3D globe with the 2027 circuits joined in race order"></canvas>
+<div class="head">
+  <span class="k">THE 2027 SEASON</span>
+  <h1>Twenty-four races. One planet.</h1>
+  <p>Every round, in order, flown as the paddock flies it. Drag the globe, or pick a round.</p>
+  <div class="stats"><div>ROUNDS<b>24</b></div><div>COUNTRIES<b id="nc">–</b></div><div>TRAVEL, ROUGHLY<b id="km">–</b></div></div>
+</div>
+<div class="tag" id="tag"></div>
+<div class="card hide" id="card">
+  <div class="r" id="cr"></div><h2 id="cg"></h2><div class="c" id="cc"></div>
+  <svg id="cs" viewBox="-110 -110 220 220"><path id="cp"/></svg>
+  <div class="f" id="cf"></div><div class="when" id="cw"></div>
+  <a class="btn" href="#" id="cl">Open the circuit guide</a>
+</div>
+<div class="dock"><button class="btn" id="fly">Fly the season</button><div class="list" id="list"></div></div>
+
+<script type="module">
+import * as THREE from "./assets/three.module.js";
+{
+  const $ = (s) => document.querySelector(s);
+  const [S, LAND] = await Promise.all([fetch("assets/season.json").then((r) => r.json()), fetch("assets/land.json").then((r) => r.json())]);
+  const cv = $("#c"), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false });
+  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x050507);
+  const cam = new THREE.PerspectiveCamera(36, 1, 0.1, 100); cam.position.set(0, 0, 4.2);
+  const globe = new THREE.Group(); scene.add(globe);
+  const v3 = (lat, lon, r = 1) => { const p = (90 - lat) * Math.PI / 180, t = (lon + 180) * Math.PI / 180; return new THREE.Vector3(-Math.sin(p) * Math.cos(t) * r, Math.cos(p) * r, Math.sin(p) * Math.sin(t) * r); };
+
+  // the sphere and its glow
+  globe.add(new THREE.Mesh(new THREE.SphereGeometry(0.995, 64, 64), new THREE.MeshBasicMaterial({ color: 0x0b0a0d })));
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.09, 64, 64), new THREE.ShaderMaterial({
+    transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: "varying vec3 n; void main(){ n = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+    fragmentShader: "varying vec3 n; void main(){ float i = pow(0.66 - dot(n, vec3(0,0,1.)), 4.0); gl_FragColor = vec4(0.85,0.66,0.33,1.)*i*0.9; }",
+  }));
+  scene.add(atmo);
+  // land as dots
+  const dot = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.5, "rgba(255,255,255,.9)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const lp = new Float32Array(LAND.length / 2 * 3);
+  for (let i = 0; i < LAND.length; i += 2) { const v = v3(LAND[i], LAND[i + 1], 1.001); lp.set([v.x, v.y, v.z], i / 2 * 3); }
+  const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.BufferAttribute(lp, 3));
+  globe.add(new THREE.Points(lg, new THREE.PointsMaterial({ color: 0xb3a487, size: 0.017, map: dot, transparent: true, depthWrite: false, alphaTest: 0.05 })));
+
+  // circuits, arcs in race order
+  const P = S.map((o) => v3(o.lat, o.lon, 1.003));
+  const mk = new THREE.Points(new THREE.BufferGeometry().setFromPoints(P), new THREE.PointsMaterial({ color: 0xe8c77e, size: 0.05, map: dot, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  globe.add(mk);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffe2a0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.setScalar(0.16); globe.add(halo);
+  const arcs = [];
+  let total = 0;
+  for (let i = 0; i < P.length - 1; i++) {
+    const a = P[i], b = P[i + 1], ang = a.angleTo(b); total += ang * 6371;
+    const mid = a.clone().add(b).normalize().multiplyScalar(1.02 + ang * 0.22);
+    const curve = new THREE.QuadraticBezierCurve3(a, mid, b), pts = curve.getPoints(80);
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xd9b26a, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }));
+    g.setDrawRange(0, 0); globe.add(line); arcs.push({ curve, g, line });
+  }
+  $("#km").textContent = "≈" + Math.round(total / 1000) + "k km";
+  const nation = { Miami: "United States", "Las Vegas": "United States", "Abu Dhabi": "United Arab Emirates" };
+  $("#nc").textContent = new Set(S.map((o) => nation[o.country] || o.country)).size;
+  const comet = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); comet.scale.setScalar(0.07); globe.add(comet);
+
+  // ui
+  $("#list").innerHTML = S.map((o, i) => `<button data-i="${i}"><b>${String(o.r).padStart(2, "0")}</b>${o.loc}</button>`).join("");
+  const btns = [...$("#list").children];
+  $("#list").onclick = (e) => { const b = e.target.closest("button"); if (b) { touring = false; $("#fly").textContent = "Fly the season"; focus(+b.dataset.i); } };
+  const fmt = (a, b) => { const o = { day: "numeric", month: "short" }; return (new Date(a + "T12:00").toLocaleDateString("en-GB", o) + " – " + new Date(b + "T12:00").toLocaleDateString("en-GB", o)).toUpperCase() + " 2027"; };
+  let cur = -1, rx = 0.35, ry = 0, trx = 0.35, tgy = 0, flightFrom = -1, flightT = 1;
+  function focus(i, fly) {
+    const o = S[i]; cur = i;
+    const v = v3(o.lat, o.lon); let t = Math.atan2(-v.x, v.z); while (t - ry > Math.PI) t -= 2 * Math.PI; while (t - ry < -Math.PI) t += 2 * Math.PI;
+    tgy = t; const zp = Math.hypot(v.x, v.z); trx = Math.atan2(v.y, zp) * 0.85;
+    flightFrom = fly ? i - 1 : -1; flightT = fly ? 0 : 1;
+    btns.forEach((b, k) => b.classList.toggle("on", k === i)); btns[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    const card = $("#card"); card.classList.add("hide");
+    setTimeout(() => {
+      $("#cr").textContent = "ROUND " + String(o.r).padStart(2, "0"); $("#cg").textContent = o.gp; $("#cc").textContent = o.circuit;
+      const pts = []; for (let k = 0; k < o.pts.length; k += 2) pts.push(o.pts[k] * 100 + " " + -o.pts[k + 1] * 100);
+      const path = $("#cp"); path.setAttribute("d", "M" + pts.join("L") + "Z"); const L = path.getTotalLength();
+      path.style.transition = "none"; path.style.strokeDasharray = L; path.style.strokeDashoffset = L; path.getBoundingClientRect();
+      path.style.transition = "stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1)"; path.style.strokeDashoffset = 0;
+      $("#cf").innerHTML = [["LENGTH", o.km + " km"], ["CORNERS", o.turns], ["LAPS", o.laps]].filter((f) => f[1]).map((f) => `<div>${f[0]}<b>${f[1]}</b></div>`).join("");
+      $("#cw").textContent = fmt(o.date, o.end); $("#cl").style.display = o.guide ? "" : "none";
+      card.classList.remove("hide");
+    }, 380);
+  }
+  let touring = false, tourAt = 0;
+  $("#fly").onclick = () => { touring = !touring; $("#fly").textContent = touring ? "Pause" : "Fly the season"; if (touring) { if (cur >= S.length - 1 || cur < 0) { arcs.forEach((a) => a.g.setDrawRange(0, 0)); focus(0); } tourAt = performance.now(); } };
+
+  // drag to turn
+  let drag = null, idle = 0;
+  cv.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); idle = 0; });
+  cv.addEventListener("pointermove", (e) => { if (!drag) return; tgy += (e.clientX - drag[0]) * 0.006; trx = Math.max(-1.2, Math.min(1.2, trx + (e.clientY - drag[1]) * 0.004)); drag = [e.clientX, e.clientY]; });
+  addEventListener("pointerup", () => { drag = null; });
+  function size() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w < 860 ? 6.2 : 5.0; cam.updateProjectionMatrix();
+    globe.position.x = w < 860 ? 0 : 0.05; atmo.position.x = globe.position.x; globe.position.y = w < 860 ? 0.28 : 0; atmo.position.y = globe.position.y; }
+  addEventListener("resize", size); size();
+
+  const clock = new THREE.Clock(), tmp = new THREE.Vector3();
+  (function loop() {
+    const dt = clock.getDelta(), t = clock.elapsedTime;
+    if (!drag && cur < 0) tgy += dt * 0.08;
+    rx += (trx - rx) * 0.05; ry += (tgy - ry) * 0.05; globe.rotation.set(rx, ry, 0);
+    // arcs drawn up to the current round; the newest one flies in
+    arcs.forEach((a, k) => { const full = 81; if (k < cur - 1 || (k === cur - 1 && flightFrom < 0)) a.g.setDrawRange(0, full); else if (k >= cur) a.g.setDrawRange(0, 0); });
+    if (flightFrom >= 0 && cur > 0) {
+      flightT = Math.min(1, flightT + dt / 1.6); const a = arcs[cur - 1], e = flightT < 0.5 ? 2 * flightT * flightT : 1 - (-2 * flightT + 2) ** 2 / 2;
+      a.g.setDrawRange(0, Math.round(e * 81)); comet.visible = flightT < 1; a.curve.getPoint(e, comet.position);
+    } else comet.visible = false;
+    if (cur >= 0) { halo.position.copy(P[cur]).multiplyScalar(1.01); halo.material.opacity = 0.7 + Math.sin(t * 4) * 0.3; halo.visible = true; } else halo.visible = false;
+    mk.material.size = 0.045 + Math.sin(t * 2) * 0.006;
+    if (touring && performance.now() - tourAt > 3400) { tourAt = performance.now(); if (cur < S.length - 1) focus(cur + 1, true); else { touring = false; $("#fly").textContent = "Fly it again"; } }
+    // a label beside the focused circuit
+    if (cur >= 0) { tmp.copy(P[cur]).applyMatrix4(globe.matrixWorld); const facing = tmp.clone().sub(cam.position).dot(tmp) < 0; tmp.project(cam);
+      const tg = $("#tag"); tg.style.left = (tmp.x * 0.5 + 0.5) * innerWidth + "px"; tg.style.top = (-tmp.y * 0.5 + 0.5) * innerHeight + "px"; tg.textContent = S[cur].loc.toUpperCase(); tg.style.opacity = facing ? 1 : 0; }
+    R.render(scene, cam); requestAnimationFrame(loop);
+  })();
+}
+</script>
+</body>
+</html>

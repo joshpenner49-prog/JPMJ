@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetic · JPMJ concept</title>
+<meta name="claude:search" content="A concept homepage for a motorsport journal built on big moving type: a giant JP monogram is filled with onboard racing footage, and scrolling dives through the letter until the footage fills the screen. Then a sideways-scrolling strip of the 2027 calendar with track outlines, a long-read feature set like a magazine with a drop cap and pull quote, and a marquee of circuit names.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#000}
+#dive{height:420vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.pin video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mask{position:absolute;inset:0;background:#000;mix-blend-mode:multiply;display:grid;place-items:center;will-change:transform}
+.mask span{font:400 min(60vw,96vh)/0.8 var(--serif);color:#fff;letter-spacing:-.06em;padding-right:.06em;user-select:none}
+.over{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:76px 5vw 5vh}
+.over .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.over .k{font:500 12px var(--mono);letter-spacing:.22em;color:var(--dim)}
+.over h1{margin:0;font:400 clamp(20px,2.2vw,30px)/1.2 var(--serif);color:var(--champ);max-width:20ch}
+.over .s{font:500 12px var(--mono);letter-spacing:.22em;color:var(--gold)}
+.post{position:absolute;left:5vw;bottom:9vh;max-width:min(560px,90vw);opacity:0}
+.post h2{margin:0 0 10px;font:400 clamp(40px,6vw,92px)/.92 var(--serif);text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.post p{margin:0;font:500 13px var(--mono);letter-spacing:.16em;color:#eee}
+
+/* calendar strip */
+.strip{background:var(--bg);padding:14vh 0 10vh}
+.strip header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 5vw 34px}
+.strip h3{margin:0;font:400 clamp(36px,5vw,76px)/.95 var(--serif)}
+.strip .nav{display:flex;gap:8px}
+.strip .nav button{width:46px;height:46px;border-radius:50%;border:1px solid #2c2820;background:none;color:var(--ink);cursor:pointer;font-size:18px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 5vw 10px;scroll-padding-inline:5vw;scrollbar-width:none}
+.rail::after{content:"";flex:none;width:1px}
+.rail::-webkit-scrollbar{display:none}
+.rc{flex:none;width:min(300px,74vw);scroll-snap-align:start;border-radius:18px;background:var(--panel);border:1px solid var(--line);padding:20px;position:relative;overflow:hidden;transition:border-color .3s,transform .4s}
+.rc:hover{border-color:var(--gold);transform:translateY(-4px)}
+.rc .n{font:400 64px/.8 var(--serif);color:transparent;-webkit-text-stroke:1px #4d4433}
+.rc svg{width:100%;height:150px;margin:8px 0 10px;overflow:visible}
+.rc svg path{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linejoin:round}
+.rc h4{margin:0;font:400 22px/1.1 var(--serif)}
+.rc p{margin:4px 0 0;font:500 11.5px var(--mono);letter-spacing:.12em;color:var(--dim)}
+.rc.on{border-color:var(--gold);background:linear-gradient(160deg,#1d1810,#131114)}
+.rc .on-b{position:absolute;top:18px;right:18px;font:600 11px var(--mono);letter-spacing:.14em;color:#111;background:var(--gold);padding:5px 8px;border-radius:6px}
+
+/* the long read */
+.read{background:#f2ece0;color:#17140f;padding:16vh 5vw 14vh}
+.read .w{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6vw}
+@media(max-width:860px){.read .w{grid-template-columns:minmax(0,1fr)}}
+.read .k{font:500 12px var(--mono);letter-spacing:.2em;color:#8a6a24}
+.read h3{margin:14px 0 18px;font:400 clamp(40px,5.6vw,84px)/.93 var(--serif)}
+.read .by{font:600 14px var(--sans);color:#5b5346}
+.read .body p{font:400 19px/1.65 Georgia,serif;margin:0 0 1.1em;color:#2a251d}
+.read .body p:first-child::first-letter{float:left;font:400 108px/.8 var(--serif);margin:8px 12px 0 0;color:#8a6a24}
+.read blockquote{margin:1.4em 0;padding:0;font:400 clamp(28px,3vw,42px)/1.15 var(--serif);color:#17140f;border:0}
+.read blockquote::before{content:"";display:block;width:60px;height:3px;background:#b88a35;margin-bottom:18px}
+.read .demo{font:13px var(--sans);color:#7a7062;margin-top:24px}
+
+/* marquee */
+.mq{background:var(--bg);padding:10vh 0;overflow:hidden;border-top:1px solid var(--line)}
+.mq .t{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:mq 60s linear infinite}
+.mq .t span{font:400 clamp(48px,8vw,128px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px #3a3326;transition:color .3s}
+.mq .t span:hover{color:var(--gold)}
+.mq .t span:nth-child(3n){color:var(--champ);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+.end{background:var(--bg);text-align:center;padding:4vh 5vw 8vh}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← All concepts</a>
+<section id="dive">
+  <div class="pin">
+    <video id="v" autoplay muted loop playsinline src="assets/bahrain-t1.mp4"></video>
+    <div class="mask" id="mask"><span id="mono">JP</span></div>
+    <div class="over" id="over">
+      <div class="row"><span class="mark" style="margin-left:96px"><b>JP</b> Motorsport Journal</span><span class="k">EST. 2026</span></div>
+      <div class="row"><h1>Formula 1, written and ridden by JP.</h1><span class="s">SCROLL TO DIVE IN ↓</span></div>
+    </div>
+    <div class="post" id="post"><h2>Into Turn 1,<br>Bahrain.</h2><p>ONBOARD · JP'S LAP IN THE 2027 CAR</p></div>
+  </div>
+</section>
+
+<section class="strip">
+  <header><h3>The 2027 calendar</h3><div class="nav"><button id="pv" aria-label="Previous rounds">←</button><button id="nx" aria-label="Next rounds">→</button></div></header>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="read">
+  <div class="w">
+    <div><span class="k">THE LONG READ</span><h3>What the 2027 car asks of a driver</h3><span class="by">By JP · 12 min read</span></div>
+    <div class="body">
+      <p>Placeholder copy to show the layout. A feature opens like a magazine page: a drop cap, a measure you can read, and room to breathe. The real piece would be JP's own words, set in the same frame.</p>
+      <blockquote>The pull quote sits in the column, big enough to stop a scroll.</blockquote>
+      <p>Below it the story carries on in a steady serif. Track maps, onboard clips and the corner data can drop into the column wherever the writing needs them, so the article and the evidence live on the same page.</p>
+      <p class="demo">Sample text, for layout only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mq" aria-hidden="true"><div class="t" id="mq"></div></section>
+<div class="end"><p class="note">Concept preview, not the live site.</p></div>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const mask = $("#mask"), mono = $("#mono"), over = $("#over"), post = $("#post");
+  // find a point well inside a stroke of the monogram, so the zoom dives into footage, not black
+  let ox = 0.5, oy = 0.5;
+  function findOrigin() {
+    const r = mono.getBoundingClientRect(), c = document.createElement("canvas"), k = 300 / r.width;
+    c.width = 300; c.height = Math.round(r.height * k);
+    const g = c.getContext("2d"), cs = getComputedStyle(mono);
+    g.fillStyle = "#fff"; g.font = `${parseFloat(cs.fontSize) * k}px "DM Serif Display"`; g.textBaseline = "alphabetic";
+    const m = g.measureText("JP"); g.fillText("JP", (c.width - m.width) / 2, c.height * 0.5 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    const d = g.getImageData(0, 0, c.width, c.height).data, on = (x, y) => d[(y * c.width + x) * 4 + 3] > 128;
+    let best = 0, bx = 0.5, by = 0.5;
+    for (let y = 4; y < c.height - 4; y += 3) for (let x = 4; x < c.width - 4; x += 3) {
+      if (!on(x, y)) continue; let a = 0; while (x + a < c.width && on(x + a, y) && x - a > 0 && on(x - a, y) && on(x, Math.min(c.height - 1, y + a)) && on(x, Math.max(0, y - a))) a++;
+      const score = a - Math.abs(x / c.width - 0.6) * 20;      // thickest stroke, leaning to the P
+      if (score > best) { best = score; bx = x / c.width; by = y / c.height; }
+    }
+    ox = r.left + bx * r.width; oy = r.top + by * r.height;
+    mask.style.transformOrigin = `${ox}px ${oy}px`;
+  }
+  document.fonts.ready.then(() => { findOrigin(); onScroll(); });
+  addEventListener("resize", () => { mask.style.transform = "none"; findOrigin(); onScroll(); });
+
+  function onScroll() {
+    const d = $("#dive"), p = Math.min(1, Math.max(0, -d.getBoundingClientRect().top / (d.offsetHeight - innerHeight)));
+    const z = Math.min(1, p / 0.7), s = Math.exp(z * z * Math.log(60));      // 1 → 60x, slow then fast
+    mask.style.transform = `scale(${s})`;
+    mask.style.opacity = p > 0.72 ? Math.max(0, 1 - (p - 0.72) / 0.08) : 1;
+    over.style.opacity = Math.max(0, 1 - p * 5);
+    post.style.opacity = Math.max(0, Math.min(1, (p - 0.78) / 0.12)); post.style.transform = `translateY(${(1 - Math.min(1, (p - 0.78) / 0.12)) * 30}px)`;
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+
+  fetch("assets/season.json").then((r) => r.json()).then((S) => {
+    const fmt = (a) => new Date(a + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }).toUpperCase();
+    $("#rail").innerHTML = S.map((o, i) => {
+      const pts = []; for (let k = 0; k < o.pts.length; k += 2) pts.push((o.pts[k] * 95).toFixed(1) + " " + (-o.pts[k + 1] * 70).toFixed(1));
+      return `<article class="rc${i < 6 ? " on" : ""}">${i < 6 ? '<span class="on-b">ONBOARD</span>' : ""}<div class="n">${String(o.r).padStart(2, "0")}</div>
+        <svg viewBox="-100 -75 200 150"><path d="M${pts.join("L")}Z"/></svg><h4>${o.gp.replace(" Grand Prix", "")}</h4><p>${fmt(o.date)} – ${fmt(o.end)} · ${o.km} KM</p></article>`;
+    }).join("");
+    const names = S.map((o) => o.loc), html = names.concat(names).map((n) => `<span>${n}</span>`).join("");
+    $("#mq").innerHTML = html;
+  });
+  const rail = $("#rail"); $("#nx").onclick = () => rail.scrollBy({ left: rail.clientWidth * 0.8, behavior: "smooth" }); $("#pv").onclick = () => rail.scrollBy({ left: -rail.clientWidth * 0.8, behavior: "smooth" });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Annual, in the vault · JPMJ concept</title>
+<meta name="claude:search" content="A concept page for selling a printed motorsport annual: the book floats in 3D under a spotlight with drifting gold dust, turns to follow the pointer, and as you scroll the cover opens and real pages turn one by one with a curl. Dark gallery mood, gold accents, an order button at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#070607}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.vign{position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75))}
+.chap{position:relative;height:100vh;display:flex;align-items:flex-end;padding:0 6vw 12vh;pointer-events:none}
+.chap .t{max-width:30ch;pointer-events:auto}
+.chap.r{justify-content:flex-end;text-align:right}
+.chap.c{justify-content:center;text-align:center;align-items:center}
+.k{font:500 12px var(--mono);letter-spacing:.22em;color:var(--gold)}
+h1,h2{margin:12px 0 10px;font:400 clamp(40px,6.4vw,104px)/.95 var(--serif);color:var(--champ)}
+h2{font-size:clamp(30px,4vw,60px)}
+h1 em,h2 em{color:var(--gold)}
+.t p{margin:0;color:var(--dim);font-size:17px}
+.t .row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.chap.r .row{justify-content:flex-end}
+.load{position:fixed;inset:0;display:grid;place-items:center;font:500 12px var(--mono);letter-spacing:.2em;color:var(--dim);transition:opacity .6s;z-index:5;background:#070607}
+.load.done{opacity:0;pointer-events:none}
+.prog{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:4}
+.prog i{width:3px;height:22px;border-radius:2px;background:#2a2620;transition:background .3s}
+.prog i.on{background:var(--gold)}
+@media(max-width:700px){.chap{padding-bottom:9vh}.t p{font-size:15px}}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← All concepts</a>
+<div class="load" id="load">OPENING THE VAULT…</div>
+<canvas id="c" aria-label="A 3D model of The Annual, turning and opening as you scroll"></canvas>
+<div class="vign"></div>
+<div class="prog" id="prog"><i></i><i></i><i></i><i></i><i></i></div>
+
+<section class="chap"><div class="t"><span class="k">IN PRINT · EDITION 001</span><h1>The <em>Annual</em></h1><p>The 2026 season, bound. Drag or move to turn it in the light.</p></div></section>
+<section class="chap r"><div class="t"><span class="k">OPEN IT</span><h2>Every race, <em>rated.</em></h2><p>Twenty-three rounds, each with its verdict and the story behind it.</p></div></section>
+<section class="chap"><div class="t"><span class="k">TURN THE PAGE</span><h2>The season <em>in numbers.</em></h2><p>Both championships, the stats and the swings, set like a proper almanac.</p></div></section>
+<section class="chap r"><div class="t"><span class="k">ROUND BY ROUND</span><h2>Suzuka to <em>Abu Dhabi.</em></h2><p>Track maps, results and JP's verdict on every Grand Prix.</p></div></section>
+<section class="chap r"><div class="t"><span class="k">YOURS TO KEEP</span><h2>Hold the season <em>in your hands.</em></h2><div class="row"><a class="btn" href="#">Order The Annual</a><a class="btn ghost" href="#">Look inside</a></div></div></section>
+<p class="note" style="position:relative;text-align:center;padding:0 0 30px">Concept preview, not the live site. Pages are from the real Annual 2026 print file.</p>
+
+<script type="module">
+import * as THREE from "./assets/three.module.js";
+{
+  const cv = document.getElementById("c");
+  const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.outputColorSpace = THREE.SRGBColorSpace;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x070607);
+  scene.fog = new THREE.Fog(0x070607, 6, 14);
+  const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+
+  // light: one warm spot from above, a cool fill, a gold rim
+  scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+  const spot = new THREE.SpotLight(0xfff1d6, 60, 14, 0.42, 0.55, 1.4); spot.position.set(0.6, 5.5, 3.2); spot.castShadow = true;
+  spot.shadow.mapSize.set(1024, 1024); scene.add(spot); scene.add(spot.target);
+  const rim = new THREE.PointLight(0xd9b26a, 14, 8); rim.position.set(-2.4, 0.8, -1.6); scene.add(rim);
+  const fill = new THREE.PointLight(0x8aa0ff, 2.5, 8); fill.position.set(2.6, -0.5, 2.5); scene.add(fill);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x0c0a0b, roughness: 0.9 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -1.25; floor.receiveShadow = true; scene.add(floor);
+
+  const TL = new THREE.TextureLoader();
+  const tex = (u) => new Promise((res) => TL.load(u, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; res(t); }));
+  const W = 1.0, H = 1.41, D = 0.11;            // the book, in scene units (portrait, like the print)
+  const pages = ["p1", "p2", "p3", "p4", "p5", "p6", "p9", "p10"];
+  Promise.all([tex("assets/cover-tex.jpg"), tex("assets/p33.jpg"), ...pages.map((p) => tex(`assets/${p}.jpg`))]).then(([cover, last, ...P]) => {
+    const book = new THREE.Group(); scene.add(book);
+    const paper = new THREE.MeshStandardMaterial({ color: 0xf4efe4, roughness: 0.85 });
+    const board = new THREE.MeshStandardMaterial({ color: 0x0d0c0e, roughness: 0.5, metalness: 0.2 });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xc9a14f, roughness: 0.32, metalness: 1 });
+    // edge texture: fine page lines
+    const ec = document.createElement("canvas"); ec.width = 8; ec.height = 256; const g = ec.getContext("2d");
+    for (let y = 0; y < 256; y++) { const v = 228 + Math.random() * 20; g.fillStyle = `rgb(${v},${v - 4},${v - 12})`; g.fillRect(0, y, 8, 1); }
+    const edgeT = new THREE.CanvasTexture(ec); edgeT.colorSpace = THREE.SRGBColorSpace;
+    const edge = new THREE.MeshStandardMaterial({ map: edgeT, roughness: 0.9 });
+    // page block (right-hand stack), pivot at the spine (x = 0)
+    const block = new THREE.Mesh(new THREE.BoxGeometry(W - 0.02, H - 0.03, D - 0.03), [edge, board, edge, edge, new THREE.MeshStandardMaterial({ map: last, roughness: 0.85 }), paper]);
+    block.position.set((W - 0.02) / 2, 0, 0); block.castShadow = block.receiveShadow = true; book.add(block);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.012), board); back.position.set(W / 2, 0, -D / 2); back.castShadow = true; book.add(back);
+    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.02, H, D + 0.012), gold); spine.position.set(-0.005, 0, 0); book.add(spine);
+
+    // leaves that turn: the cover first, then real pages; each bends as it turns
+    const SEG = 24, leaves = [];
+    function leaf(front, backT, z, isCover) {
+      const geo = new THREE.PlaneGeometry(W, H, SEG, 1); geo.translate(W / 2, 0, 0);
+      const base = geo.attributes.position.array.slice();
+      const fm = new THREE.MeshStandardMaterial({ map: front, roughness: isCover ? 0.45 : 0.8, metalness: isCover ? 0.1 : 0, side: THREE.FrontSide });
+      const bt = backT ? backT.clone() : null; if (bt) { bt.wrapS = THREE.RepeatWrapping; bt.repeat.x = -1; bt.needsUpdate = true; }
+      const bm = new THREE.MeshStandardMaterial({ map: bt, color: bt ? 0xffffff : 0xf4efe4, roughness: 0.85, side: THREE.BackSide });
+      const grp = new THREE.Group(); grp.position.z = z;
+      const a = new THREE.Mesh(geo, fm), b = new THREE.Mesh(geo, bm); a.castShadow = true; grp.add(a, b); book.add(grp);
+      leaves.push({ geo, base, grp, z }); return grp;
+    }
+    leaf(cover, null, D / 2 + 0.006, true);
+    for (let i = 0; i < P.length; i += 2) leaf(P[i], P[i + 1], D / 2 - 0.012 - i * 0.0012, false);
+
+    function bend(L, turn) {          // turn 0..1: flat on the right, through upright, flat on the left
+      const pos = L.geo.attributes.position.array, ang = turn * Math.PI, curl = Math.sin(turn * Math.PI) * 0.9;
+      for (let k = 0; k < pos.length; k += 3) {
+        const x = L.base[k], u = x / W, a = ang + curl * u * u * (turn < 0.5 ? 1 : -1) * 0.6;
+        pos[k] = Math.cos(a) * x * (1 - 0.04 * Math.sin(turn * Math.PI)); pos[k + 2] = Math.sin(a) * x; pos[k + 1] = L.base[k + 1];
+      }
+      L.geo.attributes.position.needsUpdate = true; L.geo.computeVertexNormals();
+      L.grp.position.z = L.z + (turn > 0.5 ? (D - (L.z - (-D / 2))) * 0.0 : 0);
+    }
+
+    // gold dust in the light
+    const n = 900, dp = new Float32Array(n * 3), sp = new Float32Array(n);
+    for (let i = 0; i < n; i++) { dp[i * 3] = (Math.random() - 0.5) * 6; dp[i * 3 + 1] = Math.random() * 4 - 1.4; dp[i * 3 + 2] = (Math.random() - 0.5) * 5; sp[i] = 0.2 + Math.random(); }
+    const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.BufferAttribute(dp, 3));
+    const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xe8c77e, size: 0.018, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending }));
+    scene.add(dust);
+
+    // input
+    let mx = 0, my = 0, tmx = 0, tmy = 0, drag = null, spin = 0, tspin = 0;
+    addEventListener("pointermove", (e) => { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; if (drag != null) { tspin += (e.clientX - drag) * 0.008; drag = e.clientX; } });
+    cv.addEventListener("pointerdown", (e) => { drag = e.clientX; }); addEventListener("pointerup", () => { drag = null; });
+    let sp0 = 0, st = 0;
+    const bars = [...document.querySelectorAll("#prog i")];
+    addEventListener("scroll", () => { st = scrollY / (document.documentElement.scrollHeight - innerHeight); }, { passive: true });
+    function size() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    addEventListener("resize", size); size();
+    const clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => x * x * (3 - 2 * x);
+
+    const clock = new THREE.Clock();
+    document.getElementById("load").classList.add("done");
+    (function loop() {
+      const t = clock.getElapsedTime();
+      mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06; spin += (tspin - spin) * 0.08; tspin *= 0.985;
+      sp0 += (st - sp0) * 0.08; const s = sp0;
+      // chapter 0: the closed book, standing, turning in the light; then it settles flat and opens
+      const settle = ease(clamp(s / 0.22));
+      const narrow = innerWidth < 760;
+      book.rotation.y = (1 - settle) * (-0.55 + Math.sin(t * 0.4) * 0.12 + mx * 0.6 + spin) + settle * (mx * 0.15 + spin * 0.3);
+      book.rotation.x = (1 - settle) * (0.05 + my * 0.25) + settle * (-1.0 + my * 0.12);
+      book.position.y = (1 - settle) * (Math.sin(t * 0.9) * 0.04 + 0.05) + settle * -0.15;
+      const open = ease(clamp((s - 0.15) / 0.12));
+      const closing = ease(clamp((s - 0.86) / 0.1));          // at the end it closes and steps aside for the order button
+      book.position.x = narrow ? (-W / 2) * (1 - open) + closing * (-W / 2) : (0.25 - W / 2) * (1 - open) + closing * (-1.05);
+      cam.position.set(0, 0.25 + settle * 1.5, (narrow ? 6.2 : 4.6) + settle * (narrow ? 1.6 : 0.9));
+      cam.lookAt(0, -0.1 - settle * 0.55 + (narrow ? settle * -0.35 : 0), 0);
+      // leaves turn one after another through the rest of the scroll
+      leaves.forEach((L, i) => {
+        const a = 0.18 + i * 0.13, turn = ease(clamp((s - a) / 0.1)) * (1 - closing);
+        bend(L, turn);
+        L.grp.position.z = turn > 0.5 ? -D / 2 + 0.02 + i * 0.0025 : L.z;
+      });
+      // dust drifts up through the cone
+      const pa = dg.attributes.position.array;
+      for (let i = 0; i < n; i++) { pa[i * 3 + 1] += 0.0016 * sp[i]; pa[i * 3] += Math.sin(t + i) * 0.0006; if (pa[i * 3 + 1] > 2.6) pa[i * 3 + 1] = -1.4; }
+      dg.attributes.position.needsUpdate = true;
+      spot.position.x = 0.6 + mx * 1.2;
+      bars.forEach((b, k) => b.classList.toggle("on", Math.round(s * 4) === k));
+      R.render(scene, cam); requestAnimationFrame(loop);
+    })();
+  });
+}
+</script>
+</body>
+</html>

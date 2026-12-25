@@ -1,0 +1,513 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 11,
+  "rounds_total": 23,
+  "grand_prix": "Hungarian Grand Prix",
+  "circuit_name": "Hungaroring",
+  "race_date": "Sunday 26 July 2026",
+  "race_date_iso": "2026-07-26",
+  "race_time": "15:00",
+  "race_laps": 70,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "4.381 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "70",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "306.630 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "14, clockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "1986",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2003 layout)",
+        "value": "1:16.627 (2020)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 4381,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": null,
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, Turns 1 to 2, Turns 3 to 4 and Turns 11 to 12. Overtake detection is on the way into Turn 14, with activation on the exit onto the start/finish straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 3800,
+        "to_m": 330
+      },
+      {
+        "name": "Turns 1 to 2",
+        "from_m": 420,
+        "to_m": 860
+      },
+      {
+        "name": "Turns 3 to 4",
+        "from_m": 1080,
+        "to_m": 1500
+      },
+      {
+        "name": "Turns 11 to 12",
+        "from_m": 3290,
+        "to_m": 3480
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 3720
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 8.2,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "4",
+        "at": 35.0,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "11",
+        "at": 74.3,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 4 and 11 and the detection point placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turn 1",
+        "text": "A downhill right-hand hairpin at the end of the main straight: the best place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The middle sector",
+        "text": "One corner after another from Turn 4 to Turn 11, with no straight long enough to attack.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turn 14",
+        "text": "The last corner, where the Overtake detection point sits.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 22 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "A slow, twisty lap where passing is hard, so qualifying and strategy decide most of the race.",
+    "dek": "Fourteen corners outside Budapest: tight, twisty and hard to pass on."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 22 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 22 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 22 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "22.0 s in 2023, 21.8 s in 2024, 21.5 s in 2025",
+    "history": [
+      {
+        "year": 2023,
+        "pattern": "Two stops",
+        "detail": "All of the top 10 stopped twice",
+        "kind": "measured"
+      },
+      {
+        "year": 2024,
+        "pattern": "Two stops",
+        "detail": "Nine stopped twice of the top 10, one stopped once",
+        "kind": "measured"
+      },
+      {
+        "year": 2025,
+        "pattern": "Mostly one stop",
+        "detail": "Six stopped once of the top 10, four stopped twice",
+        "kind": "measured"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at the Hungaroring was 22.0 s in 2023, 21.8 s in 2024, 21.5 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Two stops was most common in 2023 and 2024; in 2025 most of the top 10 stopped once.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli's simulations put one stop and two stops at practically the same race time, with the medium the most likely starting tyre. Degradation was higher than expected in Friday practice.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "About equal",
+          "sequence": [],
+          "note": "Compound order not published."
+        },
+        {
+          "label": "Two stops",
+          "tag": "About equal",
+          "sequence": [],
+          "note": "Compound order not published."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli, as reported by F1Technical and Sky Sport Italia; dry race assumed. No pit windows published."
+    },
+    "one_vs_two": "Too close to call before the start. Track position, traffic and a Safety Car will decide it.",
+    "pit_window": "Not published by Pirelli.",
+    "neutralisation": "A Safety Car would make a stop cheap, and could tip the choice towards two stops.",
+    "what_to_watch": [
+      "Norris and Leclerc into Turn 1.",
+      "Hamilton and Antonelli recovering from their penalties.",
+      "Who commits to one stop and who to two."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 2,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 3,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 4,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 5,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari",
+        "note": "3-place penalty"
+      },
+      {
+        "pos": 6,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 7,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes",
+        "note": "3-place penalty"
+      },
+      {
+        "pos": 8,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 9,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 10,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 11,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 12,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 13,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 14,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 15,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 16,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 17,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 18,
+        "driver": "Carlos Sainz",
+        "team": "Williams"
+      },
+      {
+        "pos": 19,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 20,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 21,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": "PL",
+        "driver": "Sergio Pérez",
+        "team": "Cadillac",
+        "note": "pit lane"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Lewis Hamilton: 3-place grid penalty; Kimi Antonelli: 3-place grid penalty; Sergio Pérez starts from the pit lane. Pole: Norris, 1:17.207.",
+    "schedule": [
+      {
+        "day": "Fri 24 Jul",
+        "session": "Practice 1",
+        "time": "13:30"
+      },
+      {
+        "day": "Fri 24 Jul",
+        "session": "Practice 2",
+        "time": "17:00"
+      },
+      {
+        "day": "Sat 25 Jul",
+        "session": "Practice 3",
+        "time": "12:30"
+      },
+      {
+        "day": "Sat 25 Jul",
+        "session": "Qualifying",
+        "time": "16:00"
+      },
+      {
+        "day": "Sun 26 Jul",
+        "session": "Grand Prix (70 laps)",
+        "time": "15:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 204, Hamilton 159."
+      },
+      {
+        "title": "Second",
+        "text": "Hamilton 159, Russell 154."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 358, Ferrari 285."
+      }
+    ],
+    "five_things": [
+      "Norris from pole, at a track where he won last year.",
+      "Leclerc alongside him.",
+      "Hamilton from fifth after qualifying second.",
+      "Antonelli from seventh after a penalty.",
+      "Pérez from the pit lane."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-hungarian-grand-prix.RikSxOCPXMkPloK0RRmqQ"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: F1Technical",
+      "url": "https://www.f1technical.net/news/29030"
+    },
+    "strategy_2": {
+      "label": "Pirelli strategy: Sky Sport Italia",
+      "url": "https://sport.sky.it/formula-1/2026/07/26/f1-gp-ungheria-2026-budapest-strategie-pirelli"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-hungaroring.4ddtLbzLWLRjli7Y793jqh"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "short_name": "Hungarian GP",
+  "slug": "hungary",
+  "circuit_id": "hu-1986",
+  "location": "Budapest",
+  "timezone_label": "CEST (UTC+2), local time in Budapest",
+  "tz_abbr": "CEST",
+  "filename": "JP-Race-Day-Hungarian-GP-2026.pdf",
+  "cover": {
+    "headline": "Norris on pole",
+    "standfirst": "Last year's winner here takes his first pole of 2026. Hamilton was 0.012 seconds slower but starts fifth after a penalty.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Lando Norris took pole with a 1:17.207, his first of the season. Lewis Hamilton was 0.012 seconds slower, but he and Kimi Antonelli both have three-place grid penalties, so Charles Leclerc starts alongside Norris. Antonelli won in Belgium and leads Hamilton by 45 points. 70 laps on Sunday at 3pm.",
+  "storylines": [
+    {
+      "title": "Forty-five points",
+      "text": "Antonelli 204, Hamilton 159, Russell 154. Antonelli won at Spa; he starts seventh here.",
+      "kind": "verified"
+    },
+    {
+      "title": "Norris's first pole",
+      "text": "Norris won here last year. This is his first pole of 2026.",
+      "kind": "verified"
+    },
+    {
+      "title": "One or two stops",
+      "text": "Pirelli's simulations put one stop and two stops at about the same race time.",
+      "kind": "verified"
+    }
+  ]
+}
