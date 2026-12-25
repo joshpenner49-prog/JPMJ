@@ -139,7 +139,7 @@ def onboard(cid, short, d):
       <p class="cg-ob-legal">Recorded in {e(ob["game"])}. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.{gear_note}</p>
     </div>
 '''
-    return block, '<script src="js/onboard.js" defer></script>\n'
+    return block, '<script src="js/onboard.js" defer></script>\n<script src="js/onboard-pitwall.js" defer></script>\n'
 
 
 def page(tpl, cid, cfg, d):
