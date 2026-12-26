@@ -16,6 +16,19 @@
   if (new Date() >= new Date(y, m - 1, d)) html.removeAttribute("data-festive");
 })();
 
+/* ---------- new-year wording: from 1 January 2027 (visitor's local date) the off-season
+   lines move on to season two; ?season=2027 previews it. The top strip text is in
+   race-week.css ([data-season="2027"]). Remove this block once the pages carry the new
+   wording themselves. ---------- */
+(function () {
+  const q = new URLSearchParams(location.search).get("season");
+  if (q !== "2027" && new Date() < new Date(2027, 0, 1)) return;
+  document.documentElement.setAttribute("data-season", "2027");
+  document.querySelectorAll(".masthead-meta span").forEach(function (s) {
+    if (s.textContent.trim() === "SEASON 2026 · ALL 23 ROUNDS COMPLETE · SEE YOU IN 2027") s.textContent = "SEASON 2027 · PRE-SEASON · BAHRAIN, 14 MARCH";
+  });
+})();
+
 /* ---------- offline reading: register the service worker at the site root ---------- */
 (function () {
   const src = document.currentScript && document.currentScript.src;

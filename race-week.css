@@ -1114,6 +1114,8 @@
   border-bottom: 2px solid var(--an-gold);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px;
 }
+/* from 1 January 2027 (script.js sets data-season) */
+[data-race-week="annual"][data-season="2027"] body::before { content: "JP MOTORSPORT JOURNAL · SEASON TWO · 2027"; }
 [data-race-week="annual"] footer.site-footer { position: relative; border-top: 0; padding-top: 44px; }
 [data-race-week="annual"] footer.site-footer::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px; pointer-events: none;
