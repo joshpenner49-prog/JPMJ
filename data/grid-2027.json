@@ -3,6 +3,8 @@
   "season": 2027,
   "source": "https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX",
   "source_date": "2026-11-26",
+  "principals_checked": "2026-12-26",
+  "principals_source": "https://www.formula1.com/en/teams",
   "teams": [
     {
       "team": "Mercedes",
@@ -20,7 +22,7 @@
     },
     {
       "team": "Ferrari",
-      "principal": "Fred Vasseur",
+      "principal": "Benedetto Vigna (interim)",
       "drivers": [
         [
           "Lewis Hamilton",
@@ -104,7 +106,7 @@
     },
     {
       "team": "Audi",
-      "principal": "Mattia Binotto / Allan McNish",
+      "principal": "Mattia Binotto",
       "drivers": [
         [
           "Nico Hülkenberg",
@@ -132,7 +134,7 @@
     },
     {
       "team": "Aston Martin",
-      "principal": "Adrian Newey",
+      "principal": "Adrian Newey; Jonathan Wheatley from 1 January",
       "drivers": [
         [
           "Fernando Alonso",

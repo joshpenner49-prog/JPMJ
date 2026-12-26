@@ -256,7 +256,7 @@ def main():
   </section>
 
   <section class="wrap sh-sources">
-    <p class="meta-mono">Schedule from <a href="{esc(season["source"])}">formula1.com</a>, checked {gen.day} {MON[gen.month - 1]} {gen.year}: F1 can still move session times. Line-ups from <a href="{esc(grid["source"])}">Formula 1's confirmed {year} line-ups</a> ({esc(grid["source_date"])}). Calendar history from <a href="https://github.com/f1db/f1db">f1db</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+    <p class="meta-mono">Schedule from <a href="{esc(season["source"])}">formula1.com</a>, checked {gen.day} {MON[gen.month - 1]} {gen.year}: F1 can still move session times. Line-ups from <a href="{esc(grid["source"])}">Formula 1's confirmed {year} line-ups</a> ({esc(grid["source_date"])}){f'; team principals from <a href="{esc(grid["principals_source"])}">formula1.com team pages</a> ({esc(grid["principals_checked"])})' if grid.get("principals_checked") else ""}. Calendar history from <a href="https://github.com/f1db/f1db">f1db</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
   </section>
   <script type="application/json" id="sh-schedule">{sched.replace("</", "<\\/")}</script>
 '''
