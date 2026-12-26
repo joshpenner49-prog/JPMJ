@@ -30,8 +30,10 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
   // festive layer: on, lights drawn, ?festive=off previews without it, and it comes off on its date
   await p.goto(U + 'index.html', { waitUntil: 'networkidle' });
   const fest = await p.$eval('html', e => [e.dataset.festive, e.dataset.festiveUntil]);
-  ok('festive layer on until a date', fest[0] === 'christmas' && /^\d{4}-\d{2}-\d{2}$/.test(fest[1] || ''), fest.join(' '));
-  ok('festive lights drawn', (await p.$eval('.masthead', m => getComputedStyle(m, '::before').backgroundImage)).startsWith('url('));
+  // the layer is optional (tools/set_festive.py on/off): check it only while a page carries it
+  const festOn = !!fest[0];
+  ok('festive layer ' + (festOn ? 'on until a date' : 'off'), !festOn || /^\d{4}-\d{2}-\d{2}$/.test(fest[1] || ''), fest.join(' '));
+  if (festOn) ok('festive lights drawn', (await p.$eval('.masthead', m => getComputedStyle(m, '::before').backgroundImage)).startsWith('url('));
   await p.goto(U + 'index.html?festive=off', { waitUntil: 'networkidle' });
   ok('festive preview off', (await p.$eval('html', e => e.hasAttribute('data-festive'))) === false);
   {
