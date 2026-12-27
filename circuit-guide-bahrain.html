@@ -68,7 +68,8 @@
   </section>
 
   <section class="wrap cg" data-circuit-guide="data/circuit3d/bh-2002.json" aria-label="Bahrain in 3D">
-    <div class="cg-ob" id="onboard" data-onboard="data/onboard/bh-2002.json" hidden>
+    <noscript><style>.cg-ob { display: none; }</style></noscript>
+    <div class="cg-ob" id="onboard" data-onboard="data/onboard/bh-2002.json">
       <div class="cg-ob-head">
         <span class="cat-label">Onboard lap</span>
         <h2 class="cg-ob-h">A lap of Bahrain</h2>
@@ -85,6 +86,7 @@
         </div>
         <button type="button" class="cg-ob-again btn btn--red" hidden>&#8635; Watch again</button>
       </div>
+      <div class="cg-pw-slot" aria-hidden="true"></div>
       <div class="cg-ob-bar">
         <label class="cg-ob-toggle"><input type="checkbox" class="cg-ob-stop"> Stop at each corner</label>
         <div class="cg-ob-chips" role="group" aria-label="Play from a corner"></div>

@@ -115,7 +115,11 @@ def onboard(cid, short, d):
         player = (f'        <video class="cg-ob-video" controls playsinline preload="metadata"{poster}>\n'
                   f'          <source src="{e(v["src"])}" type="video/mp4">\n        </video>')
     gear_note = " Gears are the ones JP used on this lap; speed type follows the gear (2nd&ndash;3rd low, 4th&ndash;5th medium, 6th and up high)." if gears else ""
-    block = f'''    <div class="cg-ob" id="onboard" data-onboard="data/onboard/{cid}.json" hidden>
+    # The block is in the page from the start (it used to arrive hidden and pop in once the
+    # script ran, pushing the whole guide down). Without JavaScript it stays out of the way;
+    # the empty .cg-pw-slot holds the pit wall's space until js/onboard-pitwall.js fills it.
+    block = f'''    <noscript><style>.cg-ob {{ display: none; }}</style></noscript>
+    <div class="cg-ob" id="onboard" data-onboard="data/onboard/{cid}.json">
       <div class="cg-ob-head">
         <span class="cat-label">Onboard lap</span>
         <h2 class="cg-ob-h">A lap of {e(short)}</h2>
@@ -132,6 +136,7 @@ def onboard(cid, short, d):
         </div>
         <button type="button" class="cg-ob-again btn btn--red" hidden>&#8635; Watch again</button>
       </div>
+      <div class="cg-pw-slot" aria-hidden="true"></div>
       <div class="cg-ob-bar">
         <label class="cg-ob-toggle"><input type="checkbox" class="cg-ob-stop"> Stop at each corner</label>
         <div class="cg-ob-chips" role="group" aria-label="Play from a corner"></div>

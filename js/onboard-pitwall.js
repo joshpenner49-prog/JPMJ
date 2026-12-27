@@ -15,12 +15,13 @@
   var ob = document.querySelector(".cg-ob[data-onboard]");
   var guide = ob && ob.closest("[data-circuit-guide]");
   var video = ob && ob.querySelector(".cg-ob-video");
-  if (!ob || !guide || !video || !window.fetch) return;
+  var slot = ob && ob.querySelector(".cg-pw-slot");
+  if (!ob || !guide || !video || !window.fetch) { if (slot) slot.remove(); return; }
   var SVG = "http://www.w3.org/2000/svg";
 
   Promise.all([ob.getAttribute("data-onboard"), guide.getAttribute("data-circuit-guide")].map(function (u) { return fetch(u).then(function (r) { return r.json(); }); }))
     .then(function (res) { build(res[0], res[1]); })
-    .catch(function (e) { if (window.console) console.warn("pit wall:", e); });
+    .catch(function (e) { if (slot) slot.remove(); if (window.console) console.warn("pit wall:", e); });
 
   function build(lap, trk) {
     var pts = trk.points, N = pts.length, L = trk.outline_length_m, names = trk.corner_names || {};
@@ -64,7 +65,7 @@
         '<div class="cg-pw-elx">' + corners.map(function (q) { return '<span style="left:' + (q.c.i / (N - 1) * 100).toFixed(2) + '%">' + q.c.n + "</span>"; }).join("") + "</div>" +
         '<div class="cg-pw-ely"><span>' + hi + " m</span><span>" + lo + " m</span></div></div>";
     var stage = ob.querySelector(".cg-ob-stage");
-    stage.parentNode.insertBefore(el, stage.nextSibling);
+    if (slot) slot.replaceWith(el); else stage.parentNode.insertBefore(el, stage.nextSibling);  // the slot held its space
     ob.classList.add("cg-ob--pw");
 
     var q = function (s) { return el.querySelector(s); };
