@@ -1166,6 +1166,7 @@ html.door-on .jp-consent, html.door-pending .jp-consent { visibility: hidden; }
 .photo-plate-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 619px) {
   .photo-plate { padding: 0; margin-top: 32px; }
-  .photo-plate-frame { aspect-ratio: 4 / 3; }
+  .photo-plate-frame { aspect-ratio: auto; }   /* whole photo on phones: never clip the car */
+  .photo-plate-frame img { height: auto; }
   .photo-plate figcaption { padding-inline: var(--gutter, 20px); }
 }
