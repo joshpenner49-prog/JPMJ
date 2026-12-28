@@ -1133,12 +1133,13 @@ footer.site-footer {
 }
 
 /* ---------- Homepage: the door intro (js/home-next.js) ---------- */
-html.door-pending body::before { content: ""; position: fixed; inset: 0; z-index: 9998; background: #050506; }
-html.door-on, html.door-on body { overflow: hidden; }
-html.door-on body::before { display: none; }
-.door { position: fixed; inset: 0; z-index: 10000; background: #050506; --s: 300px; }
+/* the cover before the door script runs: html::after, so the theme's body::before strip is never touched
+   (hiding it made the page jump when the door ended); no overflow lock, so no scrollbar jump on desktop */
+html.door-pending::after { content: ""; position: fixed; inset: 0; z-index: 9998; background: #050506; }
+html.door-on::after { display: none; }
+.door { position: fixed; inset: 0; z-index: 10000; background: #050506; --s: 300px; touch-action: none; overscroll-behavior: contain; will-change: opacity; }
 .door-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(217, 178, 106, .16), transparent 45%); pointer-events: none; }
-.door-badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer; will-change: transform, opacity; }
+.door-badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer; will-change: transform, opacity; -webkit-tap-highlight-color: transparent; }
 .door-badge [data-insignia] { width: var(--s); }
 .door-badge:focus-visible { outline: 2px solid #d9b26a; outline-offset: 12px; border-radius: 12px; }
 .door-word { position: absolute; left: 0; right: 0; top: calc(50% + var(--s) / 2 + 4vh); margin: 0; text-align: center; font: 500 12px var(--mono); letter-spacing: .3em; color: #d9b26a; pointer-events: none; }

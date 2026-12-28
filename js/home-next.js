@@ -12,7 +12,7 @@
 
    The door (once a day, first visit only): the insignia alone in
    the dark. A swipe, scroll, tap or key press and it rushes
-   forward while its octagon opens onto the page. Skipped with
+   forward and dissolves as the dark lifts off the page. Skipped with
    reduced motion, on deep links (#…), for automated browsers
    and after the first time each day (?door=1 forces it). "Skip" is always there.
    ============================================================ */
@@ -31,7 +31,6 @@
   }
 
   function door() {
-    var OCT = [[17.5, 8.5], [82.5, 8.5], [91.5, 17.5], [91.5, 82.5], [82.5, 91.5], [17.5, 91.5], [8.5, 82.5], [8.5, 17.5]];
     var el = document.createElement("div");
     el.className = "door"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "JP Motorsport Journal");
     el.innerHTML = '<div class="door-glow"></div>' +
@@ -42,19 +41,18 @@
     document.body.appendChild(el);
     root.classList.add("door-on");
     var badge = el.querySelector(".door-badge"), t = 0, going = false, base = 300;
+    var word = el.querySelector(".door-word"), hint = el.querySelector(".door-hint"), glow = el.querySelector(".door-glow");
     var ease = function (x) { return x * x * (3 - 2 * x); }, cl = function (x) { return Math.max(0, Math.min(1, x)); };
     function size() { base = Math.min(300, innerWidth * 0.56, innerHeight * 0.42); el.style.setProperty("--s", base + "px"); draw(); }
+    // fly through the badge: it rushes at you and dissolves while the dark curtain lifts.
+    // Only transform and opacity change, so it stays smooth on phones and nothing on the page moves.
     function draw() {
-      var sc = 1 + ease(cl(t / 0.8)) * 4;
-      badge.style.transform = "translate(-50%,-50%) scale(" + sc + ")";
-      badge.style.opacity = 1 - ease(cl((t - 0.1) / 0.35));
-      el.querySelector(".door-word").style.opacity = el.querySelector(".door-hint").style.opacity = 1 - cl(t / 0.08);
-      el.querySelector(".door-glow").style.opacity = 1 - ease(cl(t / 0.55));
-      if (t <= 0) { el.style.clipPath = ""; return; }
-      var w0 = base * 0.83 * (1 + ease(cl(t / 0.5)) * 0.9), cover = Math.hypot(innerWidth, innerHeight) / 0.83 * 1.05;
-      var s = w0 + (cover - w0) * ease(cl((t - 0.3) / 0.7)), cx = innerWidth / 2, cy = innerHeight / 2;
-      var hole = OCT.slice().reverse().map(function (p) { return (cx + (p[0] - 50) / 100 * s).toFixed(1) + "px " + (cy + (p[1] - 50) / 100 * s).toFixed(1) + "px"; });
-      el.style.clipPath = "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, " + hole.join(", ") + ", " + hole[0] + ")";
+      var z = cl(t / 0.62);
+      badge.style.transform = "translate(-50%,-50%) scale(" + (1 + 6 * Math.pow(z, 2.4)) + ")";
+      badge.style.opacity = 1 - ease(cl((t - 0.12) / 0.3));
+      word.style.opacity = hint.style.opacity = 1 - cl(t / 0.1);
+      glow.style.opacity = 1 + 0.8 * Math.sin(Math.PI * cl(t / 0.4)) - ease(cl((t - 0.2) / 0.4));
+      el.style.opacity = 1 - ease(cl((t - 0.4) / 0.6));
     }
     function done() {
       try { localStorage.setItem(KEY, today); } catch (e) {}
@@ -65,14 +63,14 @@
     }
     function enter() {
       if (going) return; going = true; var t0 = performance.now();
-      (function step(now) { t = cl((now - t0) / 1800); draw(); if (t < 1) requestAnimationFrame(step); else done(); })(t0);
+      (function step(now) { t = cl((now - t0) / 1250); draw(); if (t < 1) requestAnimationFrame(step); else done(); })(t0);
     }
     var ty = null;
-    function onWheel(e) { if (Math.abs(e.deltaY) > 4) enter(); }
+    function onWheel(e) { e.preventDefault(); if (Math.abs(e.deltaY) > 4) enter(); }
     function onKey(e) { if (["Enter", " ", "ArrowDown", "PageDown", "Escape"].indexOf(e.key) > -1) { e.preventDefault(); e.key === "Escape" ? done() : enter(); } }
     function onTs(e) { ty = e.touches[0].clientY; }
     function onTm(e) { if (ty != null && Math.abs(e.touches[0].clientY - ty) > 24) enter(); }
-    addEventListener("wheel", onWheel, { passive: true }); addEventListener("keydown", onKey);
+    addEventListener("wheel", onWheel, { passive: false }); addEventListener("keydown", onKey);
     addEventListener("touchstart", onTs, { passive: true }); addEventListener("touchmove", onTm, { passive: true });
     addEventListener("resize", size);
     badge.addEventListener("click", enter);
