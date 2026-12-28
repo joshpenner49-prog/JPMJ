@@ -6,12 +6,13 @@
    (fonts, analytics, Substack) are left alone.
    Bump VERSION to drop old caches.
    ============================================================ */
-const VERSION = "jpmj-v17";
+const VERSION = "jpmj-v18";
 const CORE = [
   "./", "index.html", "offline.html", "season-2027.html", "standings.html", "search.html",
   "styles.css", "race-week.css", "season.css", "search.css",
   "script.js", "js/season-hub.js", "js/search.js", "js/precision-mark.js",
   "data/search-index.json", "img/insignia.svg", "manifest.webmanifest",
+  "fonts.css", "fonts/dm-serif-display-400-latin.woff2", "fonts/manrope-400-latin.woff2", "fonts/ibm-plex-mono-500-latin.woff2",
 ];
 
 self.addEventListener("install", (e) => {

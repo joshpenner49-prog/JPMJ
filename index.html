@@ -19,11 +19,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#191A1C">
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without blocking first paint; text shows in a size-matched fallback until they arrive -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="preload" href="fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 <script>/* the door intro: decided before first paint so the page never flashes (js/home-next.js) */try{if(/[?&]door=1/.test(location.search)||(!navigator.webdriver&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!location.hash&&localStorage.getItem("jpmj-door")!==new Date().toISOString().slice(0,10)))document.documentElement.classList.add("door-pending")}catch(e){}</script>
 <link rel="stylesheet" href="race-week.css">

@@ -19,11 +19,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#191A1C">
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without blocking first paint; text shows in a size-matched fallback until they arrive -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="preload" href="fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="race-week.css">
 </head>
@@ -151,10 +150,10 @@
 
     <div class="section-head st-section">
       <h2>Title fight</h2>
-      <span class="meta">Cumulative points, Rounds 1–17</span>
+      <span class="meta">Cumulative points, Rounds 1–23</span>
     </div>
     <div class="chart-card">
-      <div class="chart-box"><canvas id="points-chart" role="img" aria-label="Line chart of cumulative points for the top six drivers (Antonelli, Russell, Hamilton, Verstappen, Leclerc and Norris) across Rounds 1 to 17. The tables above give every final value."></canvas></div>
+      <div class="chart-box"><canvas id="points-chart" role="img" aria-label="Line chart of cumulative points for the top six drivers (Antonelli, Verstappen, Russell, Norris, Hamilton and Leclerc) across all 23 rounds. The tables above give every final value."></canvas></div>
       <p class="chart-hint">Lines use team colours; a dashed line is the second driver of the same team. Click a name in the legend to hide or show that line.</p>
     </div>
 
@@ -245,7 +244,7 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+<script src="js/vendor/chart-3.9.1.min.js"></script>
 <!-- BUILD:chart-data -->
 <script>window.STANDINGS_PROGRESSION = {"rounds": ["AUS", "CHN", "JPN", "MIA", "CAN", "MON", "ESP", "AUT", "GBR", "BEL", "HUN", "NED", "ITA", "MAD", "AZE", "SEP", "SIN", "USA", "MEX", "BRA", "LVG", "QAT", "ABU"], "series": [{"label": "Antonelli", "team": "Mercedes", "color": "#00A19C", "dashed": false, "data": [18, 47, 72, 100, 131, 156, 156, 171, 179, 204, 219, 242, 267, 292, 302, 320, 340, 365, 380, 390, 402, 427, 442]}, {"label": "Verstappen", "team": "Red Bull", "color": "#3671C6", "dashed": false, "data": [8, 8, 12, 26, 43, 43, 55, 73, 76, 91, 109, 112, 127, 145, 163, 188, 221, 236, 261, 279, 304, 316, 341]}, {"label": "Russell", "team": "Mercedes", "color": "#00A19C", "dashed": true, "data": [25, 51, 63, 80, 88, 88, 106, 131, 154, 154, 160, 183, 201, 211, 236, 236, 238, 242, 250, 262, 264, 282, 294]}, {"label": "Norris", "team": "McLaren", "color": "#FF8000", "dashed": false, "data": [10, 15, 25, 51, 58, 58, 73, 79, 97, 103, 128, 159, 171, 186, 186, 188, 201, 211, 221, 246, 264, 274, 284]}, {"label": "Hamilton", "team": "Ferrari", "color": "#DC0000", "dashed": false, "data": [12, 33, 41, 51, 72, 90, 115, 125, 147, 159, 169, 183, 191, 191, 199, 214, 229, 241, 259, 261, 267, 275, 283]}, {"label": "Leclerc", "team": "Ferrari", "color": "#DC0000", "dashed": true, "data": [15, 34, 49, 59, 75, 75, 75, 79, 108, 126, 138, 155, 155, 167, 179, 191, 215, 233, 245, 249, 250, 256, 262]}]};</script>
 <!-- /BUILD:chart-data -->

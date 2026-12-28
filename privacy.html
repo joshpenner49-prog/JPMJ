@@ -19,11 +19,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#191A1C">
 <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without blocking first paint; text shows in a size-matched fallback until they arrive -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="preload" href="fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="race-week.css">
 </head>
@@ -88,7 +87,7 @@
     <article class="story">
       <h3>Other services this site uses</h3>
       <p><strong>Newsletter.</strong> The email signup form on the homepage is provided by Substack. If you subscribe, Substack collects your email address and handles it under its own privacy policy. Substack may also set its own cookies when the form loads.</p>
-      <p><strong>Fonts and scripts.</strong> Pages load fonts from Google Fonts and the 3D logo library from the cdnjs content network. Loading these files means your browser makes a request to those providers, which can see your IP address, regardless of your analytics choice.</p>
+      <p><strong>Fonts and scripts.</strong> The site's fonts and its 3D and chart libraries are served from this site, so loading a page makes no request to Google Fonts or any other font or script provider. The one exception is the archived Race Day programmes from 2026, which still load their fonts from Google Fonts; that request lets Google see your IP address, regardless of your analytics choice.</p>
       <p><strong>Onboard videos.</strong> The onboard laps in the circuit guides are served from this site, in small pieces, and only start loading when you press play or pick a corner. Watching one involves no other company and sets no cookies.</p>
       <p><strong>Command Centre.</strong> The live timing page is a separate app hosted on Replit, which keeps its own server logs.</p>
     </article>
