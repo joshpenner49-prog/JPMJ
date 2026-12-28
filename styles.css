@@ -1150,18 +1150,13 @@ html.door-on::after { display: none; }
 .nr--live + .countdown-strip { display: none; }
 html.door-on .jp-consent, html.door-pending .jp-consent { visibility: hidden; }
 
-/* ---------- Photo plate: one openly licensed photo with its credit line ---------- */
+/* ---------- Photo plate: one photo with its credit line. Shown as supplied: cropped to fit, never filtered or overlaid ---------- */
 .photo-plate { max-width: var(--wrap); margin: 48px auto 8px; padding: 0 var(--gutter, 20px); }
 .photo-plate-frame {
   position: relative; overflow: hidden; aspect-ratio: 16 / 7; background: var(--charcoal, #161512);
   border-top: 2px solid var(--gold);
 }
-.photo-plate-frame img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.92) contrast(1.04); }
-.photo-plate-frame::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, transparent 62%, rgba(12, 11, 9, 0.38));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-}
+.photo-plate-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .photo-plate figcaption {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px;
   padding: 10px 0 0; border-bottom: 1px solid var(--rule);  padding-bottom: 10px;

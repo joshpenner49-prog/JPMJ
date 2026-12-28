@@ -151,17 +151,22 @@ PHOTOS = json.load(open(PHOTOS_FILE, encoding="utf-8")).get("drivers", {}) if os
 
 def photo_plate(code, prefix):
     """A full-width photo with its credit line, from data/photos.json. Empty
-    when the driver has no photo yet. Every photo there is openly licensed
-    (see img/photos/README.md); the credit line is required by the licence."""
+    when the driver has no photo yet. Sources and their rules are in
+    img/photos/README.md; every photo needs its credit line."""
     ph = PHOTOS.get(code)
     if not ph:
         return ""
     e = html_escape
     src = prefix + ph["file"]
     small = src.replace(".webp", "-800.webp")
+    by = f'Photo: <a href="{e(ph["source"])}" rel="noopener">{e(ph["by"])}</a>'
+    if ph.get("license"):   # Creative Commons: licence name and link are required
+        credit = f'{by} · <a href="{e(ph["license_url"])}" rel="license noopener">{e(ph["license"])}</a>{", cropped" if ph.get("cropped") else ""}'
+    else:                   # agency photo, e.g. Red Bull Content Pool: credit exactly as given
+        credit = f'{by} · {e(ph["agency"])}'
     return f"""  <figure class="photo-plate">
     <div class="photo-plate-frame"><img src="{src}" srcset="{small} 800w, {src} 1600w" sizes="(min-width: 1240px) 1200px, 100vw" width="{ph['w']}" height="{ph['h']}" alt="{e(ph['alt'])}" loading="lazy" decoding="async" style="object-position:{ph.get('focus', '50% 50%')}"></div>
-    <figcaption><span class="photo-plate-cap">{e(ph['caption'])}</span><span class="photo-plate-credit">Photo: <a href="{e(ph['source'])}" rel="noopener">{e(ph['author'])}</a> · <a href="{e(ph['license_url'])}" rel="license noopener">{e(ph['license'])}</a>{', cropped' if ph.get('cropped', True) else ''}</span></figcaption>
+    <figcaption><span class="photo-plate-cap">{e(ph['caption'])}</span><span class="photo-plate-credit">{credit}</span></figcaption>
   </figure>
 """
 
