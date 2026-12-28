@@ -653,7 +653,7 @@ def build_preview(data, today):
     {placeholder("standfirst, one or two sentences")}
 
     <h2>The empty chair</h2>
-    <p>Alisha Palmowski won the 2026 title with 209 points, and a champion may not race in the series again. Nina Gademan, second on 134, has left too. The highest finisher from 2026 named for 2027 is Emma Felbermayr, third on 125.</p>
+    <p>Alisha Palmowski won the 2026 title with 209 points, and a champion may not race in the series again. Nina Gademan, second on 134, has left too. The highest 2026 finisher reported for 2027 is Emma Felbermayr, third on 125; F1 Academy has not confirmed her seat yet.</p>
     {placeholder("what an open title means for 2027")}
 
     <h2>The favourites</h2>
