@@ -1,53 +1,758 @@
 {
- "_about": "Everything the F1 Academy section shows. Edit this file, then run: python3 tools/build_f1_academy.py. 'confirmed' means checked on f1academy.com on the date in 'checked'; anything false is from Josh's brief (Wikipedia, 28 Dec 2026) and must be checked before launch.",
+ "_about": "Everything the F1 Academy section shows. Edit this file, then run: python3 tools/build_f1_academy.py. 'confirmed': true means checked on f1academy.com on the date in 'checked'. Anything else came from Josh's brief (Wikipedia, 28 Dec 2026) and must be checked before launch.",
  "updated": "2026-12-28",
  "points": {
-  "_about": "2026 rules from the brief. Not yet checked for 2027.",
-  "confirmed": false,
-  "reverse_grid": [10, 8, 6, 5, 4, 3, 2, 1],
-  "feature": [25, 18, 15, 12, 10, 8, 6, 4, 2, 1],
+  "confirmed": true,
+  "checked": "2026-12-28",
+  "source": "https://www.f1academy.com/About/FAQ",
+  "reverse_grid": [
+   10,
+   8,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "feature": [
+   25,
+   18,
+   15,
+   12,
+   10,
+   8,
+   6,
+   4,
+   2,
+   1
+  ],
+  "opening": [
+   25,
+   18,
+   15,
+   12,
+   10,
+   8,
+   6,
+   4,
+   2,
+   1
+  ],
   "pole": 2,
-  "reversed_places": 8
+  "pole_note": "Feature Race pole only",
+  "fastest_lap": 1,
+  "fastest_lap_note": "One point per race, if the driver finishes in the points (top eight in the Reverse Grid Race, top ten otherwise).",
+  "reversed_places": 8,
+  "max_two_race": 39,
+  "max_three_race": 65
  },
  "drivers": [
-  {"name": "Emma Felbermayr", "team": "Rodin Motorsport", "partner": "Audi", "number": "5", "confirmed": false,
-   "note": "2026: Audi, Rodin Motorsport, #5, 3rd (125 pts) per f1academy.com. 2027 seat not found there yet."},
-  {"name": "Ella Häkkinen", "team": "Rodin Motorsport", "partner": "McLaren", "number": null, "confirmed": true, "checked": "2026-12-28",
-   "source": "https://www.f1academy.com/Latest/2u7iXX8rl7bDUJXchZxGBv/ella-haekkinen-joins-2027-f1-academy-grid-with-mclaren"},
-  {"name": "Alba Larsen", "team": null, "partner": "Ferrari", "number": "12", "confirmed": false,
-   "note": "2026: Ferrari, MP Motorsport, #12, 4th (104 pts) per f1academy.com. 2027 seat not found there yet."},
-  {"name": "Chiara Bättig", "team": null, "partner": "Red Bull", "number": null, "confirmed": false,
-   "note": "2026: wildcard entries, 14th (22 pts) per f1academy.com. 2027 seat not found there yet."},
-  {"name": "Jade Jacquet", "team": "ART Grand Prix", "partner": "Williams", "number": "95", "confirmed": true, "checked": "2026-12-28",
+  {
+   "name": "Emma Felbermayr",
+   "team": "Rodin Motorsport",
+   "partner": "Audi",
+   "confirmed": false,
+   "note": "2026: Audi, Rodin Motorsport, #5, 3rd (125 pts) per f1academy.com. 2027 seat not found there yet.",
+   "record_2026": {
+    "pos": 3,
+    "points": 125,
+    "wildcard": false,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": 6,
+       "FR": 25
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": 1,
+       "RG": 3,
+       "FR": 18
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 10,
+       "FR": 15
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": 0,
+       "FR": 10
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": 10,
+       "RG": 5,
+       "FR": 10
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": 0,
+       "FR": 12
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": null,
+   "number_2026": "5",
+   "number_2027": null,
+   "partner_confirmed": false
+  },
+  {
+   "name": "Ella Häkkinen",
+   "team": "Rodin Motorsport",
+   "partner": "McLaren",
+   "confirmed": true,
+   "checked": "2026-12-28",
+   "source": "https://www.f1academy.com/Latest/2u7iXX8rl7bDUJXchZxGBv/ella-haekkinen-joins-2027-f1-academy-grid-with-mclaren",
+   "record_2026": null,
+   "rookie": true,
+   "josh_note": null,
+   "number_2026": null,
+   "number_2027": null,
+   "partner_confirmed": true
+  },
+  {
+   "name": "Alba Larsen",
+   "team": null,
+   "partner": "Ferrari",
+   "confirmed": false,
+   "note": "2026: Ferrari, MP Motorsport, #12, 4th (104 pts) per f1academy.com. 2027 seat not found there yet.",
+   "record_2026": {
+    "pos": 4,
+    "points": 104,
+    "wildcard": false,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": 0,
+       "FR": 4
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": 10,
+       "RG": 0,
+       "FR": 9
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 0,
+       "FR": 1
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": 8,
+       "FR": 18
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": 16,
+       "RG": 10,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": 10,
+       "FR": 18
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": null,
+   "number_2026": "12",
+   "number_2027": null,
+   "partner_confirmed": false
+  },
+  {
+   "name": "Chiara Bättig",
+   "team": null,
+   "partner": "Red Bull",
+   "confirmed": false,
+   "note": "2026: wildcard entries, 14th (22 pts) per f1academy.com. 2027 seat not found there yet.",
+   "record_2026": {
+    "pos": 14,
+    "points": 22,
+    "wildcard": true,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": null,
+       "FR": null
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": null,
+       "RG": null,
+       "FR": null
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 2,
+       "FR": 20
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": null,
+       "FR": null
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": null,
+       "RG": null,
+       "FR": null
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": null,
+       "FR": null
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": null,
+   "number_2026": null,
+   "number_2027": null,
+   "partner_confirmed": false
+  },
+  {
+   "name": "Jade Jacquet",
+   "team": "ART Grand Prix",
+   "partner": "Williams",
+   "confirmed": true,
+   "checked": "2026-12-28",
    "note": "ART seat confirmed in the Kosterman and Sato announcements. Williams and #95 are her 2026 details; not restated for 2027.",
-   "source": "https://www.f1academy.com/Latest/VfBe0TwHGADJExQZc8HaP/kokoro-sato-lands-2027-f1-academy-seat-with-haas"},
-  {"name": "Kokoro Sato", "team": "ART Grand Prix", "partner": "Haas", "number": null, "confirmed": true, "checked": "2026-12-28",
-   "source": "https://www.f1academy.com/Latest/VfBe0TwHGADJExQZc8HaP/kokoro-sato-lands-2027-f1-academy-seat-with-haas"},
-  {"name": "Esmee Kosterman", "team": "ART Grand Prix", "partner": null, "supporter": "The LEGO Group", "number": "32", "confirmed": true, "checked": "2026-12-28",
+   "source": "https://www.f1academy.com/Latest/VfBe0TwHGADJExQZc8HaP/kokoro-sato-lands-2027-f1-academy-seat-with-haas",
+   "record_2026": {
+    "pos": 13,
+    "points": 26,
+    "wildcard": false,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": 0,
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": 1,
+       "RG": 0,
+       "FR": 12
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": 5,
+       "FR": 8
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": null,
+   "number_2026": "95",
+   "number_2027": null,
+   "partner_confirmed": false
+  },
+  {
+   "name": "Kokoro Sato",
+   "team": "ART Grand Prix",
+   "partner": "Haas",
+   "confirmed": true,
+   "checked": "2026-12-28",
+   "source": "https://www.f1academy.com/Latest/VfBe0TwHGADJExQZc8HaP/kokoro-sato-lands-2027-f1-academy-seat-with-haas",
+   "record_2026": null,
+   "rookie": true,
+   "josh_note": null,
+   "number_2026": null,
+   "number_2027": null,
+   "partner_confirmed": true
+  },
+  {
+   "name": "Esmee Kosterman",
+   "team": "ART Grand Prix",
+   "partner": null,
+   "supporter": "The LEGO Group",
+   "confirmed": true,
+   "checked": "2026-12-28",
    "note": "#32 is her 2026 number; not restated for 2027.",
-   "source": "https://www.f1academy.com/Latest/1FvFcOJEMcRSKcZL1jXLLR/kosterman-returns-with-lego-for-the-2027-season"},
-  {"name": "Megan Bruce", "team": "Campos Racing", "partner": null, "supporter": "TAG Heuer", "number": "4", "confirmed": true, "checked": "2026-12-28",
+   "source": "https://www.f1academy.com/Latest/1FvFcOJEMcRSKcZL1jXLLR/kosterman-returns-with-lego-for-the-2027-season",
+   "record_2026": {
+    "pos": 17,
+    "points": 12,
+    "wildcard": false,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": 0,
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": 5,
+       "FR": 1
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": 4,
+       "RG": 0,
+       "FR": 2
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": null,
+   "number_2026": "32",
+   "number_2027": null,
+   "partner_confirmed": true
+  },
+  {
+   "name": "Megan Bruce",
+   "team": "Campos Racing",
+   "partner": null,
+   "supporter": "TAG Heuer",
+   "confirmed": true,
+   "checked": "2026-12-28",
    "note": "#4 is her 2026 number; not restated for 2027.",
-   "source": "https://www.f1academy.com/Latest/39wMSz6a09g76vSwZcm4lj/bruce-stays-with-tag-heuer-for-second-f1-academy-campaign-in-2027"}
+   "source": "https://www.f1academy.com/Latest/39wMSz6a09g76vSwZcm4lj/bruce-stays-with-tag-heuer-for-second-f1-academy-campaign-in-2027",
+   "record_2026": {
+    "pos": 6,
+    "points": 59,
+    "wildcard": false,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": 0,
+       "FR": 2
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": 18,
+       "RG": 2,
+       "FR": 15
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 0,
+       "FR": 2
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": 2,
+       "FR": 8
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": 0,
+       "RG": 2,
+       "FR": 1
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": 6,
+       "FR": 1
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": null,
+   "number_2026": "4",
+   "number_2027": null,
+   "partner_confirmed": true
+  }
  ],
  "grid_size": null,
  "calendar": [
-  {"round": 1, "place": "Jeddah", "circuit": "sa-2021", "start": "2027-03-19", "end": "2027-03-21", "confirmed": false},
-  {"round": 2, "place": "Shanghai", "circuit": "cn-2004", "start": "2027-04-16", "end": "2027-04-18", "confirmed": false},
-  {"round": 3, "place": "Montreal", "circuit": "ca-1978", "start": "2027-05-21", "end": "2027-05-23", "confirmed": false},
-  {"round": 4, "place": "Silverstone", "circuit": "gb-1948", "start": "2027-07-02", "end": "2027-07-04", "confirmed": false},
-  {"round": 5, "place": "Hungaroring", "circuit": "hu-1986", "start": "2027-07-30", "end": "2027-08-01", "confirmed": false, "new": true},
-  {"round": 6, "place": "Austin", "circuit": "us-2012", "start": "2027-10-22", "end": "2027-10-24", "confirmed": false},
-  {"round": 7, "place": "Las Vegas", "circuit": "us-2023", "start": "2027-11-18", "end": "2027-11-20", "confirmed": false}
+  {
+   "round": 1,
+   "place": "Jeddah",
+   "circuit": "sa-2021",
+   "start": "2027-03-19",
+   "end": "2027-03-21",
+   "confirmed": false,
+   "last_time": {
+    "season": 2025,
+    "races": [
+     [
+      "Race 1",
+      "E. Lloyd"
+     ],
+     [
+      "Race 2",
+      "M. Weug"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=3",
+    "checked": "2026-12-28"
+   },
+   "country": "Saudi Arabia"
+  },
+  {
+   "round": 2,
+   "place": "Shanghai",
+   "circuit": "cn-2004",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "confirmed": false,
+   "last_time": {
+    "season": 2026,
+    "races": [
+     [
+      "Reverse Grid Race",
+      "N. Gademan"
+     ],
+     [
+      "Feature Race",
+      "E. Felbermayr"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=4",
+    "checked": "2026-12-28"
+   },
+   "country": "China"
+  },
+  {
+   "round": 3,
+   "place": "Montreal",
+   "circuit": "ca-1978",
+   "start": "2027-05-21",
+   "end": "2027-05-23",
+   "confirmed": false,
+   "last_time": {
+    "season": 2026,
+    "races": [
+     [
+      "Opening Race",
+      "A. Palmowski"
+     ],
+     [
+      "Reverse Grid Race",
+      "M. Paatz"
+     ],
+     [
+      "Feature Race",
+      "A. Palmowski"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=4",
+    "checked": "2026-12-28"
+   },
+   "country": "Canada"
+  },
+  {
+   "round": 4,
+   "place": "Silverstone",
+   "circuit": "gb-1948",
+   "start": "2027-07-02",
+   "end": "2027-07-04",
+   "confirmed": false,
+   "last_time": {
+    "season": 2026,
+    "races": [
+     [
+      "Reverse Grid Race",
+      "E. Felbermayr"
+     ],
+     [
+      "Feature Race",
+      "A. Palmowski"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=4",
+    "checked": "2026-12-28"
+   },
+   "country": "Great Britain"
+  },
+  {
+   "round": 5,
+   "place": "Hungaroring",
+   "circuit": "hu-1986",
+   "start": "2027-07-30",
+   "end": "2027-08-01",
+   "confirmed": false,
+   "new": true,
+   "last_time": null,
+   "country": "Hungary"
+  },
+  {
+   "round": 6,
+   "place": "Austin",
+   "circuit": "us-2012",
+   "start": "2027-10-22",
+   "end": "2027-10-24",
+   "confirmed": false,
+   "last_time": {
+    "season": 2026,
+    "races": [
+     [
+      "Opening Race",
+      "A. Palmowski"
+     ],
+     [
+      "Reverse Grid Race",
+      "A. Larsen"
+     ],
+     [
+      "Feature Race",
+      "N. Gademan"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=4",
+    "checked": "2026-12-28"
+   },
+   "country": "United States"
+  },
+  {
+   "round": 7,
+   "place": "Las Vegas",
+   "circuit": "us-2023",
+   "start": "2027-11-18",
+   "end": "2027-11-20",
+   "confirmed": false,
+   "last_time": {
+    "season": 2026,
+    "races": [
+     [
+      "Reverse Grid Race",
+      "A. Larsen"
+     ],
+     [
+      "Feature Race",
+      "A. Palmowski"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=4",
+    "checked": "2026-12-28"
+   },
+   "country": "United States"
+  }
  ],
  "results": [],
  "champion": null,
  "top5_2026": [
-  {"pos": 1, "name": "Alisha Palmowski", "points": 209},
-  {"pos": 2, "name": "Nina Gademan", "points": 134},
-  {"pos": 3, "name": "Emma Felbermayr", "points": 125},
-  {"pos": 4, "name": "Alba Larsen", "points": 104},
-  {"pos": 5, "name": "Payton Westcott", "points": 82}
+  {
+   "pos": 1,
+   "name": "Alisha Palmowski",
+   "points": 209
+  },
+  {
+   "pos": 2,
+   "name": "Nina Gademan",
+   "points": 134
+  },
+  {
+   "pos": 3,
+   "name": "Emma Felbermayr",
+   "points": 125
+  },
+  {
+   "pos": 4,
+   "name": "Alba Larsen",
+   "points": 104
+  },
+  {
+   "pos": 5,
+   "name": "Payton Westcott",
+   "points": 82
+  }
  ],
- "top5_2026_source": "https://www.f1academy.com/Racing-Series/Standings/Driver (checked 2026-12-28)"
+ "top5_2026_source": "https://www.f1academy.com/Racing-Series/Standings/Driver (checked 2026-12-28)",
+ "format": {
+  "confirmed": true,
+  "checked": "2026-12-28",
+  "source": "https://www.f1academy.com/About/FAQ",
+  "season": 2026,
+  "races": [
+   {
+    "code": "OR",
+    "name": "Opening Race",
+    "grid": "Second-fastest qualifying times",
+    "when": "Saturday",
+    "only": "Montreal and Austin in 2026"
+   },
+   {
+    "code": "RG",
+    "name": "Reverse Grid Race",
+    "grid": "Top eight from qualifying, reversed",
+    "when": "Saturday"
+   },
+   {
+    "code": "FR",
+    "name": "Feature Race",
+    "grid": "Qualifying order",
+    "when": "Sunday"
+   }
+  ],
+  "note_2027": "2027 weekend format not yet published; this is the 2026 format."
+ },
+ "eligibility": {
+  "confirmed": true,
+  "checked": "2026-12-28",
+  "source": "https://www.f1academy.com/About/FAQ",
+  "text": [
+   "Drivers may race two seasons (two or more rounds counts as a season, wild cards included).",
+   "From 2027 a driver who raced the two previous seasons may be given an exemption for a third.",
+   "A champion may not race in the series again."
+  ]
+ },
+ "rookie_note": "A rookie is in her first F1 Academy season. Neither Häkkinen nor Sato appears in the 2026 standings.",
+ "f1_teams": [
+  "Alpine",
+  "Aston Martin",
+  "Audi",
+  "Cadillac",
+  "Ferrari",
+  "Haas",
+  "McLaren",
+  "Mercedes",
+  "Racing Bulls",
+  "Red Bull",
+  "Williams"
+ ],
+ "f1_teams_note": "The 11 F1 teams for 2027 (data/grid-2027.json). A team shows a driver only once the drivers list gives her that F1 partner.",
+ "teammates_note": "Team-mate battles count only drivers confirmed in the same team, from 2027 results.",
+ "calendar_note": "Dates as announced. Not yet on f1academy.com (checked 28 December 2026).",
+ "results_format": {
+  "_how": "Add one entry per round after it is run. 'order' is the classified finishing order, first to last (drivers on this grid only need be listed; anyone not in 'drivers' is ignored for points here only if 'ignore_unknown' is true). 'pole' gets the Feature Race pole points; 'fastest_lap' gets one point if she finished in the points. 'verdict' is Josh's score out of 10 per race; leave null until he gives one.",
+  "_example": {
+   "round": 1,
+   "races": [
+    {
+     "code": "RG",
+     "order": [
+      "Name",
+      "Name"
+     ],
+     "fastest_lap": "Name"
+    },
+    {
+     "code": "FR",
+     "order": [
+      "Name"
+     ],
+     "pole": "Name",
+     "fastest_lap": "Name"
+    }
+   ],
+   "verdict": {
+    "RG": null,
+    "FR": null
+   }
+  }
+ },
+ "numbers_note": "number_2027 stays null until F1 Academy publishes 2027 numbers; plates show initials until then."
 }
