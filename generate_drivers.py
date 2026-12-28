@@ -145,6 +145,27 @@ def seat_2027(name):
     return f"2027 · {html_escape(team)}" if team else "2027 · Not on the confirmed grid"
 
 
+PHOTOS_FILE = os.path.join(ROOT, "data", "photos.json")
+PHOTOS = json.load(open(PHOTOS_FILE, encoding="utf-8")).get("drivers", {}) if os.path.exists(PHOTOS_FILE) else {}
+
+
+def photo_plate(code, prefix):
+    """A full-width photo with its credit line, from data/photos.json. Empty
+    when the driver has no photo yet. Every photo there is openly licensed
+    (see img/photos/README.md); the credit line is required by the licence."""
+    ph = PHOTOS.get(code)
+    if not ph:
+        return ""
+    e = html_escape
+    src = prefix + ph["file"]
+    small = src.replace(".webp", "-800.webp")
+    return f"""  <figure class="photo-plate">
+    <div class="photo-plate-frame"><img src="{src}" srcset="{small} 800w, {src} 1600w" sizes="(min-width: 1240px) 1200px, 100vw" width="{ph['w']}" height="{ph['h']}" alt="{e(ph['alt'])}" loading="lazy" decoding="async" style="object-position:{ph.get('focus', '50% 50%')}"></div>
+    <figcaption><span class="photo-plate-cap">{e(ph['caption'])}</span><span class="photo-plate-credit">Photo: <a href="{e(ph['source'])}" rel="noopener">{e(ph['author'])}</a> · <a href="{e(ph['license_url'])}" rel="license noopener">{e(ph['license'])}</a>{', cropped' if ph.get('cropped', True) else ''}</span></figcaption>
+  </figure>
+"""
+
+
 def html_escape(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -164,6 +185,7 @@ def render_driver(template, d):
         "{{TEAM}}": team,
         "{{TEAM_MARK}}": team_mark(team, "../../", on_dark=True),
         "{{SEAT_2027}}": seat_2027(name),
+        "{{PHOTO_PLATE}}": photo_plate(code, "../../"),
         "{{TEAM_DISCLAIMER}}": TEAM_DISCLAIMER,
         "{{NUMBER}}": str(number),
         "{{CODE}}": code,
