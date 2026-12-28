@@ -90,6 +90,7 @@
         "reverse": false
       },
       "slug": "albert-park",
+      "live": true,
       "short": "Albert Park",
       "intro": "A fast street-and-parkland lap around Albert Park Lake, run on public roads that close for the race weekend. Pick a corner to fly to it, or ride the lap.",
       "f1_event": "australia"
@@ -208,6 +209,7 @@
       "dem_tile": "Copernicus_DSM_COG_10_N01_00_E103_00_DEM",
       "straight_mode_zones": null,
       "slug": "marina-bay",
+      "live": true,
       "short": "Marina Bay",
       "f1_event": "singapore"
     },
@@ -320,6 +322,7 @@
       "dem_tile": "Copernicus_DSM_COG_10_N52_00_W002_00_DEM",
       "straight_mode_zones": null,
       "slug": "silverstone",
+      "live": true,
       "short": "Silverstone",
       "f1_event": "great-britain"
     },
@@ -437,6 +440,7 @@
       "dem_tile": "Copernicus_DSM_COG_10_N43_00_E007_00_DEM",
       "straight_mode_zones": null,
       "slug": "monaco",
+      "live": true,
       "short": "Monaco",
       "dir_unsure": [
         10,
@@ -555,6 +559,7 @@
       ],
       "numbering_checked": "F1 timing data (Suzuka, 2026): 18 corners, outlines agree to 4 m RMS",
       "slug": "suzuka",
+      "live": true,
       "short": "Suzuka",
       "crossings": [
         {
@@ -665,6 +670,7 @@
       ],
       "numbering_checked": "F1 timing data (Shanghai, 2026): 16 corners, outlines agree to 5 m RMS",
       "slug": "shanghai",
+      "live": true,
       "short": "Shanghai",
       "f1_event": "china"
     },
@@ -782,6 +788,7 @@
       ],
       "numbering_checked": "F1 timing data (Miami, 2026): 19 corners, outlines agree to 8 m RMS",
       "slug": "miami",
+      "live": true,
       "short": "Miami",
       "f1_event": "miami"
     },
@@ -874,6 +881,7 @@
       ],
       "numbering_checked": "F1 timing data (Montreal, 2026): 14 corners, outlines agree to 7 m RMS",
       "slug": "montreal",
+      "live": true,
       "short": "Montreal",
       "f1_event": "canada"
     },
@@ -966,6 +974,7 @@
       ],
       "numbering_checked": "F1 timing data (Catalunya, 2026): 14 corners, outlines agree to 4 m RMS",
       "slug": "barcelona-catalunya",
+      "live": true,
       "short": "Barcelona-Catalunya"
     },
     "at-1969": {
@@ -1037,6 +1046,7 @@
       ],
       "numbering_checked": "F1 timing data (Spielberg, 2026): 10 corners, outlines agree to 4 m RMS",
       "slug": "red-bull-ring",
+      "live": true,
       "short": "Red Bull Ring",
       "f1_event": "austria"
     },
@@ -1154,6 +1164,7 @@
       ],
       "numbering_checked": "F1 timing data (Spa-Francorchamps, 2026): 19 corners, outlines agree to 6 m RMS",
       "slug": "spa-francorchamps",
+      "live": true,
       "short": "Spa-Francorchamps",
       "f1_event": "belgium"
     },
@@ -1246,6 +1257,7 @@
       ],
       "numbering_checked": "F1 timing data (Hungaroring, 2026): 14 corners, outlines agree to 5 m RMS",
       "slug": "hungaroring",
+      "live": true,
       "short": "Hungaroring",
       "f1_event": "hungary"
     },
@@ -1338,6 +1350,7 @@
       ],
       "numbering_checked": "F1 timing data (Zandvoort, 2026): 14 corners, outlines agree to 6 m RMS",
       "slug": "zandvoort",
+      "live": true,
       "short": "Zandvoort"
     },
     "it-1922": {
@@ -1414,6 +1427,7 @@
       ],
       "numbering_checked": "F1 timing data (Monza, 2026): 11 corners, outlines agree to 4 m RMS",
       "slug": "monza",
+      "live": true,
       "short": "Monza",
       "f1_event": "italy"
     },
@@ -1536,6 +1550,7 @@
       ],
       "numbering_checked": "F1 timing data (Baku, 2026): 20 corners, outlines agree to 9 m RMS",
       "slug": "baku",
+      "live": true,
       "short": "Baku",
       "f1_event": "azerbaijan"
     },
@@ -1658,6 +1673,7 @@
       ],
       "numbering_checked": "F1 timing data (Austin, 2026): 20 corners, outlines agree to 6 m RMS",
       "slug": "cota",
+      "live": true,
       "short": "Circuit of the Americas",
       "f1_event": "united-states"
     },
@@ -1765,6 +1781,7 @@
       ],
       "numbering_checked": "F1 timing data (Mexico City, 2026): 17 corners, outlines agree to 5 m RMS",
       "slug": "mexico-city",
+      "live": true,
       "short": "Mexico City",
       "f1_event": "mexico"
     },
@@ -1862,6 +1879,7 @@
       ],
       "numbering_checked": "F1 timing data (Interlagos, 2026): 15 corners, outlines agree to 6 m RMS",
       "slug": "interlagos",
+      "live": true,
       "short": "Interlagos",
       "f1_event": "brazil"
     },
@@ -1969,6 +1987,7 @@
       ],
       "numbering_checked": "F1 timing data (Las Vegas, 2026): 17 corners, outlines agree to 10 m RMS",
       "slug": "las-vegas",
+      "live": true,
       "short": "Las Vegas",
       "f1_event": "las-vegas"
     },
@@ -2071,6 +2090,7 @@
       ],
       "numbering_checked": "F1 timing data (Losail, 2026): 16 corners, outlines agree to 4 m RMS",
       "slug": "lusail",
+      "live": true,
       "short": "Lusail",
       "f1_event": "qatar"
     },
@@ -2173,6 +2193,7 @@
       ],
       "numbering_checked": "F1 timing data (Yas Marina Circuit, 2026): 16 corners, outlines agree to 6 m RMS",
       "slug": "yas-marina",
+      "live": true,
       "short": "Yas Marina",
       "f1_event": "united-arab-emirates"
     },
@@ -2270,6 +2291,7 @@
       "dem_tile": "Copernicus_DSM_COG_10_N26_00_E050_00_DEM",
       "straight_mode_zones": null,
       "slug": "bahrain",
+      "live": true,
       "short": "Bahrain",
       "f1_event": "bahrain"
     },
@@ -2427,6 +2449,7 @@
       "dem_tile": "Copernicus_DSM_COG_10_N21_00_E039_00_DEM",
       "straight_mode_zones": null,
       "slug": "jeddah",
+      "live": true,
       "short": "Jeddah",
       "f1_event": "saudi-arabia"
     },
@@ -2524,6 +2547,7 @@
       "dem_tile": "Copernicus_DSM_COG_10_N37_00_W009_00_DEM",
       "straight_mode_zones": null,
       "slug": "portimao",
+      "live": true,
       "short": "Portimão",
       "f1_event": "portugal"
     },
@@ -2616,6 +2640,7 @@
       "dem_tile": "Copernicus_DSM_COG_10_N40_00_E029_00_DEM",
       "straight_mode_zones": null,
       "slug": "istanbul-park",
+      "live": true,
       "short": "Istanbul Park",
       "f1_event": "turkey"
     }
