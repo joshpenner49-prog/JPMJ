@@ -1,0 +1,53 @@
+{
+ "_about": "Everything the F1 Academy section shows. Edit this file, then run: python3 tools/build_f1_academy.py. 'confirmed' means checked on f1academy.com on the date in 'checked'; anything false is from Josh's brief (Wikipedia, 28 Dec 2026) and must be checked before launch.",
+ "updated": "2026-12-28",
+ "points": {
+  "_about": "2026 rules from the brief. Not yet checked for 2027.",
+  "confirmed": false,
+  "reverse_grid": [10, 8, 6, 5, 4, 3, 2, 1],
+  "feature": [25, 18, 15, 12, 10, 8, 6, 4, 2, 1],
+  "pole": 2,
+  "reversed_places": 8
+ },
+ "drivers": [
+  {"name": "Emma Felbermayr", "team": "Rodin Motorsport", "partner": "Audi", "number": "5", "confirmed": false,
+   "note": "2026: Audi, Rodin Motorsport, #5, 3rd (125 pts) per f1academy.com. 2027 seat not found there yet."},
+  {"name": "Ella Häkkinen", "team": "Rodin Motorsport", "partner": "McLaren", "number": null, "confirmed": true, "checked": "2026-12-28",
+   "source": "https://www.f1academy.com/Latest/2u7iXX8rl7bDUJXchZxGBv/ella-haekkinen-joins-2027-f1-academy-grid-with-mclaren"},
+  {"name": "Alba Larsen", "team": null, "partner": "Ferrari", "number": "12", "confirmed": false,
+   "note": "2026: Ferrari, MP Motorsport, #12, 4th (104 pts) per f1academy.com. 2027 seat not found there yet."},
+  {"name": "Chiara Bättig", "team": null, "partner": "Red Bull", "number": null, "confirmed": false,
+   "note": "2026: wildcard entries, 14th (22 pts) per f1academy.com. 2027 seat not found there yet."},
+  {"name": "Jade Jacquet", "team": "ART Grand Prix", "partner": "Williams", "number": "95", "confirmed": true, "checked": "2026-12-28",
+   "note": "ART seat confirmed in the Kosterman and Sato announcements. Williams and #95 are her 2026 details; not restated for 2027.",
+   "source": "https://www.f1academy.com/Latest/VfBe0TwHGADJExQZc8HaP/kokoro-sato-lands-2027-f1-academy-seat-with-haas"},
+  {"name": "Kokoro Sato", "team": "ART Grand Prix", "partner": "Haas", "number": null, "confirmed": true, "checked": "2026-12-28",
+   "source": "https://www.f1academy.com/Latest/VfBe0TwHGADJExQZc8HaP/kokoro-sato-lands-2027-f1-academy-seat-with-haas"},
+  {"name": "Esmee Kosterman", "team": "ART Grand Prix", "partner": null, "supporter": "The LEGO Group", "number": "32", "confirmed": true, "checked": "2026-12-28",
+   "note": "#32 is her 2026 number; not restated for 2027.",
+   "source": "https://www.f1academy.com/Latest/1FvFcOJEMcRSKcZL1jXLLR/kosterman-returns-with-lego-for-the-2027-season"},
+  {"name": "Megan Bruce", "team": "Campos Racing", "partner": null, "supporter": "TAG Heuer", "number": "4", "confirmed": true, "checked": "2026-12-28",
+   "note": "#4 is her 2026 number; not restated for 2027.",
+   "source": "https://www.f1academy.com/Latest/39wMSz6a09g76vSwZcm4lj/bruce-stays-with-tag-heuer-for-second-f1-academy-campaign-in-2027"}
+ ],
+ "grid_size": null,
+ "calendar": [
+  {"round": 1, "place": "Jeddah", "circuit": "sa-2021", "start": "2027-03-19", "end": "2027-03-21", "confirmed": false},
+  {"round": 2, "place": "Shanghai", "circuit": "cn-2004", "start": "2027-04-16", "end": "2027-04-18", "confirmed": false},
+  {"round": 3, "place": "Montreal", "circuit": "ca-1978", "start": "2027-05-21", "end": "2027-05-23", "confirmed": false},
+  {"round": 4, "place": "Silverstone", "circuit": "gb-1948", "start": "2027-07-02", "end": "2027-07-04", "confirmed": false},
+  {"round": 5, "place": "Hungaroring", "circuit": "hu-1986", "start": "2027-07-30", "end": "2027-08-01", "confirmed": false, "new": true},
+  {"round": 6, "place": "Austin", "circuit": "us-2012", "start": "2027-10-22", "end": "2027-10-24", "confirmed": false},
+  {"round": 7, "place": "Las Vegas", "circuit": "us-2023", "start": "2027-11-18", "end": "2027-11-20", "confirmed": false}
+ ],
+ "results": [],
+ "champion": null,
+ "top5_2026": [
+  {"pos": 1, "name": "Alisha Palmowski", "points": 209},
+  {"pos": 2, "name": "Nina Gademan", "points": 134},
+  {"pos": 3, "name": "Emma Felbermayr", "points": 125},
+  {"pos": 4, "name": "Alba Larsen", "points": 104},
+  {"pos": 5, "name": "Payton Westcott", "points": 82}
+ ],
+ "top5_2026_source": "https://www.f1academy.com/Racing-Series/Standings/Driver (checked 2026-12-28)"
+}

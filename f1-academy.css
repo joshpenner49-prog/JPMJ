@@ -1,0 +1,107 @@
+/* F1 Academy section. Uses the site's own tokens (styles.css); nothing new but
+   one darker gold for small text, because --gold on ivory is 3.3:1 and fails AA
+   below large sizes. The section's own thing is the numbered plate. */
+:root { --fa-gold-text: #86621a; /* 4.98:1 on --ivory */ }
+
+.fa-hero { padding-top: 48px; padding-bottom: 8px; }
+.fa-hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 9vw, 96px); line-height: 1; margin: 10px 0 16px; letter-spacing: -0.01em; }
+.fa-hero .lede { max-width: 46ch; color: var(--charcoal); font-size: 19px; line-height: 1.55; margin: 0 0 12px; }
+.fa-updated { color: var(--grey); margin-top: 18px; }
+.fa-placeholder {
+  display: inline-block; font-family: var(--mono); font-size: 13px; color: var(--red);
+  border: 1px dashed var(--red); padding: 6px 10px; margin: 4px 0;
+}
+
+.fa-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fa-gold-text); }
+.fa-flip { padding-top: 40px; padding-bottom: 64px; border-top: 1px solid var(--rule); margin-top: 32px; }
+.fa-flip h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 6vw, 56px); line-height: 1.05; margin: 8px 0 12px; }
+.fa-lede { max-width: 60ch; font-size: 17px; line-height: 1.6; margin: 0 0 28px; }
+.fa-note, .fa-hint { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--grey); line-height: 1.5; }
+.fa-fine { font-family: var(--mono); font-size: 12px; color: var(--grey); line-height: 1.6; max-width: 80ch; margin-top: 28px; }
+
+/* board: stacked on phones, side by side when there is room */
+.fa-board { display: grid; gap: 36px; }
+@media (min-width: 980px) {
+  .fa-board.is-revealed { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .fa-board:not(.is-revealed) .fa-stage { max-width: 560px; }
+  .fa-board .fa-score { grid-column: 1 / -1; }
+}
+.fa-stage-head h3 { font-family: var(--sans); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 4px; }
+.fa-stage-head .fa-hint { margin: 0 0 12px; min-height: 3em; }
+
+/* ---------------------------------------------------------------- the plate */
+.fa-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; position: relative; }
+.fa-plate {
+  position: relative; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px;
+  background: var(--ivory); border: 1px solid var(--rule); min-height: 56px; padding-right: 6px;
+  user-select: none; -webkit-user-select: none; touch-action: pan-y;
+}
+.fa-board.is-ready .fa-plate { cursor: grab; }
+.fa-grab {
+  display: flex; align-items: stretch; align-self: stretch; touch-action: none; cursor: grab;
+}
+.fa-pos {
+  width: 30px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 12px; color: var(--grey); border-right: 1px solid var(--rule);
+}
+.fa-num {
+  min-width: 52px; padding: 0 8px; display: flex; align-items: center; justify-content: center;
+  background: var(--charcoal); color: var(--ivory); border-top: 3px solid var(--gold);
+  font-family: var(--serif); font-size: 26px; line-height: 1;
+}
+.fa-who { display: flex; flex-direction: column; min-width: 0; padding: 8px 0; }
+.fa-name { font-family: var(--sans); font-weight: 700; font-size: 15px; line-height: 1.25; }
+.fa-meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em; color: var(--grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fa-pts { font-family: var(--mono); font-size: 13px; color: var(--fa-gold-text); min-width: 3ch; text-align: right; }
+.fa-move { display: flex; gap: 4px; }
+.fa-arrow {
+  width: 40px; height: 40px; border: 1px solid var(--rule); background: transparent; color: var(--charcoal);
+  font-size: 16px; line-height: 1; cursor: pointer; padding: 0;
+}
+.fa-arrow:hover:not(:disabled) { background: var(--ivory-2); }
+.fa-arrow:disabled { opacity: 0.3; cursor: default; }
+.fa-arrow:focus-visible, .fa-flipbtn:focus-visible, .fa-btn:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
+.fa-plate.is-dragging { z-index: 5; box-shadow: 0 10px 24px rgba(25, 26, 28, 0.18); border-color: var(--charcoal); cursor: grabbing; transition: none; }
+.fa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* flipped grid: the plates read as the reverse grid */
+.fa-list.is-flipped .fa-num { border-top-color: var(--charcoal); background: var(--gold); color: var(--charcoal); }
+
+.fa-flipbtn {
+  margin-top: 16px; width: 100%; min-height: 64px; border: 0; cursor: pointer;
+  background: var(--charcoal); color: var(--ivory); border-top: 3px solid var(--gold);
+  font-family: var(--serif); font-size: 28px; letter-spacing: 0.01em;
+}
+.fa-flipbtn:hover { background: #000; }
+.fa-flipbtn[aria-pressed="true"] { background: var(--gold); color: var(--charcoal); border-top-color: var(--charcoal); }
+
+/* ---------------------------------------------------------------- score */
+.fa-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.fa-table th, .fa-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--rule); }
+.fa-table thead th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey); font-weight: 500; }
+.fa-table tbody th { font-weight: 700; }
+.fa-table td { font-family: var(--mono); font-size: 13px; }
+.fa-table .fa-total { font-family: var(--serif); font-size: 22px; }
+@media (max-width: 619px) {
+  .fa-table thead th:nth-child(2), .fa-table td:nth-child(2) { display: none; }
+  .fa-table th, .fa-table td { padding: 8px 4px; }
+}
+.fa-question { margin-top: 28px; border-top: 3px solid var(--gold); background: var(--charcoal); color: var(--c-text); padding: 22px 20px 24px; }
+.fa-q { font-family: var(--serif); font-size: clamp(26px, 4vw, 38px); line-height: 1.1; margin: 0 0 16px; }
+.fa-answer { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fa-answer > div { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--c-rule); padding-left: 14px; }
+.fa-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-muted); }
+.fa-answer strong { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 6vw, 52px); line-height: 1.05; color: var(--ivory); }
+.fa-sub { font-family: var(--mono); font-size: 12px; color: var(--c-muted); }
+.fa-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.fa-btn {
+  min-height: 44px; padding: 0 18px; border: 1px solid var(--charcoal); background: var(--charcoal); color: var(--ivory);
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+}
+.fa-btn.fa-ghost { background: transparent; color: var(--charcoal); }
+
+@media (max-width: 400px) {
+  .fa-plate { gap: 8px; }
+  .fa-num { min-width: 44px; font-size: 22px; }
+  .fa-arrow { width: 36px; }
+}
