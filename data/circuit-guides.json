@@ -430,6 +430,8 @@
       ],
       "numbering_checked": "F1 timing data (Monte Carlo, 2026): 19 corners, outlines agree to 6 m RMS",
       "name": "Circuit de Monaco",
+      "corner_names": {"1": "Sainte Devote", "2": "Beau Rivage", "3": "Massenet", "4": "Casino Square", "5": "Mirabeau Superior", "6": "Fairmont Hairpin", "7": "Mirabeau Inferior", "8": "Portier", "9": "Tunnel", "10": "Nouvelle Chicane", "11": "Nouvelle Chicane", "12": "Tabac", "13": "Swimming Pool", "14": "Swimming Pool", "15": "Swimming Pool", "16": "Swimming Pool", "18": "La Rascasse", "19": "Antony Noghès"},
+      "_corner_names": "Names and numbers from F1, 'EXPLAINED: How every Monaco Grand Prix corner got its name' (formula1.com, read 28 Dec 2026). T6 is now most commonly known as the Fairmont Hairpin; T17 has no name.",
       "place": "Monte Carlo, Monaco",
       "f1db": {
         "season": 2026,

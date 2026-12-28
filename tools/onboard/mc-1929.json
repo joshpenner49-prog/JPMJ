@@ -1,0 +1,157 @@
+{
+ "src": "PATH/TO/JP-original-clip.mp4",
+ "in": 0.1,
+ "out": 80.5,
+ "line": [
+  1.7,
+  74.36
+ ],
+ "ref_t": 3.0,
+ "corners": {
+  "1": 6.0,
+  "2": 12.5,
+  "3": 14.4,
+  "4": 18.2,
+  "5": 24.0,
+  "6": 28.4,
+  "7": 32.4,
+  "8": 35.6,
+  "9": 41.8,
+  "10": 47.4,
+  "11": 49.3,
+  "12": 54.3,
+  "13": 56.2,
+  "14": 57.8,
+  "15": 59.8,
+  "16": 61.3,
+  "17": 63.4,
+  "18": 65.0,
+  "19": 69.2
+ },
+ "dirs": {
+  "1": "right",
+  "2": "right",
+  "3": "left",
+  "4": "right",
+  "5": "right",
+  "6": "left",
+  "7": "right",
+  "8": "right",
+  "9": "right",
+  "10": "left",
+  "11": "right",
+  "12": "left",
+  "13": "left",
+  "14": "right",
+  "15": "right",
+  "16": "left",
+  "17": "left",
+  "18": "right",
+  "19": "right"
+ },
+ "name": "Circuit de Monaco",
+ "short": "Monaco",
+ "facts": "MONACO  ·  3.337 KM  ·  19 CORNERS",
+ "sub": "ROUND 8 OF THE 2027 SEASON",
+ "endline": "CIRCUIT DE MONACO  ·  ONBOARD LAP",
+ "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
+ "gears": {
+  "1": 2,
+  "2": 6,
+  "3": 4,
+  "4": 2,
+  "5": 2,
+  "6": 1,
+  "7": 1,
+  "8": 1,
+  "9": 6,
+  "10": 2,
+  "11": 2,
+  "12": 4,
+  "13": 5,
+  "14": 5,
+  "15": 3,
+  "16": 3,
+  "17": 4,
+  "18": 1,
+  "19": 2
+ },
+ "_gears": "Gear through each corner in JP's lap (F1 26), all read off the wheel display (JP asked for no input, 28 Dec 2026). At 3, 5, 7 and 15 a glove covers the display at the apex: 3 is the gear shown just before it (4; the 3 seen after is braking for Casino), 5 is 2nd on both sides of the hidden apex, 7 is 1st at turn-in (2nd by exit), 15 is the 3 shown approaching the apex.",
+ "_line": "JP gave no line time. Taken where the start-light gantry passes over the car (1.7 s); the painted line is not visible in the shade. The lap ends at 74.36 s, where the frame matches the start frame (72.66 s line to line, matched from four start frames).",
+ "halo": {
+  "arch": [
+   [
+    310,
+    613
+   ],
+   [
+    395,
+    560
+   ],
+   [
+    450,
+    530
+   ],
+   [
+    530,
+    500
+   ],
+   [
+    640,
+    478
+   ],
+   [
+    750,
+    500
+   ],
+   [
+    830,
+    523
+   ],
+   [
+    885,
+    560
+   ],
+   [
+    970,
+    613
+   ]
+  ],
+  "wm_px": 13,
+  "est_px": 10,
+  "gap": 6,
+  "left_end": 562,
+  "mark": "jp-letters.png",
+  "mark_px": 18,
+  "mark_wide": 1.15,
+  "italic": 0.25,
+  "mark_x": 649,
+  "mark_n": 0,
+  "num_px": 19,
+  "num_x": 798,
+  "num_n": 0
+ },
+ "flag": "mc",
+ "names": {
+  "1": "Sainte Devote",
+  "2": "Beau Rivage",
+  "3": "Massenet",
+  "4": "Casino Square",
+  "5": "Mirabeau Superior",
+  "6": "Fairmont Hairpin",
+  "7": "Mirabeau Inferior",
+  "8": "Portier",
+  "9": "Tunnel",
+  "10": "Nouvelle Chicane",
+  "11": "Nouvelle Chicane",
+  "12": "Tabac",
+  "13": "Swimming Pool",
+  "14": "Swimming Pool",
+  "15": "Swimming Pool",
+  "16": "Swimming Pool",
+  "18": "La Rascasse",
+  "19": "Antony Noghès"
+ },
+ "_corners": "Turn-ins from tools/onboard/corners_flow.py matched in order to the F1 numbering, each checked on a contact sheet. Circuit3d gives T11 as left; the footage and the F1 map make it the right-hand exit of the Nouvelle Chicane.",
+ "_names": "F1, 'EXPLAINED: How every Monaco Grand Prix corner got its name' (formula1.com, read 28 Dec 2026). T6: the article says it is now most commonly known as the Fairmont Hairpin. T17 has no name there."
+}
