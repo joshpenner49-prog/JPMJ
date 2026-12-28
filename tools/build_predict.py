@@ -29,7 +29,10 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from generate_drivers import TEAM_COLORS, team_logo  # noqa: E402
+from generate_drivers import TEAM_COLORS, team_logo, DRIVERS as _D26  # noqa: E402
+
+# three-letter codes (stable); 2027 race numbers are not shown until F1 publishes the 2027 entry list
+CODES = {name: code for _, name, code, _ in _D26}
 
 RESULTS = os.path.join(ROOT, "data", "predict-2027-results.json")
 
@@ -129,7 +132,7 @@ def driver_cards():
         out.append(
             f'''        <label class="pk-card" style="--tc:{c}">
           <input type="radio" name="wdc" value="{esc(name)}" required>
-          <span class="pk-num" aria-hidden="true">{num}</span>
+          <span class="pk-num" aria-hidden="true">{CODES.get(name, "")}</span>
           <span class="pk-name">{esc(name)}</span>
           <span class="pk-sub">{esc(team)}</span>
         </label>''')
