@@ -169,3 +169,9 @@
   .sl-art { max-width: 420px; width: 100%; justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { [data-sl-swap], .sl-rail button i { transition: none; } }
+
+/* link to predict-2027.html */
+.sh-predict { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 14px; padding: 14px 16px; border: 1px solid var(--charcoal); background: var(--charcoal); color: var(--ivory); text-decoration: none; }
+.sh-predict b { font: 400 24px/1 var(--serif); color: var(--red); }
+.sh-predict span { font: 500 13px var(--sans); }
+.sh-predict:hover span { text-decoration: underline; text-underline-offset: 4px; }

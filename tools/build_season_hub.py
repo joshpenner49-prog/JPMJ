@@ -229,6 +229,7 @@ def main():
         <div><b>{len(grid["teams"])}</b><span>Teams</span></div>
         <div><b>{n_drivers}</b><span>Drivers</span></div>
       </div>
+      <a class="sh-predict" href="predict-{year}.html"><b>Predict {year}</b><span>Pick the Drivers' and Constructors' champions before Bahrain →</span></a>
     </div>
     <aside class="sh-new" aria-labelledby="sh-new-h">
       <h2 id="sh-new-h" class="sh-kicker">What's new for {year}</h2>

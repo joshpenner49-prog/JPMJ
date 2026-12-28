@@ -3,7 +3,7 @@
 // Update the race-week and per-race expectations each week.
 const pw = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const U = 'http://localhost:8765/';
-const PAGES = ['index.html', 'season-2027.html', 'search.html', 'ratings-2027.html', 'the-annual.html', 'circuit-guides.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
+const PAGES = ['index.html', 'season-2027.html', 'predict-2027.html', 'search.html', 'ratings-2027.html', 'the-annual.html', 'circuit-guides.html', 'archive.html', 'standings.html', 'drivers.html', 'drivers/1/index.html', 'drivers/12/index.html',
   'verdict.html', 'lightsout.html', 'raceday.html', 'about.html', 'contact.html', 'privacy.html', 'command-centre.html', 'thank-you-2026.html'];
 let pass = 0, fail = 0;
 const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.log('FAIL', name, extra || ''); };
@@ -47,6 +47,15 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
     const sm = require('fs').readFileSync(require('path').join(__dirname, '..', 'sitemap.xml'), 'utf8');
     ok('sitemap lists the circuit guides', /circuit-guide-suzuka\.html/.test(sm) && /circuit-guides\.html/.test(sm));
     ok('sitemap leaves out working files', !/\/(tools|merch|promo)\/|search\.html|template/.test(sm));
+  }
+  // Predict 2027: a Netlify form with every 2027 driver and team, locking at Bahrain FP1
+  {
+    await p.goto(U + 'predict-2027.html', { waitUntil: 'domcontentloaded' });
+    const f = await p.$eval('form[name="predict-2027"]', f => ({ net: f.hasAttribute('data-netlify'), hp: f.getAttribute('netlify-honeypot'),
+      fn: (f.querySelector('input[name="form-name"]') || {}).value, wdc: f.querySelectorAll('input[name="wdc"]').length, wcc: f.querySelectorAll('input[name="wcc"]').length }));
+    ok('predict form is a Netlify form', f.net && f.hp === 'bot-field' && f.fn === 'predict-2027', JSON.stringify(f));
+    ok('predict form has 22 drivers and 11 teams', f.wdc === 22 && f.wcc === 11, f.wdc + '/' + f.wcc);
+    ok('predict closes at Bahrain FP1', (await p.getAttribute('[data-pk-deadline]', 'data-pk-deadline')) === '2027-03-12T14:30:00+03:00');
   }
   // every internal link on every page resolves
   const links = new Set();
