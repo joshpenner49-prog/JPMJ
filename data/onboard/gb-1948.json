@@ -1,0 +1,54 @@
+{
+ "_about": "JP's onboard lap of Silverstone (2027 car, EA Sports F1 26, Time Trial, T-cam), edited with tools/onboard/render.py. Times are seconds in the edited video: the line, then each corner's turn-in, found from the footage and checked frame by frame. The lap ends where the frame matches the start frame. Gears: read off the wheel display, see tools/onboard/gb-1948.json.",
+ "video": {
+  "hls": "media/onboard/silverstone/index.m3u8",
+  "poster": "media/onboard/silverstone/poster.jpg"
+ },
+ "game": "EA Sports F1 26",
+ "mode": "Time Trial",
+ "camera": "T-cam",
+ "line": [
+  4.8,
+  94.68
+ ],
+ "corners": {
+  "1": 7.0,
+  "2": 9.9,
+  "3": 14.1,
+  "4": 17.5,
+  "5": 22.9,
+  "6": 32.2,
+  "7": 36.4,
+  "8": 44.6,
+  "9": 50.6,
+  "10": 57.3,
+  "11": 59.2,
+  "12": 61.0,
+  "13": 62.9,
+  "14": 66.3,
+  "15": 75.9,
+  "16": 84.0,
+  "17": 86.4,
+  "18": 87.35
+ },
+ "gears": {
+  "1": 7,
+  "2": 7,
+  "3": 2,
+  "4": 2,
+  "5": 4,
+  "6": 3,
+  "7": 3,
+  "8": 6,
+  "9": 7,
+  "10": 7,
+  "11": 7,
+  "12": 6,
+  "13": 6,
+  "14": 5,
+  "15": 5,
+  "16": 2,
+  "17": 2,
+  "18": 2
+ }
+}

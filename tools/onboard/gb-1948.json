@@ -1,0 +1,151 @@
+{
+ "src": "PATH/TO/JP-original-clip.mp4",
+ "in": 0.1,
+ "out": 97.4,
+ "line": [
+  4.9,
+  94.78
+ ],
+ "ref_t": 6.0,
+ "corners": {
+  "1": 7.1,
+  "2": 10.0,
+  "3": 14.2,
+  "4": 17.6,
+  "5": 23.0,
+  "6": 32.3,
+  "7": 36.5,
+  "8": 44.7,
+  "9": 50.7,
+  "10": 57.4,
+  "11": 59.3,
+  "12": 61.1,
+  "13": 63.0,
+  "14": 66.4,
+  "15": 76.0,
+  "16": 84.1,
+  "17": 86.5,
+  "18": 87.45
+ },
+ "dirs": {
+  "1": "right",
+  "2": "left",
+  "3": "right",
+  "4": "left",
+  "5": "left",
+  "6": "left",
+  "7": "right",
+  "8": "right",
+  "9": "right",
+  "10": "left",
+  "11": "right",
+  "12": "left",
+  "13": "right",
+  "14": "left",
+  "15": "right",
+  "16": "left",
+  "17": "right",
+  "18": "right"
+ },
+ "name": "Silverstone Circuit",
+ "short": "Silverstone",
+ "facts": "SILVERSTONE  ·  5.891 KM  ·  18 CORNERS",
+ "sub": "ROUND 10 OF THE 2027 SEASON",
+ "endline": "SILVERSTONE CIRCUIT  ·  ONBOARD LAP",
+ "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
+ "gears": {
+  "1": 7,
+  "2": 7,
+  "3": 2,
+  "4": 2,
+  "5": 4,
+  "6": 3,
+  "7": 3,
+  "8": 6,
+  "9": 7,
+  "10": 7,
+  "11": 7,
+  "12": 6,
+  "13": 6,
+  "14": 5,
+  "15": 5,
+  "16": 2,
+  "17": 2,
+  "18": 2
+ },
+ "_gears": "Gear through each corner in JP's lap (F1 26), all read off the wheel display (JP asked for no input, 28 Dec 2026). A glove covers the display at the apex of 4, 6, 7, 15 and 16: 4 is 2nd on both sides; 6 and 7 are the 3 shown just after the apex; 15 is the 5 shown just after the apex; 16 is 3rd at turn-in, 2nd as the glove clears.",
+ "_line": "JP gave no line time. Taken where the start-light gantry passes over the car (4.9 s). The lap ends at 94.78 s, where the frame matches the start frame (89.88 s line to line, matched from three start frames).",
+ "halo": {
+  "arch": [
+   [
+    310,
+    613
+   ],
+   [
+    395,
+    560
+   ],
+   [
+    450,
+    530
+   ],
+   [
+    530,
+    500
+   ],
+   [
+    640,
+    478
+   ],
+   [
+    750,
+    500
+   ],
+   [
+    830,
+    523
+   ],
+   [
+    885,
+    560
+   ],
+   [
+    970,
+    613
+   ]
+  ],
+  "wm_px": 13,
+  "est_px": 10,
+  "gap": 6,
+  "left_end": 562,
+  "mark": "jp-letters.png",
+  "mark_px": 18,
+  "mark_wide": 1.15,
+  "italic": 0.25,
+  "mark_x": 649,
+  "mark_n": 0,
+  "num_px": 19,
+  "num_x": 798,
+  "num_n": 0
+ },
+ "flag": "gb",
+ "names": {
+  "1": "Abbey",
+  "2": "Farm",
+  "3": "Village",
+  "4": "The Loop",
+  "5": "Aintree",
+  "6": "Brooklands",
+  "7": "Luffield",
+  "8": "Woodcote",
+  "9": "Copse",
+  "10": "Maggotts",
+  "14": "Chapel",
+  "15": "Stowe",
+  "16": "Vale",
+  "17": "Club",
+  "18": "Club"
+ },
+ "_corners": "Turn-ins from tools/onboard/corners_flow.py matched in order to the F1 numbering, each checked on a contact sheet. Club (17/18) split at the second apex kerb (87.45 s).",
+ "_names": "F1, 'EXPLAINED: How every Silverstone corner got its name' (formula1.com, read 28 Dec 2026), and the 2026 British GP circuit map (FIA). F1 gives Turns 10-14 as one sequence: Maggotts first, then Becketts, then Chapel Curve; it does not say which of 11-13 are Maggotts or Becketts, so those three are left unnamed until JP confirms."
+}

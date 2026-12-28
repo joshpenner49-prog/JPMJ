@@ -312,6 +312,8 @@
       ],
       "numbering_checked": "F1 timing data (Silverstone, 2026): 18 corners, outlines agree to 6 m RMS",
       "name": "Silverstone Circuit",
+      "corner_names": {"1": "Abbey", "2": "Farm", "3": "Village", "4": "The Loop", "5": "Aintree", "6": "Brooklands", "7": "Luffield", "8": "Woodcote", "9": "Copse", "10": "Maggotts", "14": "Chapel", "15": "Stowe", "16": "Vale", "17": "Club", "18": "Club"},
+      "_corner_names": "F1, 'EXPLAINED: How every Silverstone corner got its name' (formula1.com, read 28 Dec 2026), and the 2026 British GP circuit map (FIA). F1 gives Turns 10-14 as one sequence: Maggotts first, then Becketts, then Chapel Curve; it does not say which of 11-13 are Maggotts or Becketts, so those three are left unnamed until JP confirms.",
       "place": "Silverstone, United Kingdom",
       "f1db": {
         "season": 2026,
@@ -796,6 +798,8 @@
     },
     "ca-1978": {
       "name": "Circuit Gilles Villeneuve",
+      "corner_names": {"1": "Virage Senna", "10": "L'Epingle"},
+      "_corner_names": "F1: 'the sweeping Virage Senna at Turn 1' (formula1.com, What makes the Canadian Grand Prix special) and 'the L'Epingle hairpin at Turn 10' (formula1.com, Canada preview), both read 28 Dec 2026. The Wall of Champions is the wall at the exit of Turn 14, not the corner's name, so Turn 14 is left unnamed.",
       "place": "Montreal, Canada",
       "f1db": {
         "season": 2026,
@@ -1054,6 +1058,8 @@
     },
     "be-1925": {
       "name": "Circuit de Spa-Francorchamps",
+      "corner_names": {"1": "La Source", "2": "Eau Rouge", "3": "Raidillon", "4": "Raidillon", "5": "Les Combes", "6": "Les Combes", "7": "Malmedy", "8": "Bruxelles", "9": "Jacky Ickx Curve", "10": "Pouhon", "11": "Pouhon", "12": "Fagnes", "13": "Fagnes", "14": "Campus", "15": "Curve Paul Frere", "16": "Blanchimont", "17": "Blanchimont", "18": "Bus Stop", "19": "Bus Stop"},
+      "_corner_names": "F1, 'EXPLAINED: How every corner at the Circuit de Spa-Francorchamps got its name' (formula1.com, read 28 Dec 2026). F1 heads Turns 2-4 'Le Raidillon de l'Eau Rouge' and says Eau Rouge is only the bottom of the hill and Raidillon the climb, so 2 is Eau Rouge and 3-4 Raidillon. 14/15 are 'Campus and Curve Paul Frere' in that order.",
       "place": "Spa, Belgium",
       "f1db": {
         "season": 2026,

@@ -1,0 +1,55 @@
+{
+ "_about": "JP's onboard lap of Spa (2027 car, EA Sports F1 26, Time Trial, T-cam), edited with tools/onboard/render.py. Times are seconds in the edited video: the line, then each corner's turn-in, found from the footage and checked frame by frame. The lap ends where the frame matches the start frame. Gears: read off the wheel display, see tools/onboard/be-1925.json.",
+ "video": {
+  "hls": "media/onboard/spa-francorchamps/index.m3u8",
+  "poster": "media/onboard/spa-francorchamps/poster.jpg"
+ },
+ "game": "EA Sports F1 26",
+ "mode": "Time Trial",
+ "camera": "T-cam",
+ "line": [
+  5.16,
+  112.56
+ ],
+ "corners": {
+  "1": 8.1,
+  "2": 19.5,
+  "3": 20.7,
+  "4": 22.7,
+  "5": 35.9,
+  "6": 38.0,
+  "7": 40.3,
+  "8": 46.1,
+  "9": 52.3,
+  "10": 59.9,
+  "11": 63.0,
+  "12": 68.9,
+  "13": 71.8,
+  "14": 76.7,
+  "15": 80.8,
+  "16": 90.2,
+  "17": 94.7,
+  "18": 102.6,
+  "19": 104.7
+ },
+ "gears": {
+  "1": 2,
+  "2": 7,
+  "3": 7,
+  "4": 7,
+  "5": 4,
+  "6": 4,
+  "7": 4,
+  "8": 3,
+  "9": 4,
+  "10": 7,
+  "11": 7,
+  "13": 4,
+  "14": 3,
+  "15": 5,
+  "16": 7,
+  "17": 7,
+  "18": 2,
+  "19": 2
+ }
+}

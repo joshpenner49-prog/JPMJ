@@ -1,0 +1,45 @@
+{
+ "_about": "JP's onboard lap of Montréal (2027 car, EA Sports F1 26, Time Trial, T-cam), edited with tools/onboard/render.py. Times are seconds in the edited video: the line, then each corner's turn-in, found from the footage and checked frame by frame. The lap ends where the frame matches the start frame. Gears: read off the wheel display, see tools/onboard/ca-1978.json.",
+ "video": {
+  "hls": "media/onboard/montreal/index.m3u8",
+  "poster": "media/onboard/montreal/poster.jpg"
+ },
+ "game": "EA Sports F1 26",
+ "mode": "Time Trial",
+ "camera": "T-cam",
+ "line": [
+  3.9,
+  75.5
+ ],
+ "corners": {
+  "1": 6.6,
+  "2": 8.8,
+  "3": 17.3,
+  "4": 19.2,
+  "5": 22.2,
+  "6": 26.0,
+  "7": 28.5,
+  "8": 38.4,
+  "9": 40.3,
+  "10": 49.2,
+  "11": 54.3,
+  "12": 59.5,
+  "13": 67.7,
+  "14": 69.1
+ },
+ "gears": {
+  "2": 2,
+  "3": 3,
+  "4": 4,
+  "5": 6,
+  "6": 2,
+  "7": 2,
+  "8": 3,
+  "9": 3,
+  "10": 1,
+  "11": 2,
+  "12": 7,
+  "13": 4,
+  "14": 3
+ }
+}
