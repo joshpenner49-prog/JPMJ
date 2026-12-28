@@ -1,58 +1,6 @@
 {
- "_note": "One photo per driver code. 'source' is the photo's page. Red Bull Content Pool photos are editorial use only: articles and pages, never the Annual, merch or promo graphics. Wikimedia Commons photos need 'license' and 'license_url'.",
+ "_note": "One photo per driver code. 'source' is the photo's page. Wikimedia Commons photos need 'license' and 'license_url'. Never add Red Bull Content Pool photos here: their licence bans use with AI tools.",
  "drivers": {
-  "VER": {
-   "file": "img/photos/drivers/ver.webp",
-   "w": 1600,
-   "h": 1041,
-   "focus": "50% 56%",
-   "alt": "Max Verstappen's Red Bull RB22 on track at Yas Marina",
-   "caption": "2026 Abu Dhabi Grand Prix · Yas Marina",
-   "by": "Simon Galloway/LAT Images",
-   "agency": "Getty Images / Red Bull Content Pool",
-   "source": "https://www.redbullcontentpool.com/international/CP-P-1353870",
-   "asset": "AARIKU4NIQEPHFACUS4I",
-   "date": "2026-12-06"
-  },
-  "HAD": {
-   "file": "img/photos/drivers/had.webp",
-   "w": 1600,
-   "h": 1067,
-   "focus": "50% 64%",
-   "alt": "Isack Hadjar's Red Bull RB22 on track at Yas Marina",
-   "caption": "2026 Abu Dhabi Grand Prix · Yas Marina",
-   "by": "Dom Gibbons/LAT Images",
-   "agency": "Getty Images / Red Bull Content Pool",
-   "source": "https://www.redbullcontentpool.com/international/CP-P-1353868",
-   "asset": "AAVLRKK0YF7W7AMHR6CW",
-   "date": "2026-12-06"
-  },
-  "LAW": {
-   "file": "img/photos/drivers/law.webp",
-   "w": 1600,
-   "h": 1067,
-   "focus": "50% 64%",
-   "alt": "Liam Lawson's Racing Bulls VCARB 03 on track at Yas Marina",
-   "caption": "2026 Abu Dhabi Grand Prix · Yas Marina",
-   "by": "Dom Gibbons/LAT Images",
-   "agency": "Getty Images / Red Bull Content Pool",
-   "source": "https://www.redbullcontentpool.com/international/CP-P-1353920",
-   "asset": "AAEGHN30Y84VI0SJCD9U",
-   "date": "2026-12-06"
-  },
-  "LIN": {
-   "file": "img/photos/drivers/lin.webp",
-   "w": 1600,
-   "h": 1067,
-   "focus": "50% 44%",
-   "alt": "Arvid Lindblad's Racing Bulls VCARB 03 on track at Lusail",
-   "caption": "2026 Qatar Grand Prix · Final practice · Lusail",
-   "by": "Clive Rose/Getty Images",
-   "agency": "Getty Images / Red Bull Content Pool",
-   "source": "https://www.redbullcontentpool.com/international/CP-P-1350526",
-   "asset": "AA5CWXLCB0S8QX2PJJA2",
-   "date": "2026-11-28"
-  },
   "ANT": {
    "file": "img/photos/drivers/ant.webp",
    "w": 1600,
