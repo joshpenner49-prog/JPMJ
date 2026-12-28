@@ -197,3 +197,23 @@
 .driver-profile dd { margin: 0; font-size: 17px; color: var(--charcoal); }
 @media (max-width: 520px) { .driver-profile > div { grid-template-columns: 1fr; gap: 2px; } }
 .driver-chart .bar.zero { background: var(--grey); opacity: 0.5; }
+
+/* ---------- 2027: race number art, team logo slot, next season's seat ---------- */
+/* the car number, huge and outlined in the team colour behind the name (our own type, not a team asset) */
+/* html + child selector so it beats the themes' ".driver-hero > * { position: relative }" */
+html .driver-hero > .driver-hero-num {
+  position: absolute; right: -2vw; top: 50%; transform: translateY(-46%);
+  font: 400 clamp(200px, 25vw, 340px)/0.8 var(--serif); letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 2px var(--team-accent); opacity: 0.32;
+  pointer-events: none; user-select: none; z-index: 0;
+}
+.driver-hero-inner { position: relative; z-index: 1; }
+@media (max-width: 779px) { html .driver-hero > .driver-hero-num { top: 18px; transform: none; font-size: 58vw; opacity: 0.22; } }
+.driver-team-badge .team-logo { width: 28px; height: 28px; object-fit: contain; display: inline-block; }
+.driver-2027 {
+  display: block; width: fit-content; margin-top: 12px; padding: 5px 10px;
+  border-left: 3px solid var(--team-accent); background: var(--team-accent-dim);
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-text);
+}
+.driver-grid-card .team-logo--card { position: absolute; right: 16px; top: 16px; width: 30px; height: 30px; object-fit: contain; }
+.driver-grid-card { position: relative; }

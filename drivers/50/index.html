@@ -19,11 +19,10 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="theme-color" content="#191A1C">
 <link rel="apple-touch-icon" href="../../img/icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without blocking first paint; text shows in a size-matched fallback until they arrive -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="preload" href="../../fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts.css">
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../../race-week.css">
 <link rel="stylesheet" href="../../drivers.css">
@@ -60,6 +59,7 @@
 <main id="main" class="page-enter" tabindex="-1">
   <section class="driver-hero" id="driverHero3d">
     <div class="driver-hero-speedlines" aria-hidden="true"></div>
+    <div class="driver-hero-num" aria-hidden="true">50</div>
     <div class="wrap driver-hero-inner">
       <div class="driver-hero-text">
         <div class="rw-tag"><span class="rw-dots"><span></span><span></span></span>The 2026 Annual</div>
@@ -67,6 +67,7 @@
         <h1>Ryō Hirakawa</h1>
         <div class="driver-team-badge"><span class="chip"></span>Haas</div>
         <div class="driver-number-tag">#50 · HIR</div>
+        <div class="driver-2027">2027 · Not on the confirmed grid</div>
         <div class="stat-toggle" role="group" aria-label="Stat range">
           <button class="active" data-range="season">2026 Season</button>
           <button data-range="career">Career</button>
@@ -142,11 +143,12 @@
   </div>
   <div class="wrap footer-legal">
     <p>Some links on this site may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
+    <p>JP Motorsport Journal is an independent fan site. It is not associated with, or endorsed by, Formula 1, the FIA or any team. Team names, logos and colours belong to their owners and are used only to identify the teams.</p>
     <p>Circuit outlines from <a href="https://github.com/bacinger/f1-circuits">f1-circuits</a> by Tomislav Bacinger (<a href="../../licenses/f1-circuits-LICENSE">MIT</a>). Results and driver statistics from <a href="https://github.com/f1db/f1db">f1db</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/vendor/three-r128.min.js"></script>
 <script>window.DRIVER_TEAM_COLOR = "#B6BABD";</script>
 <script src="../../driver-hero-3d.js"></script>
 <script src="../../script.js"></script>

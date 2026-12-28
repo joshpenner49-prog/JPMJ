@@ -22,6 +22,19 @@ import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
+# Team logos are optional: drop a file named after the team's slug into
+# img/teams/ (mercedes.svg, red-bull.png, ...) and the next build shows it on
+# the driver pages and cards; without one the team-colour diamond stays.
+# Use each team's own media-kit file. See img/teams/README.md.
+TEAM_SLUGS = {
+    "Mercedes": "mercedes", "Ferrari": "ferrari", "McLaren": "mclaren", "Red Bull": "red-bull",
+    "Racing Bulls": "racing-bulls", "Alpine": "alpine", "Haas": "haas", "Audi": "audi",
+    "Williams": "williams", "Aston Martin": "aston-martin", "Cadillac": "cadillac",
+}
+TEAM_DISCLAIMER = ("JP Motorsport Journal is an independent fan site. It is not associated with, or endorsed by, "
+                   "Formula 1, the FIA or any team. Team names, logos and colours belong to their owners and are "
+                   "used only to identify the teams.")
+
 TEAM_COLORS = {
     "Mercedes": "#00A19C",
     "Ferrari": "#DC0000",
@@ -73,6 +86,8 @@ BIOS = {
 with open(os.path.join(ROOT, "data", "driver-stats.json"), encoding="utf-8") as _f:
     STATS = json.load(_f)
 BY_CODE = {d["code"]: d for d in STATS["drivers"].values()}
+with open(os.path.join(ROOT, "data", "grid-2027.json"), encoding="utf-8") as _f:
+    GRID_2027 = {dr[0]: t["team"] for t in json.load(_f)["teams"] for dr in t["drivers"]}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 
@@ -104,6 +119,28 @@ def profile_rows(p):
     return "\n".join(f"      <div><dt>{k}</dt><dd>{html_escape(v)}</dd></div>" for k, v in rows)
 
 
+def team_logo(team, prefix):
+    """The team's logo file in img/teams/ if JP has added one, else None."""
+    slug = TEAM_SLUGS[team]
+    for ext in ("svg", "png", "webp"):
+        if os.path.exists(os.path.join(ROOT, "img", "teams", f"{slug}.{ext}")):
+            return f"{prefix}img/teams/{slug}.{ext}"
+    return None
+
+
+def team_mark(team, prefix, cls="team-logo"):
+    src = team_logo(team, prefix)
+    if src:
+        return f'<img class="{cls}" src="{src}" alt="{html_escape(team)} logo" width="28" height="28" loading="lazy">'
+    return '<span class="chip"></span>'
+
+
+def seat_2027(name):
+    """'2027 · <team>' from data/grid-2027.json, or that the driver isn't on it."""
+    team = GRID_2027.get(name)
+    return f"2027 · {html_escape(team)}" if team else "2027 · Not on the confirmed grid"
+
+
 def html_escape(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -121,6 +158,9 @@ def render_driver(template, d):
         "{{NAME}}": name,
         "{{FIRST_NAME}}": first_name,
         "{{TEAM}}": team,
+        "{{TEAM_MARK}}": team_mark(team, "../../"),
+        "{{SEAT_2027}}": seat_2027(name),
+        "{{TEAM_DISCLAIMER}}": TEAM_DISCLAIMER,
         "{{NUMBER}}": str(number),
         "{{CODE}}": code,
         "{{TEAM_COLOR}}": color,
@@ -150,9 +190,10 @@ def render_list_card(d):
     color = TEAM_COLORS[team]
     quick = f"{wins} win{'s' if wins != 1 else ''} · {podiums} podium{'s' if podiums != 1 else ''}" if (wins or podiums) else f"{points} pts this season"
     return f'''      <a class="driver-grid-card" href="drivers/{number}/index.html" data-name="{name.lower()}" data-team="{team.lower()}">
-        <div class="team-chip" style="background:{color};"></div>
+        <div class="team-chip" style="background:{color};"></div>{(chr(10) + "        " + team_mark(team, "", "team-logo team-logo--card")) if team_logo(team, "") else ""}
         <h3>{name}</h3>
         <div class="team-name">{team} · #{number}</div>
+        <div class="team-name">{seat_2027(name)}</div>
         <div class="quick-stat"><strong>{quick}</strong></div>
       </a>'''
 
@@ -172,7 +213,7 @@ def main():
     cards = "\n".join(render_list_card(d) for d in DRIVERS)
     with open(os.path.join(ROOT, "drivers-list-template.html"), encoding="utf-8") as f:
         list_template = f.read()
-    list_html = list_template.replace("{{DRIVER_CARDS}}", cards)
+    list_html = list_template.replace("{{DRIVER_CARDS}}", cards).replace("{{TEAM_DISCLAIMER}}", TEAM_DISCLAIMER)
     with open(os.path.join(ROOT, "drivers.html"), "w", encoding="utf-8") as f:
         f.write(list_html)
 
