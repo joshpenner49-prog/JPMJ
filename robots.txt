@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /tools/
+Disallow: /merch/
+Disallow: /promo/
+Disallow: /search.html
+
+Sitemap: https://jpmotorsportjournal.com/sitemap.xml

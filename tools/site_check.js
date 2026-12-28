@@ -42,6 +42,12 @@ const ok = (name, cond, extra) => { cond ? pass++ : fail++; if (!cond) console.l
     ok('festive layer comes off on its date', (await p2.$eval('html', e => e.hasAttribute('data-festive'))) === false);
     await c2.close();
   }
+  // search engines: the sitemap lists the guides and none of the working files (tools/build_sitemap.py)
+  {
+    const sm = require('fs').readFileSync(require('path').join(__dirname, '..', 'sitemap.xml'), 'utf8');
+    ok('sitemap lists the circuit guides', /circuit-guide-suzuka\.html/.test(sm) && /circuit-guides\.html/.test(sm));
+    ok('sitemap leaves out working files', !/\/(tools|merch|promo)\/|search\.html|template/.test(sm));
+  }
   // every internal link on every page resolves
   const links = new Set();
   for (const pg of PAGES) {
