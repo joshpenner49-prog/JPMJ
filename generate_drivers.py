@@ -25,7 +25,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # Team logos are optional: drop a file named after the team's slug into
 # img/teams/ (mercedes.svg, red-bull.png, ...) and the next build shows it on
 # the driver pages and cards; without one the team-colour diamond stays.
-# Use each team's own media-kit file. See img/teams/README.md.
+# The current files are the team logos from each team's page on formula1.com.
+# See img/teams/README.md.
 TEAM_SLUGS = {
     "Mercedes": "mercedes", "Ferrari": "ferrari", "McLaren": "mclaren", "Red Bull": "red-bull",
     "Racing Bulls": "racing-bulls", "Alpine": "alpine", "Haas": "haas", "Audi": "audi",
@@ -119,17 +120,20 @@ def profile_rows(p):
     return "\n".join(f"      <div><dt>{k}</dt><dd>{html_escape(v)}</dd></div>" for k, v in rows)
 
 
-def team_logo(team, prefix):
-    """The team's logo file in img/teams/ if JP has added one, else None."""
+def team_logo(team, prefix, on_dark=False):
+    """The team's logo file in img/teams/, else None. on_dark prefers a
+    '<slug>-on-dark' version (for logos that are dark themselves)."""
     slug = TEAM_SLUGS[team]
-    for ext in ("svg", "png", "webp"):
-        if os.path.exists(os.path.join(ROOT, "img", "teams", f"{slug}.{ext}")):
-            return f"{prefix}img/teams/{slug}.{ext}"
+    names = ([f"{slug}-on-dark"] if on_dark else []) + [slug]
+    for name in names:
+        for ext in ("svg", "png", "webp"):
+            if os.path.exists(os.path.join(ROOT, "img", "teams", f"{name}.{ext}")):
+                return f"{prefix}img/teams/{name}.{ext}"
     return None
 
 
-def team_mark(team, prefix, cls="team-logo"):
-    src = team_logo(team, prefix)
+def team_mark(team, prefix, cls="team-logo", on_dark=False):
+    src = team_logo(team, prefix, on_dark)
     if src:
         return f'<img class="{cls}" src="{src}" alt="{html_escape(team)} logo" width="28" height="28" loading="lazy">'
     return '<span class="chip"></span>'
@@ -158,7 +162,7 @@ def render_driver(template, d):
         "{{NAME}}": name,
         "{{FIRST_NAME}}": first_name,
         "{{TEAM}}": team,
-        "{{TEAM_MARK}}": team_mark(team, "../../"),
+        "{{TEAM_MARK}}": team_mark(team, "../../", on_dark=True),
         "{{SEAT_2027}}": seat_2027(name),
         "{{TEAM_DISCLAIMER}}": TEAM_DISCLAIMER,
         "{{NUMBER}}": str(number),
