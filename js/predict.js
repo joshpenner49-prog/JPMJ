@@ -54,8 +54,6 @@
     if (r) r.checked = true;
   });
   if (st.wdc && st.wcc && st.sent) showDone();
-  // arrived back from a no-JavaScript-style post
-  if (/[?&]sent=1/.test(location.search) && st.wdc) showDone();
 
   done.querySelector("[data-pk-again]").addEventListener("click", function () {
     done.hidden = true;

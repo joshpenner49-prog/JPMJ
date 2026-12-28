@@ -60,3 +60,6 @@
   .pk-name { font-size: 13.5px; }
   .pk-rgrid { grid-template-columns: 1fr; gap: 28px; }
 }
+/* shown only after a no-JavaScript post, when Netlify sends the reader back to #pk-thanks */
+.pk-thanks { display: none; border-top: 2px solid var(--charcoal); margin-top: 28px; padding: 28px 0 8px; }
+.pk-thanks:target { display: block; }
