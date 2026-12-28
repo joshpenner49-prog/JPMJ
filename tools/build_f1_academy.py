@@ -180,6 +180,7 @@ def shell_parts(title, desc, canonical, prefix=""):
     head_end = shell.index("<title>")
     header = shell[shell.index("<body>"):shell.index('<main id="main"')]
     header = header.replace(' class="active" aria-current="page"', "")
+    header = header.replace('<a href="f1-academy.html">F1 Academy</a>', '<a href="f1-academy.html" class="active" aria-current="page">F1 Academy</a>')
     footer = shell[shell.index("<footer"):shell.index("</footer>") + len("</footer>")]
     if prefix:
         # pages one folder down: make the shell's relative links climb out
