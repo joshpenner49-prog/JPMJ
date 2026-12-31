@@ -17,7 +17,7 @@ const WHY_NOT = {
 };
 
 /** Words for the tower status, where it explains a missing car better than the position does. */
-const STATUS_WORDS = {
+export const STATUS_WORDS = {
   not_started: "Not started", retired: "Retired", dns: "Did not start", dsq: "Disqualified",
   finished: "Finished", eliminated: "Eliminated", waiting: "Waiting", no_timing: "No timing",
   running: "Running", out_lap: "Out lap", pit: "In the pits", suspended: "Suspended",

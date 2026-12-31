@@ -12,6 +12,9 @@ import { ReplaySource } from "../src/replay.mjs";
 import { carView } from "../app/view/states.mjs";
 import { projection } from "../app/view/map.mjs";
 import { towerCells } from "../app/view/tower-cells.mjs";
+import { driverModel } from "../app/view/driver-model.mjs";
+import { rcModel } from "../app/view/rc-model.mjs";
+import { sessionModel } from "../app/view/session-model.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -83,6 +86,61 @@ async function compare(page, id) {
   if (lap !== wantLap) bad.push(`header lap "${lap}" vs engine "${wantLap}"`);
   return { T, bad, snap, drawn, mapStatus, tower, flag };
 }
+
+/** Compare the side column as on screen with the panel models built here from the engine's snapshot. */
+async function compareSide(page, id) {
+  const got = await page.evaluate(() => ({ T: window.__pw.last.T, status: window.__pw.last.status, side: window.__pw.side(), selected: window.__pw.selected,
+    towerSel: [...document.querySelectorAll(".tw-row.is-sel")].map((r) => Number(r.dataset.driver)) }));
+  const { T, side } = got;
+  const e = await engine(id);
+  const snap = await truth(id, T);
+  const bad = [];
+  if (side.loading) bad.push("side column still loading although the moment is loaded");
+  if (!side.visible) bad.push(`pane ${side.tab} not visible`);
+  if (got.selected !== null && got.towerSel.join() !== String(got.selected)) bad.push(`tower selection ${got.towerSel} vs selected ${got.selected}`);
+  if (side.tab === "driver") {
+    const row = got.selected === null ? null : snap.tower.find((r) => r.driver === got.selected);
+    if (!row) { if (side.driver) bad.push("driver panel shown with nothing selected"); return { T, bad, snap, side }; }
+    if (!side.driver || side.driver.driver !== row.driver) { bad.push(`driver panel for ${side.driver && side.driver.driver}, selected ${row.driver}`); return { T, bad, snap, side }; }
+    const m = driverModel(row, snap, T, e.manifest.streams);
+    const want = { number: m.number, name: m.name, code: m.code, team: m.team, pos: m.pos, pos_note: m.pos_note, status: m.status, location: m.location, location_detail: m.location_detail,
+      sector_lap: m.sector_lap ? `Lap ${m.sector_lap}` : "Sectors", rc_n: String(m.rc.length) };
+    for (const t of m.timing) want["t:" + t.k] = t.t;
+    for (const x of m.sectors) want["s:" + x.k] = x.t;
+    if (m.pits_note) want.pits_note = m.pits_note;
+    for (const [k, v] of Object.entries(want)) if (side.driver.fields[k] !== v) bad.push(`${m.code} panel ${k}: "${side.driver.fields[k]}" vs engine "${v}"`);
+    for (const t of m.timing) if ((side.driver.cls["t:" + t.k] || "") !== (t.cls || "")) bad.push(`${m.code} panel ${t.k} mark "${side.driver.cls["t:" + t.k]}" vs "${t.cls}"`);
+    const wantStints = m.stints.map((x) => `${x.letter}${x.laps}${x.used}`);
+    if (side.driver.stints.join("|") !== wantStints.join("|")) bad.push(`${m.code} stints ${side.driver.stints} vs ${wantStints}`);
+    const wantPits = m.pits.map((p) => [p.n, p.lap, p.exit, p.lane, p.stop].join(" "));
+    if (side.driver.pits.map((r) => r.join(" ")).join("|") !== wantPits.join("|")) bad.push(`${m.code} pits ${JSON.stringify(side.driver.pits)} vs ${wantPits}`);
+    if (side.driver.rc.join() !== m.rc.map((r) => r.id).join()) bad.push(`${m.code} race control ${side.driver.rc.length} vs ${m.rc.length}`);
+  } else if (side.tab === "rc") {
+    const filter = side.filter || "all";
+    const m = rcModel(snap.race_control, e.manifest.drivers, filter, got.selected);
+    if (side.rc.length !== m.items.length) bad.push(`race control: ${side.rc.length} messages on screen, engine ${m.items.length} (filter ${filter})`);
+    m.items.forEach((it, i) => {
+      const g = side.rc[i];
+      if (!g) return;
+      const w = { id: it.id, t: new Date(it.t).toISOString().slice(11, 19), lap: it.lap, type: it.type, src: it.type_source, msg: it.message, cars: it.cars.map((c) => [c.driver, c.source]) };
+      for (const k of Object.keys(w)) if (JSON.stringify(g[k]) !== JSON.stringify(w[k])) bad.push(`race control #${i} ${k}: ${JSON.stringify(g[k])} vs ${JSON.stringify(w[k])}`);
+    });
+    if (side.rc.some((g) => !snap.race_control.find((x) => x.id === g.id))) bad.push("race control shows a message the engine does not have at T");
+  } else if (side.tab === "session") {
+    const m = sessionModel(snap, e.manifest, T, got.status);
+    const sec = Object.fromEntries(side.session);
+    const want = m.streams.map((r) => [r.k, r.v]);
+    if (JSON.stringify(sec["Data at this moment"]) !== JSON.stringify(want)) bad.push(`streams ${JSON.stringify(sec["Data at this moment"])} vs ${JSON.stringify(want)}`);
+    const sess = m.session.map((r) => [r.k, r.v]);
+    if (JSON.stringify(sec["Session"]) !== JSON.stringify(sess)) bad.push(`session ${JSON.stringify(sec["Session"])} vs ${JSON.stringify(sess)}`);
+    const counts = `${m.positions.current} current${m.positions.delayed} delayed${m.positions.none} not on the map`;
+    if ((side.counts || "").replace(/\s+/g, "") !== counts.replace(/\s+/g, "")) bad.push(`position counts "${side.counts}" vs "${counts}"`);
+    const limits = [...m.limits, ...m.standing];
+    if (side.limits.join("|") !== limits.join("|")) bad.push("limitations differ");
+  }
+  return { T, bad, snap, side };
+}
+async function both(page, id) { const a = await compare(page, id), b = await compareSide(page, id); return { ...a, side: b.side, bad: [...a.bad, ...b.bad] }; }
 
 async function open(browser, id, q = "", vp = { width: 1600, height: 900 }) {
   const page = await browser.newPage({ viewport: vp });
@@ -242,8 +300,11 @@ try {
     const during = await page.evaluate(() => ({ drawn: window.__pw.drawn(), status: document.querySelector('[data-bind="map-status"]').textContent, hidden: document.querySelector('[data-bind="map-status"]').hidden, T: window.__pw.last && window.__pw.last.T, pos: document.querySelector(".pw").dataset.positions }));
     const shown = Object.values(during.drawn).filter((d) => d.shown).length;
     check("While positions load: no car on the map, a loading notice shown", shown === 0 && !during.hidden && /load/i.test(during.status), `${shown} shown; notice "${during.status}"; positions ${during.pos}`);
-    const off = await page.evaluate(() => document.querySelector('[data-bind="offmap"]').textContent);
-    check("While positions load: the off-map list says why", /Loading positions/.test(off), off.slice(0, 80));
+    await page.evaluate(() => window.__pw.tab("session"));
+    await page.waitForTimeout(100);
+    const off = await page.evaluate(() => { const e = document.querySelector('[data-k="off"]'); const st = Object.fromEntries(window.__pw.side().session)["Data at this moment"].find(([k]) => k === "Car positions"); return (e ? e.textContent : "(no list)") + " | " + (st ? st[1] : ""); });
+    check("While positions load: the session panel lists every car as loading and says positions are loading", /Loading positions/.test(off) && /\| Loading$/.test(off), off.slice(0, 80) + "…" + off.slice(-20));
+    await page.evaluate(() => window.__pw.tab("rc"));
     await shot(page, "6-loading.png");
     await page.waitForFunction((t) => window.__pw.ready && window.__pw.last.T === t, T, { timeout: 30000 });
     const r = await compare(page, id);
@@ -276,9 +337,11 @@ try {
     const page = await open(browser, id, `&t=${T}`);
     await jump(page, T);
     const r = await compare(page, id);
-    const loc = await page.evaluate(() => [...document.querySelectorAll(".pw-fresh dt")].map((d) => d.textContent + "=" + d.nextElementSibling.textContent).join(", "));
+    await page.evaluate(() => window.__pw.tab("session"));
+    await page.waitForTimeout(100);
+    const loc = await page.evaluate(() => Object.fromEntries(window.__pw.side().session)["Data at this moment"].map(([k, v]) => k + "=" + v).join(", "));
     const kinds = new Set(Object.values(r.drawn).filter((d) => d.draw).map((d) => d.kind));
-    check("Hungary 2026 (locations withheld): no derived state drawn, panel says withheld", r.bad.length === 0 && kinds.size === 1 && kinds.has("unknown") && /Locations=Withheld/.test(loc), `kinds ${[...kinds]}; ${loc}`);
+    check("Hungary 2026 (locations withheld): no derived state drawn, panel says withheld", r.bad.length === 0 && kinds.size === 1 && kinds.has("unknown") && /Car locations=Withheld/.test(loc), `kinds ${[...kinds]}; ${loc}`);
     await shot(page, "8-hungary-withheld.png");
     await page.close();
   }
@@ -431,6 +494,199 @@ try {
     await jump(q, iso(moment("mc02")));
     await shot(q, "14-qualifying-tower.png");
     await q.close();
+  }
+
+  // ---------- 15. driver panel: selection from the map, the tower and race control (1E) ----------
+  {
+    const id = "11326";
+    const page = await open(browser, id, "&t=" + moment("gb10"), { width: 1920, height: 1080 });
+    await jump(page, iso(moment("gb10")));
+    const bad = [];
+    // click a car on the map
+    const target = (await truth(id, iso(moment("gb10")))).tower[3];
+    const at = await page.evaluate((d) => { const c = document.querySelector(`.car[data-driver="${d}"]`) || [...document.querySelectorAll(".car")].find((g) => g.__d === d); const r = (c || document.body).getBoundingClientRect(); return c ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; }, target.driver);
+    if (at) await page.mouse.click(at.x, at.y); else await page.evaluate((d) => window.__pw.select(d), target.driver);
+    await page.waitForTimeout(150);
+    let r = await both(page, id);
+    const viaMap = r.side.tab === "driver" && r.side.driver && r.side.driver.driver === target.driver;
+    bad.push(...r.bad);
+    // click another row in the tower
+    const other = r.snap.tower[0];
+    await page.locator(`.tw-row[data-driver="${other.driver}"]`).click();
+    await page.waitForTimeout(150);
+    r = await both(page, id);
+    const viaTower = r.side.driver && r.side.driver.driver === other.driver;
+    bad.push(...r.bad);
+    // pick a car from a race-control message
+    await page.evaluate(() => window.__pw.tab("rc"));
+    await page.waitForTimeout(100);
+    const chip = page.locator(".rc-list .ps-car").first();
+    const chipCar = Number(await chip.getAttribute("data-car"));
+    await chip.click();
+    await page.waitForTimeout(150);
+    r = await both(page, id);
+    const viaRc = r.side.tab === "driver" && r.side.driver && r.side.driver.driver === chipCar;
+    bad.push(...r.bad);
+    // the selection follows the replay: seek back and forward, then play
+    for (const m of ["gb07", "gb23", "gb24"]) { await jump(page, iso(moment(m))); bad.push(...(await both(page, id)).bad.map((b) => `${m} ${b}`)); }
+    await page.evaluate(() => window.__pw.play(16));
+    for (let i = 0; i < 12; i++) { await page.waitForTimeout(300); const x = await both(page, id); bad.push(...x.bad.map((b) => `${new Date(x.T).toISOString().slice(11, 19)} ${b}`)); }
+    await page.evaluate(() => window.__pw.pause());
+    // Escape clears the selection and returns to the previous tab
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(100);
+    const after = await page.evaluate(() => ({ sel: window.__pw.selected, tab: window.__pw.side().tab, rows: document.querySelectorAll(".tw-row.is-sel").length }));
+    check("Driver panel opens from a map click, a tower row and a race-control car link, and follows seeking and 16× playback: every value equals the engine", viaMap && viaTower && viaRc && bad.length === 0, `${viaMap}/${viaTower}/${viaRc}; ${bad.slice(0, 3).join("; ")}`);
+    check("Escape clears the selection everywhere and returns to the previous tab", after.sel === null && after.tab === "rc" && after.rows === 0, JSON.stringify(after));
+    await page.close();
+  }
+
+  // ---------- 16. driver panel through a pit stop, a retirement and the finish ----------
+  {
+    const id = "11326";
+    const end = await truth(id, iso(moment("gb21")));
+    const st = end.tower.flatMap((row) => row.pits.history.map((p) => ({ driver: row.driver, code: row.code, ...p }))).find((p) => p.entry_t && p.exit_t && p.entry_t > iso(moment("gb11")));
+    const page = await open(browser, id, `&t=${st.entry_t - 5000}&sel=${st.driver}`, { width: 1920, height: 1080 });
+    const bad = [];
+    const seen = [];
+    for (const t of [st.entry_t - 5000, Math.round((st.entry_t + st.exit_t) / 2), st.exit_t + 3000]) {
+      await jump(page, t);
+      const r = await both(page, id);
+      bad.push(...r.bad);
+      seen.push([r.side.driver.fields.status, r.side.driver.pits.length, r.side.driver.fields.pits_note || ""]);
+    }
+    const okStop = seen[1][0] === "In the pits" && seen[1][2] === "In the pit lane now" && seen[2][1] === seen[0][1] + 1 && seen[1][1] === seen[0][1];
+    check(`Pit stop in the driver panel (${st.code}): in the pits during the stop; the stop is listed only once the car has left the pit lane; all values equal the engine`, okStop && bad.length === 0, `${JSON.stringify(seen)}; ${bad.slice(0, 3).join("; ")}`);
+    // retirement and finish
+    const fin = await truth(id, iso(moment("gb20")));
+    const winner = fin.tower[0], ret = fin.tower.find((x) => x.status === "retired");
+    const res = [];
+    for (const d of [winner.driver, ret.driver]) {
+      await page.evaluate((x) => window.__pw.select(x), d);
+      await jump(page, iso(moment("gb20")));
+      const r = await both(page, id);
+      bad.push(...r.bad);
+      res.push(await page.evaluate(() => [...document.querySelectorAll(".pd-result dd")].map((e) => e.textContent).join(" / ")));
+      if (d === winner.driver) await shot(page, "16-driver-winner.png");
+    }
+    check(`Finish: the winner's panel shows the official result, a retired car's shows DNF (${winner.code}, ${ret.code}); all values equal the engine`, /^P1 \/ Classified \/ Winner/.test(res[0]) && /Did not finish/.test(res[1]) && bad.length === 0, `${res.join(" | ")}; ${bad.slice(0, 2).join("; ")}`);
+    await page.close();
+  }
+
+  // ---------- 17. race control: the feed at every moment, filters, seeking back, a red flag ----------
+  {
+    const id = "9636";
+    const page = await open(browser, id, "&t=" + moment("sp02") + "&tab=rc", { width: 1920, height: 1080 });
+    const bad = [];
+    for (const m of ["sp01", "sp03", "sp06", "sp08", "sp11", "sp04", "sp13"]) {
+      await jump(page, iso(moment(m)));
+      bad.push(...(await both(page, id)).bad.map((b) => `${m} ${b}`));
+    }
+    // filters
+    for (const f of ["track", "stewards", "limits", "blue", "other", "all"]) {
+      await page.locator(`.rc-f[data-filter="${f}"]`).click();
+      await page.waitForTimeout(80);
+      bad.push(...(await compareSide(page, id)).bad.map((b) => `filter ${f}: ${b}`));
+    }
+    check("Race control (São Paulo 2024): at 7 moments forwards and backwards, and under every filter, the feed equals the engine message for message: text, time, lap, type and cars", bad.length === 0, bad.slice(0, 3).join("; "));
+    // the red flag: absent one second before, at the top one second after, with the header in the same frame
+    await jump(page, iso(moment("sp06")));
+    const before = await page.evaluate(() => window.__pw.side().rc.some((m) => m.msg === "RED FLAG"));
+    await jump(page, iso(moment("sp08")));
+    const r = await both(page, id);
+    // messages published in the same second keep race control's own order (here RED FLAG, then a sector clear)
+    const newest = r.side.rc.filter((m) => m.t === r.side.rc[0].t);
+    const top = newest.find((m) => m.msg === "RED FLAG");
+    check("Red flag message: not shown before it was published, among the newest once it was, marked as a flag published by race control, with the header red in the same frame", !before && top && top.type === "Red flag" && top.src === "provider" && r.side.rc[0].t === moment("sp07").slice(11, 19) && /red/i.test(r.flag), `before ${before}; newest ${JSON.stringify(newest.map((m) => m.msg))}; flag ${r.flag}`);
+    await shot(page, "17-race-control-red-flag.png");
+    // play through the stoppage at 8x: feed, tower, map and header together
+    await jump(page, iso(moment("sp05")));
+    await page.evaluate(() => window.__pw.play(8));
+    const pb = [];
+    for (let i = 0; i < 12; i++) { await page.waitForTimeout(300); const x = await both(page, id); pb.push(...x.bad); }
+    await page.evaluate(() => window.__pw.pause());
+    check("Playback at 8× across the red flag: race control, tower, map and header equal the engine at every check", pb.length === 0, pb.slice(0, 3).join("; "));
+    await page.close();
+  }
+
+  // ---------- 18. session information: a clean session and one with withheld locations ----------
+  {
+    const bad = [];
+    const a = await open(browser, "11326", "&t=" + moment("gb09") + "&tab=session", { width: 1920, height: 1080 });
+    await jump(a, iso(moment("gb09")));
+    bad.push(...(await both(a, "11326")).bad);
+    await a.close();
+    const h = await open(browser, "11342", "&t=" + moment("hu01") + "&tab=session", { width: 1920, height: 1080 });
+    await jump(h, iso(moment("hu01")));
+    const r = await both(h, "11342");
+    bad.push(...r.bad);
+    const sec = Object.fromEntries(r.side.session);
+    const loc = (sec["Data at this moment"] || []).find(([k]) => k === "Car locations");
+    const badge = await h.evaluate(() => document.querySelector('[data-bind="tab-session"]').textContent);
+    check("Session information equals the manifest and the engine at the moment shown (Silverstone, Hungary)", bad.length === 0, bad.slice(0, 3).join("; "));
+    check("Hungary: withheld locations, delayed positions and the reason are stated, the first limitation, and flagged on the tab", loc && loc[1] === "Withheld" && /withheld/i.test(r.side.limits[0]) && badge === "!", `${JSON.stringify(loc)}; ${r.side.counts}; badge "${badge}"`);
+    await shot(h, "18-session-hungary.png");
+    await h.close();
+  }
+
+  // ---------- 19. failures: data still loading, and positions that fail to load ----------
+  {
+    const id = "11326";
+    const page = await open(browser, id, "&t=" + moment("gb07") + "&sel=16", { width: 1920, height: 1080 });
+    await page.route("**/pack/11326/core/**", async (route) => { await new Promise((res) => setTimeout(res, 2500)); route.continue(); });
+    await page.route("**/pack/11326/kf/**", async (route) => { await new Promise((res) => setTimeout(res, 2500)); route.continue(); });
+    await page.evaluate((t) => window.__pw.jump(t), iso(moment("gb16")));
+    await page.waitForTimeout(600);
+    const during = await page.evaluate(() => ({ s: window.__pw.side().loading, mask: !document.querySelector('[data-bind="side-mask"]').hidden, coverd: getComputedStyle(document.querySelector('[data-bind="side-mask"]')).position }));
+    await shot(page, "19-loading-side.png");
+    await page.waitForFunction((t) => window.__pw.ready && window.__pw.last.T === t && window.__pw.last.snapshot, iso(moment("gb16")), { timeout: 30000 });
+    const r = await both(page, id);
+    check("Jump to an unloaded moment: the side panels hide their values behind a loading notice, then equal the engine once loaded", during.s && during.mask && r.bad.length === 0, `${JSON.stringify(during)}; ${r.bad.slice(0, 2).join("; ")}`);
+    await page.unrouteAll();
+    // a position file that fails: the session panel says so; timing still shown
+    await page.route("**/pack/11326/pos/**", (route) => route.fulfill({ status: 500, body: "fail" }));
+    await page.evaluate(() => window.__pw.tab("session"));
+    await page.evaluate((t) => window.__pw.jump(t), iso(moment("gb18")));
+    let failed = null;
+    try {
+      await page.waitForFunction(() => window.__pw.last && window.__pw.last.status.positions === "error" && window.__pw.last.snapshot, null, { timeout: 15000 });
+      failed = await page.evaluate(() => ({ st: Object.fromEntries(window.__pw.side().session)["Data at this moment"].find(([k]) => k === "Car positions"), cars: Object.values(window.__pw.drawn()).filter((d) => d.shown).length, mapStatus: document.querySelector('[data-bind="map-status"]').textContent, rows: window.__pw.tower().length }));
+    } catch { failed = { timeout: true }; }
+    check("Positions that fail to load: no cars drawn, the map and the session panel say so, the timing tower still shows timing", failed && failed.st && failed.st[1] === "Failed to load" && failed.cars === 0 && /failed/i.test(failed.mapStatus) && failed.rows > 0, JSON.stringify(failed));
+    await shot(page, "19-positions-failed.png");
+    await page.unrouteAll();
+    await page.close();
+  }
+
+  // ---------- 20. panel layouts: beside the map on laptops, tabs on phones ----------
+  {
+    const out = [];
+    for (const [name, vp] of [["1600", { width: 1600, height: 900 }], ["1280", { width: 1280, height: 720 }]]) {
+      const page = await open(browser, "11326", "&t=" + moment("gb13") + "&sel=12", vp);
+      await jump(page, iso(moment("gb13")));
+      const r = await both(page, "11326");
+      const m = await page.evaluate(() => { const map = document.querySelector(".pw-mapwrap").getBoundingClientRect(), side = document.querySelector(".pw-side").getBoundingClientRect(); return { mapRight: Math.round(map.right), sideLeft: Math.round(side.left), sideW: Math.round(side.width), overflowX: document.documentElement.scrollWidth > innerWidth + 1 }; });
+      out.push(`${name}: ${JSON.stringify(m)}`);
+      if (!(m.mapRight <= m.sideLeft + 1 && m.sideW >= 320 && !m.overflowX && r.bad.length === 0)) out.push(`FAIL ${name} ${r.bad.slice(0, 2).join("; ")}`);
+      await shot(page, `20-panels-${name}.png`);
+      await page.close();
+    }
+    check("Laptops (1600, 1280): selecting a car opens the panels beside the map, never over it; no sideways scroll; values equal the engine", !out.some((x) => x.startsWith("FAIL")), out.join(" | "));
+    const ph = await open(browser, "11326", "&t=" + moment("gb13"), { width: 390, height: 844 });
+    await jump(ph, iso(moment("gb13")));
+    const t0 = await ph.evaluate(() => ({ tab: window.__pw.side().tab, tower: getComputedStyle(document.querySelector(".pw-tower")).display }));
+    await ph.locator('.tw-row[data-driver="12"]').click();
+    await ph.waitForTimeout(150);
+    const r = await both(ph, "11326");
+    const t1 = await ph.evaluate(() => ({ tab: window.__pw.side().tab, tower: getComputedStyle(document.querySelector(".pw-tower")).display, overflowX: document.documentElement.scrollWidth > innerWidth + 1 }));
+    await shot(ph, "20-phone-driver.png");
+    await ph.locator('[data-tab="rc"]').click();
+    await ph.waitForTimeout(100);
+    const r2 = await compareSide(ph, "11326");
+    await ph.locator('[data-tab="timing"]').click();
+    const t2 = await ph.evaluate(() => getComputedStyle(document.querySelector(".pw-tower")).display);
+    check("Phone: tabs under the map; tapping a driver in the timing list opens their panel; race control and timing one tap away; values equal the engine", t0.tab === "timing" && t0.tower !== "none" && t1.tab === "driver" && t1.tower === "none" && !t1.overflowX && t2 !== "none" && r.bad.length === 0 && r2.bad.length === 0, `${JSON.stringify([t0, t1, t2])}; ${[...r.bad, ...r2.bad].slice(0, 2).join("; ")}`);
+    await ph.close();
   }
 
   // ---------- 9. layouts ----------

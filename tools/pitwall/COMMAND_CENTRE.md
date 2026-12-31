@@ -1,4 +1,4 @@
-# JP Pit Wall replay command centre (Phases 1C and 1D)
+# JP Pit Wall replay command centre (Phases 1C, 1D and 1E)
 
 Private. Run locally only:
 
@@ -19,6 +19,9 @@ src/ (1A/1B engine, unchanged in role)   app/ (view layer, new)
   geometry    pit lane (in the package)      view/states.mjs  map state → presentation, pure
                                              view/tower.mjs, tower-cells.mjs  timing tower (cells pure)
                                              view/timeline.mjs                replay timeline
+                                             view/driver-model, rc-model, session-model  panels (pure)
+                                             view/panels.mjs                  panel rendering
+  src/racecontrol.mjs  which cars a race-control message is about (engine side)
 ```
 
 - The controller owns only the clock. Every frame it asks `ReplaySource.snapshot(T)` and passes the
@@ -112,5 +115,75 @@ Fixes found by these checks: a one-frame gap when playback crossed into a new po
 playback holds until the chunk is in); the timeline moved under the pointer when "Loading" appeared;
 the hidden session drawer made narrower desktops scroll sideways.
 
-Not done (later milestones): driver panels, the full race-control feed and status panels (1E);
-hosting (1F). Lap-by-lap jumps are not offered: the next lap's start is not known before it happens.
+Lap-by-lap jumps are not offered: the next lap's start is not known before it happens.
+
+## 1E: driver panel, race control, session information
+
+**Layout.** One side column with three tabs: Driver, Race control, Session. 1700 px and wider: always
+shown (380 px). 861 to 1699 px: shown on demand ("Panels" on the map, or by selecting a car) *beside*
+the map, which shrinks to make room: no car is ever covered. Phones: one tab bar under the map
+(Timing, Driver, Race control, Session); the tower is the Timing tab. Selecting a car (map, tower,
+a car link in race control, the roster in the empty Driver tab, the "not on the map" list) opens
+the Driver tab; Escape or the × clears it and returns to the previous tab. Selection, tab and filter
+changes redraw at once, from the same snapshot as everything else.
+
+**Driver panel** (`view/driver-model.mjs`, pure): number, name, code, team, position and where the
+position comes from (running order, official result, best-lap order); status and the map's location
+words; gap, interval, lap, laps completed, last lap and best lap (the tower's own cell text, so the
+two can never disagree); sectors of the lap the tower shows; tyre compound and age (marked derived)
+and the stint history (a stint has no end until the next begins); completed pit stops with lap, lane
+exit time, pit lane time and stationary time (marked: provider value, may have been added after the
+session); a stop appears only once the car has left the pit lane, and "In the pit lane now" while it
+is there; the official result; qualifying best per segment and elimination; race-control messages
+about the car, newest first, with "named in text" where the link is ours.
+
+**Race control** (`view/rc-model.mjs`): every message published by the moment shown, newest first;
+messages in the same second keep race control's own order. Text, time (UTC), lap and flag exactly as
+published. Added by JP Pit Wall, with a dashed outline: the type label of messages without a flag
+(the adapter's grouping from the provider category and wording: Stewards, Penalty, Deleted lap,
+Notice, Safety car, Session) and car links read from the message text. Text links are made only when
+the number *and* code match the entry list ("CAR <number> (<CODE>)"); a car number written without its code links
+nothing. Every message held uses that form; every provider tag agrees with its text. Filters:
+All, Track & session, Stewards, Deleted laps, Blue flags, Notices, and the selected car. The tab shows
+"+N" for messages published during playback since the feed was last looked at; a jump resets it.
+
+**Session** (`view/session-model.mjs`): event, circuit, schedule, distance and its source, status,
+start, time since start, time suspended, qualifying segments; each data stream at this moment
+(recorded, latest update, gap in the recording while running, not available with its reason); car
+locations derived or withheld with the check result; position counts (current, delayed, not on the
+map) and each missing car's reason; latest weather reading; provider, mode, retrieval date, terms;
+limitations: the session's own (withheld locations and withheld best marks first, then the package
+notes) and the standing ones below. The tab shows "!" when a stream has a gap, locations are
+withheld or positions are delayed.
+
+**Engine change**: the snapshot's race-control messages carry `cars: [{driver, source}]`
+(`src/racecontrol.mjs`, memoised per message). Nothing else in the engine changed.
+
+**Checks**: 48 browser checks (all 1C and 1D checks kept; two adapted to the new panels). New:
+driver panel from a map click, a tower row and a race-control link, through seeking and 16×
+playback; Escape; a pit stop; the winner and a retirement; race control at 7 moments forwards and
+backwards and under every filter (message for message: text, time, lap, type, cars); the São Paulo red
+flag (absent one second before, present after, header red in the same frame); 8× across the red flag;
+session information for Silverstone and Hungary; loading after a jump; positions failing to load; the
+panels beside the map at 1600 and 1280; the phone tabs. Unit: `test/panels.test.mjs` (models,
+missing streams, gaps, withheld locations, withheld bests, real sessions at 12 moments each),
+`test/racecontrol.test.mjs`. Performance: 60 fps on desktop and a throttled phone with the driver or
+race-control pane open.
+
+**Correction to 1C/1D notes**: delayed positions (1.5 to 10 s old) do occur in the sessions held:
+Hungary often, and occasionally São Paulo, Monaco and Melbourne.
+They are drawn faded and counted in the Session tab; the browser checks compare them with the engine.
+
+**Known limitations and technical debt**
+- Times are UTC; times inside messages are circuit local time as published. The local offset is not
+  in the package (would need an adapter and package change).
+- Type labels for non-flag messages come from adapter keyword rules; a reworded message could be
+  grouped differently (the original text is always shown).
+- Pit lane entry times are derived; stationary times may have been filled in after the session.
+- The driver panel shows no per-driver best sectors (the store does not expose them) and no
+  telemetry (Phase 3).
+- No headshots or team logos (licensing).
+- Panels render as HTML strings, replaced when their text changes; fine at this size, would want
+  keyed updates if the race-control feed grew to thousands of messages.
+- `main.mjs` is now the largest file (controller plus test hooks); the test hooks could move to a
+  separate module.

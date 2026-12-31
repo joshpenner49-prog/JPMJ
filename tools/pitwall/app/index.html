@@ -41,28 +41,25 @@
         <button type="button" data-view="pit">Pit lane</button>
         <button type="button" data-labels>Labels</button>
       </div>
-      <button type="button" class="pw-info-btn" data-act="info" aria-expanded="false">Session info</button>
+      <button type="button" class="pw-info-btn" data-act="info" aria-expanded="false">Panels</button>
       <div class="pw-map-status" data-bind="map-status" hidden></div>
       <div class="pw-tip" data-bind="tip" hidden></div>
     </section>
 
-    <aside class="pw-rail" aria-label="Session" data-bind="rail">
-      <section class="pw-card">
-        <div class="pw-panel-h"><span>Data</span></div>
-        <dl class="pw-fresh" data-bind="fresh"></dl>
-      </section>
-      <section class="pw-card">
-        <div class="pw-panel-h"><span>Not on the map</span><span class="pw-count" data-bind="offmap-n"></span></div>
-        <ul class="pw-offmap" data-bind="offmap"></ul>
-      </section>
-      <section class="pw-card pw-card--rc">
-        <div class="pw-panel-h"><span>Race control</span><span class="pw-soon">Times UTC · full feed in 1E</span></div>
-        <ul class="pw-rc" data-bind="rc"></ul>
-      </section>
-      <section class="pw-card">
-        <div class="pw-panel-h"><span>Map key</span></div>
-        <ul class="pw-key" data-bind="key"></ul>
-      </section>
+    <aside class="pw-side" aria-label="Driver, race control and session" data-bind="side">
+      <div class="ps-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="timing" class="ps-tab--timing">Timing</button>
+        <button type="button" role="tab" data-tab="driver">Driver <span class="ps-badge" data-bind="tab-driver"></span></button>
+        <button type="button" role="tab" data-tab="rc">Race control <span class="ps-badge" data-bind="tab-rc"></span></button>
+        <button type="button" role="tab" data-tab="session">Session <span class="ps-badge" data-bind="tab-session"></span></button>
+      </div>
+      <div class="ps-mask" data-bind="side-mask" hidden></div>
+      <div class="ps-pane" role="tabpanel" data-pane="driver" data-bind="pane-driver"></div>
+      <div class="ps-pane" role="tabpanel" data-pane="rc" data-bind="pane-rc"></div>
+      <div class="ps-pane" role="tabpanel" data-pane="session">
+        <div data-bind="pane-session"></div>
+        <section class="ps-sec"><h3>Map key</h3><ul class="pw-key" data-bind="key"></ul></section>
+      </div>
     </aside>
   </main>
 

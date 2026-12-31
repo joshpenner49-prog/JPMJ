@@ -10,6 +10,7 @@
 
    No dependencies; runs in browsers and Node.
    ============================================================ */
+import { carRefs } from "./racecontrol.mjs";
 import { KINDS, STREAMS, FRESHNESS, POSITION_AGE, validateEvent, validateManifest, signature } from "./jpsf.mjs";
 
 const PER_DRIVER = new Set(["lap", "lap_deleted", "order", "gap", "stint", "pit", "position", "location", "car", "result"]);
@@ -241,13 +242,22 @@ export class SessionStore {
         frame: m.frame || null,
         cars: rows.map((r) => ({ driver: r.driver, code: r.code, colour: r.colour, ...r.position_xy })),
       },
-      race_control: this._upTo("race_control", null, T).map((e) => ({ id: e.id, t: e.t, driver: e.driver ?? null, ...e.data })),
+      // whole messages as published; `cars` adds which cars each is about (provider tag, or read from the text)
+      race_control: this._upTo("race_control", null, T).map((e) => ({ id: e.id, t: e.t, driver: e.driver ?? null, ...e.data, cars: this._rcCars(e) })),
       weather: weather ? { ...weather.data, t: weather.t, age_s: (T - weather.t) / 1000 } : null,
       freshness: this._freshness(T, sessionStatus),
     };
   }
 
   /* ---------------- internals ---------------- */
+
+  _rcCars(e) {
+    if (!this._rcMemo) this._rcMemo = new Map();
+    const key = e.id + "|" + (e.rev ?? 0) + "|" + e.data.message;
+    let v = this._rcMemo.get(key);
+    if (!v) this._rcMemo.set(key, (v = carRefs(e.data.message, e.driver ?? null, this.manifest.drivers || [])));
+    return v.map((r) => ({ ...r }));
+  }
 
   _lapsAt(d, T, tl) {
     const all = this._list("lap", d);
