@@ -110,7 +110,7 @@
     "checked": "2026-12-28"
    },
    "rookie": false,
-   "josh_note": null,
+   "josh_note": "Emma Felbermayr enters the 2027 season as one of the championship's leading protagonists. At just 19, she is among the most experienced drivers on the grid in single-seater competition, having continued to develop through Audi's driver programme. Felbermayr is certainly one to watch during the opening rounds, particularly following her Feature Race victory in Shanghai last season. With another year of experience behind her, the Austrian will undoubtedly have her sights set on championship honours.",
    "number_2026": "5",
    "number_2027": null,
    "partner_confirmed": false
@@ -124,7 +124,7 @@
    "source": "https://www.f1academy.com/Latest/2u7iXX8rl7bDUJXchZxGBv/ella-haekkinen-joins-2027-f1-academy-grid-with-mclaren",
    "record_2026": null,
    "rookie": true,
-   "josh_note": null,
+   "josh_note": "Ella Häkkinen could arguably be one of the biggest stories of the 2027 season, and for good reason. The daughter of two-time Formula 1 World Champion Mika Häkkinen, Ella arrives at Rodin Motorsport, a team with historical ties to McLaren, her father's former team. It will be fascinating to see how the young Finn adapts to the demands of F1 ACADEMY, following her development in the F4 CEZ Championship and throughout her karting career. With the backing of McLaren and a famous surname comes considerable attention, but 2027 represents an opportunity for Ella to begin establishing her own identity in motorsport.",
    "number_2026": null,
    "number_2027": null,
    "partner_confirmed": true
@@ -189,7 +189,7 @@
     "checked": "2026-12-28"
    },
    "rookie": false,
-   "josh_note": null,
+   "josh_note": "Alba Larsen enters the 2027 campaign as one of the leading championship favourites, carrying the historic Ferrari banner into what will be her third and final F1 ACADEMY season. In 2026, the young Dane demonstrated impressive pace and racecraft, closing out the season with a victory and a further podium in Las Vegas. With both Nina Gademan and reigning champion Alisha Palmowski departing the championship, Larsen arguably emerges as the leading contender among the returning drivers. The question now is whether she can convert that potential into championship glory for the Scuderia. With two seasons of experience behind her, Larsen will be determined to make her final F1 ACADEMY campaign a memorable one.",
    "number_2026": "12",
    "number_2027": null,
    "partner_confirmed": false
@@ -254,7 +254,7 @@
     "checked": "2026-12-28"
    },
    "rookie": false,
-   "josh_note": null,
+   "josh_note": "16-year-old Swiss phenom Chiara Bättig impressed in 2026, making an immediate statement during her Silverstone Wild Card appearance by securing pole position and a podium on debut. It will be interesting to see how Bättig adapts to the demands of a full-time campaign, and whether she can translate that impressive debut into consistent performances throughout the season.",
    "number_2026": null,
    "number_2027": null,
    "partner_confirmed": false
@@ -321,7 +321,7 @@
     "checked": "2026-12-28"
    },
    "rookie": false,
-   "josh_note": null,
+   "josh_note": "Jade Jacquet, the first woman to win a French F4 race, returns for her sophomore campaign looking to establish herself early in the season. A strong start will be crucial for the young Frenchwoman, who will be eager to carry the momentum built during the closing stages of 2026. Having secured her maiden F1 ACADEMY points in Austin before following it up with a fourth-place finish in the Feature Race, Jacquet has already demonstrated flashes of considerable potential. It will be interesting to see how much progress she has made under the structured Williams Driver Academy programme, and what impact that development will have on her racecraft.",
    "number_2026": "95",
    "number_2027": null,
    "partner_confirmed": false
@@ -335,7 +335,7 @@
    "source": "https://www.f1academy.com/Latest/VfBe0TwHGADJExQZc8HaP/kokoro-sato-lands-2027-f1-academy-seat-with-haas",
    "record_2026": null,
    "rookie": true,
-   "josh_note": null,
+   "josh_note": "Kokoro Sato is a name that carries considerable recognition within Japanese karting circles, having established an impressive record across the country's domestic karting championships. Sato made her transition into car racing through the Japanese KYOJO Cup, where she secured a runner-up finish in 2026. However, the defining challenge of her F1 ACADEMY debut will undoubtedly be adaptability. Moving away from the familiarity of Japanese motorsport, Sato faces the task of adjusting to international competition, unfamiliar circuits and a new racing environment. In F1 ACADEMY, she will have the opportunity to establish her reputation on a much wider stage, with her performances ultimately speaking louder than her previous achievements.",
    "number_2026": null,
    "number_2027": null,
    "partner_confirmed": true
@@ -403,7 +403,7 @@
     "checked": "2026-12-28"
    },
    "rookie": false,
-   "josh_note": null,
+   "josh_note": "Esmee Kosterman will be looking to build on the progress made during her first full-time F1 ACADEMY campaign in 2026, where she achieved four points-scoring finishes, including one in front of her home crowd at the now-departed Zandvoort venue. The major talking point heading into 2027 is her change of team, as Kosterman joins ART Grand Prix's three-driver line-up alongside Jacquet and Sato. Having shown flashes of pace throughout her previous campaign, greater consistency will be the priority this season. The Dutchwoman will be eager to translate those occasional performances into more regular points finishes.",
    "number_2026": "32",
    "number_2027": null,
    "partner_confirmed": true
@@ -471,7 +471,7 @@
     "checked": "2026-12-28"
    },
    "rookie": false,
-   "josh_note": null,
+   "josh_note": "At 22 years old, Megan Bruce is one of five returning drivers on the 2027 F1 ACADEMY grid. Bruce has established herself as a consistent podium contender, with the backing of a team capable of fighting for championship honours. Having demonstrated her potential during her rookie campaign, Bruce will be eager to make the next step and establish herself as a genuine championship contender.",
    "number_2026": "4",
    "number_2027": null,
    "partner_confirmed": true
@@ -756,5 +756,16 @@
    }
   }
  },
- "numbers_note": "number_2027 stays null until F1 Academy publishes 2027 numbers; plates show initials until then."
+ "numbers_note": "number_2027 stays null until F1 Academy publishes 2027 numbers; plates show initials until then.",
+ "preview": {
+  "standfirst": "The reigning champion has departed, the established contenders are returning, and a new generation is ready to make its mark. F1 ACADEMY enters 2027 with its most intriguing title battle yet.",
+  "open_title": "With reigning champion Alisha Palmowski's exit, it has left a vacuum in the space of F1 ACADEMY dominance, who will grab the reins and snatch the championship from the grid. 2027 is also a key opportunity for the series to show its depth of driver quality, rather than another season of sheer dominance from the leading driver, this grid is not only packed with intriguing storylines but also loaded with experience.",
+  "title_pick": "My pick is the Danish superstar and icon Alba Larsen. Alba finished the 2026 campaign off strong with a podium and a win in Vegas, but also matched Alisha Palmowski's pace in the final race of the season, that's promising for her 2027 campaign as Palmowski and Nina Gademan part ways with the series. Alba's strength is in her finish and momentum, it may be a close championship until the finale of the season.",
+  "strongest_team": "My provisional choice is Rodin Motorsport.\nThe biggest advantage is having Felbermayr returning for a third season. She already knows the team, has a race victory under her belt and has demonstrated championship-level potential.\nPairing her with Häkkinen gives Rodin an interesting combination of experience and developing talent.",
+  "rookie": "Häkkinen gets my vote.\nHer karting achievements, F4 CEZ experience and McLaren backing make her one of the most intriguing newcomers.\nThere will inevitably be attention surrounding her family name, but her development should be judged on her own performances.\nI'm particularly interested in seeing how she handles the pressure of representing McLaren in an international championship.",
+  "dark_horse": "Jacquet is my dark horse.\nHer rookie campaign showed flashes of potential, and her late-season improvement was particularly encouraging.\nHer fourth-place Feature Race finish in Austin was a career-best result in F1 ACADEMY, while her French F4 victory demonstrated that she has the ability to compete for wins.\nA second season could see her make a substantial step forward.\nI wouldn't be surprised to see her become a regular podium contender.",
+  "round_to_watch": "Montreal gets my vote.\nThe Circuit Gilles-Villeneuve provides a fantastic challenge, with heavy braking zones, close barriers and opportunities for overtaking.\nIt's also a circuit where F1 ACADEMY has already produced some memorable racing.\nThe other interesting choice is Budapest. The Hungaroring makes its F1 ACADEMY debut in 2027, which introduces a completely new challenge for the entire field.",
+  "prediction": "1. Alba Larsen\n2. Emma Felbermayr\n3. Jade Jacquet"
+ },
+ "_josh_words": "Josh's own words, sent 31 Dec 2026. Only spelling, capitals and apostrophes were corrected; nothing else is changed."
 }

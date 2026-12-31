@@ -666,7 +666,7 @@ def build_preview(data, today):
     words = data.get("preview") or {}
 
     def pv(key, text):
-        return "".join(f"<p>{esc(x)}</p>" for x in words[key].split("\n\n")) if words.get(key) else placeholder(text)
+        return "".join(f"<p>{esc(x)}</p>" for x in words[key].split("\n") if x.strip()) if words.get(key) else placeholder(text)
     body = f'''  <article class="wrap fa-article" aria-labelledby="fa-h">
     <div class="fa-kicker">Season preview · F1 Academy 2027</div>
     <h1 id="fa-h">Who fills the vacancy?</h1>
