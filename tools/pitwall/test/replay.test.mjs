@@ -231,5 +231,22 @@ for (const id of real) {
       console.log(`# ${id}: ${checks} checks, ${src.stats.rebuilds} rebuilds, at most ${maxHeld} events held (session ${events.length}), ${(src.stats.gzip_bytes / 1e6).toFixed(2)} MB compressed loaded`);
       assert.ok(maxHeld < 60000, `held ${maxHeld}`);
     });
+
+    test("fast playback with prefetch every frame: each file is fetched once (no cache thrashing)", async () => {
+      for (const rate of [8, 32]) {
+        const log = [];
+        const src = await ReplaySource.open(diskLoader(id, log));
+        let T = Math.round(s0 + (s1 - s0) * 0.2);
+        const end = Math.min(s1, T + 1200 * S);
+        while (T < end) {
+          src.prefetch(T, rate); // as the page does, every frame (60 a second)
+          await src.seek(T);
+          await new Promise((res) => setImmediate(res));
+          T += Math.round((1000 / 60) * rate);
+        }
+        const dup = log.length - new Set(log).size;
+        assert.equal(dup, 0, `${rate}x: ${log.length} loads, ${dup} repeated`);
+      }
+    });
   });
 }

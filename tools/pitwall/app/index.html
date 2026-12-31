@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>JP Pit Wall · Replay</title>
+<link rel="stylesheet" href="/site/fonts.css">
+<link rel="stylesheet" href="pitwall.css">
+</head>
+<body>
+<div class="pw" data-state="booting">
+
+  <header class="pw-top">
+    <div class="pw-brand">
+      <span class="pw-mark">JP</span>
+      <span class="pw-word">Pit Wall</span>
+    </div>
+    <div class="pw-event">
+      <div class="pw-event-name" data-bind="event">Loading session…</div>
+      <div class="pw-event-meta" data-bind="meta"></div>
+    </div>
+    <div class="pw-mode" data-bind="mode" title="Where this data comes from">—</div>
+    <div class="pw-flag" data-bind="flag" data-flag="none">—</div>
+    <div class="pw-lap"><span class="pw-k">Lap</span><span class="pw-v" data-bind="lap">–</span></div>
+    <div class="pw-clock"><span class="pw-k" data-bind="clock-k">Race time</span><span class="pw-v" data-bind="clock">–</span></div>
+  </header>
+
+  <div class="pw-banner" data-bind="banner" hidden></div>
+
+  <main class="pw-main">
+    <aside class="pw-order" aria-label="Running order">
+      <div class="pw-panel-h"><span>Order</span><span class="pw-soon">Full tower in 1D</span></div>
+      <ol class="pw-order-list" data-bind="order"></ol>
+    </aside>
+
+    <section class="pw-mapwrap" aria-label="Circuit map">
+      <div class="pw-map" data-bind="map"></div>
+      <div class="pw-map-tools">
+        <button type="button" data-view="circuit" class="is-on">Circuit</button>
+        <button type="button" data-view="pit">Pit lane</button>
+        <button type="button" data-labels>Labels</button>
+      </div>
+      <div class="pw-map-status" data-bind="map-status" hidden></div>
+      <div class="pw-tip" data-bind="tip" hidden></div>
+    </section>
+
+    <aside class="pw-rail" aria-label="Session">
+      <section class="pw-card">
+        <div class="pw-panel-h"><span>Data</span></div>
+        <dl class="pw-fresh" data-bind="fresh"></dl>
+      </section>
+      <section class="pw-card">
+        <div class="pw-panel-h"><span>Not on the map</span><span class="pw-count" data-bind="offmap-n"></span></div>
+        <ul class="pw-offmap" data-bind="offmap"></ul>
+      </section>
+      <section class="pw-card pw-card--rc">
+        <div class="pw-panel-h"><span>Race control</span><span class="pw-soon">Times UTC · full feed in 1E</span></div>
+        <ul class="pw-rc" data-bind="rc"></ul>
+      </section>
+      <section class="pw-card">
+        <div class="pw-panel-h"><span>Map key</span></div>
+        <ul class="pw-key" data-bind="key"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="pw-transport" aria-label="Replay position (temporary controls: 1D)">
+    <button type="button" class="pw-play" data-act="play" aria-label="Play">▶</button>
+    <div class="pw-jumps">
+      <button type="button" data-jump="-60">−1m</button>
+      <button type="button" data-jump="-10">−10s</button>
+      <button type="button" data-jump="10">+10s</button>
+      <button type="button" data-jump="60">+1m</button>
+    </div>
+    <select data-act="speed" aria-label="Speed">
+      <option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option>
+      <option value="8">8×</option><option value="16">16×</option><option value="32">32×</option>
+    </select>
+    <div class="pw-scrub">
+      <input type="range" data-act="scrub" min="0" max="1000" step="1" value="0" aria-label="Replay time">
+      <div class="pw-scrub-done" data-bind="scrub-done"></div>
+    </div>
+    <div class="pw-time" data-bind="time">–</div>
+    <div class="pw-temp">Temporary controls · 1D</div>
+  </footer>
+</div>
+<script type="module" src="main.mjs"></script>
+</body>
+</html>

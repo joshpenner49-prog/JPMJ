@@ -372,7 +372,8 @@ export class SessionStore {
     if (!p) position_xy = { x: null, y: null, z: null, t: null, age_s: null, state: "lost" };
     else {
       const age = T - p.t;
-      const state = inPit ? "pit" : age <= POSITION_AGE.fresh ? "fresh" : age <= POSITION_AGE.lost ? "delayed" : "lost";
+      // "pit" only while the fix is current: an old fix in the pit lane is delayed or lost like any other
+      const state = age <= POSITION_AGE.fresh ? (inPit ? "pit" : "fresh") : age <= POSITION_AGE.lost ? "delayed" : "lost";
       position_xy = { x: p.data.x, y: p.data.y, z: p.data.z ?? null, t: p.t, age_s: age / 1000, state };
     }
     // where the car is relative to the circuit (derived from positions and pit-lane geometry).

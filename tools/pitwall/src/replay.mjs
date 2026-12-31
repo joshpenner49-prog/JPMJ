@@ -104,7 +104,9 @@ export class ReplaySource {
   prefetch(T, rate = 1) {
     const ix = this.index;
     if (T < ix.span.from || T >= ix.span.to) return;
-    const ahead = this.opts.aheadMs * Math.max(1, Math.abs(rate));
+    // never ask for more than half of what the chunk cache holds, or fast playback would evict
+    // chunks it is about to ask for again (found in 1C: 8x playback re-fetched files every frame)
+    const ahead = Math.min(this.opts.aheadMs * Math.max(1, Math.abs(rate)), (POS_CACHE / 2) * (ix.positions.chunk_ms || 30000));
     const dir = rate < 0 ? -1 : 1;
     const ci = this._coreIndex(T + dir * ahead);
     if (ci >= 0 && ci < ix.core.chunks.length) this._get(ix.core.chunks[ci].file, "core").catch(() => {});
