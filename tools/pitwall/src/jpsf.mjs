@@ -21,13 +21,14 @@ export const KINDS = {
   stint: "tyres",
   pit: "tyres",
   position: "positions",
+  location: "positions",
   car: "telemetry",
   race_control: "race_control",
   weather: "weather",
   result: "result",
 };
 export const STREAMS = [...new Set(Object.values(KINDS))];
-export const DRIVER_KINDS = new Set(["lap", "lap_deleted", "order", "gap", "stint", "pit", "position", "car", "result"]);
+export const DRIVER_KINDS = new Set(["lap", "lap_deleted", "order", "gap", "stint", "pit", "position", "location", "car", "result"]);
 export const GLOBAL_KINDS = new Set(["session_status", "track_status", "sector_flag", "weather"]);
 
 export const ENUMS = {
@@ -113,6 +114,7 @@ const SCHEMA = {
   stint: { stint: req(int(1, 30)), compound: req(oneOf(ENUMS.compound)), lap_start: req(int(1, 200)), age_at_start: int(0, 200) },
   pit: { lap: int(0, 200), entry_t: ms, exit_t: req(ms), lane_s: num(5, LONGEST_S), stop_s: num(0.5, LONGEST_S) },
   position: { x: req(num(-1e6, 1e6)), y: req(num(-1e6, 1e6)), z: num(-1e6, 1e6) },
+  location: { zone: req(oneOf(["track", "pit_lane", "off_track"])), zone_since: req(ms), stationary: req(bool), stationary_since: ms },
   car: {
     speed_kph: num(0, 420), throttle_pct: num(0, 100), brake: num(0, 100), gear: int(0, 8), rpm: num(0, 20000),
     channels: (v) => (v === null || v === undefined || typeof v === "object" ? null : "not an object"),
@@ -186,6 +188,8 @@ export function validateEvent(e, ctx = {}) {
     const err = check(v);
     if (err) return `data.${field}: ${err}`;
   }
+  // a location is never a provider fact: it must say how it was derived
+  if (e.kind === "location" && !(e.derived && isStr(e.derived.method))) return "location must carry derived.method";
   const rule = RULES[e.kind];
   return rule ? rule(e.data) : null;
 }

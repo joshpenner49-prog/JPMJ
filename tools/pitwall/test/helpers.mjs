@@ -30,7 +30,7 @@ function deepMerge(a, b) {
   return out;
 }
 
-const DRIVER_KINDS = new Set(["lap", "lap_deleted", "order", "gap", "stint", "pit", "position", "car", "result"]);
+const DRIVER_KINDS = new Set(["lap", "lap_deleted", "order", "gap", "stint", "pit", "position", "location", "car", "result"]);
 
 /** Build an event with a natural id. */
 export function ev(kind, t, driver, data, extra = {}) {

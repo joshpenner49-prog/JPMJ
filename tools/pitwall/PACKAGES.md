@@ -15,7 +15,11 @@ data/pack/<session>/
   core/0000.json   non-position events available in a 5-minute chunk (plain JPSF events)
   kf/0000.json     keyframe at the start of core chunk 0000
   pos/00000.json   positions in a 30-second chunk, in columns, plus each car's last earlier sample
+  geometry.json    the circuit's learnt pit lane for drawing (derived; PITLANE.md), when available
 ```
+
+Derived car locations (`derived.jsonl`, from `derive_locations.mjs`) are packed with the session's
+events, as core events.
 
 - **Available time.** An event goes in the chunk of the moment it can first affect a snapshot:
   its `t`, except a pit stop, which is shown "in the pit lane" from `entry_t`.
@@ -55,6 +59,9 @@ Tested on all nine sessions: every event in exactly one chunk; 30 cold seeks per
 | Outside the recording | Nothing fetched | `"outside"` |
 
 ## Measured
+
+Sizes of our own package files (engineering measurements; the event counts behind them are in the
+private record):
 
 | Session | Original | Whole package, gzip | Cold seek (worst of 30), gzip | Events held in playback |
 |---|---|---|---|---|

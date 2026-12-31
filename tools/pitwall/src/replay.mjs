@@ -92,7 +92,7 @@ export class ReplaySource {
     if (status.core !== "ready") return { status, snapshot: null };
     const snap = this.cur.store.snapshot(T);
     if (status.positions !== "ready") {
-      const hold = { x: null, y: null, z: null, t: null, age_s: null, state: status.positions };
+      const hold = { x: null, y: null, z: null, t: null, age_s: null, state: status.positions, location: null };
       for (const r of snap.tower) r.position_xy = { ...hold };
       snap.map.cars = snap.map.cars.map((c) => ({ driver: c.driver, code: c.code, colour: c.colour, ...hold }));
     }
@@ -113,6 +113,12 @@ export class ReplaySource {
       const a = this._posIndex(Math.min(T, T + dir * ahead)), b = this._posIndex(Math.max(T, T + dir * ahead));
       for (let i = Math.max(0, a); i <= Math.min(b, ix.positions.chunks.length - 1); i++) this._get(ix.positions.chunks[i].file, "pos").catch(() => {});
     }
+  }
+
+  /** The circuit's learnt pit lane for drawing (derived), or null if the package has none. */
+  async geometry() {
+    if (!this.index.geometry) return null;
+    return this._get(this.index.geometry.file, "core");
   }
 
   /** Events held in memory, for the memory budget. */

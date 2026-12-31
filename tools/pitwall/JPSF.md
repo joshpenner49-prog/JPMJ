@@ -1,4 +1,4 @@
-# JP Session Format (JPSF) — version 1.1
+# JP Session Format (JPSF) — version 1.2
 
 The one internal data format for JP Pit Wall. Every timing, tyre, position, telemetry,
 race-control and weather fact that Pit Wall shows arrives as a JPSF event. Provider adapters
@@ -112,6 +112,7 @@ An invented example (no real session, driver or time):
 | `provenance.retrieved` | ISO time | When a historical file was fetched. |
 | `provenance.source_ref` | object | The provider's own ids, for audit. |
 | `provenance.terms` | string | The licence position, in plain words. |
+| `streams.locations` | object | Car locations (the derived `location` kind): `available`, and a note giving the quality check it passed, or why locations were withheld. |
 | `streams.<stream>` | object | `available` (bool) and an optional `note`. A stream marked unavailable shows as **UNAVAILABLE**, never as empty-but-live. `streams.tyres.pit_stops` (bool) says whether pit stops are in the data at all (OpenF1 has none for Melbourne 2023, or for any qualifying session): when false, "0 stops" must not be shown as a fact. |
 | `notes[]` | strings | Known limits of this session's data, shown in the data-quality view. |
 
@@ -306,6 +307,27 @@ Stream `positions`. Where the car was. Coordinates are in the manifest's `frame`
 Only accepted samples are events. An adapter's position grading (section 8) decides what is
 accepted.
 
+### `location`
+Stream `positions`. Where a car is relative to the circuit. **Always derived**: never a provider
+fact. An event must carry `derived.method` (the validator refuses it otherwise) and is emitted only
+when the state changes, stamped with the time of the sample that made the change evident.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `zone` | enum | `track` (within 12 m of the racing line), `pit_lane` (inside the learnt pit lane), `off_track` (neither: run-off, a stopped car beyond the kerb, an unlearnt area). |
+| `zone_since` | ms | When the car entered that zone (the first sample in it). |
+| `stationary` | bool | Moved less than 1.5 m for at least 2 s. |
+| `stationary_since` | ms \| null | The first still sample. |
+
+There is no `garage` zone. In the provider's data a car in its garage keeps sending its last fix
+(at its pit box), indistinguishable from a car stopped at its box; a long stop in the pit lane is
+reported as exactly that, with its duration. The store shows a location only while the car's
+position is current (never from a lost or loading position) and combines it with provider facts
+into `position_xy.location.state`: `on_track`, `stopped_on_track`, `off_track`,
+`stopped_off_track`, `pit_lane`, `pit_stop` (stopped in the pit lane while a provider pit record
+says the car is in the pit lane), `stopped_in_pit_lane` (stopped there without one: qualifying,
+practice, a red-flag hold). `suspended` is set while a red flag is out. See `PITLANE.md`.
+
 ### `car`
 Stream `telemetry`. One telemetry sample. All fields optional; send only channels actually
 received.
@@ -491,6 +513,7 @@ An adapter is the only code that knows a provider. It must:
   not know (the store counts them as `ignored_unknown_kind`) and fields they do not use.
 - **Major (2.0)**: anything that changes or removes the meaning of an existing field. Requires a
   new store major version and conversion of stored sessions.
+- 1.2 added: the derived kind `location` and `streams.locations` (Phase 1B).
 - 1.1 added: `session.segments`, `session.segments_source`, `streams.tyres.pit_stops`,
   `session_status.segment`, `result.segments_s`, the optional envelope field `seq`, wider lap,
   sector and pit-lane ranges. A 1.0 file is a valid 1.1 file.

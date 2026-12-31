@@ -12,9 +12,9 @@
    ============================================================ */
 import { KINDS, STREAMS, FRESHNESS, POSITION_AGE, validateEvent, validateManifest, signature } from "./jpsf.mjs";
 
-const PER_DRIVER = new Set(["lap", "lap_deleted", "order", "gap", "stint", "pit", "position", "car", "result"]);
+const PER_DRIVER = new Set(["lap", "lap_deleted", "order", "gap", "stint", "pit", "position", "location", "car", "result"]);
 // kinds read only as "the latest at T" (see compact)
-export const LATEST_ONLY = new Set(["position", "gap", "order", "weather", "car"]);
+export const LATEST_ONLY = new Set(["position", "location", "gap", "order", "weather", "car"]);
 const SECTIONS = ["session", "tower", "map", "race_control", "weather", "freshness"];
 const MAX_KEPT_REJECTS = 500;
 
@@ -375,6 +375,20 @@ export class SessionStore {
       const state = inPit ? "pit" : age <= POSITION_AGE.fresh ? "fresh" : age <= POSITION_AGE.lost ? "delayed" : "lost";
       position_xy = { x: p.data.x, y: p.data.y, z: p.data.z ?? null, t: p.t, age_s: age / 1000, state };
     }
+    // where the car is relative to the circuit (derived from positions and pit-lane geometry).
+    // Only while its position is current: no location is claimed from a lost position.
+    const loc = this._lastAt("location", d, T);
+    position_xy.location = loc && p && position_xy.state !== "lost" ? {
+      zone: loc.data.zone, zone_since: loc.data.zone_since,
+      stationary: loc.data.stationary, stationary_since: loc.data.stationary_since,
+      state: loc.data.zone === "pit_lane"
+        ? (loc.data.stationary ? (inPit ? "pit_stop" : "stopped_in_pit_lane") : "pit_lane")
+        : loc.data.zone === "track" ? (loc.data.stationary ? "stopped_on_track" : "on_track")
+        : loc.data.stationary ? "stopped_off_track" : "off_track",
+      provider_pit: !!inPit, // a provider pit record says the car is in the pit lane now
+      suspended: g.tl.suspendedNow,
+      derived: true, method: loc.derived.method,
+    } : null;
     const car = this._lastAt("car", d, T);
 
     return {

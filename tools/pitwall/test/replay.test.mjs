@@ -173,6 +173,8 @@ for (const id of real) {
   describe(`package ${id} (real session)`, () => {
     const manifestFile = JSON.parse(fs.readFileSync(path.join(JPSF, id, "manifest.json"), "utf8"));
     const events = fs.readFileSync(path.join(JPSF, id, "events.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+    const derivedFile = path.join(JPSF, id, "derived.jsonl");
+    if (fs.existsSync(derivedFile)) events.push(...fs.readFileSync(derivedFile, "utf8").trim().split("\n").map((l) => JSON.parse(l)));
     const full = new SessionStore(manifestFile);
     full.ingest(events);
     const index = JSON.parse(fs.readFileSync(path.join(PACKS, id, "index.json"), "utf8"));
