@@ -2,18 +2,18 @@
 // Renders the plain-data models (driver-model, rc-model, session-model) into the side column. A pane
 // is rewritten only when its text changes. Nothing is computed here.
 import { RC_FILTERS } from "./rc-model.mjs";
-
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+import { esc, safeColour } from "./states.mjs";
+const col = (c) => safeColour(c);
 const kv = (rows, cls = "ps-kv") => `<dl class="${cls}">${rows.map((r) => `<dt>${esc(r.k)}</dt><dd${r.cls ? ` data-v="${esc(r.cls)}"` : ""}${r.note || r.title ? ` title="${esc(r.note || r.title)}"` : ""}>${esc(r.v ?? r.t)}${r.note && r.showNote ? `<small>${esc(r.note)}</small>` : ""}</dd>`).join("")}</dl>`;
-const carChip = (c) => `<button type="button" class="ps-car" data-car="${c.driver}" data-src="${esc(c.source)}" title="${c.source === "provider" ? "Car tagged by race control" : "Car named in the message text (link added by JP Pit Wall)"}"><i style="background:${esc(c.colour)}"></i>${esc(c.code)}</button>`;
+const carChip = (c) => `<button type="button" class="ps-car" data-car="${Number(c.driver)}" data-src="${esc(c.source)}" title="${c.source === "provider" ? "Car tagged by race control" : "Car named in the message text (link added by JP Pit Wall)"}"><i style="background:${col(c.colour)}"></i>${esc(c.code)}</button>`;
 
 export function renderDriver(m, roster) {
   if (!m) {
-    return `<div class="ps-empty"><p>Select a car on the map or in the timing tower, or choose one here.</p><div class="ps-roster">${roster.map((d) => `<button type="button" class="ps-car" data-car="${d.driver}" data-src="provider"><i style="background:${esc(d.colour)}"></i>${esc(d.code)}</button>`).join("")}</div></div>`;
+    return `<div class="ps-empty"><p>Select a car on the map or in the timing tower, or choose one here.</p><div class="ps-roster">${roster.map((d) => `<button type="button" class="ps-car" data-car="${Number(d.driver)}" data-src="provider"><i style="background:${col(d.colour)}"></i>${esc(d.code)}</button>`).join("")}</div></div>`;
   }
   const t = m.tyre;
-  return `<div class="pd" data-driver="${m.driver}">
-  <header class="pd-head" style="--team:${esc(m.colour)}">
+  return `<div class="pd" data-driver="${Number(m.driver)}">
+  <header class="pd-head" style="--team:${col(m.colour)}">
     <div class="pd-id"><span class="pd-no" data-k="number">${esc(m.number)}</span><div><div class="pd-name" data-k="name">${esc(m.name)}</div><div class="pd-team"><span data-k="code">${esc(m.code)}</span> · <span data-k="team">${esc(m.team)}</span></div></div></div>
     <div class="pd-pos"><span data-k="pos">${esc(m.pos)}</span><small data-k="pos_note">${esc(m.pos_note)}</small></div>
     <button type="button" class="pd-x" data-act="deselect" aria-label="Close driver panel" title="Close (Esc)">×</button>
@@ -52,7 +52,7 @@ export function renderSession(m) {
   return `<section class="ps-sec"><h3>Session</h3>${kv(m.session.map((r) => ({ ...r, showNote: !!r.note })))}</section>
 <section class="ps-sec"><h3>Data at this moment</h3>${streams}</section>
 <section class="ps-sec"><h3>Positions</h3><div class="ps-counts" data-k="pos-counts"><span><b>${p.current}</b> current</span><span${p.delayed ? ' data-v="warn"' : ""}><b>${p.delayed}</b> delayed</span><span${p.none ? ' data-v="warn"' : ""}><b>${p.none}</b> not on the map</span></div>
-${p.off.length ? `<ul class="ps-off" data-k="off">${p.off.map((o) => `<li><button type="button" class="ps-car" data-car="${o.driver}" data-src="provider"><i style="background:${esc(o.colour)}"></i>${esc(o.code)}</button><span>${esc(o.why)}</span></li>`).join("")}</ul>` : `<p class="ps-note">Every car has a current position.</p>`}</section>
+${p.off.length ? `<ul class="ps-off" data-k="off">${p.off.map((o) => `<li><button type="button" class="ps-car" data-car="${Number(o.driver)}" data-src="provider"><i style="background:${col(o.colour)}"></i>${esc(o.code)}</button><span>${esc(o.why)}</span></li>`).join("")}</ul>` : `<p class="ps-note">Every car has a current position.</p>`}</section>
 ${m.weather ? `<section class="ps-sec"><h3>Weather</h3>${kv(m.weather, "ps-kv ps-kv--2")}</section>` : `<section class="ps-sec"><h3>Weather</h3><p class="ps-note">No weather reading by this moment.</p></section>`}
 <section class="ps-sec"><h3>Source</h3>${kv(m.source)}</section>
 <section class="ps-sec"><h3>Limitations</h3><ul class="ps-limits" data-k="limits">${m.limits.map((x) => `<li>${esc(x)}</li>`).join("")}${m.standing.map((x) => `<li class="is-std">${esc(x)}</li>`).join("")}</ul></section>`;

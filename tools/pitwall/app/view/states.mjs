@@ -4,6 +4,11 @@
 // translates those values into what the map draws and the words it uses. It computes no timing,
 // no location and no age of its own, and it never moves a car.
 
+/** A team colour safe to put in a style or SVG attribute: #RRGGBB only, else a neutral grey. */
+export function safeColour(c) { return typeof c === "string" && /^#[0-9A-Fa-f]{6}$/.test(c) ? c : "#888888"; }
+/** Text safe to put in HTML. */
+export function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]); }
+
 /** Position states the map may draw. Anything else is listed off the map with its reason. */
 const DRAWABLE = new Set(["fresh", "pit", "delayed"]);
 

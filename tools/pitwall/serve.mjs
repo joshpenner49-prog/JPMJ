@@ -33,15 +33,36 @@ function resolve(url) {
   return path.join(HERE, "app", p.slice(1));
 }
 
+// The browser must address this server as itself: refuse any other Host, so a page on another site
+// cannot use DNS rebinding to read the private packages through the browser of the person running it.
+const HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
+const SECURITY = {
+  "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "Cross-Origin-Resource-Policy": "same-origin",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "X-Robots-Tag": "noindex, nofollow",
+};
+const refuse = (res, code, text) => { res.writeHead(code, { "Content-Type": "text/plain; charset=utf-8", ...SECURITY }); res.end(text); };
+
 const server = http.createServer((req, res) => {
-  const file = resolve(req.url);
-  if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); res.end("not found"); return; }
-  const ext = path.extname(file);
-  const headers = { "Content-Type": TYPES[ext] || "application/octet-stream", "Cache-Control": ext === ".json" && file.includes("/pack/") ? "max-age=3600" : "no-cache" };
-  let body = fs.readFileSync(file);
-  if (/\.(json|mjs|js|css|html)$/.test(ext) && /gzip/.test(req.headers["accept-encoding"] || "")) { body = zlib.gzipSync(body, { level: 6 }); headers["Content-Encoding"] = "gzip"; }
-  headers["Content-Length"] = body.length;
-  res.writeHead(200, headers);
-  res.end(body);
+  try {
+    if (!HOSTS.has(req.headers.host || "")) return refuse(res, 421, "wrong host");
+    if (req.method !== "GET" && req.method !== "HEAD") return refuse(res, 405, "method not allowed");
+    let file;
+    try { file = resolve(req.url); } catch { file = null; } // malformed percent-encoding
+    if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) return refuse(res, 404, "not found");
+    const ext = path.extname(file);
+    const headers = { ...SECURITY, "Content-Type": TYPES[ext] || "application/octet-stream", "Cache-Control": ext === ".json" && file.includes("/pack/") ? "private, max-age=3600" : "no-cache" };
+    let body = fs.readFileSync(file);
+    if (/\.(json|mjs|js|css|html)$/.test(ext) && /gzip/.test(req.headers["accept-encoding"] || "")) { body = zlib.gzipSync(body, { level: 6 }); headers["Content-Encoding"] = "gzip"; headers["Vary"] = "Accept-Encoding"; }
+    headers["Content-Length"] = body.length;
+    res.writeHead(200, headers);
+    res.end(req.method === "HEAD" ? undefined : body);
+  } catch (e) {
+    console.error("serve:", e.message);
+    if (!res.headersSent) refuse(res, 500, "error"); else res.end();
+  }
 });
 server.listen(PORT, "127.0.0.1", () => console.log(`JP Pit Wall (private) on http://127.0.0.1:${PORT}/?session=11326`));

@@ -3,7 +3,7 @@
 // transform as the site's circuit guides), the learnt pit lane (derived, from the session package)
 // and each car at exactly the position the replay store gives for the moment shown. No tweening,
 // no interpolation, no prediction: a car moves only when the store has a newer recorded sample.
-import { carView } from "./states.mjs";
+import { carView, safeColour } from "./states.mjs";
 
 const NS = "http://www.w3.org/2000/svg";
 const el = (n, a = {}, parent) => {
@@ -149,10 +149,10 @@ export class CircuitMap {
     const g = el("g", { class: "car", "data-driver": row.driver, tabindex: "0", role: "button", "aria-label": `${row.code} ${row.name || ""}`.trim() }, this.gCars);
     const sel = el("circle", { class: "sel", r: 12, "stroke-width": 1.5 }, g);
     const ring = el("circle", { class: "ring", r: 9, "stroke-width": 2 }, g);
-    const dot = el("circle", { class: "dot", r: 6, fill: row.colour || "#888", "stroke-width": 1.5 }, g);
+    const dot = el("circle", { class: "dot", r: 6, fill: safeColour(row.colour), "stroke-width": 1.5 }, g);
     const tag = el("g", { class: "tag", transform: "translate(11 -9)" }, g);
     el("rect", { x: 0, y: 0, width: 31, height: 14, rx: 1.5 }, tag);
-    el("rect", { x: 0, y: 0, width: 2.5, height: 14, fill: row.colour || "#888" }, tag);
+    el("rect", { x: 0, y: 0, width: 2.5, height: 14, fill: safeColour(row.colour) }, tag);
     const t = el("text", { x: 5.5, y: 7.5, "font-size": 10 }, tag);
     t.textContent = row.code || String(row.driver);
     const c = { g, ring, dot, sel, tag, shown: true, kind: null, delayed: null, x: 0, y: 0 };

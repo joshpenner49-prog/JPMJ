@@ -222,6 +222,10 @@ export function validateManifest(m) {
     for (const d of m.drivers) {
       if (!isInt(d.number) || seen.has(d.number)) p.push(`driver number ${d.number} invalid or repeated`);
       seen.add(d.number);
+      // shown in the interface: a code is 2 to 4 capitals or digits; a colour is #RRGGBB or absent
+      if (typeof d.code !== "string" || !/^[A-Z0-9]{2,4}$/.test(d.code)) p.push(`driver ${d.number}: code invalid`);
+      if (d.colour !== null && d.colour !== undefined && !/^#[0-9A-Fa-f]{6}$/.test(d.colour)) p.push(`driver ${d.number}: colour invalid`);
+      for (const k of ["first_name", "last_name", "team"]) if (d[k] !== null && d[k] !== undefined && (typeof d[k] !== "string" || d[k].length > 80)) p.push(`driver ${d.number}: ${k} invalid`);
     }
   }
   if (!m.provenance || !MODES.includes(m.provenance.mode)) p.push("provenance.mode invalid");

@@ -2,6 +2,7 @@
 // Renders the store's tower rows (via tower-cells.mjs) in the store's order. Keyed rows; a cell is
 // touched only when its text or class changes, so playback stays cheap. No values are computed.
 import { towerCells, gapHeads } from "./tower-cells.mjs";
+import { safeColour } from "./states.mjs";
 
 const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
@@ -92,7 +93,7 @@ export class TimingTower {
     };
     set("pos", r.pos, c.pos ?? "–", "", "");
     set("bar", r.bar, "", "", "");
-    if (r.last.colour !== c.colour) { r.last.colour = c.colour; r.bar.style.background = c.colour || "#666"; }
+    if (r.last.colour !== c.colour) { r.last.colour = c.colour; r.bar.style.background = safeColour(c.colour); }
     set("code", r.code, c.code, "", "");
     set("team", r.team, c.team || "", "", "");
     r.el.title = `${c.name || c.code}${c.team ? " · " + c.team : ""}`;

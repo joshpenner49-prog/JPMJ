@@ -7,7 +7,7 @@ import { ReplaySource, httpLoader } from "/pitwall/src/replay.mjs";
 import { CircuitMap } from "./view/map.mjs";
 import { TimingTower } from "./view/tower.mjs";
 import { Timeline } from "./view/timeline.mjs";
-import { fmtClock, fmtUtc, FLAG_WORDS, KEY, KEY_NO_LOCATION } from "./view/states.mjs";
+import { fmtClock, fmtUtc, FLAG_WORDS, KEY, KEY_NO_LOCATION, esc } from "./view/states.mjs";
 import { driverModel } from "./view/driver-model.mjs";
 import { rcModel } from "./view/rc-model.mjs";
 import { sessionModel } from "./view/session-model.mjs";
@@ -271,7 +271,7 @@ function drawTip(snapshot) {
   const row = snapshot ? snapshot.tower.find((r) => r.driver === d) : null;
   const host = $("map").getBoundingClientRect();
   tip.hidden = false;
-  tip.innerHTML = `<b>${row ? `${row.position ?? "–"} · ${row.code}` : d}</b> ${row ? row.name : ""}<div>${v.label}</div>${v.detail.map((x) => `<div class="m">${x}</div>`).join("")}`;
+  tip.innerHTML = `<b>${row ? `${esc(row.position ?? "–")} · ${esc(row.code)}` : esc(d)}</b> ${row ? esc(row.name) : ""}<div>${esc(v.label)}</div>${v.detail.map((x) => `<div class="m">${esc(x)}</div>`).join("")}`;
   const x = at.x - host.left + 16, y = at.y - host.top + 16;
   tip.style.left = Math.min(x, host.width - 220) + "px";
   tip.style.top = Math.min(y, host.height - 110) + "px";
