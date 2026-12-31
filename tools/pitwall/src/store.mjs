@@ -13,6 +13,8 @@
 import { KINDS, STREAMS, FRESHNESS, POSITION_AGE, validateEvent, validateManifest, signature } from "./jpsf.mjs";
 
 const PER_DRIVER = new Set(["lap", "lap_deleted", "order", "gap", "stint", "pit", "position", "car", "result"]);
+// kinds read only as "the latest at T" (see compact)
+export const LATEST_ONLY = new Set(["position", "gap", "order", "weather", "car"]);
 const SECTIONS = ["session", "tower", "map", "race_control", "weather", "freshness"];
 const MAX_KEPT_REJECTS = 500;
 
@@ -107,6 +109,32 @@ export class SessionStore {
     this.subs.get(section).add(fn);
     delete this.lastSig[section];
     return () => this.subs.get(section).delete(fn);
+  }
+
+  /**
+   * Drop history that no snapshot at or after `before` can use: for the kinds the store only ever
+   * reads as "latest value" (positions, gaps, order, weather, car data), keep the newest event
+   * before `before` in each series and discard the older ones. Everything else (laps, stints,
+   * pits, race control, flags, session status, results) is cumulative and kept whole.
+   * After compact(K), snapshot(T) for every T >= K is exactly what it was; for T < K it is not
+   * valid any more. Session packages use the same rule for their keyframes.
+   * Returns the number of events removed.
+   */
+  compact(before) {
+    let removed = 0;
+    for (const [key, ser] of this.series) {
+      const kind = key.slice(0, key.indexOf("|"));
+      if (!LATEST_ONLY.has(kind)) continue;
+      const L = this._list(kind, PER_DRIVER.has(kind) ? Number(key.slice(key.indexOf("|") + 1)) : null);
+      let lo = 0, hi = L.length;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (L[mid].t < before) lo = mid + 1; else hi = mid; }
+      if (lo <= 1) continue;
+      for (let i = 0; i < lo - 1; i++) this.byId.delete(L[i].id);
+      ser.list = L.slice(lo - 1);
+      removed += lo - 1;
+    }
+    this.stats.compacted = (this.stats.compacted || 0) + removed;
+    return removed;
   }
 
   /** Quality report: what was dropped and why. */
