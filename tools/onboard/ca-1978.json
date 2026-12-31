@@ -1,0 +1,125 @@
+{
+ "src": "PATH/TO/JP-original-clip.mp4",
+ "in": 0.1,
+ "out": 79.6,
+ "line": [
+  4.0,
+  75.6
+ ],
+ "ref_t": 2.0,
+ "corners": {
+  "1": 6.7,
+  "2": 8.9,
+  "3": 17.4,
+  "4": 19.3,
+  "5": 22.3,
+  "6": 26.1,
+  "7": 28.6,
+  "8": 38.5,
+  "9": 40.4,
+  "10": 49.3,
+  "11": 54.4,
+  "12": 59.6,
+  "13": 67.8,
+  "14": 69.2
+ },
+ "dirs": {
+  "1": "left",
+  "2": "right",
+  "3": "right",
+  "4": "left",
+  "5": "right",
+  "6": "left",
+  "7": "right",
+  "8": "right",
+  "9": "left",
+  "10": "right",
+  "11": "left",
+  "12": "right",
+  "13": "right",
+  "14": "left"
+ },
+ "name": "Circuit Gilles-Villeneuve",
+ "short": "Montréal",
+ "facts": "MONTRÉAL  ·  4.361 KM  ·  14 CORNERS",
+ "sub": "ROUND 7 OF THE 2027 SEASON",
+ "endline": "CIRCUIT GILLES-VILLENEUVE  ·  ONBOARD LAP",
+ "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
+ "gears": {
+  "2": 2,
+  "3": 3,
+  "4": 4,
+  "5": 6,
+  "6": 2,
+  "7": 2,
+  "8": 3,
+  "9": 3,
+  "10": 1,
+  "11": 2,
+  "12": 7,
+  "13": 4,
+  "14": 3
+ },
+ "_gears": "Gear through each corner in JP's lap (F1 26), read off the wheel display (JP asked for no input, 28 Dec 2026). Turn 1 is left out: 3rd shows at turn-in, a glove then covers the display until 2nd shows on the way into Turn 2, so the apex gear could be either. At 6 and 10 the glove covers the apex: 6 is the 2 shown as it clears, 10 the 1 shown at the hairpin exit.",
+ "_line": "JP gave no line time. Taken where the start-light gantry and painted line pass the car (4.0 s). The lap ends at 75.6 s, where the same line passes again and the frame matches the start frame (71.6 s line to line).",
+ "halo": {
+  "arch": [
+   [
+    310,
+    613
+   ],
+   [
+    395,
+    560
+   ],
+   [
+    450,
+    530
+   ],
+   [
+    530,
+    500
+   ],
+   [
+    640,
+    478
+   ],
+   [
+    750,
+    500
+   ],
+   [
+    830,
+    523
+   ],
+   [
+    885,
+    560
+   ],
+   [
+    970,
+    613
+   ]
+  ],
+  "wm_px": 13,
+  "est_px": 10,
+  "gap": 6,
+  "left_end": 562,
+  "mark": "jp-letters.png",
+  "mark_px": 18,
+  "mark_wide": 1.15,
+  "italic": 0.25,
+  "mark_x": 649,
+  "mark_n": 0,
+  "num_px": 19,
+  "num_x": 798,
+  "num_n": 0
+ },
+ "flag": "ca",
+ "names": {
+  "1": "Virage Senna",
+  "10": "L'Epingle"
+ },
+ "_corners": "Turn-ins from tools/onboard/corners_flow.py matched in order to the F1 numbering, each checked on a contact sheet. Turn 12, the flat-out kink on the back straight, barely shows in the turning signal; its stop (59.6 s) is where a slight right bias starts, and agrees with the distance from the hairpin.",
+ "_names": "F1: 'the sweeping Virage Senna at Turn 1' (formula1.com, What makes the Canadian Grand Prix special) and 'the L'Epingle hairpin at Turn 10' (formula1.com, Canada preview), both read 28 Dec 2026. The Wall of Champions is the wall at the exit of Turn 14, not the corner's name, so Turn 14 is left unnamed."
+}
