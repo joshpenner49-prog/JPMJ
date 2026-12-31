@@ -219,11 +219,12 @@ def shell_parts(title, desc, canonical, prefix=""):
 
 def write_page(path, title, desc, body, updated, prefix="", scripts=()):
     head, header, footer = shell_parts(title, desc, path, prefix)
+    preview_link = (f'''    <a href="{prefix}f1-academy-preview.html"{' aria-current="page"' if path == "f1-academy-preview.html" else ''}>Season preview</a>
+''' if PREVIEW_ON else "")
     sub = f'''  <nav class="wrap fa-subnav" aria-label="F1 Academy">
     <a href="{prefix}f1-academy.html"{' aria-current="page"' if path == "f1-academy.html" else ''}>Hub</a>
     <a href="{prefix}f1-academy-drivers.html"{' aria-current="page"' if path == "f1-academy-drivers.html" else ''}>Drivers</a>
-    <a href="{prefix}f1-academy-preview.html"{' aria-current="page"' if path == "f1-academy-preview.html" else ''}>Season preview</a>
-  </nav>
+{preview_link}  </nav>
 '''
     extra = "".join(f'<script src="{prefix}{s}" defer></script>\n' for s in scripts)
     page = f'''{head}{header}<main id="main" tabindex="-1" class="fa">
@@ -246,7 +247,18 @@ def write_page(path, title, desc, body, updated, prefix="", scripts=()):
     return path
 
 
+# "hide_placeholders": true in the data file (set for launch) leaves Josh's unwritten
+# parts out of the pages instead of showing a dashed [JOSH: ...] box. The season
+# preview is only published once every part of it is written (PREVIEW_KEYS).
+HIDE = False
+PREVIEW_ON = True
+PREVIEW_KEYS = ["standfirst", "open_title", "title_pick", "strongest_team", "rookie", "dark_horse",
+                "round_to_watch", "prediction"]
+
+
 def placeholder(text):
+    if HIDE:
+        return ""
     return f'<p class="fa-placeholder">[JOSH: {esc(text)}]</p>'
 
 
@@ -451,7 +463,7 @@ def rookie_block(data, today):
         <span class="fa-num">{esc(plate_mark(d))}</span>
         <div><h3>{esc(d["name"])}</h3><p class="fa-meta">{esc(d.get("team") or "Team TBA")} · {esc(link_of(d) or "")}</p>
         {hist}
-        {placeholder("one line on what to watch for with " + surname(d["name"]))}</div>
+        {(f'<p>{esc(d["rookie_line"])}</p>' if d.get("rookie_line") else placeholder("one line on what to watch for with " + surname(d["name"])))}</div>
       </li>''')
     return f'''  <section class="wrap fa-sec" aria-labelledby="rk-h">
 {section_head("Rookie watch", "First seasons", "rk-h", esc(data["rookie_note"]))}
@@ -463,12 +475,15 @@ def rookie_block(data, today):
 
 
 def build_hub(data, today):
+    preview_card = ('''    <a class="fa-card" href="f1-academy-preview.html"><span class="fa-kicker">Season preview</span><strong>Who fills the vacancy?</strong></a>
+''' if PREVIEW_ON else "")
+    intro = f'<p>{esc(data["intro"])}</p>' if data.get("intro") else placeholder("intro to the 2027 season")
     body = f'''  <section class="wrap fa-hero" aria-labelledby="fa-h">
     <div class="fa-hero-text">
       <div class="fa-kicker">F1 Academy · 2027</div>
       <h1 id="fa-h">The Vacancy</h1>
       <p class="lede">The 2026 champion, Alisha Palmowski, cannot return, and runner-up Nina Gademan has left too. The title has no owner.</p>
-      {placeholder("intro to the 2027 season")}
+      {intro}
     </div>
     <div class="fa-hero-ring">
       {ring_svg(data)}
@@ -488,8 +503,7 @@ def build_hub(data, today):
 
   <section class="wrap fa-sec fa-more">
     <a class="fa-card" href="f1-academy-drivers.html"><span class="fa-kicker">The grid</span><strong>Driver files, the F1 team map and team-mate battles</strong></a>
-    <a class="fa-card" href="f1-academy-preview.html"><span class="fa-kicker">Season preview</span><strong>Who fills the vacancy?</strong></a>
-  </section>
+{preview_card}  </section>
 '''
     return write_page("f1-academy.html", "F1 Academy 2027 — The Vacancy · JP Motorsport Journal",
                       "F1 Academy 2027: the champion cannot return and the title is vacant. The next round, the calendar, "
@@ -537,6 +551,7 @@ def driver_file(d):
         src = f'<p class="fa-small">Announcement: <a href="{esc(d["source"])}" rel="noopener">f1academy.com</a>.</p>'
     note = f'<p class="fa-small">{esc(d["note"])}</p>' if d.get("note") else ""
     jn = f'<p>{esc(d["josh_note"])}</p>' if d.get("josh_note") else placeholder(f"note on {surname(d['name'])}")
+    josh_div = f'<div class="fa-josh"><h4>Josh&#8217;s note</h4>{jn}</div>' if jn else ""
     return f'''      <li class="fa-file" data-partner="{esc(slug(d.get("partner") or "none"))}" id="{slug(d["name"])}">
         <details>
           <summary>
@@ -550,7 +565,7 @@ def driver_file(d):
             <dl class="fa-facts">{dl}</dl>
             {detail}
             {note}{src}
-            <div class="fa-josh"><h4>Josh's note</h4>{jn}</div>
+            {josh_div}
           </div>
         </details>
       </li>'''
@@ -648,35 +663,39 @@ def build_drivers(data, today):
 # ------------------------------------------------------------------ preview
 def build_preview(data, today):
     first = data["calendar"][0]
+    words = data.get("preview") or {}
+
+    def pv(key, text):
+        return "".join(f"<p>{esc(x)}</p>" for x in words[key].split("\n\n")) if words.get(key) else placeholder(text)
     body = f'''  <article class="wrap fa-article" aria-labelledby="fa-h">
     <div class="fa-kicker">Season preview · F1 Academy 2027</div>
     <h1 id="fa-h">Who fills the vacancy?</h1>
-    {placeholder("standfirst, one or two sentences")}
+    {pv("standfirst", "standfirst, one or two sentences")}
 
     <h2>The empty chair</h2>
     <p>Alisha Palmowski won the 2026 title with 209 points, and a champion may not race in the series again. Nina Gademan, second on 134, has left too. The highest 2026 finisher reported for 2027 is Emma Felbermayr, third on 125; F1 Academy has not confirmed her seat yet.</p>
-    {placeholder("what an open title means for 2027")}
+    {pv("open_title", "what an open title means for 2027")}
 
     <h2>The favourites</h2>
-    {placeholder("title pick and why")}
+    {pv("title_pick", "title pick and why")}
 
     <h2>The team battle</h2>
     <p>ART Grand Prix runs three named drivers: Jade Jacquet, Kokoro Sato and Esmee Kosterman.</p>
-    {placeholder("which team looks strongest")}
+    {pv("strongest_team", "which team looks strongest")}
 
     <h2>Rookies</h2>
     <p>Ella Häkkinen (McLaren, Rodin Motorsport) and Kokoro Sato (Haas, ART Grand Prix) start their first F1 Academy season.</p>
-    {placeholder("rookie to watch and why")}
+    {pv("rookie", "rookie to watch and why")}
 
     <h2>Dark horse</h2>
-    {placeholder("dark horse pick")}
+    {pv("dark_horse", "dark horse pick")}
 
     <h2>The calendar</h2>
     <p>Seven rounds, from {esc(first["place"])} on {esc(nice_date(first["start"]))} to Las Vegas in November. The Hungaroring is new to the series.</p>
-    {placeholder("round you are most looking forward to")}
+    {pv("round_to_watch", "round you are most looking forward to")}
 
     <h2>My prediction</h2>
-    {placeholder("champion, runner-up and third")}
+    {pv("prediction", "champion, runner-up and third")}
   </article>
 '''
     return write_page("f1-academy-preview.html", "F1 Academy 2027 season preview — JP Motorsport Journal",
@@ -775,7 +794,15 @@ def main(argv):
     if argv[:1] == ["--today"]:
         today = day(argv[1])
     data = load()
-    built = [build_hub(data, today), build_drivers(data, today), build_preview(data, today)]
+    global HIDE, PREVIEW_ON
+    HIDE = bool(data.get("hide_placeholders"))
+    PREVIEW_ON = not HIDE or all((data.get("preview") or {}).get(k) for k in PREVIEW_KEYS)
+    built = [build_hub(data, today), build_drivers(data, today)]
+    if PREVIEW_ON:
+        built.append(build_preview(data, today))
+    elif os.path.exists(os.path.join(ROOT, "f1-academy-preview.html")):
+        os.remove(os.path.join(ROOT, "f1-academy-preview.html"))
+        print("season preview not published yet: not all of it is written")
     # round pages: only from race week on; remove any that should not exist yet
     keep = set()
     for rnd in data["calendar"]:
