@@ -1182,3 +1182,13 @@ html.door-on .jp-consent, html.door-pending .jp-consent { visibility: hidden; }
 .y27-dek { font: 400 15px/1.55 var(--sans); color: var(--c-muted); }
 .y27-go { margin-top: auto; padding-top: 8px; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: #e0bd72; }
 @media (max-width: 700px) { .y27-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Welcome to 2027 (homepage lead, JP's words) ---------- */
+.w27 { padding-top: 48px; padding-bottom: 8px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px; align-items: start; }
+.w27-h { font: 400 clamp(40px, 5.5vw, 68px)/1 var(--serif); margin: 0; border-top: 3px solid var(--gold); padding-top: 18px; }
+.w27-body p { font: 400 17px/1.65 var(--sans); margin: 0 0 14px; max-width: 62ch; }
+.w27-body .w27-lede { font: 400 clamp(21px, 2.2vw, 25px)/1.4 var(--serif); }
+.w27-toast { margin-top: 22px !important; }
+.w27-sign { color: var(--gold); }
+.fa-intro-h { font-family: var(--mono, monospace); letter-spacing: .12em; }
+@media (max-width: 800px) { .w27 { grid-template-columns: 1fr; gap: 18px; } }

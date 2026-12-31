@@ -477,7 +477,11 @@ def rookie_block(data, today):
 def build_hub(data, today):
     preview_card = ('''    <a class="fa-card" href="f1-academy-preview.html"><span class="fa-kicker">Season preview</span><strong>Who fills the vacancy?</strong></a>
 ''' if PREVIEW_ON else "")
-    intro = f'<p>{esc(data["intro"])}</p>' if data.get("intro") else placeholder("intro to the 2027 season")
+    if data.get("intro"):
+        il = [x for x in data["intro"].split("\n") if x.strip()]
+        intro = (f'<p class="fa-intro-h"><strong>{esc(il[0])}</strong></p>' if len(il) > 1 else "") + "".join(f"<p>{esc(x)}</p>" for x in il[1:] or il)
+    else:
+        intro = placeholder("intro to the 2027 season")
     body = f'''  <section class="wrap fa-hero" aria-labelledby="fa-h">
     <div class="fa-hero-text">
       <div class="fa-kicker">F1 Academy · 2027</div>

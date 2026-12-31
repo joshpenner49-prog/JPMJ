@@ -127,7 +127,8 @@
    "josh_note": "Ella Häkkinen could arguably be one of the biggest stories of the 2027 season, and for good reason. The daughter of two-time Formula 1 World Champion Mika Häkkinen, Ella arrives at Rodin Motorsport, a team with historical ties to McLaren, her father's former team. It will be fascinating to see how the young Finn adapts to the demands of F1 ACADEMY, following her development in the F4 CEZ Championship and throughout her karting career. With the backing of McLaren and a famous surname comes considerable attention, but 2027 represents an opportunity for Ella to begin establishing her own identity in motorsport.",
    "number_2026": null,
    "number_2027": null,
-   "partner_confirmed": true
+   "partner_confirmed": true,
+   "rookie_line": "Carrying a famous surname and the backing of McLaren, Häkkinen arrives with considerable attention surrounding her debut, but 2027 is her opportunity to establish herself on her own terms."
   },
   {
    "name": "Alba Larsen",
@@ -338,7 +339,8 @@
    "josh_note": "Kokoro Sato is a name that carries considerable recognition within Japanese karting circles, having established an impressive record across the country's domestic karting championships. Sato made her transition into car racing through the Japanese KYOJO Cup, where she secured a runner-up finish in 2026. However, the defining challenge of her F1 ACADEMY debut will undoubtedly be adaptability. Moving away from the familiarity of Japanese motorsport, Sato faces the task of adjusting to international competition, unfamiliar circuits and a new racing environment. In F1 ACADEMY, she will have the opportunity to establish her reputation on a much wider stage, with her performances ultimately speaking louder than her previous achievements.",
    "number_2026": null,
    "number_2027": null,
-   "partner_confirmed": true
+   "partner_confirmed": true,
+   "rookie_line": "Japan's rising talent takes her racing career onto the international stage, with adaptability and the ability to translate her domestic success into F1 ACADEMY results firmly in focus."
   },
   {
    "name": "Esmee Kosterman",
@@ -767,5 +769,6 @@
   "round_to_watch": "Montreal gets my vote.\nThe Circuit Gilles-Villeneuve provides a fantastic challenge, with heavy braking zones, close barriers and opportunities for overtaking.\nIt's also a circuit where F1 ACADEMY has already produced some memorable racing.\nThe other interesting choice is Budapest. The Hungaroring makes its F1 ACADEMY debut in 2027, which introduces a completely new challenge for the entire field.",
   "prediction": "1. Alba Larsen\n2. Emma Felbermayr\n3. Jade Jacquet"
  },
- "_josh_words": "Josh's own words, sent 31 Dec 2026. Only spelling, capitals and apostrophes were corrected; nothing else is changed."
+ "_josh_words": "Josh's own words, sent 31 Dec 2026. Only spelling, capitals and apostrophes were corrected; nothing else is changed.",
+ "intro": "A NEW ERA BEGINS.\nThe 2027 F1 ACADEMY season arrives with a championship wide open for the taking. With reigning champion Alisha Palmowski departing, a new generation of contenders prepares to fight for the crown, bringing together established names, returning talents and an exciting collection of newcomers. From Ferrari-backed Alba Larsen's pursuit of championship glory to the arrival of highly anticipated rookies Ella Häkkinen and Kokoro Sato, there is no shortage of storylines heading into the new campaign. Seven rounds, three continents and one championship. The road to the 2027 title starts here."
 }
