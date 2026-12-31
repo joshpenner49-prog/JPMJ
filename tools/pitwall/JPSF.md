@@ -1,4 +1,4 @@
-# JP Session Format (JPSF) — version 1.0
+# JP Session Format (JPSF) — version 1.1
 
 The one internal data format for JP Pit Wall. Every timing, tyre, position, telemetry,
 race-control and weather fact that Pit Wall shows arrives as a JPSF event. Provider adapters
@@ -8,7 +8,9 @@ Historical replay, simulated sessions and (later) live sessions all use this for
 same store (`tools/pitwall/src/store.mjs`). The panels cannot tell them apart except by the
 mode the session declares, which they always display.
 
-Status: **stable foundation, 1.0**. Changes follow section 9.
+Status: **stable foundation, 1.1**. Changes follow section 9. 1.1 (additive) adds session
+segments (qualifying Q1–Q3, sprint qualifying SQ1–SQ3), segment clocks, per-segment qualifying
+results and pit-stop availability, after validation on red-flagged races and qualifying.
 
 ---
 
@@ -61,7 +63,7 @@ An invented example (no real session, driver or time):
 
 ```json
 {
- "jpsf": "1.0",
+ "jpsf": "1.1",
  "session": {
   "id": "example-00001",
   "season": 2030,
@@ -101,6 +103,8 @@ An invented example (no real session, driver or time):
 | `session.scheduled_start` / `scheduled_end` | ms | Scheduled window. Not the actual start: that is a `session_status` event. |
 | `session.laps_scheduled` / `laps_scheduled_source` | int \| null, string \| null | Scheduled race distance in laps, and its source. `null` when not known: the interface shows "–", never a guess. |
 | `session.laps_completed_by_winner` | int \| null | Historical only, from the result. |
+| `session.segments` | list \| null | Timed sessions: the phases and their clocks, in order. Each `{name, duration_s, clock_stops_when_suspended, advance}`: `name` as used in `session_status.segment` (`Q1`, `SQ2`, or `FP1` for a one-phase practice); `duration_s` the running time; `clock_stops_when_suspended` (qualifying: true, practice: false, both measured on every 2026 session); `advance` how many go through to the next segment (null for the last). `null` when not known: the clock then falls back to the scheduled end and says so. Adapters read these from `tools/pitwall/formats.json`. |
+| `session.segments_source` | string | Required with `segments`: where the durations and rules come from. |
 | `drivers[]` | list | Entry list. `number` (int, unique), `code` (3 letters), `first_name`, `last_name`, `team`, `colour` (`#RRGGBB` or null). |
 | `frame` | object | Coordinate frame of `position` events. `f1-timing` / `dm` is F1's timing-map frame in decimetres, the same frame as our `data/trackmap/*.json` traces (proved in Phase 0: median 0.1 m). `trackmap` names the map to draw on. |
 | `provenance.provider` | string | Who supplied the data (`openf1`, `simulator`, a licensed provider…). |
@@ -108,7 +112,7 @@ An invented example (no real session, driver or time):
 | `provenance.retrieved` | ISO time | When a historical file was fetched. |
 | `provenance.source_ref` | object | The provider's own ids, for audit. |
 | `provenance.terms` | string | The licence position, in plain words. |
-| `streams.<stream>` | object | `available` (bool) and an optional `note`. A stream marked unavailable shows as **UNAVAILABLE**, never as empty-but-live. |
+| `streams.<stream>` | object | `available` (bool) and an optional `note`. A stream marked unavailable shows as **UNAVAILABLE**, never as empty-but-live. `streams.tyres.pit_stops` (bool) says whether pit stops are in the data at all (OpenF1 has none for Melbourne 2023, or for any qualifying session): when false, "0 stops" must not be shown as a fact. |
 | `notes[]` | strings | Known limits of this session's data, shown in the data-quality view. |
 
 ---
@@ -193,7 +197,8 @@ Stream `session`, `driver: null`. The session's state changed.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `status` | enum | `started`, `suspended`, `finished` (chequered flag), `ended` (session closed), `aborted`. Before any `session_status`, a session is `scheduled`. |
+| `status` | enum | `started`, `suspended` (red flag: whether it will resume is not knowable at the time), `finished` (the session, or the segment, is over; it can finish while suspended), `ended` (session closed), `aborted` (abandoned outright; no provider sends this yet). Before any `session_status`, a session is `scheduled`. A resumption is another `started`. |
+| `segment` | enum \| null | Qualifying and sprint qualifying: `Q1` `Q2` `Q3` / `SQ1` `SQ2` `SQ3`. A `finished` with a segment ends that segment; the session is complete when the last segment in `session.segments` finishes. `null` for sessions without segments. If the provider omits it, an adapter may infer it (the open segment, else the next) and must label it `derived`. |
 
 ### `track_status`
 Stream `session`, `driver: null`. Track-wide condition.
@@ -217,12 +222,16 @@ lap 1 of a race, the start).
 | Field | Type | Meaning |
 |---|---|---|
 | `lap` | int ≥ 1 | Lap number. |
-| `time_s` | number \| null | Lap time. `null` if the provider has none (often lap 1, laps ending in the pits, retirements). |
+| `time_s` | number \| null | Lap time: the time from line to line. `null` if the provider has none (often lap 1, out laps, retirements). Never dropped for being slow: it can include a red-flag stoppage (many minutes) or time in the garage (qualifying). The store labels laps that overlap a suspension `interrupted`, and laps followed by an out lap `ends_in_pit`; neither is ever a best. Range 30 s to 6 h. |
 | `sectors_s` | [n\|null, n\|null, n\|null] | Timing sectors 1–3. |
 | `pit_out` | bool \| null | Lap began in the pit lane. |
 | `speeds_kph` | object | `i1`, `i2` (intermediates), `trap` (speed trap). Each number or null. |
 | `minisectors` | [[status…] ×3] | Provider mini-sector statuses per sector: `normal`, `personal_best`, `session_best`, `pit`, `unknown`, or null. |
 | `minisectors_verified` | bool | Whether the provider's mini-sector colours are verified. OpenF1's are not ("may not always align with TV"), so the interface must not colour from them while this is false. |
+
+A lap the provider sent with no start time and no lap time (lap 1 in four of the eight test
+sessions) still happened. An adapter may emit it with `t` at the earliest possible moment, the
+session start, and `derived: {fields: ["t"]}`; any other lap without a start is rejected.
 
 Reveal rule: the lap exists from `t`; each sector time from the moment it is completed
 (`t` + sum of sectors so far); the lap time from `t + time_s`. When a sector time is missing, the
@@ -236,9 +245,13 @@ Stream `timing`. Race control deleted a lap time (usually track limits). `t` is 
 | `lap` | int | Lap number deleted. |
 | `reason` | string | As stated, e.g. `track limits at turn 4`. |
 
-Adapters emit this only when the deleted time in the message matches that lap's recorded time
-(otherwise it goes to the quality report). A deleted lap never counts as a personal or session
-best from `t` onward.
+Adapters identify the lap by the **time stated in the message**: the driver's lap with exactly that
+time (to the millisecond) that had already finished. Not by the stated lap number: in one real qualifying
+session race control's lap numbers ran one ahead of the timing stream's for every timed
+deletion. A difference is noted in the quality report; a deletion that matches no lap, or more
+than one, is rejected; a deletion with no time stated ("LAP DELETED … (PIT)") cannot be verified
+and is not applied. A deleted lap never counts as a personal or session best from `t` onward,
+including after its segment has ended (it can change an elimination).
 
 ### `order`
 Stream `timing`. The driver's position in the provider's official running order changed.
@@ -276,7 +289,7 @@ Stream `tyres`. A completed pit-lane transit. `t` is the pit-lane exit.
 | `lap` | int \| null | Lap the stop was made on. |
 | `entry_t` | ms \| null | Pit-lane entry. |
 | `exit_t` | ms | Pit-lane exit. |
-| `lane_s` | number \| null | Total time in the pit lane. |
+| `lane_s` | number \| null | Total time in the pit lane. Can be many minutes: cars held in the pit lane under a red flag (counted as pit stops by the official record too). |
 | `stop_s` | number \| null | Time stationary. A different quantity from `lane_s`: never substitute one for the other. |
 
 A pit transit is not a tyre change. Tyre changes are `stint` events. (A drive-through penalty is
@@ -335,8 +348,11 @@ Stream `weather`, `driver: null`.
 | `wind_dir_deg` | number \| null | 0–359, direction the wind comes from. |
 
 ### `result`
-Stream `result`. A driver's classification. `t` is when it became known (chequered flag for
-historical files).
+Stream `result`. A driver's classification. `t` is when it became known. Historical files have no
+publication time, so adapters use the earliest moment it could have been known: when the last lap
+begun before the finish (no slower than twice the fastest lap) was completed. Not the chequered
+flag: in qualifying, laps begun before the flag still count (a real pole lap was completed after
+it), and in races the last cars finish after the winner.
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -344,7 +360,8 @@ historical files).
 | `status` | enum | `classified`, `dnf`, `dns`, `dsq`. |
 | `laps` | int \| null | Laps completed. |
 | `gap` | Gap \| null | Gap to winner. |
-| `time_s` | number \| null | Race time. |
+| `time_s` | number \| null | Race time. `null` in qualifying. |
+| `segments_s` | [n\|null ×1–3] \| null | Qualifying: best time in each segment reached (null where none was set or the segment was not reached). |
 | `points` | number \| null | |
 
 ---
@@ -394,24 +411,48 @@ Per car, the position also has its own state:
 `SessionStore.snapshot(T)` returns the session as it stood at T, built only from events
 revealed by T:
 
-- **Session**: status, track status, active sector flags, current lap (leader's lap in progress)
-  and scheduled total, elapsed time since the start, and in timed sessions the scheduled time
-  remaining.
+- **Session**: status, track status, active sector flags; `suspended` (a red flag is out);
+  `segments` (each with start, finish and suspensions) and the current `segment` with its state
+  (`running`, `suspended`, `finished`); `complete` (the last segment, or the session, has
+  finished). Races: current lap (leader's lap in progress) and scheduled total. Timed sessions
+  have no lap counter.
+- **Clock** (`derived`): elapsed time since the start and total time suspended. Timed sessions:
+  `remaining_s` = the segment's `duration_s` minus its running time (time `started`, excluding
+  suspensions when `clock_stops_when_suspended`; wall time otherwise). `null` once the segment
+  has finished, even if it finished under a red flag with time unused. A
+  segment still running more than 5 s past its length (a practice session extended by race
+  control) has `remaining_s: null` and `overrun_s`: the countdown is not shown as zero. With no
+  segment facts, the scheduled end, with `remaining_basis: "scheduled_end"`. Validated on every
+  2026 qualifying session: the countdown reaches zero within a couple of seconds of each segment's end.
 - **Tower row per driver**: official position (from the `result` once revealed, otherwise
   `order`), gap to leader and interval (as published, with their age, and `gap_stale` once the
   latest gap is older than 30 s: a stale gap must never be shown as current), current lap, last lap,
   best lap, sectors of the latest lap with their reveal state, personal-best and session-best
   marks (`derived`), deleted laps, tyre compound, tyre age (`derived`: `age_at_start` + laps since
   `lap_start`), stint history, completed pit stops, in-pit state, and a status:
-  `not_started`, `running`, `out_lap`, `pit`, `finished`, `no_timing`, `retired`, `dns`, `dsq`.
+  `not_started`, `running`, `out_lap`, `pit`, `suspended` (was running when the red flag came out;
+  stays so for the whole stoppage, and suspended time never counts towards `no_timing`),
+  `waiting` (qualifying: between segments, going through), `eliminated` (qualifying),
+  `finished` (races: completed a lap after the chequered flag; timed sessions: from the result),
+  `no_timing`, `retired`, `dns`, `dsq`.
   The store never infers a retirement: a car that stops reporting is `no_timing` until a
   `result` says otherwise. A car can be `retired` and still classified (it covered enough
-  distance). Cars without a position are ordered by laps completed, as official classifications
-  order retirements. Official laps come from the `result` (`result.laps`); `lap.completed` is the
+  distance). Cars without a position are ordered as classifications list them: retirements by
+  laps completed, then non-starters, then disqualifications. Official laps come from the `result` (`result.laps`); `lap.completed` is the
   timing count, which can include a lap finished after the leader took the flag.
+- **Timed-session classification** (`classification`, `derived`): positions from best laps. A lap
+  counts for a segment if it began inside it (before the segment ended, whenever it finished),
+  is not deleted and is not interrupted. Qualifying: ranked within the current segment; after each
+  segment the drivers below `advance` are `eliminated_in` it (provisional until the result) and
+  ranked behind, later eliminations first; between segments the drivers going through stay ranked
+  on the segment just run. A driver with no time yet in the running segment has no position.
+  The tower's `position` is the result's, else the provider's `order`, else this
+  (`position_source: "derived_best_lap"`). In both test qualifying sessions the derived order
+  equals the provider's live order and f1db's classification.
 - **Bests are only marked when complete.** Session-best marks (purple) need every driver's laps to
   be present without gaps up to T (`bests_complete`). If any are missing the marks are withheld and
-  the snapshot says why.
+  the snapshot says why. Laps that arrived without a time (not out laps, which can never be a
+  best) are listed in `bests.laps_without_time`, so the caveat is visible.
 - **Map**: each car's last accepted position with its age and state (section 6).
 - **Race control**: all messages up to T, in time order.
 - **Weather**: the latest reading, with its own time and age.
@@ -432,7 +473,11 @@ An adapter is the only code that knows a provider. It must:
    from the Silverstone and Hungary 2026 checks: drop `0,0` samples; drop repeated x, y that a car
    cannot have stayed at; drop isolated stray samples; reject whole laps where the car's own
    timing-line crossing disagrees with the timing stream by more than 1 s beyond the sample
-   spacing (a drifting position clock).
+   spacing (a drifting position clock). Laps that do not start with a crossing on the racing line
+   are not checked: lap 1, pit-out laps, laps starting inside the car's own pit-lane visit, and
+   laps starting during a red flag or within 5 minutes of the resumption (standing restarts begin
+   with a formation lap). A constant offset is not corrected: one real session had one for two
+   segments that the provider itself corrected for the third.
 5. Mark anything derived with `derived`.
 6. Never emit future knowledge (section 1.5).
 7. State the licence position in `provenance.terms`.
@@ -446,5 +491,8 @@ An adapter is the only code that knows a provider. It must:
   not know (the store counts them as `ignored_unknown_kind`) and fields they do not use.
 - **Major (2.0)**: anything that changes or removes the meaning of an existing field. Requires a
   new store major version and conversion of stored sessions.
+- 1.1 added: `session.segments`, `session.segments_source`, `streams.tyres.pit_stops`,
+  `session_status.segment`, `result.segments_s`, the optional envelope field `seq`, wider lap,
+  sector and pit-lane ranges. A 1.0 file is a valid 1.1 file.
 - The spec, the validator (`src/jpsf.mjs`) and the tests change together. A test checks that every
   kind documented here is known to the validator and vice versa.

@@ -49,19 +49,32 @@ ROOT = os.path.dirname(os.path.dirname(PITWALL))
 sys.path.insert(0, PITWALL)
 from check_positions import fetch  # noqa: E402  (cached GET, rate-limited)
 
-JPSF_VERSION = "1.0"
+JPSF_VERSION = "1.1"
 SESSION_TYPES = {"Practice 1": "FP1", "Practice 2": "FP2", "Practice 3": "FP3", "Sprint Qualifying": "SQ",
                  "Sprint Shootout": "SQ", "Sprint": "SPRINT", "Qualifying": "Q", "Race": "RACE"}
 COMPOUNDS = {"SOFT": "soft", "MEDIUM": "medium", "HARD": "hard", "INTERMEDIATE": "intermediate", "WET": "wet"}
 MINISECTOR = {2048: "normal", 2049: "personal_best", 2051: "session_best", 2064: "pit", 0: None}
+# OpenF1 (from F1 timing) reports a red-flag stoppage as "SESSION ABORTED", followed by "SESSION STARTED"
+# at the resumption, or by "SESSION FINISHED" if it never resumes (Interlagos 2026 Q2). In JPSF that
+# is a suspension: whether the session resumes is not knowable when the red flag comes out.
 SESSION_MSG = {"SESSION STARTED": "started", "SESSION RESUMED": "started", "SESSION SUSPENDED": "suspended",
-               "SESSION FINISHED": "finished", "SESSION ENDED": "ended", "SESSION ABORTED": "aborted"}
+               "SESSION FINISHED": "finished", "SESSION ENDED": "ended", "SESSION ABORTED": "suspended"}
+SEGMENTED = {"Q": "Q", "SQ": "SQ"}
+# Segment lengths: the private measured copy (git-ignored) when it exists; the public formats.json
+# holds invented placeholder lengths only, so a conversion that falls back to it says so loudly.
+_FORMATS_PRIVATE = os.path.join(PITWALL, "data", "formats.json")
+FORMATS = json.load(open(_FORMATS_PRIVATE if os.path.exists(_FORMATS_PRIVATE) else os.path.join(PITWALL, "formats.json")))
+if FORMATS.get("_placeholder"):
+    print("WARNING: formats.json holds INVENTED placeholder segment lengths; put the measured copy at "
+          "tools/pitwall/data/formats.json before converting real sessions", file=sys.stderr)
 SAFETY_CAR_MSG = [("VSC DEPLOYED", "vsc"), ("VSC ENDING", "vsc_ending"),
+                  ("VIRTUAL SAFETY CAR DEPLOYED", "vsc"), ("VIRTUAL SAFETY CAR ENDING", "vsc_ending"),  # 2023-24 wording
                   ("SAFETY CAR DEPLOYED", "sc"), ("SAFETY CAR IN THIS LAP", "sc_ending")]
 TRACK_FLAG = {"GREEN": "green", "CLEAR": "green", "YELLOW": "yellow", "DOUBLE YELLOW": "double_yellow",
               "RED": "red", "CHEQUERED": "chequered"}
 SECTOR_FLAG = {"YELLOW": "yellow", "DOUBLE YELLOW": "double_yellow", "CLEAR": "clear"}
 DELETED = re.compile(r"CAR (\d+) \(\w+\) TIME ([\d:.]+) DELETED - (.+?) LAP (\d+)")
+DELETED_NO_TIME = re.compile(r"CAR (\d+) \(\w+\) LAP DELETED - (.+?) LAP (\d+)")
 
 
 def ms(iso):
@@ -120,9 +133,8 @@ def project(xy, trace):
     return dist, s
 
 
-def grade_positions(drv, raw, laps, trace, q):
-    """Return accepted position events for one driver; rejected samples go to q."""
-    lap_len = trace[3][-1]
+def prepare_positions(drv, raw, trace, q):
+    """First pass for one driver: drop zero, conflicting and stale samples; project the rest."""
     rows, seen = [], {}
     for p in sorted(raw, key=lambda p: p["date"]):
         # z = 0 with real x, y happens (a small share of samples): height unknown, never 0 metres
@@ -150,10 +162,48 @@ def grade_positions(drv, raw, laps, trace, q):
         i = j + 1
     rows = [r for r, k in zip(rows, keep) if k]
     if not rows:
-        return []
+        return None
     xy = np.array([[r["x"], r["y"]] for r in rows], dtype=float)
     dist, s = project(xy, trace)
-    T = np.array([r["t"] for r in rows], dtype=float)
+    return rows, dist, s, np.array([r["t"] for r in rows], dtype=float)
+
+
+def crossings_of(prep, lap_len):
+    rows, dist, s, T = prep
+    idx = np.where(dist <= 50)[0]
+    c = [(T[a], T[b]) for a, b in zip(idx, idx[1:]) if b - a <= 3 and s[a] > 0.8 * lap_len and s[b] < 0.2 * lap_len]
+    return np.array(c).reshape(-1, 2)
+
+
+def line_offsets(prep, laps, lap_len):
+    """Signed time from each timing lap start to the middle of the nearest crossing bracket (ms)."""
+    cr = crossings_of(prep, lap_len)
+    out = []
+    if not len(cr):
+        return out
+    tight = (cr[:, 1] - cr[:, 0]) <= 600  # only well-sampled crossings say where the line is
+    cr = cr[tight]
+    if not len(cr):
+        return out
+    mids = cr.mean(1)
+    for l in laps:
+        if l["date_start"] and l["lap_number"] > 1 and not l["is_pit_out_lap"]:
+            t0 = ms(l["date_start"])
+            k = np.argmin(np.abs(mids - t0))
+            if abs(mids[k] - t0) < 10000:
+                out.append(mids[k] - t0)
+    return out
+
+
+def grade_positions(drv, prep, laps, trace, q, restarts=(), in_lane=()):
+    """Return accepted position events for one driver; rejected samples go to q.
+    restarts: (from, to) windows around red-flag suspensions; laps starting in them begin on the grid
+    or in the pit lane, so there is no line crossing to check them against."""
+    calib = 0.0  # never applied: a constant offset can be a provider clock fault (Austria 2026 Q1-Q2)
+    lap_len = trace[3][-1]
+    if prep is None:
+        return []
+    rows, dist, s, T = prep
     # On the racing line: within 5 m. Real samples sit within ~1 m (Phase 0); the pit lane runs
     # 10-15 m alongside the main straight, so a wider band would read pit entry as going backwards.
     on = dist <= 50
@@ -163,22 +213,19 @@ def grade_positions(drv, raw, laps, trace, q):
     bad_windows = []
     idx = np.where(on)[0]
     # line crossings in the position stream (s wraps from the end of the lap to its start)
-    crossings = []
-    for a, b in zip(idx, idx[1:]):
-        if b - a <= 3 and s[a] > 0.8 * lap_len and s[b] < 0.2 * lap_len:
-            crossings.append((T[a], T[b]))  # the car crossed the line somewhere in this bracket
-    crossings = np.array(crossings).reshape(-1, 2)
+    crossings = crossings_of(prep, lap_len)  # the car crossed our line somewhere in each bracket
     checks = {"laps_checked": 0, "laps_without_data": 0, "outliers": 0, "crossing_offsets_ms": []}
     for k, (lap, t0, pit_out) in enumerate(starts):
-        if lap == 1 or pit_out:
-            continue  # lap 1 starts from the grid; a pit-out lap crosses the line in the pit lane
+        if lap == 1 or pit_out or any(a <= t0 < z for a, z in restarts) or any(a - 5000 <= t0 <= z for a, z in in_lane):
+            continue  # lap 1 and restarts begin on the grid; a pit-out lap crosses the line in the pit lane
         if not np.any(on & (np.abs(T - t0) < 3000)):
             checks["laps_without_data"] += 1  # nothing to check: a gap, which the store shows as delayed
             continue
         checks["laps_checked"] += 1
         # how far the timing lap start lies outside the bracket of samples either side of the line
         # (0 when inside): sparse samples can only be checked as tightly as they are spaced
-        outside = np.maximum(crossings[:, 0] - t0, 0) - np.maximum(t0 - crossings[:, 1], 0) if len(crossings) else np.array([])
+        tc = t0 + calib
+        outside = np.maximum(crossings[:, 0] - tc, 0) - np.maximum(tc - crossings[:, 1], 0) if len(crossings) else np.array([])
         near = outside[np.abs(outside) < 10000]
         off = None if len(near) == 0 else float(near[np.argmin(np.abs(near))])
         if off is not None:
@@ -239,6 +286,10 @@ def convert(session_key, circuit, facts=None):
     sk = str(session_key)
     q = Quality()
     sess = fetch("sessions", session_key=sk)[0]
+    if sess.get("is_cancelled"):
+        sys.exit(f"session {sk} was cancelled: nothing to convert")
+    stype = SESSION_TYPES.get(sess["session_name"], "unknown")
+    fmt = FORMATS.get(str(sess["year"]), {}).get(stype)
     drivers = fetch("drivers", session_key=sk)
     numbers = {d["driver_number"] for d in drivers}
     t_start, t_end = ms(sess["date_start"]), ms(sess["date_end"])
@@ -255,10 +306,21 @@ def convert(session_key, circuit, facts=None):
     # laps
     laps = fetch("laps", session_key=sk)
     lap_index = {}
+    starts_by = {(l["driver_number"], l["lap_number"]): ms(l["date_start"]) for l in laps if l["date_start"]}
+    rc_all = fetch("race_control", session_key=sk)
+    first_start = min((ms(m["date"]) for m in rc_all if m["message"] == "SESSION STARTED"), default=t_start)
     for l in laps:
         d = l["driver_number"]
+        lap_derived = None
         if not l["date_start"]:
-            q.reject("timing", "lap_without_start_time", l); continue
+            # Seen in several sessions: lap 1 sent with no start and no time. The lap happened (lap 2
+            # exists); only its timing is unknown. Its start is put at the earliest possible moment,
+            # the session start, and labelled; anything else without a start is dropped.
+            nxt = starts_by.get((d, l["lap_number"] + 1))
+            if l["lap_number"] != 1 or nxt is None or nxt <= first_start or l["lap_duration"] is not None:
+                q.reject("timing", "lap_without_start_time", l); continue
+            l = {**l, "date_start": datetime.fromtimestamp(first_start / 1000, timezone.utc).isoformat()}
+            lap_derived = {"method": "provider gave no start: earliest possible start (the session start)", "fields": ["t"]}
         mini = [[MINISECTOR.get(v, "unknown") if v is not None else None for v in (l[f"segments_sector_{i}"] or [])] for i in (1, 2, 3)]
         e = {"id": f"lap/{d}/{l['lap_number']}", "kind": "lap", "t": ms(l["date_start"]), "rx": None, "driver": d,
              "data": {"lap": l["lap_number"], "time_s": l["lap_duration"],
@@ -266,6 +328,8 @@ def convert(session_key, circuit, facts=None):
                       "pit_out": bool(l["is_pit_out_lap"]),
                       "speeds_kph": {"i1": l["i1_speed"], "i2": l["i2_speed"], "trap": l["st_speed"]},
                       "minisectors": mini, "minisectors_verified": False}}
+        if lap_derived:
+            e["derived"] = lap_derived
         lap_index[(d, l["lap_number"])] = e
         add(e, "timing")
 
@@ -284,10 +348,11 @@ def convert(session_key, circuit, facts=None):
     # OpenF1's pit `date` is the pit-lane EXIT: checked against positions at Silverstone 2026, the car
     # leaves the racing line a few seconds before date - lane_duration and rejoins it a few seconds after
     # date, and the stationary time seen in positions closely matches stop_duration. So entry = exit - lane.
-    for p in fetch("pit", session_key=sk):
+    pit_raw = fetch("pit", session_key=sk)
+    for p in pit_raw:
         exit_t = ms(p["date"])
         lane = p["lane_duration"]
-        if lane is not None and not (5 <= lane <= 600):
+        if lane is not None and not (5 <= lane <= 6 * 3600):  # a red flag holds cars in the lane for many minutes
             q.reject("tyres", "impossible_pit_lane_time", p); continue
         add({"id": f"pit/{p['driver_number']}/{exit_t}", "kind": "pit", "t": exit_t, "rx": None,
              "driver": p["driver_number"],
@@ -305,7 +370,8 @@ def convert(session_key, circuit, facts=None):
 
     # race control, and the session / track / sector states read from it
     finished_t = None
-    for seq, m in enumerate(fetch("race_control", session_key=sk)):
+    seg_n, seg_open = 0, False  # qualifying: the segment the session is in
+    for seq, m in enumerate(rc_all):
         t, msg, cat = ms(m["date"]), m["message"], m["category"]
         if cat == "Flag":
             category = "flag"
@@ -332,8 +398,18 @@ def convert(session_key, circuit, facts=None):
             if st is None:
                 q.reject("session", "unknown_session_message", m)
             else:
+                data, der = {"status": st}, derived
+                if stype in SEGMENTED:
+                    ph = m.get("qualifying_phase")
+                    if ph is None:
+                        # the provider left the segment out (2026: Melbourne, Miami, Montreal Q1). It is the
+                        # segment still open, or else the next one: inferred, and labelled as such
+                        ph = seg_n if seg_open else seg_n + 1
+                        der = {**derived, "inferred": "segment (provider gave none): the open segment, else the next"}
+                    seg_n, seg_open = ph, st in ("started", "suspended")
+                    data["segment"] = f"{SEGMENTED[stype]}{ph}"
                 add({"id": f"session_status/{t}/{st}", "kind": "session_status", "t": t, "seq": seq, "rx": None, "driver": None,
-                     "data": {"status": st}, "derived": derived}, "session")
+                     "data": data, "derived": der}, "session")
                 if st == "finished":
                     finished_t = t
         elif cat == "SafetyCar":
@@ -351,15 +427,27 @@ def convert(session_key, circuit, facts=None):
                  "data": {"sector": m["sector"], "flag": SECTOR_FLAG[m["flag"]]}, "derived": derived}, "session")
         mm = DELETED.search(msg)
         if mm:
-            d, lap = int(mm.group(1)), int(mm.group(4))
-            ref = lap_index.get((d, lap))
-            mins, secs = (mm.group(2).split(":") + ["0"])[:2] if ":" in mm.group(2) else ("0", mm.group(2))
+            # Matched by the stated lap TIME, not the lap number: race control's lap numbers can run one
+            # ahead of the timing stream's for a car (Monaco 2026 Q). The deleted lap is the car's lap
+            # with that time (to the millisecond) that had finished before the message.
+            d, stated_lap = int(mm.group(1)), int(mm.group(4))
+            mins, secs = mm.group(2).split(":") if ":" in mm.group(2) else ("0", mm.group(2))
             stated = int(mins) * 60 + float(secs)
-            if ref is None or ref["data"]["time_s"] is None or abs(ref["data"]["time_s"] - stated) > 0.0015:
-                q.reject("timing", "lap_deletion_does_not_match_lap", {"message": msg, "lap_time": ref and ref["data"]["time_s"]})
+            cands = [e for (dd, n), e in lap_index.items() if dd == d and e["data"]["time_s"] is not None
+                     and abs(e["data"]["time_s"] - stated) <= 0.0015 and e["t"] + e["data"]["time_s"] * 1000 <= t + 1000]
+            if len(cands) != 1:
+                q.reject("timing", "lap_deletion_does_not_match_a_lap" if not cands else "lap_deletion_ambiguous", {"message": msg})
             else:
+                lap = cands[0]["data"]["lap"]
+                dd = {**derived, "matched_by": "lap time"}
+                if lap != stated_lap:
+                    dd["race_control_lap"] = stated_lap
+                    q.reject("_notes", "deletion_lap_number_differs", {"message": msg, "timing_lap": lap})  # noted, not dropped
                 add({"id": f"lap_deleted/{d}/{lap}/{t}", "kind": "lap_deleted", "t": t, "seq": seq, "rx": None, "driver": d,
-                     "data": {"lap": lap, "reason": mm.group(3).lower()}, "derived": derived}, "timing")
+                     "data": {"lap": lap, "reason": mm.group(3).lower()}, "derived": dd}, "timing")
+        elif DELETED_NO_TIME.search(msg):
+            # no time stated (in-laps marked "(PIT)"): the lap cannot be verified, so it is not deleted here
+            q.reject("timing", "lap_deletion_without_time_unverifiable", {"message": msg})
 
     for w in fetch("weather", session_key=sk):
         add({"id": f"weather/{ms(w['date'])}", "kind": "weather", "t": ms(w["date"]), "rx": None, "driver": None,
@@ -368,22 +456,58 @@ def convert(session_key, circuit, facts=None):
                       "rain": None if w["rainfall"] is None else bool(w["rainfall"]),
                       "wind_ms": w["wind_speed"], "wind_dir_deg": w["wind_direction"]}}, "weather")
 
+    # The classification is knowable only once the last car has finished its final lap: laps begun
+    # before the flag still count (qualifying) or still finish (races). OpenF1 gives no publication
+    # time, so the result is placed at the end of the last such lap: the earliest it could be known.
     result_t = finished_t or t_end
+    # Only laps that could still change the order: no slower than twice the fastest lap (line-to-line
+    # "laps" that include time in the garage are not; qualifying has them).
+    fastest = min((l["lap_duration"] for l in laps if l["lap_duration"]), default=None)
+    last_end = max((ms(l["date_start"]) + int(l["lap_duration"] * 1000) for l in laps
+                    if l["date_start"] and l["lap_duration"] and ms(l["date_start"]) < result_t
+                    and l["lap_duration"] <= 2 * fastest), default=result_t)
+    result_derived = None
+    if last_end > result_t:
+        result_derived = {"method": "placed when the last lap begun before the finish was completed", "fields": ["t"]}
+        result_t = last_end + 1000
     for r in fetch("session_result", session_key=sk):
         status = "dsq" if r["dsq"] else "dns" if r["dns"] else "dnf" if r["dnf"] else "classified"
-        g = gap(r["gap_to_leader"])
-        add({"id": f"result/{r['driver_number']}", "kind": "result", "t": result_t, "rx": None, "driver": r["driver_number"],
-             "data": {"position": r["position"], "status": status, "laps": r["number_of_laps"],
-                      "gap": None if g == "invalid" else g, "time_s": r["duration"], "points": r["points"]}}, "result")
+        if isinstance(r["duration"], list):  # qualifying: best time in each segment
+            data = {"position": r["position"], "status": status, "laps": r["number_of_laps"], "gap": None, "time_s": None,
+                    "segments_s": r["duration"], "points": r.get("points")}
+        else:
+            g = gap(r["gap_to_leader"])
+            data = {"position": r["position"], "status": status, "laps": r["number_of_laps"],
+                    "gap": None if g == "invalid" else g, "time_s": r["duration"], "points": r.get("points")}
+        e = {"id": f"result/{r['driver_number']}", "kind": "result", "t": result_t, "rx": None, "driver": r["driver_number"], "data": data}
+        if result_derived:
+            e["derived"] = result_derived
+        add(e, "result")
 
     # positions, graded against the timing stream
     trace = load_trace(circuit)
     by_driver = {}
     for l in laps:
         by_driver.setdefault(l["driver_number"], []).append(l)
+    preps = {d: prepare_positions(d, fetch("location", session_key=sk, driver_number=d), trace, q) for d in sorted(numbers)}
+    offs = [o for d, p in preps.items() if p is not None for o in line_offsets(p, by_driver.get(d, []), trace[3][-1])]
+    q.rejected["_line_offset"] = {"median_ms": round(float(np.median(offs))) if offs else None, "laps": len(offs),
+                                  "note": "measured, not applied: time from the timing lap start to the car crossing our map's line "
+                                          "(well-sampled crossings). About -0.15 s at five circuits."}
+    restarts, sus = [], None
+    for m in rc_all:
+        if m["category"] != "SessionStatus":
+            continue
+        if m["message"] == "SESSION ABORTED":
+            sus = ms(m["date"])
+        elif sus is not None and m["message"] in ("SESSION STARTED", "SESSION FINISHED"):
+            restarts.append((sus, ms(m["date"]) + 300000)); sus = None  # standing restarts: formation lap first
+    lanes = {}
+    for p in fetch("pit", session_key=sk):
+        if p["lane_duration"]:
+            x = ms(p["date"]); lanes.setdefault(p["driver_number"], []).append((x - int(p["lane_duration"] * 1000), x))
     for d in sorted(numbers):
-        raw = fetch("location", session_key=sk, driver_number=d)
-        for e in grade_positions(d, raw, by_driver.get(d, []), trace, q):
+        for e in grade_positions(d, preps[d], by_driver.get(d, []), trace, q, restarts, lanes.get(d, ())):
             add(e, "positions")
 
     ev.sort(key=lambda e: (e["t"], e.get("seq", 0), e["id"]))
@@ -395,11 +519,13 @@ def convert(session_key, circuit, facts=None):
             "id": f"openf1-{sk}", "season": sess["year"], "country": sess["country_name"],
             "event": facts.get("event"), "event_source": facts.get("source") if facts.get("event") else None,
             "circuit_id": circuit, "circuit_name": sess["circuit_short_name"],
-            "type": SESSION_TYPES.get(sess["session_name"], "unknown"),
+            "type": stype,
             "format": "laps" if sess["session_name"] in ("Race", "Sprint") else "timed",
             "scheduled_start": t_start, "scheduled_end": t_end,
             "laps_scheduled": facts.get("laps"), "laps_scheduled_source": facts.get("source") if facts.get("laps") else None,
             "laps_completed_by_winner": winner_laps,
+            "segments": fmt["segments"] if fmt else None,
+            "segments_source": fmt["source"] if fmt else None,
         },
         "drivers": [{"number": d["driver_number"], "code": d["name_acronym"], "first_name": d["first_name"],
                      "last_name": d["last_name"], "team": d["team_name"],
@@ -410,7 +536,11 @@ def convert(session_key, circuit, facts=None):
                        "source_ref": {"session_key": int(sk), "meeting_key": sess["meeting_key"]},
                        "terms": "OpenF1: personal use. Not cleared for publication or redistribution."},
         "streams": {
-            "session": {"available": True}, "timing": {"available": True}, "tyres": {"available": True},
+            "session": {"available": True}, "timing": {"available": True},
+            # declared from what the provider actually sent: OpenF1 has no pit data for some sessions
+            # (Melbourne 2023: none, against the official record's stops) and none in qualifying
+            "tyres": {"available": True, "pit_stops": bool(pit_raw),
+                      "note": None if pit_raw else "No pit stop records from the provider for this session."},
             "positions": {"available": True}, "race_control": {"available": True}, "weather": {"available": True},
             "result": {"available": True},
             "telemetry": {"available": False, "note": "Not ingested yet (Phase 3)."},

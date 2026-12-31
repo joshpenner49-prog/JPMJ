@@ -1,0 +1,25 @@
+{
+  "_about": "PUBLIC PLACEHOLDER: the segment lengths in this file are INVENTED (not measured, not regulation values) and only show the file's shape. The adapter uses the private measured copy, tools/pitwall/data/formats.json (git-ignored), when it exists, and warns when it falls back to this one. Session formats by season and JPSF session type: facts every adapter needs and no provider sends (segment lengths, how many go through, whether the clock stops under a red flag). Every value must come from the FIA Sporting Regulations before live use.",
+  "_placeholder": true,
+  "2026": {
+    "Q": {
+      "segments": [
+        { "name": "Q1", "duration_s": 1000, "clock_stops_when_suspended": true, "advance": 16 },
+        { "name": "Q2", "duration_s": 800, "clock_stops_when_suspended": true, "advance": 10 },
+        { "name": "Q3", "duration_s": 700, "clock_stops_when_suspended": true, "advance": null }
+      ],
+      "source": "Invented placeholder lengths (not measured, not regulation values). Advance 16 / 10: f1db 2026 qualifying results (CC BY 4.0)."
+    },
+    "SQ": {
+      "segments": [
+        { "name": "SQ1", "duration_s": 700, "clock_stops_when_suspended": true, "advance": 16 },
+        { "name": "SQ2", "duration_s": 550, "clock_stops_when_suspended": true, "advance": 10 },
+        { "name": "SQ3", "duration_s": 450, "clock_stops_when_suspended": true, "advance": null }
+      ],
+      "source": "Invented placeholder lengths (not measured, not regulation values). Advance 16 / 10: f1db 2026 sprint qualifying results (CC BY 4.0)."
+    },
+    "FP1": { "segments": [{ "name": "FP1", "duration_s": 3500, "clock_stops_when_suspended": false, "advance": null }], "source": "Invented placeholder length (not measured, not a regulation value)." },
+    "FP2": { "segments": [{ "name": "FP2", "duration_s": 3500, "clock_stops_when_suspended": false, "advance": null }], "source": "As FP1." },
+    "FP3": { "segments": [{ "name": "FP3", "duration_s": 3500, "clock_stops_when_suspended": false, "advance": null }], "source": "As FP1." }
+  }
+}

@@ -19,7 +19,7 @@ OpenF1 data is not cleared for redistribution), and reports:
 
 Nothing here is shown on the site. Rate limit: free tier is 3 req/s and 30 req/min.
 """
-import json, math, os, sys, time, urllib.parse, urllib.request
+import json, math, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -35,8 +35,15 @@ def fetch(endpoint, **params):
     if os.path.exists(path):
         return json.load(open(path))
     time.sleep(2.1)  # stay under 30 requests a minute
-    with urllib.request.urlopen(f"{API}{endpoint}?{q}", timeout=60) as r:
-        data = json.load(r)
+    try:
+        with urllib.request.urlopen(f"{API}{endpoint}?{q}", timeout=60) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read()
+        if e.code == 404 and b"No results found" in body:
+            data = []  # OpenF1's answer for "nothing of this kind in this session"
+        else:
+            raise
     json.dump(data, open(path, "w"))
     return data
 

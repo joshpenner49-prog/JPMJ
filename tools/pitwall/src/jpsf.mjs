@@ -1,5 +1,5 @@
 /* ============================================================
-   JPSF 1.0: constants and validation (tools/pitwall/JPSF.md).
+   JPSF 1.1: constants and validation (tools/pitwall/JPSF.md).
    Provider-independent. Used by the store, tests and, later, the
    Pit Wall pages. No dependencies; runs in browsers and Node.
    ============================================================ */
@@ -39,7 +39,12 @@ export const ENUMS = {
   rc_category: ["flag", "safety_car", "session", "penalty", "investigation", "track_limits", "other"],
   weather_source: ["circuit", "forecast"],
   result_status: ["classified", "dnf", "dns", "dsq"],
+  segment: ["Q1", "Q2", "Q3", "SQ1", "SQ2", "SQ3"],
 };
+
+/* A line-to-line time is never dropped for being slow: it can include a red-flag suspension
+   (many minutes) or time in the garage (qualifying). The store labels those laps. */
+const LONGEST_S = 6 * 3600;
 
 /** Live freshness thresholds in ms (JPSF.md section 6). */
 export const FRESHNESS = {
@@ -76,16 +81,16 @@ const gap = (v) => {
 
 /** Per-kind data schema: field -> checker. Missing optional fields are treated as null. */
 const SCHEMA = {
-  session_status: { status: req(oneOf(ENUMS.session_status)) },
+  session_status: { status: req(oneOf(ENUMS.session_status)), segment: oneOf(ENUMS.segment) },
   track_status: { status: req(oneOf(ENUMS.track_status)) },
   sector_flag: { sector: req(int(1, 99)), flag: req(oneOf(ENUMS.sector_flag)) },
   lap: {
     lap: req(int(1, 200)),
-    time_s: num(30, 1200),
+    time_s: num(30, LONGEST_S),
     sectors_s: (v) => {
       if (v === null || v === undefined) return null;
       if (!Array.isArray(v) || v.length !== 3) return "must be three sectors";
-      for (const s of v) if (s !== null && (!isNum(s) || s < 3 || s > 900)) return "sector out of range 3..900";
+      for (const s of v) if (s !== null && (!isNum(s) || s < 3 || s > LONGEST_S)) return `sector out of range 3..${LONGEST_S}`;
       return null;
     },
     pit_out: bool,
@@ -106,7 +111,7 @@ const SCHEMA = {
   order: { position: req(int(1, 40)) },
   gap: { to_leader: gap, interval: gap },
   stint: { stint: req(int(1, 30)), compound: req(oneOf(ENUMS.compound)), lap_start: req(int(1, 200)), age_at_start: int(0, 200) },
-  pit: { lap: int(0, 200), entry_t: ms, exit_t: req(ms), lane_s: num(5, 600), stop_s: num(0.5, 600) },
+  pit: { lap: int(0, 200), entry_t: ms, exit_t: req(ms), lane_s: num(5, LONGEST_S), stop_s: num(0.5, LONGEST_S) },
   position: { x: req(num(-1e6, 1e6)), y: req(num(-1e6, 1e6)), z: num(-1e6, 1e6) },
   car: {
     speed_kph: num(0, 420), throttle_pct: num(0, 100), brake: num(0, 100), gear: int(0, 8), rpm: num(0, 20000),
@@ -120,7 +125,15 @@ const SCHEMA = {
     source: req(oneOf(ENUMS.weather_source)), air_c: num(-30, 60), track_c: num(-20, 80), humidity_pct: num(0, 100),
     pressure_hpa: num(800, 1100), rain: bool, wind_ms: num(0, 60), wind_dir_deg: num(0, 360),
   },
-  result: { position: int(1, 40), status: req(oneOf(ENUMS.result_status)), laps: int(0, 200), gap, time_s: num(0, 36000), points: num(0, 100) },
+  result: {
+    position: int(1, 40), status: req(oneOf(ENUMS.result_status)), laps: int(0, 200), gap, time_s: num(0, 36000), points: num(0, 100),
+    segments_s: (v) => {
+      if (v === null || v === undefined) return null;
+      if (!Array.isArray(v) || v.length < 1 || v.length > 3) return "must list one to three segments";
+      for (const x of v) if (x !== null && (!isNum(x) || x < 30 || x > 1200)) return "segment time out of range 30..1200";
+      return null;
+    },
+  },
 };
 
 /** Cross-field rules, after the field checks pass. */
@@ -189,6 +202,16 @@ export function validateManifest(m) {
   if (!["laps", "timed"].includes(s.format)) p.push("session.format invalid");
   if (!isInt(s.scheduled_start) || !isInt(s.scheduled_end) || s.scheduled_end <= s.scheduled_start) p.push("scheduled window invalid");
   if (s.laps_scheduled !== null && s.laps_scheduled !== undefined && !isInt(s.laps_scheduled)) p.push("laps_scheduled invalid");
+  if (s.segments !== null && s.segments !== undefined) {
+    if (!Array.isArray(s.segments) || !s.segments.length) p.push("segments must be a non-empty list");
+    else for (const g of s.segments) {
+      if (!isStr(g.name)) p.push("segment name missing");
+      if (!isNum(g.duration_s) || g.duration_s <= 0) p.push(`segment ${g.name} duration invalid`);
+      if (typeof g.clock_stops_when_suspended !== "boolean") p.push(`segment ${g.name} clock_stops_when_suspended must be true or false`);
+      if (g.advance !== null && g.advance !== undefined && !isInt(g.advance)) p.push(`segment ${g.name} advance invalid`);
+    }
+    if (!isStr(s.segments_source)) p.push("segments_source missing (where the durations come from)");
+  }
   if (!Array.isArray(m.drivers) || !m.drivers.length) p.push("drivers missing");
   else {
     const seen = new Set();

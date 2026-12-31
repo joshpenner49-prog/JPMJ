@@ -121,7 +121,9 @@ export class SessionStore {
     const sess = m.session;
     const status = this._lastAt("session_status", null, T);
     const started = this._first("session_status", null, (e) => e.data.status === "started" && e.t <= T);
-    const chequer = this._first("track_status", null, (e) => e.data.status === "chequered" && e.t <= T);
+    const tl = this._timeline(T);
+    // races: the chequered flag that ends the race (the last one shown); timed sessions use segment ends
+    const chequer = sess.format === "laps" ? this._lastWhere("track_status", null, T, (e) => e.data.status === "chequered") : null;
     const track = this._lastAt("track_status", null, T);
     const sectorFlags = {};
     for (const e of this._upTo("sector_flag", null, T)) {
@@ -132,7 +134,7 @@ export class SessionStore {
 
     // pass 1: each driver's laps as revealed at T
     const perDriver = new Map();
-    for (const d of this.drivers.keys()) perDriver.set(d, this._lapsAt(d, T));
+    for (const d of this.drivers.keys()) perDriver.set(d, this._lapsAt(d, T, tl));
     // session bests, only meaningful if every driver's laps are complete
     const missing = [];
     let sbLap = null;
@@ -140,7 +142,7 @@ export class SessionStore {
     for (const [d, L] of perDriver) {
       if (L.missing.length) missing.push(`car ${d} missing lap${L.missing.length > 1 ? "s" : ""} ${L.missing.join(", ")}`);
       for (const lap of L.completed) {
-        if (lap.deleted) continue;
+        if (lap.deleted || lap.interrupted) continue;
         if (lap.time_s !== null && (sbLap === null || lap.time_s < sbLap)) sbLap = lap.time_s;
       }
       for (const lap of L.started) {
@@ -151,21 +153,33 @@ export class SessionStore {
       }
     }
     const bestsComplete = missing.length === 0;
+    // laps that exist but whose time the provider never gave: a best can be claimed, with this caveat
+    const withoutTime = [];
+    // (out laps are left out: they begin in the pit lane, so they can never be a best)
+    for (const [d, L] of perDriver) for (const l of L.completed) if (l.time_s === null && !l.interrupted && !l.pit_out && l.next_t !== null) {
+      withoutTime.push(`car ${d} lap ${l.lap}`);
+    }
 
     // pass 2: tower rows
+    const classification = sess.format === "timed" ? this._timedClassification(perDriver, tl, T) : null;
     const rows = [];
     for (const [d, info] of this.drivers) {
-      rows.push(this._row(d, info, perDriver.get(d), T, { sbLap, sbSector, bestsComplete, sessionStatus, chequer }));
+      rows.push(this._row(d, info, perDriver.get(d), T, { sbLap, sbSector, bestsComplete, sessionStatus, chequer, tl, classification }));
     }
-    // classified/running order first; cars without a position by laps completed (as official
-    // classifications order retirements), then car number
+    // classified/running order first; then cars without a position as classifications list them:
+    // retirements by laps completed, then non-starters, then disqualifications; then car number
     const lapsOf = (r) => (r.result && r.result.laps !== null ? r.result.laps : r.lap.completed);
-    rows.sort((a, b) => (a.position ?? 999) - (b.position ?? 999) || lapsOf(b) - lapsOf(a) || a.driver - b.driver);
+    const group = (r) => (r.position !== null ? 0 : r.status === "dns" ? 2 : r.status === "dsq" ? 3 : 1);
+    rows.sort((a, b) => (a.position ?? 999) - (b.position ?? 999) || group(a) - group(b) || lapsOf(b) - lapsOf(a) || a.driver - b.driver);
 
     const leader = rows.find((r) => r.position === 1);
-    let lapNow = leader ? leader.lap.current : null;
-    if (lapNow === null) lapNow = rows.reduce((mx, r) => (r.lap.current !== null && (mx === null || r.lap.current > mx) ? r.lap.current : mx), null);
-    if (lapNow !== null && sess.laps_scheduled) lapNow = Math.min(lapNow, sess.laps_scheduled);
+    // race lap counter: the leader's lap (capped at the scheduled distance). Timed sessions have none.
+    let lapNow = null;
+    if (sess.format === "laps") {
+      lapNow = leader ? leader.lap.current : null;
+      if (lapNow === null) lapNow = rows.reduce((mx, r) => (r.lap.current !== null && (mx === null || r.lap.current > mx) ? r.lap.current : mx), null);
+      if (lapNow !== null && sess.laps_scheduled) lapNow = Math.min(lapNow, sess.laps_scheduled);
+    }
 
     const weather = this._lastAt("weather", null, T);
     return {
@@ -178,18 +192,18 @@ export class SessionStore {
         status: sessionStatus,
         track_status: track ? track.data.status : null,
         sector_flags: sectorFlags,
-        lap: { current: lapNow, total: sess.laps_scheduled ?? null, total_source: sess.laps_scheduled_source ?? null },
-        clock: {
-          started_t: started ? started.t : null,
-          elapsed_s: started ? (T - started.t) / 1000 : null,
-          remaining_s: sess.format === "timed" && started ? Math.max(0, (sess.scheduled_end - T) / 1000) : null,
-          remaining_basis: sess.format === "timed" ? "scheduled_end" : null,
-        },
+        lap: { current: lapNow, total: sess.format === "laps" ? sess.laps_scheduled ?? null : null, total_source: sess.format === "laps" ? sess.laps_scheduled_source ?? null : null },
+        complete: tl.complete,
+        segment: tl.current ? { name: tl.current.name, index: tl.segments.length, of: (sess.segments || []).length || null, state: tl.current.state } : null,
+        suspended: tl.suspendedNow,
+        clock: this._clock(T, tl, started),
+        segments: tl.segments.map((g) => ({ name: g.name, start_t: g.start_t, finished_t: g.finished_t, suspensions: g.suspensions.map((x) => [x[0], x[1]]), state: g.state })),
         last_event_t: this._lastEventT(T),
       },
       bests: {
         complete: bestsComplete,
         withheld_because: bestsComplete ? null : missing,
+        laps_without_time: withoutTime,
         lap_s: sbLap,
         sectors_s: sbSector,
         derived: true,
@@ -207,7 +221,7 @@ export class SessionStore {
 
   /* ---------------- internals ---------------- */
 
-  _lapsAt(d, T) {
+  _lapsAt(d, T, tl) {
     const all = this._list("lap", d);
     const deleted = new Map();
     for (const e of this._upTo("lap_deleted", d, T)) deleted.set(e.data.lap, e.t);
@@ -227,9 +241,17 @@ export class SessionStore {
         if (timeKnown && s !== null) revealed = true;
         return { time_s: revealed ? s : null, revealed, state: revealed ? "complete" : complete ? "none" : "pending" };
       });
+      // interrupted: the lap overlaps a suspension (red flag), as known at T. Either the flag came out
+      // during the lap, or the lap began during the stoppage (São Paulo 2024: cars crossed the line in
+      // the pit lane after the flag, so the suspended lap starts inside it)
+      const lapEnd = end !== null ? Math.min(end, T) : next ? next.t : T;
+      const interrupted = tl.suspensions.some(([a, b]) => a < lapEnd && (b ?? T) > e.t);
       started.push({
         lap: e.data.lap, t: e.t, next_t: next ? next.t : null,
         time_s: timeKnown ? e.data.time_s : null, complete, pit_out: e.data.pit_out ?? null,
+        // ended in the pit lane: the next lap began as an out lap (known once it began)
+        ends_in_pit: next ? !!next.data.pit_out : null,
+        interrupted,
         deleted: deleted.has(e.data.lap), sectors,
       });
     }
@@ -245,7 +267,7 @@ export class SessionStore {
     const current = L.started.length ? L.started[L.started.length - 1] : null;
     const last = L.completed.length ? L.completed[L.completed.length - 1] : null;
     let pb = null;
-    for (const l of L.completed) if (!l.deleted && l.time_s !== null && (pb === null || l.time_s < pb.time_s)) pb = l;
+    for (const l of L.completed) if (!l.deleted && !l.interrupted && l.time_s !== null && (pb === null || l.time_s < pb.time_s)) pb = l;
     const pbSector = [null, null, null];
     for (const l of L.started) if (!l.deleted) l.sectors.forEach((s, i) => { if (s.revealed && s.time_s !== null && (pbSector[i] === null || s.time_s < pbSector[i])) pbSector[i] = s.time_s; });
     const ownComplete = L.missing.length === 0;
@@ -268,7 +290,7 @@ export class SessionStore {
       if (p.data.exit_t <= T) done.push({ lap: p.data.lap, entry_t: p.data.entry_t, exit_t: p.data.exit_t, lane_s: p.data.lane_s, stop_s: p.data.stop_s });
       else if (p.data.entry_t !== null && p.data.entry_t <= T) inPit = { entry_t: p.data.entry_t, lap: p.data.lap };
     }
-    const lastPitIn = last && pits.find((p) => p.data.entry_t !== null && p.data.entry_t <= T && p.data.entry_t >= last.t && (last.next_t === null || p.data.entry_t <= last.next_t + 5000));
+    const lastPitIn = last && (last.ends_in_pit || pits.find((p) => p.data.entry_t !== null && p.data.entry_t <= T && p.data.entry_t >= last.t && (last.next_t === null || p.data.entry_t <= last.next_t + 5000)));
 
     // tyres
     const stints = this._upTo("stint", d, T).slice().sort((a, b) => a.data.stint - b.data.stint);
@@ -289,7 +311,8 @@ export class SessionStore {
     const order = this._lastAt("order", d, T);
     const gapE = this._lastAt("gap", d, T);
     const result = this._lastAt("result", d, T);
-    const position = result ? result.data.position ?? null : order ? order.data.position : null;
+    const cls = g.classification ? g.classification.get(d) : null;
+    const position = result ? result.data.position ?? null : order ? order.data.position : cls ? cls.position : null;
 
     // status
     let status;
@@ -297,13 +320,23 @@ export class SessionStore {
     else if (inPit) status = "pit";
     else if (g.sessionStatus === "scheduled") status = "not_started";
     else if (g.chequer && L.completed.some((l) => l.time_s !== null && l.t + l.time_s * 1000 >= g.chequer.t)) status = "finished";
+    else if (cls && cls.eliminated_in) status = "eliminated";
     else if (current && !current.complete && current.pit_out) status = "out_lap";
     else {
       const times = L.completed.map((l) => l.time_s).filter((x) => x !== null).sort((a, b) => a - b);
       const typical = times.length ? times[Math.floor(times.length / 2)] : 120;
       const lastActivity = Math.max(current ? current.t : 0, gapE ? gapE.t : 0, done.length ? done[done.length - 1].exit_t : 0);
-      status = lastActivity && T - lastActivity > Math.max(180, 2.5 * typical) * 1000 ? "no_timing" : current ? "running" : "no_timing";
+      // under a red flag nothing is timed: judge "no timing" at the moment the suspension began
+      const susp = g.tl.suspendedNow ? g.tl.suspensions[g.tl.suspensions.length - 1][0] : null;
+      const at = susp !== null ? Math.min(T, susp) : T;
+      // and time spent suspended does not count as silence (the lap in progress resumes afterwards)
+      const pausedSince = g.tl.suspensions.reduce((a, [x, y]) => a + Math.max(0, Math.min(y ?? at, at) - Math.max(x, lastActivity)), 0);
+      status = lastActivity && at - lastActivity - pausedSince > Math.max(180, 2.5 * typical) * 1000 ? "no_timing" : current ? "running" : "no_timing";
     }
+    // a red flag stops the cars that were running; cars not running stay as they were
+    if (g.tl.suspendedNow && (status === "running" || status === "out_lap")) status = "suspended";
+    // between qualifying segments: cars going through are waiting for the next one, not "lost"
+    if (status === "no_timing" && g.tl.current && g.tl.current.state === "finished" && !g.tl.complete) status = "waiting";
 
     // position on the map
     const p = this._lastAt("position", d, T);
@@ -318,7 +351,7 @@ export class SessionStore {
 
     return {
       driver: d, code: info.code, name: `${info.first_name ?? ""} ${info.last_name ?? ""}`.trim(), team: info.team ?? null, colour: info.colour ?? null,
-      position, position_source: result ? "result" : order ? "order" : null,
+      position, position_source: result ? "result" : order ? "order" : cls && cls.position !== null ? "derived_best_lap" : null,
       status,
       gap_to_leader: gapE ? gapE.data.to_leader ?? null : null,
       interval: gapE ? gapE.data.interval ?? null : null,
@@ -326,7 +359,7 @@ export class SessionStore {
       gap_stale: gapE ? T - gapE.t > FRESHNESS.timing.stale : null, // an old gap must never look current
       lap: { current: current ? current.lap : null, completed: completedLaps },
       last_lap: last ? {
-        lap: last.lap, time_s: last.time_s, deleted: last.deleted, pit_out: last.pit_out, pit_in: !!lastPitIn,
+        lap: last.lap, time_s: last.time_s, deleted: last.deleted, pit_out: last.pit_out, pit_in: !!lastPitIn, interrupted: last.interrupted,
         personal_best: ownComplete && !last.deleted && last.time_s !== null && pb !== null && last.time_s === pb.time_s,
         session_best: g.bestsComplete && !last.deleted && last.time_s !== null && last.time_s === g.sbLap,
       } : null,
@@ -337,12 +370,123 @@ export class SessionStore {
       position_xy,
       telemetry: car ? { ...car.data, t: car.t, age_s: (T - car.t) / 1000 } : null,
       result: result ? { ...result.data } : null,
+      classification: cls ? { ...cls, derived: true } : null,
     };
+  }
+
+  /** Session timeline at T from session_status: segments, running periods, suspensions. */
+  _timeline(T) {
+    const segs = [];
+    const suspensions = [];
+    let cur = null;
+    for (const e of this._upTo("session_status", null, T)) {
+      const name = e.data.segment ?? (cur ? cur.name : null);
+      if (!cur || name !== cur.name) {
+        cur = { name, start_t: null, finished_t: null, periods: [], suspensions: [], open: false, state: "waiting" };
+        segs.push(cur);
+      }
+      const st = e.data.status;
+      if (st === "started") {
+        if (cur.suspensions.length && cur.suspensions[cur.suspensions.length - 1][1] === null) cur.suspensions[cur.suspensions.length - 1][1] = e.t;
+        if (!cur.open) { cur.periods.push([e.t, null]); cur.open = true; }
+        if (cur.start_t === null) cur.start_t = e.t;
+        cur.state = "running";
+      } else if (st === "suspended") {
+        if (cur.open) { cur.periods[cur.periods.length - 1][1] = e.t; cur.open = false; }
+        const s = [e.t, null];
+        cur.suspensions.push(s); suspensions.push(s);
+        cur.state = "suspended";
+      } else { // finished, ended, aborted: the segment (or session) is over, under red or not
+        if (cur.open) { cur.periods[cur.periods.length - 1][1] = e.t; cur.open = false; }
+        if (cur.suspensions.length && cur.suspensions[cur.suspensions.length - 1][1] === null) cur.suspensions[cur.suspensions.length - 1][1] = e.t;
+        cur.finished_t = e.t;
+        cur.state = "finished";
+      }
+    }
+    const defs = this.manifest.session.segments || null;
+    const last = segs.length ? segs[segs.length - 1] : null;
+    const complete = !!last && last.state === "finished" && (!defs || !last.name || defs[defs.length - 1].name === last.name);
+    return { segments: segs, suspensions, current: last, suspendedNow: !!last && last.state === "suspended", complete };
+  }
+
+  /** Clock. Timed sessions: the segment's duration minus its running time (derived; JPSF.md 7). */
+  _clock(T, tl, started) {
+    const sess = this.manifest.session;
+    const g = tl.current;
+    const suspended_s = tl.suspensions.reduce((a, [x, y]) => a + ((y ?? T) - x), 0) / 1000;
+    const base = { started_t: started ? started.t : null, elapsed_s: started ? (T - started.t) / 1000 : null, suspended_s };
+    if (sess.format !== "timed") return { ...base, remaining_s: null, remaining_basis: null, state: g ? g.state : "not_started" };
+    const def = g && sess.segments ? sess.segments.find((x) => x.name === (g.name ?? sess.segments[0].name)) : null;
+    if (!def) {
+      // no segment durations in the manifest: fall back to the scheduled end, and say so
+      return { ...base, remaining_s: started && !tl.complete ? Math.max(0, (sess.scheduled_end - T) / 1000) : null, remaining_basis: "scheduled_end", state: g ? g.state : "not_started", derived: true };
+    }
+    if (g.state === "finished") return { ...base, remaining_s: null, remaining_basis: "segment_duration", state: "finished", segment: def.name, derived: true };
+    const running = def.clock_stops_when_suspended
+      ? g.periods.reduce((a, [x, y]) => a + ((y ?? T) - x), 0)
+      : g.start_t === null ? 0 : T - g.start_t;
+    // still running after its known length (a practice session extended by race control, as at
+    // Montreal 2026 FP1): say so rather than show a countdown stuck at zero
+    const overrun = running / 1000 - def.duration_s > 5;
+    return {
+      ...base, segment: def.name, duration_s: def.duration_s,
+      remaining_s: overrun ? null : Math.max(0, def.duration_s - running / 1000),
+      overrun_s: overrun ? running / 1000 - def.duration_s : null,
+      remaining_basis: "segment_duration", clock_stops_when_suspended: def.clock_stops_when_suspended,
+      state: g.state, derived: true,
+    };
+  }
+
+  /** Timed sessions: classification from best laps (derived). Qualifying: per segment, with eliminations. */
+  _timedClassification(perDriver, tl, T) {
+    const defs = this.manifest.session.segments || [{ name: null, advance: null }];
+    const out = new Map();
+    const result = [...this.drivers.keys()].some((d) => this._lastAt("result", d, T));
+    const bestIn = (d, seg) => {
+      let best = null;
+      const end = seg && seg.finished_t !== null ? seg.finished_t : Infinity;
+      for (const l of perDriver.get(d).completed) {
+        if (l.time_s === null || l.deleted || l.interrupted) continue;
+        if (seg && (l.t < seg.start_t || l.t >= end)) continue; // a lap counts if it began before the segment ended
+        const done = l.t + l.time_s * 1000;
+        if (!best || l.time_s < best.time_s || (l.time_s === best.time_s && done < best.done)) best = { time_s: l.time_s, lap: l.lap, done };
+      }
+      return best;
+    };
+    let pool = [...this.drivers.keys()];
+    const eliminated = []; // later segments first
+    const segsSeen = tl.segments.filter((g) => g.start_t !== null);
+    for (const d of pool) out.set(d, { position: null, segment: null, best_s: {}, eliminated_in: null, provisional: !result, gap_to_first_s: null });
+    let current = [];
+    for (let k = 0; k < Math.max(1, segsSeen.length); k++) {
+      const seg = segsSeen[k] || null;
+      const name = seg ? seg.name ?? defs[0].name : defs[0].name;
+      const ranked = pool.map((d) => ({ d, b: seg ? bestIn(d, seg) : null }))
+        .sort((a, b) => (a.b && b.b ? a.b.time_s - b.b.time_s || a.b.done - b.b.done : a.b ? -1 : b.b ? 1 : a.d - b.d));
+      for (const r of ranked) { const c = out.get(r.d); c.segment = name; if (name) c.best_s[name] = r.b ? r.b.time_s : null; }
+      const def = defs.find((x) => x.name === name);
+      const isLast = !def || defs.indexOf(def) === defs.length - 1;
+      if (seg && seg.state === "finished" && def && def.advance && !isLast) {
+        const out_ = ranked.slice(def.advance);
+        for (const r of out_) out.get(r.d).eliminated_in = name;
+        eliminated.unshift(out_);
+        pool = ranked.slice(0, def.advance).map((r) => r.d);
+        current = ranked.slice(0, def.advance); // until the next segment starts, ranked on this one
+      } else current = ranked;
+    }
+    const order = [...current, ...eliminated.flat()];
+    const first = current[0] && current[0].b ? current[0].b.time_s : null;
+    order.forEach((r, i) => {
+      const c = out.get(r.d);
+      c.position = r.b || c.eliminated_in ? i + 1 : null; // no time yet in the running segment: no position
+      c.gap_to_first_s = r.b && first !== null && !c.eliminated_in ? Math.round((r.b.time_s - first) * 1000) / 1000 : null;
+    });
+    return out;
   }
 
   _freshness(T, sessionStatus) {
     const out = {};
-    const running = sessionStatus === "started" || sessionStatus === "suspended";
+    const running = sessionStatus === "started"; // no timing is expected while suspended or between segments
     for (const st of STREAMS) {
       const declared = this.manifest.streams && this.manifest.streams[st];
       const kinds = Object.keys(KINDS).filter((k) => KINDS[k] === st);
@@ -417,6 +561,11 @@ export class SessionStore {
     let lo = 0, hi = L.length;
     while (lo < hi) { const mid = (lo + hi) >> 1; if (L[mid].t <= T) lo = mid + 1; else hi = mid; }
     return L.slice(0, lo);
+  }
+  _lastWhere(kind, driver, T, pred) {
+    const L = this._upTo(kind, driver, T);
+    for (let i = L.length - 1; i >= 0; i--) if (pred(L[i])) return L[i];
+    return null;
   }
   _first(kind, driver, pred) {
     for (const e of this._list(kind, driver)) if (pred(e)) return e;
