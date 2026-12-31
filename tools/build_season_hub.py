@@ -119,7 +119,10 @@ def main():
       </li>''')
 
     # ---- what's new ----
-    news = "".join(f'<li><b>{esc(n["title"])}</b> {esc(n["text"])}</li>' for n in notes["changes"])
+    rules_link = (f'\n      <a class="sh-predict" href="rules-{year}.html"><b>The {year} rules</b><span>More engine, less battery, shorter races: what changes, in graphics →</span></a>'
+                  if os.path.exists(os.path.join(ROOT, f"rules-{year}.html")) else "")
+    news = "".join(f'<li><b>{esc(n["title"])}</b> {esc(n["text"])}'
+                   + (f' <a href="{esc(n["href"])}">{esc(n["link"])}</a>.' if n.get("href") else "") + '</li>' for n in notes["changes"])
     news += "".join(f'<li><b>{esc(c.split(":")[0])}:</b>{esc(":".join(c.split(":")[1:]))}</li>' if ":" in c else f"<li>{esc(c)}</li>"
                     for c in grid.get("changes", []))
 
@@ -229,7 +232,7 @@ def main():
         <div><b>{len(grid["teams"])}</b><span>Teams</span></div>
         <div><b>{n_drivers}</b><span>Drivers</span></div>
       </div>
-      <a class="sh-predict" href="predict-{year}.html"><b>Predict {year}</b><span>Pick the Drivers' and Constructors' champions before Bahrain →</span></a>
+      <a class="sh-predict" href="predict-{year}.html"><b>Predict {year}</b><span>Pick the Drivers' and Constructors' champions before Bahrain →</span></a>{rules_link}
     </div>
     <aside class="sh-new" aria-labelledby="sh-new-h">
       <h2 id="sh-new-h" class="sh-kicker">What's new for {year}</h2>

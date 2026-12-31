@@ -1,0 +1,46 @@
+{
+ "_about": "JP's onboard lap of Hungaroring (2027 car, EA Sports F1 26, Time Trial, T-cam), edited with tools/onboard/render.py. Times are seconds in the edited video: the line, then each corner's turn-in, found from the footage and checked frame by frame. The lap ends where the start-light gantry passes again. Gears: read off the wheel display, see tools/onboard/hu-1986.json.",
+ "video": {
+  "hls": "media/onboard/hungaroring/index.m3u8",
+  "poster": "media/onboard/hungaroring/poster.jpg"
+ },
+ "game": "EA Sports F1 26",
+ "mode": "Time Trial",
+ "camera": "T-cam",
+ "line": [
+  4.83,
+  82.59
+ ],
+ "corners": {
+  "1": 11.67,
+  "2": 20.83,
+  "3": 25.85,
+  "4": 32.84,
+  "5": 35.86,
+  "6": 43.05,
+  "7": 45.02,
+  "8": 47.67,
+  "9": 50.07,
+  "10": 53.78,
+  "11": 56.48,
+  "12": 63.17,
+  "13": 68.22,
+  "14": 74.23
+ },
+ "gears": {
+  "1": 2,
+  "2": 3,
+  "3": 4,
+  "4": 6,
+  "5": 3,
+  "6": 2,
+  "7": 2,
+  "8": 4,
+  "9": 4,
+  "10": 5,
+  "11": 5,
+  "12": 3,
+  "13": 2,
+  "14": 4
+ }
+}
