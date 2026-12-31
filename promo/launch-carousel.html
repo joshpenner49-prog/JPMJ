@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Instagram launch carousel for 1 January 2027: six slides, 1080x1350 each.
+     Open with ?s=1 ... ?s=6 and screenshot at 1080x1350 to launch-carousel-N.png. -->
+<link rel="stylesheet" href="../fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0B0A0C}
+body{position:relative;font-family:Manrope,sans-serif;color:#F3EBD8}
+.edge{position:absolute;left:0;right:0;height:12px;background:linear-gradient(90deg,#8a6a33,#f6e7bf,#d9b26a,#a87f3c);z-index:5}
+.edge.t{top:0}.edge.b{bottom:0}
+.s{position:absolute;inset:0;display:none;padding:96px 84px 0}
+.s.on{display:block}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 85% 45% at 50% 0%,rgba(217,178,106,.16),transparent 70%)}
+.kick{position:relative;font:600 24px "IBM Plex Mono",monospace;letter-spacing:.3em;color:#d9b26a;text-transform:uppercase}
+h1,h2{position:relative;font-weight:400;font-family:"DM Serif Display",serif;letter-spacing:-.01em}
+h2{margin-top:22px;font-size:112px;line-height:.95}
+.gold{background:linear-gradient(#fff8e6 0%,#f0d9a4 45%,#c9963f 100%);-webkit-background-clip:text;color:transparent}
+.dek{position:relative;margin-top:30px;font:400 34px/1.42 Manrope,sans-serif;color:#d8cfbd;max-width:880px}
+.foot{position:absolute;left:84px;right:84px;bottom:64px;display:flex;justify-content:space-between;align-items:center;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.16em;color:#8f8676;text-transform:uppercase;z-index:4}
+.foot b{color:#d9b26a;font-weight:600}
+.pic{position:relative;margin-top:44px;border:2px solid rgba(217,178,106,.5);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.pic img{display:block;width:100%}
+.chips{position:relative;margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.chips span{font:600 22px "IBM Plex Mono",monospace;letter-spacing:.06em;padding:10px 16px;border:1.5px solid rgba(217,178,106,.55);color:#F3EBD8}
+/* 1 cover */
+.cover{text-align:center;padding-top:150px}
+.cover img{width:330px;filter:drop-shadow(0 24px 44px rgba(0,0,0,.7))}
+.cover .kick{margin-top:56px}
+.cover h1{margin-top:22px;font-size:176px;line-height:.9}
+.cover .dek{margin:36px auto 0;text-align:center;max-width:760px}
+.year{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:400 420px/1 "DM Serif Display",serif;color:transparent;-webkit-text-stroke:2px rgba(217,178,106,.1)}
+/* 2 academy ring */
+.ring{position:relative;margin:56px auto 0;width:560px;height:560px}
+.ring svg{width:100%;height:100%}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c b{font:400 112px/1 "DM Serif Display",serif;color:#F3EBD8;font-weight:400}
+.ring .c i{margin-top:14px;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#d9b26a;font-style:normal}
+/* 6 end */
+.end{text-align:center;padding-top:200px}
+.end h2{font-size:150px}
+.end .q{position:relative;margin-top:48px;font:400 italic 46px/1.25 "DM Serif Display",serif;color:#d9b26a}
+.cta{position:relative;display:inline-block;margin-top:80px;padding:26px 56px;border-radius:999px;background:linear-gradient(#f6e7bf,#d9b26a);color:#0B0A0C;font:800 42px Manrope,sans-serif}
+.url{position:relative;margin-top:30px;font:600 28px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#F3EBD8}
+</style></head><body>
+<div class="edge t"></div><div class="edge b"></div>
+
+<section class="s cover" data-s="1"><div class="glow"></div><div class="year" aria-hidden="true" style="bottom:-150px">2027</div>
+  <img src="../img/insignia.svg" alt="">
+  <div class="kick">JP Motorsport Journal</div>
+  <h1 class="gold">The 2027<br>edition</h1>
+  <p class="dek">The new season starts here. Swipe for what's new on the site.</p>
+</section>
+
+<section class="s" data-s="2"><div class="glow"></div>
+  <div class="kick">New section · F1 Academy</div>
+  <h2>The Vacancy</h2>
+  <p class="dek">The 2026 champion can't return and the runner-up has left, so the title has no owner.</p>
+  <div class="ring"><svg viewBox="0 0 200 200" id="ring"></svg><div class="c"><b>Vacant</b><i>0 of 7 rounds run</i></div></div>
+  <div class="chips" style="justify-content:center"><span>Driver files</span><span>F1 team map</span><span>Team-mate battles</span><span>Season preview</span></div>
+</section>
+
+<section class="s" data-s="3"><div class="glow"></div>
+  <div class="kick">Onboard laps</div>
+  <h2>Ride JP's lap</h2>
+  <p class="dek">A full lap from the cockpit, corner by corner, with the gear through each one.</p>
+  <div class="pic"><img src="launch-onboard.jpg" alt=""></div>
+  <div class="chips"><span>Bahrain</span><span>Jeddah</span><span>Melbourne</span><span>Suzuka</span><span>Shanghai</span><span>Miami</span><span>Monaco</span><span>Montréal</span><span>Silverstone</span><span>Spa</span></div>
+</section>
+
+<section class="s" data-s="4"><div class="glow"></div>
+  <div class="kick">Circuit guides</div>
+  <h2>Know every corner</h2>
+  <p class="dek">The 2027 tracks as 3D models you can turn and ride round, with official corner numbers and names.</p>
+  <div class="pic"><img src="launch-guide.jpg" alt=""></div>
+</section>
+
+<section class="s" data-s="5"><div class="glow"></div><div class="year" aria-hidden="true" style="bottom:160px">2027</div>
+  <div class="kick">Predict 2027</div>
+  <h2 class="gold" style="font-size:150px;margin-top:40px">Make<br>your call</h2>
+  <p class="dek" style="margin-top:44px">Pick the 2027 Drivers' and Constructors' champions.</p>
+  <p class="dek" style="margin-top:24px;color:#d9b26a">Picks close at Bahrain Practice 1, 12 March.</p>
+</section>
+
+<section class="s end" data-s="6"><div class="glow"></div>
+  <img src="../img/insignia.svg" alt="" style="width:170px;position:relative">
+  <h2 class="gold" style="margin-top:40px">Welcome<br>to 2027.</h2>
+  <p class="q">The lights are going out.<br>Let's get racing.</p>
+  <div class="cta">Link in bio</div>
+  <div class="url">jpmotorsportjournal.com</div>
+</section>
+
+<div class="foot"><span>@jpeditsf1</span><span><b id="n">1</b> / 6</span></div>
+<script>
+const s=+(new URLSearchParams(location.search).get('s')||1);
+document.querySelector(`[data-s="${s}"]`).classList.add('on');document.getElementById('n').textContent=s;
+// seven empty round segments for the Vacancy ring
+const g=document.getElementById('ring');let h='';
+for(let i=0;i<7;i++){const a0=(i/7)*Math.PI*2-Math.PI/2+.035,a1=((i+1)/7)*Math.PI*2-Math.PI/2-.035,R=94,r=72;
+const p=(a,rad)=>[100+rad*Math.cos(a),100+rad*Math.sin(a)].map(v=>v.toFixed(2)).join(' ');
+h+=`<path d="M${p(a0,R)} A${R} ${R} 0 0 1 ${p(a1,R)} L${p(a1,r)} A${r} ${r} 0 0 0 ${p(a0,r)} Z" fill="rgba(217,178,106,.06)" stroke="#d9b26a" stroke-width="1"/>`;}
+g.innerHTML=h;
+</script>
+</body></html>
