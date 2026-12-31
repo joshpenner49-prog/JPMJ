@@ -123,6 +123,19 @@ export class ReplaySource {
     return this._get(this.index.geometry.file, "core");
   }
 
+  /** Time ranges whose position chunks are downloaded and held, merged: [[from, to], ...]. Read-only. */
+  loadedRanges() {
+    const ix = this.index;
+    const r = [];
+    for (const c of ix.positions.chunks) {
+      const e = this.cache.get(c.file);
+      if (!e || !e.done) continue;
+      const last = r[r.length - 1];
+      if (last && last[1] === c.from) last[1] = c.to; else r.push([c.from, c.to]);
+    }
+    return r;
+  }
+
   /** Events held in memory, for the memory budget. */
   heldEvents() { return this.cur ? this.cur.store.byId.size : 0; }
 
@@ -186,6 +199,7 @@ export class ReplaySource {
     const entry = { kind, used: (this._tick = (this._tick || 0) + 1) };
     entry.p = this.load(path).then(
       (body) => {
+        entry.done = true;
         this.errors.delete(path);
         const sz = this.sizes.get(path);
         this.stats.files++;

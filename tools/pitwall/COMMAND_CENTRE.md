@@ -1,4 +1,4 @@
-# JP Pit Wall replay command centre (Phase 1C: layout and circuit map)
+# JP Pit Wall replay command centre (Phases 1C and 1D)
 
 Private. Run locally only:
 
@@ -16,7 +16,9 @@ traces. `tools/` is also blocked from the public site by netlify.toml.
 src/ (1A/1B engine, unchanged in role)   app/ (view layer, new)
   replay.mjs  ReplaySource ──snapshot(T)──▶ main.mjs    controller: replay clock, panels
   store.mjs   authoritative state            view/map.mjs     circuit map (SVG)
-  geometry    pit lane (in the package)      view/states.mjs  state → presentation, pure
+  geometry    pit lane (in the package)      view/states.mjs  map state → presentation, pure
+                                             view/tower.mjs, tower-cells.mjs  timing tower (cells pure)
+                                             view/timeline.mjs                replay timeline
 ```
 
 - The controller owns only the clock. Every frame it asks `ReplaySource.snapshot(T)` and passes the
@@ -71,3 +73,44 @@ Corner and car labels can overlap where cars bunch (pit lane under a red flag); 
 tooltip resolve it for now. Times are shown in UTC (race control messages quote local time).
 Delayed positions do not occur in the sessions held (positions arrive continuously; a car in its
 garage keeps sending a frozen fix), so that state is covered by unit tests only.
+
+## 1D: timing tower and replay controls
+
+**Tower** (`view/tower-cells.mjs`, pure and unit-tested; `view/tower.mjs` renders keyed rows):
+position, team colour and three-letter code, status (PIT, OUT lap, RET, DNS, DSQ, FIN, ELIM,
+N/T = no timing), interval and gap as the two published values (a stale gap, older than the store's
+30 s, is greyed and italic with its age on hover), the car's current lap, last lap (deleted struck
+through; pit-in, pit-out and red-flag laps muted), the three sectors of the latest lap as revealed by
+then (a pending sector is a bar, never a number), session best (purple) and personal best (green) as
+the store derived them, tyre compound and age (derived, says so on hover), pit stops completed.
+After the result: the official gap to the winner, WINNER, DNF. Qualifying: best time in the current
+segment and gap to first from the store's classification, with eliminations.
+
+**Header**: flag chip (the store's suspension wins, chequered at the finish), sector yellows
+(Y S8), lap of total or the qualifying segment, race clock or time remaining.
+
+**Controls**: play and pause, back and forward 10 s and 1 min, speeds 1× (real time) to 32×,
+a timeline with the moment's position, downloaded ranges, and marks known by the moment shown
+(start, red-flag periods, finish; never later ones), drag or click to seek, the replay time
+(UTC) and progress in words. Keys: Space, left and right arrows (Shift: 1 min), [ and ] for speed.
+Loading: the tower hides its values behind a "Loading" notice, the map shows no cars, the controls
+say Loading and the timeline thumb pulses; nothing from the previous moment is shown.
+Playback holds on the current moment until the next one is loaded (no gaps, no skipping).
+
+**Synchronised**: one snapshot per frame, given to every view.
+
+**Checks** (`test/app.check.mjs`, 35): every check now also compares every tower cell, the header
+lap and the clock with the engine. New in 1D: the tower at 14 moments from before the start to
+after the finish, a pit stop in the tower, playback at 1×, 4×, 16× and 32× (replay speed measured,
+no file downloaded twice), timeline clicks, a drag and the keyboard, timeline marks never ahead of
+the moment, loading after a jump, the São Paulo red flag and Monaco qualifying through every
+segment. `test/causal.test.mjs`: the snapshot at T from only the events known by T equals the
+full-session snapshot (10 moments in each of four sessions). `test/view.test.mjs`: tower cells.
+Performance: 60 fps on desktop and on a throttled Pixel 7 profile at 8×.
+
+Fixes found by these checks: a one-frame gap when playback crossed into a new position chunk (now
+playback holds until the chunk is in); the timeline moved under the pointer when "Loading" appeared;
+the hidden session drawer made narrower desktops scroll sideways.
+
+Not done (later milestones): driver panels, the full race-control feed and status panels (1E);
+hosting (1F). Lap-by-lap jumps are not offered: the next lap's start is not known before it happens.

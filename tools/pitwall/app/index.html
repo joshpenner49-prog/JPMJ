@@ -20,19 +20,19 @@
       <div class="pw-event-name" data-bind="event">Loading session…</div>
       <div class="pw-event-meta" data-bind="meta"></div>
     </div>
-    <div class="pw-mode" data-bind="mode" title="Where this data comes from">—</div>
-    <div class="pw-flag" data-bind="flag" data-flag="none">—</div>
-    <div class="pw-lap"><span class="pw-k">Lap</span><span class="pw-v" data-bind="lap">–</span></div>
+    <div class="pw-mode" data-bind="mode" title="Where this data comes from">–</div>
+    <div class="pw-flagbox">
+      <div class="pw-flag" data-bind="flag" data-flag="none">–</div>
+      <div class="pw-flag-sub" data-bind="flag-sub"></div>
+    </div>
+    <div class="pw-lap"><span class="pw-k" data-bind="lap-k">Lap</span><span class="pw-v" data-bind="lap">–</span></div>
     <div class="pw-clock"><span class="pw-k" data-bind="clock-k">Race time</span><span class="pw-v" data-bind="clock">–</span></div>
   </header>
 
   <div class="pw-banner" data-bind="banner" hidden></div>
 
   <main class="pw-main">
-    <aside class="pw-order" aria-label="Running order">
-      <div class="pw-panel-h"><span>Order</span><span class="pw-soon">Full tower in 1D</span></div>
-      <ol class="pw-order-list" data-bind="order"></ol>
-    </aside>
+    <section class="pw-tower" aria-label="Timing tower" data-bind="tower"></section>
 
     <section class="pw-mapwrap" aria-label="Circuit map">
       <div class="pw-map" data-bind="map"></div>
@@ -41,11 +41,12 @@
         <button type="button" data-view="pit">Pit lane</button>
         <button type="button" data-labels>Labels</button>
       </div>
+      <button type="button" class="pw-info-btn" data-act="info" aria-expanded="false">Session info</button>
       <div class="pw-map-status" data-bind="map-status" hidden></div>
       <div class="pw-tip" data-bind="tip" hidden></div>
     </section>
 
-    <aside class="pw-rail" aria-label="Session">
+    <aside class="pw-rail" aria-label="Session" data-bind="rail">
       <section class="pw-card">
         <div class="pw-panel-h"><span>Data</span></div>
         <dl class="pw-fresh" data-bind="fresh"></dl>
@@ -65,24 +66,20 @@
     </aside>
   </main>
 
-  <footer class="pw-transport" aria-label="Replay position (temporary controls: 1D)">
-    <button type="button" class="pw-play" data-act="play" aria-label="Play">▶</button>
-    <div class="pw-jumps">
-      <button type="button" data-jump="-60">−1m</button>
-      <button type="button" data-jump="-10">−10s</button>
-      <button type="button" data-jump="10">+10s</button>
-      <button type="button" data-jump="60">+1m</button>
+  <footer class="pw-transport" aria-label="Replay controls">
+    <div class="pw-tbtns">
+      <button type="button" class="pw-ib" data-jump="-60" title="Back 1 minute (Shift + left arrow)">−1m</button>
+      <button type="button" class="pw-ib" data-jump="-10" title="Back 10 seconds (left arrow)">−10s</button>
+      <button type="button" class="pw-play" data-act="play" aria-label="Play" title="Play or pause (Space)"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z"/><path class="i-pause" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/></svg></button>
+      <button type="button" class="pw-ib" data-jump="10" title="Forward 10 seconds (right arrow)">+10s</button>
+      <button type="button" class="pw-ib" data-jump="60" title="Forward 1 minute (Shift + right arrow)">+1m</button>
     </div>
-    <select data-act="speed" aria-label="Speed">
-      <option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option>
-      <option value="8">8×</option><option value="16">16×</option><option value="32">32×</option>
-    </select>
-    <div class="pw-scrub">
-      <input type="range" data-act="scrub" min="0" max="1000" step="1" value="0" aria-label="Replay time">
-      <div class="pw-scrub-done" data-bind="scrub-done"></div>
+    <div class="pw-speeds" role="radiogroup" aria-label="Playback speed" data-bind="speeds"></div>
+    <div class="pw-timeline" data-bind="timeline"></div>
+    <div class="pw-now">
+      <div class="pw-now-t"><span data-bind="time">–</span><span class="pw-loading" data-bind="loading" hidden>Loading</span></div>
+      <div class="pw-now-s" data-bind="progress">–</div>
     </div>
-    <div class="pw-time" data-bind="time">–</div>
-    <div class="pw-temp">Temporary controls · 1D</div>
   </footer>
 </div>
 <script type="module" src="main.mjs"></script>
