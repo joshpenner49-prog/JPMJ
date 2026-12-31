@@ -12,7 +12,7 @@ Kept in `tools/` so Netlify does not serve it (netlify.toml sends /tools/* to 40
 
 | Existing piece | What it gives Pit Wall |
 |---|---|
-| `data/trackmap/<id>.json` (25 circuits, `tools/build_trackmaps.py`) | The circuit map. It is **F1's own live-timing trace**, in F1's timing coordinates, with F1's corner markers and the broadcast orientation. Car positions in F1-derived feeds (OpenF1 `location`) use the same coordinate frame, so cars should drop straight onto these maps with no fitting. **To prove in Phase 0 with a real lap before relying on it.** |
+| `data/trackmap/<id>.json` (25 circuits, `tools/build_trackmaps.py`) | The circuit map. It is **F1's own live-timing trace**, in F1's timing coordinates, with F1's corner markers and the broadcast orientation. **Proved in Phase 0:** OpenF1 positions land on these maps with no fitting (median 0.1 m at Silverstone and Hungary 2026). |
 | `js/track-map.js` | The SVG drawing of those maps (rotation, corner labels, lap-fraction mapping). Its geometry code moves into a shared module that both the circuit guides and Pit Wall use, so there is one map system, not two. |
 | `data/circuit3d/<id>.json`, `data/circuit-guides.json` | Official corner numbers and names, lengths, links to each circuit's 3D guide. |
 | `data/season-2027.json`, `grid-2027.json`, driver pages | Calendar, session times (the hub already shows them), drivers, teams, numbers, driver page links. |
@@ -34,16 +34,16 @@ The Race Desk and (later) live timing are the first pieces that need them.
   companies." It describes ingesting "scraped data" and "live timing data".
 - The OpenF1 repository is licensed **CC BY-NC-SA 4.0 (non-commercial)**. It is not stated
   whether that licence covers the data served by api.openf1.org.
-- openf1.org (docs, terms, pricing, rate limits) is **blocked from this session's network**, so
-  its current terms are unread. Earlier knowledge that historical data is free and live data
-  is paid is unconfirmed.
+- Read in full on 31 Dec 2026 (see `PHASE0-OPENF1.md`): both tiers, free historical and
+  €9.90/month live, are labelled **"Personal use"**; other uses must contact OpenF1 for licensing.
 
 **What it means:** the underlying timing data originates with Formula 1. OpenF1 cannot grant
 rights it does not hold, and the site carries affiliate links and analytics, so it is not
 clearly non-commercial. Publishing replay data publicly is therefore **not cleared yet**.
 
 **Rule:** we build and validate against stored historical sessions, but the dataset stays out
-of the published site (under `tools/`, not served) until the terms are confirmed in writing.
+of the published site **and out of git** (the GitHub repo is public; data is cached in the
+git-ignored `tools/pitwall/data/`) until the terms are confirmed in writing.
 Pit Wall goes public only with a cleared source. The Race Desk is JP's own content and can go
 public whenever it is ready.
 
@@ -182,7 +182,7 @@ Each phase ends with real data checked, not just a screen that looks right.
   `cg-pw-*` become `cg-ld-*`. Internal only; no visible text says "pit wall" today.
 - Write the JPSF spec and its schema; `store.js` with unit tests (ordering, duplicates,
   freshness).
-- `ingest.py` for one completed 2026 race, stored under `tools/pitwall/data/` (not served);
+- `ingest.py` for one completed 2026 race, cached under `tools/pitwall/data/` (not served, not committed);
   validation report; classification check against f1db.
 - Prove the map: plot one real lap of positions on `data/trackmap/<id>.json`.
 - Factor the map geometry out of `js/track-map.js` into a shared module; circuit guides

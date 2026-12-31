@@ -1,3 +1,4 @@
 raceday/*/proof/
 __pycache__/
 undefined/
+tools/pitwall/data/
