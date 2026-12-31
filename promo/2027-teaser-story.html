@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8">
-<!-- Instagram story teaser for the 2027 edition (1080x1920, 10 s).
+<!-- Instagram story teaser for the 2027 edition (1080x1920, 7 s).
      Open in a browser to watch it loop. To make the video, a script calls
      window.__render(t) for each frame and screenshots the page.
      3D: three.js r128 (js/vendor). "2027" uses DM Serif Display (OFL), converted to
@@ -11,6 +11,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0A0C}
 canvas{position:absolute;inset:0;width:1080px;height:1920px}
 .edge{position:absolute;left:0;right:0;height:14px;background:linear-gradient(90deg,#8a6a33,#f6e7bf,#d9b26a,#a87f3c);transform-origin:50% 50%}
 .edge.t{top:0} .edge.b{bottom:0}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 65% at 50% 42%,transparent 55%,rgba(0,0,0,.55))}
+#fade{position:absolute;inset:0;background:#0B0A0C}
 .txt{position:absolute;left:0;right:0;text-align:center;color:#F3EBD8;opacity:0}
 .kick{top:1040px;font:600 26px "IBM Plex Mono",monospace;letter-spacing:.42em;color:#d9b26a;text-transform:uppercase}
 .h{top:1090px;font:400 132px/.95 "DM Serif Display",serif;letter-spacing:-.01em;
@@ -19,7 +21,7 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 .url{top:1655px;font:600 30px "IBM Plex Mono",monospace;letter-spacing:.16em;color:#d9b26a}
 </style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
-<div class="edge t"></div><div class="edge b"></div>
+<div class="edge t"></div><div class="edge b"></div><div id="fade"></div>
 <div class="txt kick" id="kick">JP Motorsport Journal</div>
 <div class="txt h" id="h">The 2027<br>edition</div>
 <div class="txt when" id="when">Tomorrow</div>
@@ -28,19 +30,19 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 <script>
 (async function(){
 "use strict";
-const W=1080,H=1920,DUR=10;
+const W=1080,H=1920,DUR=7;
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
-renderer.setPixelRatio(1);renderer.setSize(W,H,false);
-renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+renderer.setPixelRatio(/[?&]hq/.test(location.search)?2:1);renderer.setSize(W,H,false);
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.72;
 renderer.setClearColor(0x0B0A0C,1);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0B0A0C,18,40);
 const cam=new THREE.PerspectiveCamera(32,W/H,0.1,100);
 
 // ---- studio environment for the metal: a dark room with soft light strips (drawn on a canvas) ----
 const ec=document.createElement('canvas');ec.width=1024;ec.height=512;const g=ec.getContext('2d');
-{const bg=g.createLinearGradient(0,0,0,512);bg.addColorStop(0,'#77767a');bg.addColorStop(.45,'#2a292d');bg.addColorStop(.6,'#151417');bg.addColorStop(1,'#08080a');g.fillStyle=bg;g.fillRect(0,0,1024,512);}
+{const bg=g.createLinearGradient(0,0,0,512);bg.addColorStop(0,'#3c3b3f');bg.addColorStop(.45,'#2a292d');bg.addColorStop(.6,'#151417');bg.addColorStop(1,'#08080a');g.fillStyle=bg;g.fillRect(0,0,1024,512);}
 const strip=(x,y,w,h,a,col)=>{const gr=g.createLinearGradient(x,y,x,y+h);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,col.replace('A',a));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x,y,w,h)};
-strip(0,120,1024,60,1,'rgba(255,240,210,A)');strip(180,250,300,40,.9,'rgba(255,255,255,A)');
+strip(0,120,1024,60,.55,'rgba(255,236,200,A)');strip(560,240,220,50,.75,'rgba(255,248,235,A)');strip(150,200,360,130,.32,'rgba(225,170,90,A)');
 strip(620,60,260,120,.8,'rgba(255,214,150,A)');strip(0,380,1024,30,.35,'rgba(200,210,230,A)');
 const et=new THREE.CanvasTexture(ec);et.mapping=THREE.EquirectangularReflectionMapping;et.encoding=THREE.sRGBEncoding;
 const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(et).texture;
@@ -50,13 +52,14 @@ scene.add(new THREE.AmbientLight(0xffffff,.08));const front=new THREE.Directiona
 const sweep=new THREE.PointLight(0xffd79a,0,12,1.6);scene.add(sweep);   // the light that runs across the faces
 
 // ---- materials ----
-const gold=new THREE.MeshStandardMaterial({color:0xd9b26a,metalness:1,roughness:.22});
+const gold=new THREE.MeshStandardMaterial({color:0xe0b866,metalness:1,roughness:.26,envMapIntensity:1.5});
 const goldSide=new THREE.MeshStandardMaterial({color:0x8a6a33,metalness:1,roughness:.35});
-const chrome=new THREE.MeshStandardMaterial({color:0xeeeff1,metalness:.8,roughness:.24,envMapIntensity:1.8,transparent:true});
+const chrome=new THREE.MeshStandardMaterial({color:0xdadcdf,metalness:.92,roughness:.22,envMapIntensity:1.3,transparent:true});
 const chromeSide=new THREE.MeshStandardMaterial({color:0x8f9296,metalness:1,roughness:.3,transparent:true});
 const recessM=new THREE.MeshStandardMaterial({color:0x020203,metalness:0,roughness:.85,transparent:true});
-const redM=new THREE.MeshStandardMaterial({color:0x9c0c1f,metalness:.4,roughness:.32,transparent:true});
-const insMats=[chrome,chromeSide,recessM,redM];
+const redM=new THREE.MeshStandardMaterial({color:0x5c0612,metalness:.4,roughness:.32,transparent:true});
+const plateM=new THREE.MeshStandardMaterial({color:0xa9acb1,metalness:1,roughness:.34,envMapIntensity:1.1,transparent:true});
+const insMats=[chrome,chromeSide,recessM,redM,plateM];
 
 // ---- "2027" in DM Serif Display ----
 const font=new THREE.Font(await (await fetch('dm-serif-2027.typeface.json')).json());
@@ -83,7 +86,7 @@ const ins=new THREE.Group();
 const PLATE="M16 4 H84 L96 16 V84 L84 96 H16 L4 84 V16 Z",RECESS="M17.5 8.5 H82.5 L91.5 17.5 V82.5 L82.5 91.5 H17.5 L8.5 82.5 V17.5 Z";
 const J="M41 30 H50 V61 Q50 73 39.5 73 Q29 73 29 62 V59 H37.5 V61 Q37.5 64.5 39.5 64.5 Q41 64.5 41 61 Z";
 const P="M53 30 H66 Q76.5 30 76.5 41.5 Q76.5 53 66 53 H62 V73 H53 Z",PC="M62 37.5 H65 Q68.5 37.5 68.5 41.5 Q68.5 45.5 65 45.5 H62 Z";
-ins.add(ex(PLATE,.55,-.55,chrome,chromeSide));
+ins.add(ex(PLATE,.55,-.55,plateM,chromeSide));
 ins.add(ex(RECESS,.06,-.02,recessM));
 ins.add(ex(J,.32,0,chrome,chromeSide));ins.add(ex(P,.32,0,chrome,chromeSide,[PC]));
 ["M11.5 49 Q20 33 42 27.2 Q22.5 34.2 11.5 49 Z","M10.5 52.6 L27 50.6 L10.5 53.8 Z","M70 30.4 L89.5 28.2 L70.4 32.4 Z","M74 35.3 L87.2 34.1 L74.4 37 Z","M75.6 40.1 L84.6 39.5 L75.8 41.6 Z"]
@@ -104,7 +107,7 @@ function sample(meshes,n){ // area-weighted points on triangles, in world space
     const [A,B,C]=tris[lo];let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v}
     out[k*3]=A.x+(B.x-A.x)*u+(C.x-A.x)*v;out[k*3+1]=A.y+(B.y-A.y)*u+(C.y-A.y)*v;out[k*3+2]=A.z+(B.z-A.z)*u+(C.z-A.z)*v}
   return out}
-const N=26000;
+const N=20000;
 year.position.set(0,0,0);year.rotation.set(0,0,0);const fromP=sample([year],N);
 ins.position.set(0,0,0);ins.rotation.set(0,0,0);const toP=sample(ins.children,N);
 const seed=new Float32Array(N*4);for(let i=0;i<N*4;i++)seed[i]=rnd();
@@ -112,17 +115,17 @@ const pg=new THREE.BufferGeometry();const pos=new Float32Array(N*3);pg.setAttrib
 const col=new Float32Array(N*3);pg.setAttribute('color',new THREE.BufferAttribute(col,3));
 const dot=document.createElement('canvas');dot.width=dot.height=64;const dg=dot.getContext('2d');const rg=dg.createRadialGradient(32,32,0,32,32,32);
 rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(.25,'rgba(255,236,190,.7)');rg.addColorStop(1,'rgba(255,200,120,0)');dg.fillStyle=rg;dg.fillRect(0,0,64,64);
-const pmat=new THREE.PointsMaterial({size:.07,map:new THREE.CanvasTexture(dot),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0});
+const pmat=new THREE.PointsMaterial({size:.045,map:new THREE.CanvasTexture(dot),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0});
 const pts=new THREE.Points(pg,pmat);scene.add(pts);
 
 // ---- dust in the air, and the scan line that opens the teaser ----
 const D=900,dpos=new Float32Array(D*3);for(let i=0;i<D;i++){dpos[i*3]=(rnd()-.5)*14;dpos[i*3+1]=(rnd()-.5)*26;dpos[i*3+2]=(rnd()-.5)*14-2}
 const dg2=new THREE.BufferGeometry();dg2.setAttribute('position',new THREE.BufferAttribute(dpos.slice(),3));
-const dust=new THREE.Points(dg2,new THREE.PointsMaterial({size:.035,map:pmat.map,color:0xd9b26a,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.35}));scene.add(dust);
-const scan=new THREE.Mesh(new THREE.PlaneGeometry(30,.025),new THREE.MeshBasicMaterial({color:0xffe2a8,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(scan);
+const dust=new THREE.Points(dg2,new THREE.PointsMaterial({size:.035,map:pmat.map,color:0xd9b26a,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.35}));/* dust left out for a cleaner frame */
+const scan=new THREE.Mesh(new THREE.PlaneGeometry(30,.025),new THREE.MeshBasicMaterial({color:0xffe2a8,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));/* scan line left out */
 const glowC=document.createElement('canvas');glowC.width=256;glowC.height=32;const gg=glowC.getContext('2d');const lg=gg.createLinearGradient(0,0,0,32);
 lg.addColorStop(0,'rgba(255,210,140,0)');lg.addColorStop(.5,'rgba(255,210,140,.55)');lg.addColorStop(1,'rgba(255,210,140,0)');gg.fillStyle=lg;gg.fillRect(0,0,256,32);
-const scanGlow=new THREE.Mesh(new THREE.PlaneGeometry(30,.28),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(glowC),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(scanGlow);
+const scanGlow=new THREE.Mesh(new THREE.PlaneGeometry(30,.28),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(glowC),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
 
 // ---- timeline helpers ----
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -134,59 +137,48 @@ const el=id=>document.getElementById(id);
 const css=(id,o,y)=>{const e=el(id);e.style.opacity=o;e.style.transform=`translateY(${y||0}px)`};
 
 window.__render=function(t){
-  // 0.0-1.4  scan line drops through the dark and wakes the 2027 up
-  // 0.6-4.2  2027 in gold: grazing close-up, light runs across, turns to face camera
-  // 4.2-6.6  it breaks into sparks that swirl and settle into the JP insignia
-  // 6.0-10   the insignia takes over; type comes in below
-  const sY=lerp(4.5,-.5,eo(seg(t,0,1.4)));scan.position.set(0,sY,1.5);scanGlow.position.copy(scan.position);
-  const sO=t<1.4?cl(t/0.2):1-seg(t,1.4,1.9);scan.material.opacity=sO;scanGlow.material.opacity=sO;
-
-  const a=eio(seg(t,.4,4.2));
-  cam.position.set(lerp(-.6,0,a),lerp(1.1,0,a),lerp(6.2,15,a));cam.lookAt(lerp(-.3,0,a),lerp(1.5,0,a),0);
-  const showYear=t<4.6;year.visible=showYear;
-  year.rotation.set(lerp(.35,0,a),lerp(1.15,-.06,a)+Math.sin(t*.8)*.03,0);year.position.set(0,1.5,0);
-  const reveal=seg(t,.5,1.3);gold.emissive=new THREE.Color(0x3a2405).multiplyScalar(1-reveal);
-  gold.opacity=goldSide.opacity=1;gold.transparent=goldSide.transparent=false;
-  year.scale.setScalar(lerp(.6,1,eo(reveal)));
-  sweep.intensity=lerp(0,7,seg(t,.8,1.4))*(1-seg(t,4.0,4.6))+2.2*seg(t,6.6,7.2)*(1-seg(t,8.6,9.4));
-  const sw=seg(t,1.0,3.6);sweep.position.set(lerp(-7,7,sw),1.6+Math.sin(sw*3)*.6,2.2);
-  if(t>6.6){const s2=seg(t,6.6,9.2);sweep.position.set(lerp(-5,5,s2),2.2,2.6)}
+  // 0.0-2.6  gold 2027 turns from edge-on to face camera as the camera eases back; one light pass
+  // 2.5-4.3  it dissolves into fine sparks that settle into the JP insignia
+  // 4.0-7.0  insignia rests, type comes in, a single glint crosses the plate
+  const a=eio(seg(t,0,2.9));
+  cam.position.set(lerp(-.5,0,a),lerp(1.0,0,a),lerp(6.4,15,a));cam.lookAt(lerp(-.25,0,a),lerp(1.5,0,a),0);
+  year.visible=t<2.95;
+  year.rotation.set(lerp(.3,0,a),lerp(1.1,0,a),0);year.position.set(0,1.5,0);year.scale.setScalar(1);
+  gold.emissive=new THREE.Color(0);
+  const sw=seg(t,.5,2.4);sweep.position.set(lerp(-6,6,eio(sw)),1.9,2.4);sweep.intensity=6*Math.sin(Math.PI*sw);
+  const gl=seg(t,5.0,6.3);if(t>4.9){sweep.position.set(lerp(-4.5,4.5,eio(gl)),2.4,2.6);sweep.intensity=3.2*Math.sin(Math.PI*gl)}
 
   // particles
-  const burst=seg(t,4.0,6.7);
-  pmat.opacity=t<4?0:(t<4.25?seg(t,4,4.25):1-seg(t,6.3,7.0));pts.visible=pmat.opacity>0;
+  const burst=seg(t,2.5,4.3);
+  pmat.opacity=t<2.5?0:(t<2.7?seg(t,2.5,2.7):1-seg(t,3.95,4.45));pts.visible=pmat.opacity>0;
   if(pts.visible){
     const yq=new THREE.Quaternion().setFromEuler(year.rotation);const off=year.position;
-    const iq=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,.12,0));const ioff=new THREE.Vector3(0,1.5,0);const isc=insScale(t);
+    const iq=new THREE.Quaternion();const ioff=new THREE.Vector3(0,1.5,0);const isc=insScale(t);
     const v=new THREE.Vector3(),w=new THREE.Vector3();
     for(let i=0;i<N;i++){
       const s0=seed[i*4],s1=seed[i*4+1],s2=seed[i*4+2],s3=seed[i*4+3];
-      const k=cl((burst-s0*.25)/.75);const e=eio(k);
+      const k=cl((burst-s0*.35)/.65);const e=eio(k);
       v.set(fromP[i*3],fromP[i*3+1],fromP[i*3+2]).applyQuaternion(yq).add(off);
       w.set(toP[i*3],toP[i*3+1],toP[i*3+2]).multiplyScalar(isc).applyQuaternion(iq).add(ioff);
-      // swirl outwards on a spiral then in
-      const sp=Math.sin(Math.PI*e);const ang=e*Math.PI*2*(1+s1)+s2*6.28;const rad=sp*(.8+s3*1.8);
-      pos[i*3]=lerp(v.x,w.x,e)+Math.cos(ang)*rad;pos[i*3+1]=lerp(v.y,w.y,e)+Math.sin(ang*0.7)*rad*.6+sp*(s1-.5)*1.2;pos[i*3+2]=lerp(v.z,w.z,e)+Math.sin(ang)*rad;
-      const hot=sp;col[i*3]=1;col[i*3+1]=lerp(.78,.93,hot);col[i*3+2]=lerp(.45,.8,hot)}
+      const sp=Math.sin(Math.PI*e);const ang=e*Math.PI*1.4+s2*6.28;const rad=sp*(.35+s3*.9);
+      pos[i*3]=lerp(v.x,w.x,e)+Math.cos(ang)*rad;pos[i*3+1]=lerp(v.y,w.y,e)+Math.sin(ang)*rad*.35;pos[i*3+2]=lerp(v.z,w.z,e)+Math.sin(ang)*rad*.8+sp*(s1-.5)*.6;
+      col[i*3]=.85;col[i*3+1]=lerp(.62,.74,sp);col[i*3+2]=lerp(.3,.45,sp)}
     pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true}
 
   // insignia
-  const io=seg(t,5.9,6.9);ins.visible=io>0;insMats.forEach(m=>{m.opacity=io;m.depthWrite=io>.6});
+  const io=eo(seg(t,3.7,4.5));ins.visible=io>0;insMats.forEach(m=>{m.opacity=io;m.depthWrite=io>.6});
   ins.scale.setScalar(insScale(t));ins.position.set(0,1.5,0);
-  const spin=eo(seg(t,6.0,9.8));ins.rotation.set(lerp(.0,.06,spin),lerp(.12,-.18,spin)+Math.sin(t*1.1)*.02,0);
-
-  front.intensity=.9*seg(t,6,7);
-  // dust drifts up slowly
-  const dp=dust.geometry.attributes.position;for(let i=0;i<D;i++){dp.array[i*3+1]=((dpos[i*3+1]+13+t*.35*(.5+seed[i]))%26)-13}dp.needsUpdate=true;
-  dust.material.opacity=.35*seg(t,.2,1.4);
+  const rest=eo(seg(t,3.7,7));ins.rotation.set(lerp(.05,.03,rest),lerp(.14,-.06,rest),0);
+  front.intensity=.35*seg(t,1.4,2.6)*(1-seg(t,2.6,3.4))+.45*seg(t,3.7,4.6);key.intensity=1.2+.3*seg(t,1.6,2.6);
 
   // type and frame
-  const ty=seg(t,6.9,7.9);css('kick',ty,(1-eo(ty))*24);
-  const th=seg(t,7.2,8.3);css('h',th,(1-eo(th))*40);
-  const tw=seg(t,8.0,8.9);css('when',tw,(1-eo(tw))*20);css('url',seg(t,8.3,9.2),(1-eo(seg(t,8.3,9.2)))*20);
-  document.querySelectorAll('.edge').forEach(e=>e.style.transform=`scaleX(${eo(seg(t,.2,1.6))})`);
+  const ty=seg(t,4.4,5.1);css('kick',ty,(1-eo(ty))*16);
+  const th=seg(t,4.6,5.4);css('h',th,(1-eo(th))*24);
+  const tw=seg(t,5.1,5.8);css('when',tw,(1-eo(tw))*12);const tu=seg(t,5.3,6.0);css('url',tu,(1-eo(tu))*12);
+  document.querySelectorAll('.edge').forEach(e=>e.style.transform=`scaleX(${eo(seg(t,.1,1.4))})`);
+  el('fade').style.opacity=1-eo(seg(t,0,.5));
   renderer.render(scene,cam)};
-function insScale(t){return .42*lerp(.9,1,eo(seg(t,5.9,7.5)))}
+function insScale(t){return .42*lerp(.94,1,eo(seg(t,3.7,6.5)))}
 
 window.__ready=true;
 if(!/[?&]capture/.test(location.search)){const t0=performance.now();(function loop(){window.__render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)})()}
