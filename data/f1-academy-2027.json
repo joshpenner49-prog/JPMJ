@@ -1,6 +1,6 @@
 {
  "_about": "Everything the F1 Academy section shows. Edit this file, then run: python3 tools/build_f1_academy.py. 'confirmed': true means checked on f1academy.com on the date in 'checked'. Anything else came from Josh's brief (Wikipedia, 28 Dec 2026) and must be checked before launch.",
- "updated": "2026-12-28",
+ "updated": "2027-01-01",
  "hide_placeholders": true,
  "_hide_placeholders": "Launch setting: Josh's unwritten parts are left out of the pages, and the season preview stays unpublished until all of it is written. Add his words as \"intro\", a driver's \"josh_note\" / \"rookie_line\", and \"preview\": {standfirst, open_title, title_pick, strongest_team, rookie, dark_horse, round_to_watch, prediction}. Set to false to show the dashed [JOSH] boxes again.",
  "points": {
