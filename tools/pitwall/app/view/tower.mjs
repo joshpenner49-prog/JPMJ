@@ -3,6 +3,7 @@
 // touched only when its text or class changes, so playback stays cheap. No values are computed.
 import { towerCells, gapHeads } from "./tower-cells.mjs";
 import { safeColour } from "./states.mjs";
+import { TOWER_COLUMNS, TOWER_TEMPLATE, headText } from "./tower-columns.mjs";
 
 const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
@@ -18,6 +19,9 @@ export class TimingTower {
     this.mask = h("div", "tw-mask");
     this.mask.hidden = true;
     host.append(this.head, this.body, this.mask);
+    // one grid template for the header and every row, built from the column list (tower-columns.mjs);
+    // pitwall.css sets each column's width per layout
+    host.style.setProperty("--tw-template", TOWER_TEMPLATE);
     this.heads = null;
   }
 
@@ -27,7 +31,7 @@ export class TimingTower {
     this.heads = key;
     // "timed" (qualifying, practice: BEST and GAP) or "race" (INT and GAP): the compact layout keeps BEST
     this.host.dataset.kind = heads[0] === "BEST" ? "timed" : "race";
-    this.head.replaceChildren(...[["pos", "P"], ["drv", "Driver"], ["st", ""], ["a", heads[0]], ["b", heads[1]], ["lap", "Lap"], ["last", "Last lap"], ["s s1", "S1"], ["s s2", "S2"], ["s s3", "S3"], ["ty", "Tyre"], ["pit", "Pit"]].map(([c, t]) => h("span", "c-" + c.replace(" ", " c-"), t)));
+    this.head.replaceChildren(...TOWER_COLUMNS.map((col) => h("span", col.cls, headText(col, heads))));
   }
 
   /** Mark the tower as waiting for the moment selected: values hidden, never last moment's. */
@@ -64,19 +68,17 @@ export class TimingTower {
     const el = h("div", "tw-row");
     el.dataset.driver = row.driver;
     el.tabIndex = 0;
-    const cell = (cls) => { const e = h("span", "c-" + cls); el.appendChild(e); return e; };
-    const r = { el, last: {} };
-    r.pos = cell("pos");
-    const drv = cell("drv");
-    r.bar = h("i", "bar"); r.code = h("b", "code"); r.team = h("em", "team");
-    drv.append(r.bar, r.code, r.team);
-    r.st = cell("st");
-    r.a = cell("a"); r.b = cell("b"); r.lap = cell("lap"); r.lastLap = cell("last");
-    r.s = [cell("s c-s1"), cell("s c-s2"), cell("s c-s3")];
-    r.ty = cell("ty");
-    r.tyB = h("i", "cmp"); r.tyA = h("span", "age");
-    r.ty.append(r.tyB, r.tyA);
-    r.pit = cell("pit");
+    const r = { el, last: {}, s: [] };
+    // one cell per column, in the column list's order
+    for (const col of TOWER_COLUMNS) {
+      const e = h("span", col.cls);
+      el.appendChild(e);
+      if (col.key === "drv") { r.bar = h("i", "bar"); r.code = h("b", "code"); r.team = h("em", "team"); e.append(r.bar, r.code, r.team); }
+      else if (col.key === "ty") { r.ty = e; r.tyB = h("i", "cmp"); r.tyA = h("span", "age"); e.append(r.tyB, r.tyA); }
+      else if (col.key === "last") r.lastLap = e;
+      else if (/^s[123]$/.test(col.key)) r.s.push(e);
+      else r[col.key] = e;
+    }
     el.addEventListener("click", () => this.onSelect(row.driver));
     el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.onSelect(row.driver); } });
     if (row.driver === this.selected) el.classList.add("is-sel");

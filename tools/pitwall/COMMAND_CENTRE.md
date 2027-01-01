@@ -59,9 +59,22 @@ Interaction: hover for a tooltip, click or tap to select (others dim; also from 
 wheel or pinch to zoom, drag to pan, Circuit and Pit lane framing, labels on or off. Selection is
 held by the controller for the driver panels in 1E.
 
-## Checks (`test/app.check.mjs`, Chromium against the engine computed separately in Node)
+## Checks (`test/browser/`, Chromium against the engine computed separately in Node)
 
-20 checks: 8× playback (every drawn car equals the engine at each sampled frame, cars move), 35
+*Updated in Phase 2.0.* The browser checks are split into a shared library (`test/browser/lib.mjs`),
+24 modules (`test/browser/checks/`, one per section, run in order) and a runner
+(`test/browser/run.mjs`) that isolates each module (a module that throws fails as
+"<module>: did not complete" and the rest still run) and writes a JSON report per check.
+`node test/app.check.mjs [outdir]` still works and runs the same thing. Today: 53 checks, the same
+names and results as the single script they came from, on the dev server and on the release build
+(`PITWALL_URL=http://127.0.0.1:8771`). See `test/browser/README.md`.
+
+Alongside them (Phase 2.0): the snapshot comparison harness (`HARNESS.md`), which guards the engine
+and view models against any change of output, and a screenshot comparison (`test/visual/`:
+`shots.mjs` captures 21 layouts, `classify.py` locates every differing pixel on the page and either
+explains it against repeat captures of the unchanged code or fails; nothing in the tower may change).
+
+The original 1C checks (the first 20): 8× playback (every drawn car equals the engine at each sampled frame, cars move), 35
 jumps, three real pit stops stepped every 0.5 s (on track → pit lane → stationary → pit lane → on
 track), the São Paulo 2024 red flag and restart, the Monaco 2026 qualifying red flag (street
 circuit), loading (no car drawn), lost positions after retirements and the finish, Hungary 2026

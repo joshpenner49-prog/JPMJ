@@ -12,6 +12,7 @@ import { driverModel } from "./view/driver-model.mjs";
 import { rcModel } from "./view/rc-model.mjs";
 import { sessionModel } from "./view/session-model.mjs";
 import { renderDriver, renderRc, renderSession } from "./view/panels.mjs";
+import { installTestHooks } from "./test-hooks.mjs";
 
 const q = new URLSearchParams(location.search);
 // where packages and circuit traces live: set by index.html (the release build rewrites these)
@@ -402,68 +403,9 @@ function jumpTo(T) {
   src.seek(state.T);
 }
 
-/* ---------------- test hook (private tool; read-only views of what is on screen) ---------------- */
+/* ---------------- test hook (private tool; read-only views of what is on screen): app/test-hooks.mjs ---------------- */
 
-window.__pw = {
-  get T() { return state.T; },
-  get ready() { return state.ready && !src.worker && src.status(state.T).core === "ready"; },
-  get playing() { return state.playing; },
-  get rate() { return state.rate; },
-  get span() { return src.span; },
-  /** What the replay source holds: cached files by kind, and running totals. */
-  cache() { const k = {}; for (const v of src.cache.values()) k[v.kind] = (k[v.kind] || 0) + 1; return { ...k, rebuilds: src.stats.rebuilds, compacted: src.stats.compacted, fetched: src.stats.files }; },
-  play(rate) { if (rate) setRate(rate); setPlaying(true); },
-  pause() { setPlaying(false); },
-  jump(T) { jumpTo(T); },
-  view: (v) => setView(v),
-  select: (d) => select(d),
-  info: (on) => toggleInfo(on),
-  tab: (t) => setTab(t),
-  rcFilter: (f) => { state.rcFilter = f; state.rcKey = ""; redraw(); },
-  get selected() { return state.selected; },
-  /** The side column exactly as on screen. */
-  side() {
-    const pane = document.querySelector(`[data-pane="${state.tab}"]`);
-    const txt = (sel) => { const e = pane && pane.querySelector(sel); return e ? e.textContent.trim() : null; };
-    const out = { tab: state.tab, open: state.side, loading: root.dataset.sideLoading === "1", visible: !!(pane && pane.offsetParent) };
-    if (state.tab === "driver") {
-      const d = pane.querySelector(".pd");
-      out.driver = d ? {
-        driver: Number(d.dataset.driver),
-        fields: Object.fromEntries([...d.querySelectorAll("[data-k]")].filter((e) => !["stints", "pits", "rc", "segments"].includes(e.dataset.k)).map((e) => [e.dataset.k, e.dataset.k.startsWith("t:") ? e.querySelector("dd").textContent : e.dataset.k.startsWith("s:") ? e.lastChild.textContent : e.textContent.trim()])),
-        cls: Object.fromEntries([...d.querySelectorAll('[data-k^="t:"] dd, [data-k^="s:"]')].map((e) => [(e.closest("[data-k]")).dataset.k, e.dataset.v || ""])),
-        stints: [...d.querySelectorAll(".pd-stints li")].map((li) => li.textContent.trim()),
-        pits: [...d.querySelectorAll(".pd-pits tbody tr")].map((tr) => [...tr.children].map((td) => td.textContent)),
-        rc: [...d.querySelectorAll('[data-k="rc"] li')].map((li) => li.dataset.id),
-      } : null;
-    } else if (state.tab === "rc") {
-      out.rc = [...pane.querySelectorAll('.rc-list li')].map((li) => ({ id: li.dataset.id, t: li.querySelector(".rc-t").textContent, lap: (li.querySelector(".rc-lap") || {}).textContent || "", type: li.querySelector(".rc-type").textContent, src: li.querySelector(".rc-type").dataset.src, msg: li.querySelector(".rc-msg").textContent, cars: [...li.querySelectorAll(".ps-car")].map((b) => [Number(b.dataset.car), b.dataset.src]) }));
-      out.empty = txt('[data-k="rc-empty"]');
-      out.filter = (pane.querySelector(".rc-f.is-on") || {}).dataset?.filter;
-    } else if (state.tab === "session") {
-      out.session = [...pane.querySelectorAll(".ps-sec")].map((sec) => [sec.querySelector("h3").textContent, [...sec.querySelectorAll("dt")].map((dt) => [dt.textContent, dt.nextElementSibling.firstChild ? dt.nextElementSibling.firstChild.textContent : ""])]);
-      out.counts = txt('[data-k="pos-counts"]');
-      out.limits = [...pane.querySelectorAll('[data-k="limits"] li')].map((li) => li.textContent);
-    }
-    return out;
-  },
-  span: () => src.span,
-  stats: () => ({ ...src.stats }),
-  drawn() {
-    const out = {};
-    for (const [d, v] of map.lastViews) {
-      const c = map.cars.get(d);
-      out[d] = { draw: v.draw, x: v.x, y: v.y, kind: v.kind, delayed: v.delayed, label: v.label, shown: !!(c && c.shown), transform: c ? c.g.getAttribute("transform") : null, dataKind: c ? c.g.dataset.kind : null };
-    }
-    return out;
-  },
-  /** The tower exactly as on screen: one entry per row, in screen order, with each cell's text. */
-  tower() {
-    return [...document.querySelectorAll(".tw-body .tw-row")].map((r) => {
-      const t = (c) => { const e = r.querySelector(".c-" + c); return e ? e.textContent : null; };
-      const v = (c) => { const e = r.querySelector(".c-" + c); return e ? e.dataset.v : null; };
-      return { driver: Number(r.dataset.driver), pos: t("pos"), code: r.querySelector(".code").textContent, st: t("st"), a: t("a"), b: t("b"), av: v("a"), bv: v("b"), lap: t("lap"), last: t("last"), lastv: v("last"), s: [t("s1"), t("s2"), t("s3")], sv: [v("s1"), v("s2"), v("s3")], ty: r.querySelector(".cmp").textContent, age: r.querySelector(".age").textContent, pit: t("pit") };
-    });
-  },
-  last: null,
-};
+installTestHooks({
+  get src() { return src; }, get map() { return map; }, state, root,
+  setRate, setPlaying, jumpTo, setView, select, toggleInfo, setTab, redraw,
+});

@@ -246,9 +246,13 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
 .rc-list--mini > li:last-child { border-bottom: 0; }
 
 /* ---------- timing tower ---------- */
+/* Columns: order, classes and headings are defined once, in app/view/tower-columns.mjs, which sets the
+   grid template on .pw-tower as var(--w-pos) var(--w-drv) ... var(--w-pit). This file only sets each
+   column's width per layout; a layout hides a column with an empty width (--w-x: ;), which drops its
+   track, together with display: none on its cells. */
 .pw-tower { position: relative; background: var(--c-surface); border-right: 1px solid var(--c-rule); overflow: auto; font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; min-height: 0;
-  --tw-cols: 24px 62px 40px 64px 72px 28px 70px 46px 46px 46px 44px 18px; }
-.tw-head, .tw-row { display: grid; grid-template-columns: var(--tw-cols); align-items: center; column-gap: 6px; padding: 0 12px 0 10px; }
+  --w-pos: 24px; --w-drv: 62px; --w-st: 40px; --w-a: 64px; --w-b: 72px; --w-lap: 28px; --w-last: 70px; --w-s1: 46px; --w-s2: 46px; --w-s3: 46px; --w-ty: 44px; --w-pit: 18px; }
+.tw-head, .tw-row { display: grid; grid-template-columns: var(--tw-template); align-items: center; column-gap: 6px; padding: 0 12px 0 10px; }
 .tw-head { position: sticky; top: 0; z-index: 2; background: var(--c-surface); border-bottom: 1px solid var(--c-rule); height: 30px; font-size: 10px; letter-spacing: .12em; color: var(--c-muted); text-transform: uppercase; }
 .tw-head span { text-align: right; white-space: nowrap; }
 .tw-head .c-pos, .tw-head .c-drv, .tw-head .c-st, .tw-head .c-ty { text-align: left; }
@@ -293,7 +297,7 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
 .tw-row.is-dim .c-st { opacity: 1; }
 .tw-mask { position: absolute; left: 0; right: 0; top: 30px; display: flex; justify-content: center; padding-top: 80px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--c-muted); pointer-events: none; }
 .pw-tower.is-loading .tw-body { visibility: hidden; }
-@media (min-width: 2200px) { .pw-tower { --tw-cols: 24px 170px 46px 66px 72px 28px 70px 46px 46px 46px 40px 20px; } .tw-row .team { display: inline; } }
+@media (min-width: 2200px) { .pw-tower { --w-drv: 170px; --w-st: 46px; --w-a: 66px; --w-ty: 40px; --w-pit: 20px; } .tw-row .team { display: inline; } }
 
 /* ---------- side column on narrower desktops: shown on demand, beside the map (never over it) ---------- */
 .pw-info-btn { position: absolute; right: 14px; top: 14px; display: none; background: rgba(25,26,28,.86); border: 1px solid var(--c-rule); padding: 6px 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); cursor: pointer; border-radius: 2px; }
@@ -354,9 +358,9 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
   .pw-now { width: 236px; }
   .pw-ib { min-width: 40px; }
   .pw-lap .pw-v, .pw-clock .pw-v { font-size: 18px; }
-  .pw-tower { --tw-cols: 22px 64px 40px 62px 70px 26px 66px 0 0 0 46px 18px; }
+  .pw-tower { --w-pos: 22px; --w-drv: 64px; --w-st: 40px; --w-a: 62px; --w-b: 70px; --w-lap: 26px; --w-last: 66px; --w-s1: ; --w-s2: ; --w-s3: ; --w-ty: 46px; --w-pit: 18px; }
   .pw-tower .c-s { display: none; }
-  .tw-head, .tw-row { column-gap: 5px; grid-template-columns: 22px 64px 40px 62px 70px 26px 66px 46px 18px; }
+  .tw-head, .tw-row { column-gap: 5px; }
 }
 @media (max-width: 860px) {
   .pw { height: auto; min-height: 100dvh; grid-template-rows: auto auto auto auto; }
@@ -382,7 +386,8 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
   .pw-main { display: flex; flex-direction: column; }
   .pw-mapwrap { order: 1; height: min(56vh, 82vw); min-height: 260px; }
   .pw-tower { order: 2; border-right: 0; border-top: 1px solid var(--c-rule); overflow: visible; font-size: 12px; }
-  .tw-head, .tw-row { grid-template-columns: 22px 58px minmax(0, 1fr) 78px 70px 46px; padding: 0 10px; }
+  .pw-tower { --w-pos: 22px; --w-drv: 58px; --w-st: minmax(0, 1fr); --w-b: 78px; --w-last: 70px; --w-ty: 46px; --w-a: ; --w-lap: ; --w-s1: ; --w-s2: ; --w-s3: ; --w-pit: ; }
+  .tw-head, .tw-row { padding: 0 10px; }
   .tw-head .c-a, .tw-row .c-a, .tw-head .c-lap, .tw-row .c-lap, .tw-head .c-pit, .tw-row .c-pit, .pw-tower .c-s { display: none; }
   .tw-row .c-st { justify-self: start; }
   .tw-row .c-ty { justify-content: flex-end; }
@@ -421,11 +426,13 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
 @media (max-width: 1699px) and (min-width: 861px) {
   .pw[data-side="open"] .pw-tower .c-lap, .pw[data-side="open"] .pw-tower .c-s, .pw[data-side="open"] .pw-tower .c-pit,
   .pw[data-side="open"] .pw-tower[data-kind="race"] .c-a { display: none; }
-  .pw[data-side="open"] .pw-tower[data-kind="race"] :is(.tw-head, .tw-row) { grid-template-columns: 22px 64px 40px 74px 70px 46px; column-gap: 6px; }
-  .pw[data-side="open"] .pw-tower[data-kind="timed"] :is(.tw-head, .tw-row) { grid-template-columns: 22px 64px 40px 70px 70px 70px 46px; column-gap: 6px; }
+  .pw[data-side="open"] .pw-tower[data-kind="race"] { --w-pos: 22px; --w-drv: 64px; --w-st: 40px; --w-b: 74px; --w-last: 70px; --w-ty: 46px; --w-a: ; --w-lap: ; --w-s1: ; --w-s2: ; --w-s3: ; --w-pit: ; }
+  .pw[data-side="open"] .pw-tower[data-kind="timed"] { --w-pos: 22px; --w-drv: 64px; --w-st: 40px; --w-a: 70px; --w-b: 70px; --w-last: 70px; --w-ty: 46px; --w-lap: ; --w-s1: ; --w-s2: ; --w-s3: ; --w-pit: ; }
+  .pw[data-side="open"] .pw-tower[data-kind] :is(.tw-head, .tw-row) { column-gap: 6px; }
 }
 
 /* the narrowest phones (320 px): the phone tower's fixed columns (274 px plus gaps) would not fit */
 @media (max-width: 360px) {
-  .tw-head, .tw-row { grid-template-columns: 20px 50px minmax(0, 1fr) 72px 64px 40px; column-gap: 4px; padding: 0 8px; }
+  .pw-tower { --w-pos: 20px; --w-drv: 50px; --w-b: 72px; --w-last: 64px; --w-ty: 40px; }
+  .tw-head, .tw-row { column-gap: 4px; padding: 0 8px; }
 }

@@ -193,17 +193,31 @@ option is leader lines or a count badge on the pack.
 - `build_release.mjs` rewrites imports with a regular expression. It throws when something it expects is
   missing, but a new import form (dynamic `import()`) would need handling. *Public release gate.*
 - The browser checks live in one script (now about 900 lines) and report failures as text, not per test.
-  *Start of Phase 2, before new checks are added.*
+  *Start of Phase 2, before new checks are added.* **Closed in Phase 2.0**: `test/browser/` (a library,
+  24 modules, a runner with a per-module JSON report); see PHASE2-0-REPORT.md.
 - The release build rebuilds every Brotli file each time (about 3 minutes for 9 sessions); it could skip
-  unchanged content. *Phase 2 (tooling).*
+  unchanged content. *Phase 2 (tooling).* **Closed in Phase 2.0**: a verified compression cache (warm
+  build about 11 s, byte-identical output).
 - `main.mjs` holds the controller and the test hooks; the hooks could move to their own module. *Phase 2.*
+  **Closed in Phase 2.0**: `app/test-hooks.mjs`. Whether a hosted build carries them: Phase 2I.
 - The driver panel has no per-driver best sectors (the store does not expose them). *Phase 3.*
 
 **New at closure (small, recorded so they are not lost)**
 - The compact tower's columns (P2) and the phone tower's columns are set in CSS, separately from the
   column list in `view/tower.mjs`. A new tower column means updating all three. *Phase 2, with the checks refactor.*
+  **Closed in Phase 2.0**: one column list (`view/tower-columns.mjs`); the CSS sets only each column's
+  width per layout. Screenshots before and after are pixel-identical (PHASE2-0-REPORT.md).
 - The label collision pass runs at most ten times a second during playback (see §6). *No action planned;
   revisit only if a faster display shows tags overlapping for a moment.*
+
+**New in Phase 2.0 (found, not changed: 2.0 does not alter behaviour)**
+- Map label placement depends on history, not only on the moment shown: a tag keeps its slot while
+  nothing covers it (by design, against flicker), so the same moment can show tags in different slots
+  depending on what was placed before (for example panels opened after the first draw, or the order in
+  which data arrived). Found by repeat screenshots of unchanged code. Positions are never affected, only
+  which side of its car a tag sits. *Phase 2F, with tight-pack labelling (JP approved 2F labelling on
+  the condition that car positions stay authoritative): decide whether a jump or resize should re-place
+  tags from scratch.*
 
 ## 6. Phase 1 closure (after JP's conditional approval)
 
