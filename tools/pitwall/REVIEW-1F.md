@@ -107,6 +107,12 @@ reviewed in 1C to 1E.
 3. Tablet landscape: the tower's tyre-age column was clipped ("2:" for 22). It is now wide enough.
 4. Laptop with panels open: "Hide panels" overlapped the map's "Labels" button. The map tools now wrap first.
 5. An unknown session kept the title "Loading session…" under the error banner. It now says "Session not available".
+6. Qualifying driver panel: an unlabelled "Best" time stood next to a faster "Best lap" time. Both were correct (the Q2 best,
+   and the best over all segments), but two unqualified "best" labels invite a misreading. They now read
+   "Q2 best" and "Best lap, all segments".
+
+Checked and found correct, though it looked wrong: Silverstone's final laps read far slower than the laps
+before them. Race control has the safety car out for those laps, so these are real safety-car laps.
 
 **Proposed, not made (these change layout or content; they need JP's decision)**
 - **P1, phones with short screens** (iPhone 13 in Safari, 664 px of viewport): the header and map fill the

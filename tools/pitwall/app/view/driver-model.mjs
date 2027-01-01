@@ -42,7 +42,8 @@ export function driverModel(row, snapshot, T, streams = {}) {
   const bestIsSb = !!(best && snapshot.bests && snapshot.bests.complete && best.time_s === snapshot.bests.lap_s);
   out.timing = timed
     ? [
-        ["Best", c.a.t, "", c.a.title],
+        // two different "best" times sit side by side in qualifying: name which is which
+        [`${(row.classification && row.classification.segment) || "Segment"} best`, c.a.t, "", c.a.title],
         ["Gap to first", c.b.t, "", c.b.title],
       ]
     : [
@@ -53,7 +54,7 @@ export function driverModel(row, snapshot, T, streams = {}) {
     ["Lap", row.lap && row.lap.current ? `${row.lap.current}${!timed && s.lap && s.lap.total ? ` of ${s.lap.total}` : ""}` : null, "", "The lap the car is on"],
     ["Completed", row.lap && row.lap.completed !== null && row.lap.completed !== undefined ? String(row.lap.completed) : null, "", "Laps completed"],
     ["Last lap", c.last.t ? `${c.last.t}` : null, c.last.cls, c.last.title],
-    ["Best lap", best ? fmtLap(best.time_s) : null, bestIsSb ? "sb" : best ? "pb" : "", best ? `Lap ${best.lap} · personal best${bestIsSb ? " · session best" : ""} (derived from the laps published by then)` : "No timed lap yet"],
+    [timed ? "Best lap, all segments" : "Best lap", best ? fmtLap(best.time_s) : null, bestIsSb ? "sb" : best ? "pb" : "", best ? `Lap ${best.lap} · personal best${bestIsSb ? " · session best" : ""} (derived from the laps published by then)` : "No timed lap yet"],
   );
   out.timing = out.timing.map(([k, t, cls, title]) => ({ k, t: dash(t), cls: t === null || t === undefined ? "none" : cls, title }));
   out.last_lap_no = ll ? ll.lap : null;

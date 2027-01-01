@@ -88,7 +88,8 @@ test("driver panel: official result and qualifying segments", () => {
   const Q = { ...SESSION, format: "timed", type: "Q" };
   const q = driverModel(row({ classification: { position: 17, segment: "Q2", best_s: { Q1: 75.5, Q2: 75.75 }, eliminated_in: "Q2", gap_to_first_s: null } }), { ...snap([]), session: Q }, T);
   assert.deepEqual(q.segments, [{ seg: "Q1", t: "1:15.500", out: false }, { seg: "Q2", t: "1:15.750", out: true }]);
-  assert.equal(q.timing[0].k, "Best");
+  assert.equal(q.timing[0].k, "Q2 best");
+  assert.ok(q.timing.some((x) => x.k === "Best lap, all segments"), "qualifying names which best is which");
 });
 
 const DRIVERS = [{ number: 7, code: "AAA", colour: "#f00" }, { number: 8, code: "BBB", colour: "#f00" }, { number: 9, code: "CCC", colour: "#00f" }];
