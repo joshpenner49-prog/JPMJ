@@ -1,16 +1,16 @@
-# JP Session Format (JPSF) 1.3: DRAFT specification for review
+# JP Session Format (JPSF) 1.3: DRAFT specification for review, revision 2
 
-> **Status: DRAFT. Not approved. Not in force.**
+> **Status: DRAFT, revision 2. Not approved. Not in force.**
 > `JPSF.md` (version 1.2) remains the only specification in force. Nothing in this document is
-> implemented: no source, adapter, data format, validator or test has been changed. Changes to
-> `JPSF.md`, the validator and the store begin only after JP approves this text. Phase 2B has not begun.
+> implemented: no source, adapter, application code, data format, validator or test has been changed.
+> Phase 2A's implementation step and Phase 2B have not begun, and begin only after JP approves this text.
 >
-> The companion document `JPSF-1.3-REVIEW.md` holds the traceability to the approved Phase 2 plan, the
-> effect of each change on the existing engine, the outstanding decisions and the proposed validation
-> strategy. This document is the specification only; it contains no implementation plan.
+> Companion documents: `JPSF-1.3-REVIEW.md` (traceability, effect on the engine, decision register,
+> validation strategy) and `JPSF-1.3-CHANGES.md` (what changed from revision 1, and why). This document is
+> the specification only; it contains no implementation plan.
 
-All examples are invented: no real session, driver, time or message. Times in examples are written as
-offsets from an invented origin **t₀ = 1 900 000 000 000 ms**; JSON examples give the full integers.
+All examples are invented: no real session, driver, time or message. Times in examples are offsets from an
+invented origin **t₀ = 1 900 000 000 000 ms**; JSON examples give the full integers.
 
 ---
 
@@ -18,34 +18,35 @@ offsets from an invented origin **t₀ = 1 900 000 000 000 ms**; JSON examples g
 
 ### 0.1 Conventions
 
-- **MUST**, **MUST NOT**, **SHOULD** and **MAY** are requirements on adapters, the session authority or the
-  store, as named in each rule.
-- "**1.2**" means `JPSF.md` as it stands. A 1.3 rule that says "as 1.2" changes nothing.
-- Every rule is numbered (`K3`, `R2`…) so the review and, later, tests can cite it.
-- Items marked **[Decision Dn]** depend on an outstanding decision listed in `JPSF-1.3-REVIEW.md` §3.
-  The text shows the recommended option; the alternative is stated there.
+- **MUST**, **MUST NOT**, **SHOULD** and **MAY** are requirements on the adapter, the session authority or the
+  store, as each rule names.
+- "**1.2**" means `JPSF.md` as it stands. "As 1.2" changes nothing.
+- Rules are numbered (`K3`, `E4`, `L7`…) so that the review and, later, tests can cite them. Revision 1's
+  numbers are kept where the rule survives; new rules take new numbers.
+- **[Dn]** marks text that depends on an entry in the decision register (`JPSF-1.3-REVIEW.md` §3). Where JP
+  has approved the entry, the text is the approved option; where the entry is revised or new, the text is the
+  recommended option and awaits approval.
+- Every property is labelled either **guaranteed** (it holds by construction, whatever the provider does) or
+  **conditional** (it holds only under named assumptions, §10.2).
 
 ### 0.2 Roles
 
 | Role | What it is | Exists today? |
 |---|---|---|
 | **Provider** | The source of facts (not chosen; no live provider is connected). | Historical only |
-| **Adapter** | Translates provider data to JPSF. *Batch* adapters read finished sessions; *live* adapters are streaming. | Batch (Python) only |
-| **Session authority** | The one server-side `SessionStore` for a live session. It accepts revisions, assigns knowledge time and writes the canonical log. It is "the engine" in the definition of knowledge time. | No |
-| **Store** | `SessionStore`: the same code in the authority and in each browser. | Yes |
+| **Adapter** | Translates provider data to JPSF. *Batch* adapters read finished sessions; *live* adapters stream. | Batch (Python) only |
+| **Session authority** | The one server-side `SessionStore` for a live session. It accepts revisions, holds pending ones, assigns acceptance and knowledge time, and writes the canonical log. It is "the engine" in the definition of knowledge time. | No |
+| **Store** | `SessionStore`: the same code in the authority and in each viewer. | Yes |
 | **Viewer** | A browser showing snapshots. Never authoritative. | Yes (replay) |
 
 ### 0.3 Scope
 
-In scope: the data model for knowledge time, clock mapping, the two readings, revisions, growing facts,
-provenance and coverage, causal position grading criteria and backward compatibility.
+In scope: the data model for knowledge time, clock mapping, the two readings, revisions and conflicts, the
+canonical log and its audit, growing facts, the entry list, provenance and coverage, causal position grading
+criteria, backward compatibility and version safety.
 
-Not in scope, and deliberately left out:
-- The **JPSF Live Transport** protocol (offsets, keyframe delivery, clock messages, resumption). It is a
-  separate document [Decision D15]. This draft states only what JPSF needs from it.
-- Interface design (how a correction or a coverage hole is drawn). That is Phase 2F.
-- Any provider, connector, hosting or deployment.
-- Performance work (Phase 2C).
+Not in scope: the **JPSF Live Transport** protocol (a separate document, [D15], approved); interface design
+(Phase 2F); any provider, connector, hosting or deployment; performance (Phase 2C).
 
 ---
 
@@ -56,758 +57,971 @@ Not in scope, and deliberately left out:
 JPSF 1.3 recognises exactly three clocks. Values from different domains are never compared or subtracted
 directly (rule **K1**).
 
-| Domain | Symbol | Whose clock | What is stamped with it |
+| Domain | Symbol | Whose clock | Stamped with it |
 |---|---|---|---|
-| **Provider time** | P | The provider's reference timing clock. All `t` values, and the replay cursor. | `t`, every `*_t` data field (`entry_t`, `exit_t`, `zone_since`…), `kt`, `T`, `K`, `E(s)` |
-| **Server time** | S | The session authority's system clock (UTC, disciplined by NTP). | `rx`, acceptance time `a`, coverage intervals, clock observations' `s` |
-| **Browser time** | B | Each viewer's own clock. | Nothing. It is used only to estimate S (transport, not JPSF). |
+| **Provider time** | P | The provider's reference timing clock. | `t`, every `*_t` data field, `kt`, `τ`, the cursor `T`, the cutoff `K`, the edge `E(s)` |
+| **Server time** | S | The session authority's clock (K15). | `rx`, acceptance time `a`, every canonical-log record |
+| **Browser time** | B | Each viewer's own clock. | Nothing. It is used only to estimate S, through the transport. |
 
-Both P and S count milliseconds since 1970-01-01 UTC, so their values *look* comparable. They are not:
-the difference `rx − t` mixes the network and processing delay with an unknown offset between the two
-clocks, which can be seconds and can change. That is why 1.3 defines a mapping (§1.4) and never uses the
-raw difference in a rule.
+Both P and S count milliseconds since 1970-01-01 UTC, so their values *look* comparable. They are not: the
+difference `rx − t` mixes delivery delay with an unknown, changing offset between two clocks. 1.3 bridges
+the two domains only through the live edge E (§1.4).
 
-**K2. One provider reference clock.** Every `t` in a session is on one clock, P. If a provider stream's
-timestamps come from a different clock (the batch adapter already meets one: a position clock that drifts
-from the timing clock), the adapter MUST NOT re-time them; it MUST grade them against the reference clock
-and reject what does not agree within its documented tolerance (as 1.2 §8.4). JPSF carries no per-stream
-clock offset.
+- **K2 One provider reference clock.** Every `t` in a session is on one clock, P. If a provider stream's
+  timestamps come from a different clock (the batch adapter already meets one: a position clock that drifts
+  from the timing clock), the adapter MUST NOT re-time them; it MUST grade them against the reference clock
+  and reject what does not agree within its documented tolerance (as 1.2 §8.4).
+- **K15 Server time is monotone.** The authority's S MUST be read from a monotonic clock anchored once to UTC
+  when the session's canonical log is opened (the anchor is recorded, §6.2). S therefore never steps backwards
+  or forwards when the system clock is corrected (**guaranteed**). Its rate differs from true UTC by the host
+  oscillator's error, which is not corrected during the session (**conditional**, A2).
 
 ### 1.2 Quantities
 
 | Symbol | Domain | Name | Definition |
 |---|---|---|---|
 | `t` | P | **Event time** | When the fact happened, by the provider's clock (as 1.2). |
-| `rx` | S | **Receipt time** | When the connector received the provider message that carried this revision (as 1.2). `null` in batch captures. |
-| `a` | S | **Acceptance time** | When the session authority accepted this revision into the canonical log. `a ≥ rx`. Recorded in the canonical log, not in the JPSF event [Decision D1]. |
+| `τ` | P | **Information time** | The moment from which the new content of a revision can first be revealed (K16). For most revisions `τ = t`. |
+| `rx` | S | **Receipt time** | When the connector received the provider message that carried this revision. `null` in batch captures. |
+| `a` | S | **Acceptance time** | When the authority appended this revision to the canonical log (§3). `a ≥ rx`. |
 | `E(s)` | S → P | **Live edge** | The authority's estimate, at server time s, of the provider's current time (§1.4). |
-| `kt` | P | **Knowledge time** | `kt = E(a)`: the live edge at the moment the engine accepted the revision (§1.5). |
+| `kt` | P | **Knowledge time** | `kt = E(a)` (§1.5). |
 | `D` | duration | **Presentation delay** | The fixed distance between the live edge and the live cursor (§1.6). |
 | `C(s)` | S → P | **Live cursor** | `C(s) = E(s) − D`. |
-| `T` | P | **Cursor** | The moment a snapshot describes: "the session as it stood at T". As 1.2. |
+| `T` | P | **Cursor** | The moment a snapshot describes (as 1.2). |
 | `K` | P | **Knowledge cutoff** | The latest knowledge time a snapshot may use (§1.6). |
-| `λ` | duration | **Lateness** | `λ = kt − t` of a revision (both P). |
+| `λ` | duration | **Lateness** | `λ = kt − τ` (§1.7). |
+| `π(s)` | S → P | **True provider time** | The provider clock's actual reading at server instant s. Unobservable; used only in the analysis of §1.4. |
 
 ### 1.3 Permitted comparisons (K1)
 
 | Comparison | Allowed? | Used for |
 |---|---|---|
-| `t` with `T` | Yes (P, P) | Reveal rules: "nothing from the future" (as 1.2). |
-| `kt` with `K` | Yes (P, P) | Knowledge admission (§1.6). |
-| `kt` with `t` | Yes (P, P) | Lateness λ, statistics only. |
-| `rx` or `a` with server now | Yes (S, S) | Live freshness (§1.8). |
-| `rx` with `t`, or server now with `T` | **No** | Only through `E`. |
-| Browser clock with anything | **No** | A viewer estimates server time through the transport; it never uses its own clock for a fact. |
+| `t`, `τ` with `T` | Yes (P, P) | Reveal rules (as 1.2). |
+| `kt` with `K` | Yes (P, P) | Knowledge admission (§1.5). |
+| `kt` with `τ` | Yes (P, P) | Lateness λ (measurement only). |
+| `rx`, `a` with server now, or with each other | Yes (S, S) | Freshness (§1.9), pending duration, hold duration. |
+| `rx` or `a` with `t`, `T` or `kt` | **No** | Only through E. |
+| Browser clock with anything | **No** | A viewer estimates S through the transport. |
 
 ### 1.4 The live edge E(s)
 
-The live edge is the only bridge between S and P. It exists only for live captures.
+E is the only bridge between S and P. It exists only for live captures.
 
-**Requirements.** The session authority MUST compute E so that:
+**Requirements.** The authority MUST compute E so that:
 
-- **E1 Causal.** E(s) depends only on clock observations received at or before s.
-- **E2 Monotone.** E never decreases: s₁ ≤ s₂ ⇒ E(s₁) ≤ E(s₂). Knowledge, once gained, never becomes
-  "not yet known".
-- **E3 Rate.** While the upstream is connected, between observations E advances at the server clock's rate.
-- **E4 Freeze.** While the upstream is not connected, E is held at its value when the connection was lost.
-  It does not count on into the unknown. On reconnection it resumes from the first new observation; by E2
-  it can only jump forward.
-- **E5 Recorded.** Every observation, the estimator's parameters and every freeze are recorded in the
-  capture record (§5.2), so E can be recomputed and every `kt` audited after the session.
-- **E6 Not optimistic.** E SHOULD NOT exceed the provider's true current time. (Under the estimator below
-  and assumption A3 it cannot, except by clock-rate drift within the window.)
+- **E1 Causal** (guaranteed by construction): E(s) depends only on log records with `a ≤ s` (and lower offsets).
+- **E2 Monotone** (guaranteed by construction): s₁ ≤ s₂ ⇒ E(s₁) ≤ E(s₂).
+- **E3 Rate** (guaranteed by construction): E advances at rate 1 while it tracks the raw estimate, at rate 0
+  while it is held (clamp, freeze or stall), and jumps forward only when an observation is admitted.
+- **E4–E10**: freeze, reset, stall, plausibility and establishment rules, §1.4.2.
+- **E5 Recorded** (guaranteed): every input to E is a log record (§3), so E and every `kt` can be recomputed.
+- **E6 Not optimistic** (**conditional**, not guaranteed): E(s) ≤ π(s) holds only under A3, A9 and A10 (§1.4.3).
+  Monotonicity does not imply it.
 
-**Clock observations.** An observation is a pair `(s_i, p_i)`: the server time at which a provider message
-was received, and a provider time that message states. The preferred source is a provider clock or
-heartbeat message that states the provider's current time. If the provider has none, the event time of the
-latest message of a declared high-rate stream is used; it is a lower bound on provider time, which keeps
-E conservative. The source is declared in the capture record.
+#### 1.4.1 Clock observations
 
-**Proposed estimator ("minimum offset") [Decision D3].**
+An **observation** is a provider message received at server time s_i (its canonical-log acceptance time,
+§3.2) that states a provider time p_i. The observation source is declared in the capture record (§6.2):
+
+- **Preferred: a provider clock or heartbeat** that states the provider's time at sending: `p_i = π(σ_i)`,
+  where σ_i is the server instant at which it was sent.
+- **Fallback: the event time of a declared high-rate stream.** An event is sent after it happens, so
+  `p_i ≤ π(σ_i)`. This only makes the estimate more conservative.
+
+Define the observation's **apparent offset** `o_i = s_i − p_i`. With delivery delay `d_i = s_i − σ_i ≥ 0`
+and the true clock offset `θ(σ_i) = σ_i − π(σ_i)`: `o_i = d_i + θ(σ_i) + (π(σ_i) − p_i)`. Delay and offset
+cannot be separated from the feed alone.
+
+#### 1.4.2 The estimator ("windowed minimum offset, clamped") [D3, revised]
+
+While the upstream is connected and the live edge is established:
 
 ```
-o_i   = s_i − p_i                                   (offset plus delay of observation i; S minus P)
-o(s)  = min { o_i : s − W ≤ s_i ≤ s }               (the least-delayed observation in the last W ms)
-E(s)  = max( E(s⁻), s − o(s) )                      while connected (E2 clamp)
-E(s)  = E(s_down)                                   while not connected (E4)
+Wnd(s)  = { accepted, non-suspect observations i : s − W < s_i ≤ s, received since the last (re)connection }
+o(s)    = min { o_i : i ∈ Wnd(s) }
+raw(s)  = s − o(s)
+E(s)    = max( E(s⁻), raw(s) )                                           (E2 clamp)
 ```
 
-The least-delayed observation is the best available evidence of the provider's current time; the window
-W lets the estimate follow slow drift between the two clocks. `W` and the observation source are measured
-on the chosen provider (Phase 2E/2H), not invented here. Before the first observation E is undefined;
-revisions accepted then take `kt = E(first observation)` (rule **K6**).
+with these rules:
 
-**Example.** In the invented feed used throughout §8, the server clock happens to run 2.0 s ahead of the
-provider clock, and every provider message takes 0.4 s to arrive. A clock observation stating provider time
-p is received at s = p + 2 400, so the estimator's offset is o = 2 400 ms and E(s) = s − 2 400. A fact that
-happens at p reaches the provider's feed 0.4 s later and then takes 0.4 s to arrive: rx = p + 2 800. The naive
-difference `rx − t` says 2.8 s, which is meaningless (it contains the 2.0 s clock offset). The knowledge time
-is `kt = E(rx) = p + 400`: on the provider's own axis, the engine learnt the fact 0.4 s after it happened.
-E lags the provider's true time by the least delivery delay (0.4 s here), which is what makes it
-conservative (E6).
+- **E4 Freeze.** While the upstream is down, E is held at its value at the moment the connection was lost.
+- **E7 Reset on reconnection.** On reconnection the window starts empty: observations from before the outage
+  are not used again (the provider may have restarted, or its clock may have stepped, during the outage).
+  E stays frozen until the first observation after reconnection, then `E = max(E_frozen, raw)`.
+- **E8 Stall on an empty window.** If the window becomes empty while connected (the provider sends no
+  observation for W), E is held, and the stall is recorded (derivable from the log, §3). The cursor then
+  pauses rather than count on into the unknown.
+- **E9 Plausibility guard [D21, new].** An observation with `o_i < o(s) − J` (it would move the edge
+  forward by more than J at once) is **suspect**. It is excluded from the window until M consecutive later
+  observations agree with it to within J; then it and they are admitted. Suspect status is a deterministic
+  function of the observation sequence, so it is recomputed in the audit (§3.4). The guard applies only while
+  the window is non-empty: the first observation after establishment or reconnection is admitted as it is
+  (an outage can genuinely change the offset). J and M are measured on the chosen provider, not set here.
+- **E10 Establishment.** The edge is **established** at the first admitted observation after the canonical
+  log opens. Before that E is undefined, and revisions wait in the pending set (§5.6, reason `no_edge`).
+
+#### 1.4.3 Analysis
+
+Model (assumptions named in §10.2):
+
+- S is monotone (K15, guaranteed).
+- The provider clock is monotone and runs at rate `1 − ρ` relative to S, `|ρ| ≤ ρ_max` (A3), except for steps
+  of size Δ (A3b, not excluded).
+- Heartbeat stamps are truthful (`p_i = π(σ_i)`); event-time stamps are not ahead (`p_i ≤ π(σ_i)`) (A9).
+- Every delivery delay is at least a floor `d_floor > 0` (A10).
+
+**Error of the raw estimate.** Let j be the observation achieving o(s). Then
+
+```
+raw(s) − π(s)  =  p_j + (s − s_j) − π(s)
+               ≤  (s − s_j) − (1 − ρ)(s − σ_j)              using p_j ≤ π(σ_j), constant rate
+               =  ρ (s − s_j) − (1 − ρ) d_j
+               <  ρ_max · W − (1 − ρ_max) · d_floor
+```
+
+So **raw is not optimistic** (`raw(s) ≤ π(s)`) whenever `d_floor ≥ ρ_max·W / (1 − ρ_max)`. For an illustration
+only: with ρ_max = 100 ppm and W = 60 s the right-hand side is 6 ms, below any network path's floor. This is
+**conditional** on A3, A9 and A10; it is not a consequence of monotonicity.
+
+**Lag.** With a heartbeat source, `π(s) − raw(s) = (1 − ρ)d_j − ρ(s − s_j)`, which equals d_j to within
+`ρ_max·(W + d_j)`:
+the edge lags the provider by about the delay of the least-delayed observation in the window.
+
+**Effect of the clamp.** Within one connected interval, `E(s) = max over s' ≤ s of raw(s')`. Therefore:
+
+1. **Monotonicity is guaranteed by construction**, under any provider behaviour.
+2. The clamp **preserves** non-optimism when the provider clock is monotone: `raw(s') ≤ π(s') ≤ π(s)`.
+3. The clamp **does not create** it, and **cannot correct** an optimistic value: once E is ahead of π it
+   cannot move back; it can only stall until π catches up. Monotonicity turns a momentary over-estimate into
+   one that lasts until it becomes true. This is why E9 exists.
+4. The clamp can only reduce lag (E ≥ raw).
+
+**Cases.**
+
+| Case | Effect on E | Bound | Kind |
+|---|---|---|---|
+| Variable delay (jitter above the floor) | None: the minimum filter ignores slower observations. | Lag ≈ window-minimum delay. | Conditional (A10) |
+| Delay floor falls by δ (faster route) | E jumps forward by about δ at the first faster observation; the cursor skips δ. | Jump ≤ the current lag. | Guaranteed bound, given A9 |
+| Delay floor rises by δ | When the last fast observation leaves the window, raw drops by δ; E stalls for δ (the cursor pauses), then tracks with lag increased by δ. | Stall ≤ δ. | Guaranteed shape |
+| Clock drift ρ | Tracked by the window; error within a window ≤ ρ_max·W. Without a window (W = ∞) drift would accumulate over the session (100 ppm over 3 h: about 1.1 s). | ≤ ρ_max·W | Conditional (A3) |
+| Provider clock steps back by Δ | Until the old observations expire, raw is ahead by up to Δ; then E stalls for up to Δ while π catches up. | Optimism ≤ Δ, for at most W + Δ. | Conditional (A3b) |
+| Provider clock steps forward by Δ | Observations' offsets fall by Δ; if Δ > J they are suspect until confirmed (E9); then E jumps forward Δ. | Delay of recognition: M observations. | Guaranteed shape |
+| A single wrong stamp ahead by X | Suspect if X > J; never used unless confirmed. If X ≤ J: optimism ≤ X, for at most W + X. | X ≤ J | Guaranteed bound by E9 |
+| Outage | E frozen (E4); window reset (E7); on reconnection E jumps forward by the outage length less the lag. Backlogged or replayed old heartbeats have large offsets and are ignored by the minimum. | — | Guaranteed shape |
+| Provider silent while connected | Stall (E8). | — | Guaranteed |
+
+**What E's errors can and cannot do.**
+
+| Property | Status |
+|---|---|
+| A live snapshot at server time s contains only revisions accepted by s (no future knowledge), whatever E does. | **Guaranteed** |
+| As known equals what the live view showed (R1), R2 and the audit (§3.4): they depend only on E being deterministic, causal and monotone. | **Guaranteed** |
+| The live view is "about `lag + D` behind the provider's current time". | **Conditional** (A3, A9, A10); lag itself is not observable (§1.4.5). |
+| An optimistic E shows the cursor slightly beyond what has been received: cars age towards `delayed`, and more revisions count as late. It never shows a fact that was not received. | Consequence, stated |
+| A pessimistic E (large lag) puts the view further behind; correctness is unaffected. | Consequence, stated |
+
+#### 1.4.4 Worked example (invented; no drift; W = 3 000 ms; guard off)
+
+True offset θ = 2 000 ms, so π(s) = s − 2 000. Observations (times are offsets from t₀):
+
+| # | p_i | delay d_i | s_i | o_i |
+|---|---|---|---|---|
+| 1 | +0 | 900 | +2 900 | 2 900 |
+| 2 | +1 000 | 400 | +3 400 | 2 400 |
+| 3 | +2 000 | 1 500 | +5 500 | 3 500 |
+| 4 | +6 000 | 400 | +8 400 | 2 400 |
+
+| Server time s | Window | o(s) | raw | E | π(s) | Lag | Note |
+|---|---|---|---|---|---|---|---|
+| +2 900 | {1} | 2 900 | +0 | +0 | +900 | 900 | established |
+| +3 400 | {1, 2} | 2 400 | +1 000 | +1 000 | +1 400 | 400 | jump +500 (faster observation) |
+| +5 500 | {1, 2, 3} | 2 400 | +3 100 | +3 100 | +3 500 | 400 | slow observation ignored |
+| +6 400 (just after) | {3} | 3 500 | +2 900 | **+4 000** | +4 400 | 400 | obs 2 expired: raw falls; E held |
+| +7 500 | {3} | 3 500 | +4 000 | +4 000 | +5 500 | 1 500 | stall of 1 100 ends |
+| +8 400 | {3, 4} | 2 400 | +6 000 | +6 000 | +6 400 | 400 | jump +1 100 |
+
+E never exceeds π (conditional property holding), never decreases (guaranteed), stalls for 1.1 s after the
+fast observation expires and then jumps 1.1 s when a fast one returns. With observations every second and a
+stable delay floor, such stalls occur only when the floor itself changes; W should span many observations.
+
+#### 1.4.5 What can be measured
+
+| Quantity | Measurable? | How |
+|---|---|---|
+| Apparent offsets o_i, their window minimum, jitter `o_i − o(s)` | Yes | From the observation records in the log. |
+| Drift (slope of o(s) over the session) | Yes | Same. |
+| Stalls, jumps, suspect observations | Yes | Recomputed in the audit. |
+| **Absolute lag** `π − E`, and hence the true delay behind the provider | **No**, from the feed alone | Only with an external reference: if both clocks are disciplined to UTC, `o_i ≈ d_i ± ε_sync`, which bounds the lag to within the synchronisation error. Recorded as limitation LM1. |
 
 ### 1.5 Knowledge time
 
-**Definition.** A revision becomes **knowable to the engine** at the moment the session authority accepts
-it into the canonical log (server time `a`). Its **knowledge time** is that moment expressed on the provider
-axis: **`kt = E(a)`**.
+**Definition.** A revision becomes **knowable to the engine** when the session authority appends it to the
+canonical log, at server time `a`. Its **knowledge time** is that moment on the provider axis:
+**`kt = E(a)`**, with E evaluated over the log records before it (L4).
 
-Rules:
+- **K3 Assigned once, by the authority.** `kt` is set at acceptance and never changes. An adapter MUST NOT
+  set it; an event reaching the authority with a `kt` is rejected. Viewers receive `kt` with the event and
+  MUST NOT recompute it.
+- **K4 Acceptance, not receipt.** `a` and `kt` follow acceptance, not `rx`: a revision can be held after
+  receipt (a grading hold, §7.3; a pending entry, §5.6; a derivation waiting for its last input). A viewer
+  could not have shown it before the authority had it.
+- **K5 Derived revisions** have the `kt` of their own acceptance, never earlier than any input's `kt`
+  (guaranteed: they are appended after their inputs, and E is monotone).
+- **K6 Before the edge is established** (E10), revisions are pending (reason `no_edge`) and are accepted,
+  with their own `a` and `kt = E(a)`, at the first moment the edge exists. (Revision 1 instead assigned them
+  the first observation's value; that made `kt = E(a)` false for them.)
+- **K7 Batch captures.** No revision has `kt`. Every revision is treated as known at −∞; "nothing from the
+  future" is enforced by the 1.2 reveal rules alone (§8).
+- **K8 Finalisation revisions** (§4.3) have no `kt`.
 
-- **K3 Assigned once, by the authority.** `kt` is set by the session authority at acceptance and never
-  changes. An adapter MUST NOT set `kt`; an event arriving at the authority with a `kt` is rejected.
-  Viewers receive `kt` with the event and MUST NOT recompute it.
-- **K4 Acceptance, not receipt.** `kt` uses acceptance time, not `rx`, because a revision can be held after
-  receipt (a causal grading hold, §6.3; a derivation waiting for its last input). A viewer could not have
-  shown it before the authority had it.
-- **K5 Derived revisions.** A revision the authority or an adapter derives (a `location`, a growing lap's
-  update, a finalised re-grade) has the `kt` of its own acceptance, which is never earlier than the `kt` of
-  any input it used.
-- **K6 Before the first observation.** Revisions accepted before the first clock observation (for
-  example an entry list received before the session) take the `kt` of the first observation.
-- **K7 Batch captures.** In a batch capture (every session held today), no revision has `kt`. Every revision
-  is treated as known at −∞: the file is already final, and "nothing from the future" is enforced by the
-  1.2 reveal rules alone. This is the whole of the backward-compatibility argument for knowledge time (§7).
-- **K8 Finalisation revisions** (§3.3) have no `kt`: they were never known during the session.
-
-A revision therefore has up to two gates, both on the provider axis:
+Two gates, both on the provider axis:
 
 | Gate | Condition at (T, K) | Existing? |
 |---|---|---|
-| **Admission** | `kt ≤ K` (and not a finalisation revision, unless K = ∞) | New |
-| **Reveal** | the 1.2 per-kind reveal rule at T (`t ≤ T`; a sector when `t + Σ sectors ≤ T`; a lap time when `t + time_s ≤ T`; a pit stop done when `exit_t ≤ T`…) | As 1.2 |
+| **Admission** | `kt ≤ K` (finalisation revisions only when K = ∞) | New |
+| **Reveal** | the 1.2 per-kind reveal rule at T | As 1.2 |
 
-A value appears in a snapshot only when both gates are open. Neither gate is ever relaxed by the other: if a
-provider sends a sector time before the sector could have been completed (a clock fault), the reveal gate
-still holds it until `t + Σ sectors ≤ T`.
+A value appears only when both gates are open. Neither relaxes the other: a sector time sent before the sector
+could have been completed (a clock fault) is still held by the reveal gate until `t + Σ sectors ≤ T`.
 
 ### 1.6 Presentation delay and the cursor-to-knowledge cutoff
 
-**Live cursor.** In live, the viewer's cursor is `T = C(s) = E(s) − D`, where s is the current server time
-(as estimated by the viewer through the transport). It never passes the edge minus D, and it freezes when
-E freezes.
+**Live cursor.** `T = C(s) = E(s) − D`, where s is the current server time (a viewer estimates it through
+the transport). C inherits E's monotonicity, freezes, stalls and jumps.
 
-**Presentation delay D.** D is the deliberate buffer between the live edge and the cursor. It lets a revision
-whose lateness λ is at most D appear at its own event time instead of "in the past".
+- **K9 D is constant for a session** [D2, approved]. It is chosen from measurement (§1.7, K17), recorded with
+  its basis in the capture record, and never invented. Increasing D during a session would move the cursor
+  backwards, which is forbidden.
+- **K10** The live view is D (plus the unobservable lag) behind the provider's current time, and the interface
+  says so (Phase 2F). It is never called "real time".
 
-- **K9** D is a constant for a session [Decision D2]. It is chosen per provider from measurement (for
-  example the 99th percentile of λ on the position stream, plus any grading hold, §6.3), recorded in the
-  capture record, and never invented. Changing D during a session would move the cursor backwards (if
-  increased), which rule E2 forbids for the cursor too.
-- **K10** The cost is stated honestly: a live view is D behind the provider's current time, and the
-  interface says so (Phase 2F).
-
-**Knowledge cutoff.** Every snapshot is defined by a cursor T and a knowledge cutoff K:
+**Knowledge cutoff.** A snapshot is defined by a cursor T and a cutoff K:
 
 | Reading | T | K | Meaning |
 |---|---|---|---|
-| **Live, at the edge** | `C(s)` | `E(s) = T + D` | What the authority knew at server time s. |
-| **As known** (replay of a live capture; the default) | any | **`T + D`** | Exactly what the live view showed when its cursor stood at T. |
-| **As finalised** (replay) | any | **∞** | The latest revision of every fact, including finalisation. |
-| **Live, time-shifted** | `T < C(now)` | `T + D` [Decision D4] | As known; the alternative is "latest known", K = E(now). |
-| **Batch capture** (all held sessions) | any | irrelevant | No `kt`: both readings are identical and equal 1.2. |
+| **Live, at the edge** | `C(s)` | `E(s) = T + D` | What the authority held at server time s. |
+| **As known** (live captures; the default) | any | **`T + D`** | What the live view showed at cursor T (R1). |
+| **As finalised** | any | **∞** | The latest revision of every fact, including finalisation. |
+| **Live, time-shifted** [D4, approved] | `T < C(now)` | `T + D` | As known. |
+| **Batch capture** (all held sessions) | any | irrelevant | No `kt`: the readings coincide and equal 1.2. |
 
-- **K11 Cutoff rule.** In the as-known reading, **K(T) = T + D**. Because E is monotone, `kt = E(a) ≤
-  E(s) = C(s) + D` exactly when the revision was accepted by server time s (up to the instant at which E
-  is flat, when nothing is received). So the as-known snapshot at T uses precisely the revisions the
-  authority held when the live cursor stood at T.
-- **K12** K ≥ T in every reading. A snapshot never uses less knowledge than the reveal rules at T already
-  assume.
+- **K11 Cutoff rule.** In the as-known reading `K(T) = T + D`. A revision accepted at a is admitted at T
+  exactly when `E(a) ≤ C(s) + D = E(s)` for the server time s at which the cursor stood at T. Because E is
+  monotone, every revision accepted by s is admitted. Where E is **flat** (a freeze, a stall or a clamp), the
+  cursor stands at one value T across an interval of server time, and revisions accepted during that interval
+  all have `kt = T + D`: the as-known snapshot at T is the state at the **end** of that interval, which is the
+  last state the live view showed at T. R1 is stated accordingly.
+- **K12** K ≥ T in every reading.
 
-### 1.7 Late arrivals, backfill and corrections: definitions
+### 1.7 Lateness, holds and delivery: what D does and does not promise
+
+- **K16 Information time.** For the first revision of a fact, and for every kind without a reveal
+  arithmetic, `τ = t`. For an update to a lap, `τ` is the reveal time of the earliest value it adds:
+  `t + Σ sectors so far` for a new sector, `t + time_s` for the lap time. For a correction, `τ` is the reveal
+  time of the earliest value it changes.
+- **Lateness** `λ = kt − τ`. A revision is **on time** if `λ ≤ D`, **late** otherwise. Its new content is shown
+  from cursor `max(τ, kt − D)` in the live view and in the as-known replay; in as-finalised from `τ`.
+  Both `kt` and `τ` are recorded or derivable for every revision, so every revision's on-time status is
+  **measured after the fact, exactly**.
+- **K17 D is chosen from a measured distribution, and promises nothing.** D is chosen from the observed
+  distribution of λ in measurement sessions (for example a high percentile, including grading holds). The
+  percentile describes those sessions only. It is **not** a guarantee for any later session: delivery can
+  degrade, outages make revisions late by their length, and holds add to λ. The capture record states how D
+  was chosen (`presentation_delay_basis`); the archive reports the actual on-time fraction per stream (M5),
+  computed from the log.
+- **K18 Decomposition (approximate, for diagnosis only).** `λ ≈ (E(rx) − τ) + h`, where `E(rx) − τ` is the
+  delivery lateness seen on the edge axis and `h = a − rx` (S) is the time held after receipt. The two are
+  equal only while E advances at rate 1 between rx and a (not across a stall or jump). λ can be **negative**
+  when a message is delivered faster than the edge's lag; it is then on time.
+- **K19 Holds and D.** A sample held for a grading look-ahead of H (§7.3) is accepted only after evidence up to
+  `t + H` has been accepted, so its λ is about H plus that evidence's delivery lateness, less any edge lag. A D
+  smaller than H therefore makes most held samples late. D ≥ H is a design guideline, not a guarantee of
+  on-time display.
+
+### 1.8 Late arrivals, backfill, pending and corrections: definitions
 
 | Term | Definition | Effect |
 |---|---|---|
-| **On time** | A revision with λ ≤ D. | Appears at its event time in the live view and in the as-known replay. An on-time *update* never makes the two readings differ (§3.2, R4). |
-| **Late arrival** | A revision with λ > D. | Appears at cursor `kt − D`, when its event time is already λ − D behind the cursor. In as-known replay it is absent for T < kt − D; in as-finalised it is present from its reveal time. For sampled kinds, a late sample older than one already held changes "value at T" only for T before the later sample. |
-| **Backfill** | Revisions for an interval the upstream missed, requested from the provider after reconnection. | Treated exactly as late arrivals: their `kt` is the acceptance time after reconnection. The capture record (§5.2) lists each backfill request and its outcome. No per-event backfill flag. |
-| **Correction** | A revision that changes a value already known (§2.1). | Admitted from its own `kt`; the fact's `t` is unchanged unless the correction is of `t` itself. |
-| **Retraction** | A revision that withdraws a fact (§2.1). | From its `kt` the fact is absent in as-known; absent at every T in as-finalised; the earlier revisions remain in the history. |
+| **Late arrival** | A revision with λ > D. | Shown from `kt − D`, when its information time is already λ − D behind the cursor. For sampled kinds, a late sample older than one already held changes "value at T" only for T before the later sample. |
+| **Backfill** | Revisions for an interval the upstream missed, obtained after reconnection. | Late arrivals; each request and its outcome is a log record (§3.2). |
+| **Pending** | A received revision that cannot yet be accepted (§5.6). | Not in the canonical log, not visible, no `kt` until accepted; its `a`, and so its `kt`, is the acceptance time after release. |
+| **Correction** | A revision changing a known value (§2.1). | Admitted from its own `kt`; the fact's `t` is unchanged unless the correction is of `t`. |
+| **Retraction** | A revision withdrawing a fact (§2.1). | Absent from its `kt` in as-known; absent at every T in as-finalised; history kept. |
+| **Conflict** | Two revisions with the same identity and no order between them (§2.2). | The fact is withheld while both are admitted. |
 
-### 1.8 Server time and freshness
+### 1.9 Server time and freshness
 
-- **K13** Live freshness ages are computed in S: `age = server now − last rx` on the stream, and the
-  heartbeat likewise. The store's `now()` MUST return an estimate of server time, never the raw browser
-  clock. (This fixes 1.2's comparison of a relay-stamped `rx` with a browser's `Date.now()`.)
-- **K14** In replay (batch or live capture) freshness labels stay `HISTORICAL`/`SIMULATED` and ages are on
-  the provider axis (`T − t`), as 1.2. For live captures, a stream's age at T SHOULD also say whether T lies
-  in a coverage hole (§5.3).
+- **K13** Live freshness ages are computed in S: `server now − last rx` on the stream (and the heartbeat
+  likewise). The store's `now()` MUST return an estimate of server time, never the raw browser clock.
+- **K14** In replay, freshness labels stay `HISTORICAL`/`SIMULATED` and ages are on the provider axis
+  (`T − t`), as 1.2. Live captures add coverage (§6.3).
 
 ---
 
-## 2. Revisions and corrections
+## 2. Revisions, corrections and conflicts
 
 ### 2.1 What a revision is
 
-A **fact** is identified by its `id` (1.2 §4.1). A **revision** is one version of a fact: one JPSF event
-with that `id`. 1.2 keeps only the winning revision; **1.3 keeps every accepted revision** (rule **V1**), so
-what was known before a correction is never destroyed.
+A **fact** is identified by its `id` (1.2 §4.1). A **revision** is one JPSF event with that `id`. 1.2 keeps
+only the winning revision; **1.3 keeps every accepted revision** (V1).
 
-New optional envelope field **`amend`** (proposal B, extended [Decision D5]):
+Envelope field **`amend`** [D5, approved]:
 
 | Value | Meaning | Example |
 |---|---|---|
 | *(absent on `rev` 0)* | The first version of the fact. | A lap's start. |
-| `update` | More of the fact is now known; nothing already known changed. Every value that was non-null in the previous revision is identical. | A lap's sector 2 arrives. |
-| `correction` | A value already known changed. **`amend` absent on `rev` ≥ 1 means `correction`**, today's meaning. | A lap time re-published; a penalty changes a result. |
-| `retraction` | The fact is withdrawn: it should not have existed. `data` is `{}` and is not validated against the kind's schema. | The provider deletes a race-control message sent in error. |
+| `update` | More of the fact is known; every value non-null in the superseded revision is identical. | Sector 2 arrives. |
+| `correction` | A known value changed. **`amend` absent on `rev` ≥ 1 means `correction`** (1.2's meaning). | A penalty changes a result. |
+| `retraction` | The fact is withdrawn. `data` is `{}` and is not validated against the kind's schema. | The provider deletes a message sent in error. |
 
-- **V2** `amend` MUST be absent on `rev` 0. On `rev` ≥ 1 it MAY be absent, meaning `correction`. A retraction of a fact
-  the store has never seen is held (it is a valid revision) and makes the fact absent if a lower revision
-  later arrives.
-- **V3** An `update` that changes a non-null value is invalid and is rejected with reason
-  `update changes a known value` (the adapter should have sent a correction).
-- **V4** As 1.2, a revision may not change `kind` or `driver`. It MAY change `t` (a correction of when the
-  fact happened); the fact then sorts and reveals by the selected revision's `t`.
-- **V5** Only an explicit `retraction` removes a fact. Sending a revision with empty or null fields is not a
-  deletion (null means unknown, principle 1).
+- **V2** `amend` MUST be absent on `rev` 0; on `rev` ≥ 1 it MAY be absent (meaning `correction`). A retraction
+  may arrive before the revision it withdraws; it is a valid revision and takes effect by selection (§2.2).
+- **V3** An `update` that changes a non-null value of the revision it supersedes is rejected
+  (`update changes a known value`). The check is made at acceptance against the revision then superseded.
+- **V4** A revision may not change `kind` or `driver` (as 1.2). It MAY change `t`; the fact then sorts and
+  reveals by the selected revision's `t`.
+- **V5** Only an explicit `retraction` removes a fact; nulls mean unknown (principle 1).
 
-### 2.2 Order and selection
+### 2.2 Order, selection and conflicts [D17, revised]
 
-**Order of revisions of one fact** (extends 1.2 §4.1): revision r₂ supersedes r₁ when
+**Supersession.** Revision r₂ **supersedes** r₁ when
 1. `rev₂ > rev₁`; or
-2. `rev₂ = rev₁` and both `rx` are set and `rx₂ > rx₁` (as 1.2); or
-3. otherwise, r₁ stays and r₂ is counted as a stale correction (as 1.2).
+2. `rev₂ = rev₁`, both `rx` are set, and `rx₂ > rx₁` (as 1.2).
 
-**Selection.** For a fact with revisions R and a knowledge cutoff K:
+This is a strict partial order. Two revisions with identical content signatures (1.2 `signature()`) are the
+same revision (a duplicate: dropped, counted).
+
+**Conflict.** Two revisions of one fact with **different** signatures, neither superseding the other (same
+`rev`, and `rx` equal or either `rx` null), are **in conflict**.
+
+**Selection at cutoff K.**
 
 ```
-admitted(K) = { r ∈ R : K = ∞, or (r has kt and kt(r) ≤ K), or (the capture is batch) }
-selected(K) = the revision in admitted(K) that supersedes every other, if any
+admitted(K) = { r : K = ∞ }  ∪  { r : r has kt, kt(r) ≤ K, not final-layer }   (batch: every r)
+top(K)      = revisions in admitted(K) that no other admitted revision supersedes
+selected(K) = the common content of top(K) if all of top(K) share one signature;
+              CONFLICTED if top(K) holds two or more signatures;
+              none if admitted(K) is empty
 ```
 
-The fact is **present** at (T, K) when `selected(K)` exists, is not a retraction, and passes its kind's
-reveal rule at T using the selected revision's own `t` and `data`. Otherwise it is absent.
+- **V6 Order independence (guaranteed).** `selected(K)` is a function of the **set** of admitted revisions
+  only. No rule depends on arrival order. (Revision 1's "first arrival wins" exception is removed.)
+- **V12 Quarantine.** A conflicted fact is **withheld**: it is absent from the snapshot, exactly as if unknown.
+  Lower revisions are not shown in its place (both conflicting revisions say they supersede them). Both
+  conflicting revisions stay in the history; the quality report counts the conflict and lists both.
+- **V13 Conflict is judged at K.** Because selection uses `admitted(K)`, a conflict becomes effective in the
+  as-known reading only from the knowledge time of the second revision. What the live view showed before the
+  conflict was known stays as it was shown.
+- **V14 Conflicted samples.** For sampled kinds (read as "latest at T"), a conflicted sample occupies its place:
+  from its `t` until the next present sample, the value is unknown (null, with the conflicted sample's `t`),
+  never the older sample's value. For a position this is the state `lost`, with the conflict counted.
+- **V15 Resolution.** A conflict is resolved only by a revision that supersedes both (a higher `rev`), admitted
+  from its own `kt`.
+- **V7** A revision superseded by another admitted revision is kept in the history and never selected (1.2's
+  "stale correction" counter keeps counting those that arrive after their superseder).
+- **V16 Adapter obligation.** Adapters MUST NOT emit two different revisions with the same `id`, `rev` and
+  `rx`. V12 is the defined outcome when one does.
 
-- **V6** Selection is order-independent: it depends only on the set of accepted revisions, not on the order
-  they were ingested, except in case 3 above (same `rev`, no usable `rx`), which 1.2 also resolves by
-  first arrival. Adapters MUST NOT emit two different revisions with the same `id`, `rev` and `rx`
-  [Decision D17].
-- **V7** A stale correction (case 3) is kept in the history and counted, but can never be selected.
+**Change from 1.2, declared.** 1.2 resolves a same-`rev`, no-`rx` disagreement by first arrival. 1.3 withholds
+the fact instead. No held session contains such a pair (their packages are built by `buildPackage`, which
+refuses any repeated id), so B1 is unaffected; validation check V-5 confirms this on all nine sessions.
 
 ### 2.3 Identity for live data
 
-1.2's id patterns remain. Two additions for new data:
-
-- **V8 Race control** (proposal H). When the provider gives each message a stable id, the id is
-  `race_control/<provider message id>`, so an edited message becomes a correction and a withdrawn one a
-  retraction. Otherwise the 1.2 pattern `race_control/<t>/<hash>` is used, and an edit appears as a new
-  message (the limitation is declared in `streams.race_control.id_basis`, §5.4).
-- **V9 Facts whose id contains a time that can be corrected** (`pit/<driver>/<exit t>`,
-  `pit_entry/<driver>/<t>`, sampled kinds): a correction of that time produces a different id. It is
-  represented as a **retraction** of the old id plus a new fact, both with their own `kt` [Decision D18].
+- **V8 Race control** (proposal H). With stable provider message ids, the id is
+  `race_control/<provider message id>`, so edits are corrections and withdrawals retractions. Otherwise the 1.2
+  hash pattern is used, and `streams.race_control.id_basis` says so (§6.4).
+- **V9 Ids containing a correctable time** (`pit/<driver>/<exit t>`, `pit_entry/<driver>/<t>`, sampled kinds):
+  a correction of that time is a **retraction** of the old id plus a new fact [D18, approved].
 
 ### 2.4 Never destroying knowledge
 
-- **V1** The store keeps every accepted revision of every fact. The canonical log is append-only.
-- **V10** Compaction and keyframes (today `compact()` and package keyframes) MUST keep, for every fact, each
-  revision that can be selected at some (T, K) at or after the cut in the readings the package serves.
-  For batch captures, which have one revision per fact, this is today's rule unchanged.
-- **V11** The quality report counts `updated`, `corrected`, `retracted` and `stale_correction` separately.
-  1.2's single `corrected` counter becomes `updated + corrected + retracted` for continuity.
+- **V1** Every accepted revision is kept; the canonical log is append-only (§3).
+- **V10** Compaction and keyframes MUST keep, for every fact, each revision that can be selected at some (T, K)
+  at or after the cut, in the readings the package serves. For batch captures (one revision per fact) this is
+  today's rule unchanged.
+- **V11** The quality report counts `updated`, `corrected`, `retracted`, `conflicted`, `stale_correction`,
+  `pending_released` and `pending_expired` separately; 1.2's `corrected` continues as
+  `updated + corrected + retracted`.
 
 ### 2.5 What is *not* a correction
 
-These are facts with their own event time, not revisions of an earlier fact. They are visible in both
-readings from their `t` (once admitted):
-
-| Fact | Kind | Why not a correction |
+| Fact | Kind | Why |
 |---|---|---|
-| A lap time deleted by race control | `lap_deleted` (as 1.2) | The lap happened and the provider's lap time stands; race control's decision is a new fact at its message time. |
-| A changed schedule (delayed start, shortened race) | `schedule` (§4.4) | The schedule really changed at that moment. |
-| A driver substitution | `entry` (§4.5) | The entry list really changed. |
-| A wrong value in the manifest (a team colour) | `entry` update applying from the start (§4.5) | A correction, expressed as an entry fact whose `t` is the start of the session window and whose `kt` is when it was learnt. |
+| A lap time deleted by race control | `lap_deleted` (as 1.2) | A new race-control fact at its message time. |
+| A changed schedule | `schedule` (§5.4) | The schedule changed at that moment. |
+| A driver substitution | `entry` (§5.5) | The entry list changed at that moment. |
+| A manifest value wrong from the start | `entry` update at the window start (G18) | Expressed as an entry fact; its `kt` says when it was learnt. |
 
 ---
 
-## 3. The two readings: as known and as finalised
+## 3. The canonical log and the audit of knowledge time [D1, D7 approved; persistence defined here]
 
-### 3.1 Definitions
+### 3.1 Purpose
 
-For a session, a cursor T and the set of accepted revisions:
+The canonical log is the authority's append-only record of everything that affects what was known when. It
+is where acceptance time `a` is persisted and associated with each revision, so that every `kt` can be
+recomputed by anyone, without the store.
 
-- **As known at T** ("as shown live"): `snapshot(T, K = T + D)`, using only live-layer revisions (no
-  finalisation layer). The default reading for every live capture (Phase 2 decision 3).
-- **As finalised at T**: `snapshot(T, K = ∞)`, using every revision, including the finalisation layer.
+### 3.2 Records
 
-Both apply the same 1.2 reveal rules at T. They differ only in which revision of each fact is selected.
+- **L1** The log is a sequence of records. Each has `offset` (integer; 0 for the first record; each record's
+  offset is the previous one's plus 1) and `a` (S; non-decreasing with offset, guaranteed by K15 and by the
+  authority appending in order).
+- **L2** Record types:
 
-### 3.2 Independently testable criteria
+| `type` | Payload | Written when |
+|---|---|---|
+| `open` | `{ anchor_utc, capture_version }` | The log is opened (K15's anchor). |
+| `clock` | `{ p }` | A clock observation is received; its s_i is the record's `a`. |
+| `upstream` | `{ state: "connected" \| "down" }` | The connector's state changes. |
+| `event` | `{ event }`: a complete JPSF event, with `rx` and `kt` | A revision is accepted. |
+| `pending` | `{ id, rev, rx, reason }` | A received revision is placed in the pending set (§5.6). No content. |
+| `pending_expired` | `{ id, rev, rx, reason }` | A pending revision is rejected on expiry (§5.6). No content. |
+| `backfill` | `{ from_p, to_p, streams, state: "requested" \| "completed" \| "partial" \| "refused" \| "unsupported" }` | A backfill request changes state. |
+| `close` | `{}` | The live layer ends (the upstream closed at session end). |
+| `finalisation` | `{ method, inputs }` | A finalisation pass begins; its revisions follow as `event` records with `layer: "final"` and no `kt`. |
 
-Each criterion can be checked without trusting the other reading.
+- **L3** Every accepted revision appears exactly once, as one `event` record; its `a` is the record's `a`. The
+  JPSF event itself does not carry `a` [D1, approved]: the association is the record.
+- **L4** `kt` of an `event` record equals E evaluated at its `a` over the `open`, `clock` and `upstream`
+  records with **lower offsets**. Offsets, not times, break ties between records with equal `a`.
+- **L5** Records after `close` are finalisation: `event` records there MUST carry `layer: "final"` and no
+  `kt`. No live-layer `event` record may follow `close`.
+- **L6** A `pending` record precedes the `event` record of the same revision (if it is later accepted) or its
+  `pending_expired` record. The `event` record of a released revision follows the record that released it
+  (the `entry` event, or the first `clock` record that established the edge).
+
+### 3.3 On disk
+
+A live capture's session directory holds `manifest.json`, `capture.json` (§6.2) and **`log.jsonl`**: the
+canonical log, one record per line in offset order. It has no `events.jsonl`: the events are the `event`
+records (B5). The transport delivers `event` records with their offsets to viewers (the Live Transport
+document); viewers need `kt`, not `a`.
+
+### 3.4 The audit (independent of the store)
+
+Given `manifest.json`, `capture.json` and `log.jsonl`, an auditor MUST be able to verify, with no other input:
+
+1. Offsets are contiguous from 0; `a` is non-decreasing.
+2. Recompute the observation window, suspect marks (E9), stalls (E8), freezes (E4), resets (E7) and E from
+   the `clock` and `upstream` records and the parameters in `capture.json`.
+3. For every live-layer `event` record: `event.kt = E(a)` (L4) and `event.rx ≤ a`. (K3's ban on adapters
+   setting `kt` is not visible in the log, because such events are rejected, not recorded; it is checked through
+   the rejection counts in the quality report.)
+4. For every `pending` record: exactly one later `event` or `pending_expired` record with the same id, rev and rx;
+   for each release, the releasing record has a lower offset (L6); the released event's `a` minus its `rx` is its
+   time spent pending (plus processing), and its `kt` is at least the releasing record's `kt`.
+5. For every record after `close`: finalisation only (L5).
+6. The summaries in `capture.json` (coverage, stalls, backfill, on-time fractions) equal those derived from the
+   log.
+
+Any failure is a defect in the capture, reported; the capture is not repaired.
+
+---
+
+## 4. The two readings
+
+### 4.1 Definitions
+
+- **As known at T** ("as shown live"): `snapshot(T, K = T + D)` over live-layer revisions. The default for live
+  captures (Phase 2 decision 3).
+- **As finalised at T**: `snapshot(T, K = ∞)` over every revision.
+
+Both apply the 1.2 reveal rules at T and differ only in each fact's selected revision (§2.2).
+
+### 4.2 Independently testable criteria
 
 | # | Criterion | How it is checked |
 |---|---|---|
-| **R1 Live equality** | For every server time s at which the authority produced a live snapshot, the as-known snapshot of the archived session at `T = C(s)` is identical to that live snapshot. | Record live snapshots at sampled s during a simulated live run; replay the archive as known at C(s); compare canonically (the 2.0 harness comparison). |
-| **R2 No future knowledge** | The as-known snapshot at T is unchanged if every revision with `kt > T + D`, and every finalisation revision, is removed or altered. | Mutate or delete those revisions; the as-known snapshot at T must be identical. |
-| **R3 Finalised is latest** | The as-finalised snapshot at T equals 1.2's snapshot at T of a session holding only each fact's finally selected revision (retracted facts omitted). | Build that reduced session and compare with 1.2 semantics. |
-| **R4 Attribution** | Every difference between as known and as finalised at T is explained by at least one revision of a fact involved that has `kt > T + D` (a correction, retraction, late arrival or backfill not yet known at T) or is a finalisation revision. A difference with no such revision is a defect. | Diff the two snapshots at harness moments; for each differing field, look for an explaining revision. |
-| **R5 Batch identity** | For a batch capture, as known and as finalised are identical to each other and to the 1.2 snapshot at every T. | The 2.0 harness on all nine held sessions, in both readings: zero differences, the same run digest. |
-| **R6 Monotone knowledge** | For fixed T, as K grows from T + D to ∞, a fact's selected revision only moves forward in revision order. | Property test on invented sessions. |
+| **R1 Live equality** (revised) | For every cursor value T the live view displayed, the archive's as-known snapshot at T equals the **last** live snapshot the authority produced while its cursor stood at T (K11). | Record authority snapshots during a simulated live run; keep the last per distinct cursor value; compare with the archive as known. |
+| **R2 No future knowledge** | As-known at T is unchanged if every revision with `kt > T + D`, and every finalisation revision, is removed or altered. | Mutate those revisions; compare. |
+| **R3 Finalised is latest** | As-finalised at T equals the 1.2 snapshot of a session holding, for each fact, only its `selected(∞)` content (conflicted and retracted facts omitted; conflicted samples as unknown, V14). | Build that reduced session; compare. |
+| **R4 Attribution** | Every difference between the readings at T is explained by a revision of a fact involved with `kt > T + D` (correction, retraction, late arrival, backfill, or the second half of a conflict) or by a finalisation revision. | Diff at harness moments; search for the explanation. |
+| **R5 Batch identity** | For batch captures both readings equal the 1.2 snapshot at every T. | 2.0 harness, all nine held sessions, both readings. |
+| **R6 Monotone knowledge** | For fixed T and growing K, each fact's `top(K)` only moves forward in supersession, except that a conflict can appear and later be resolved (V13, V15). | Property test. |
+| **R8 Order independence** | Any ingestion order and any duplication gives identical snapshots in both readings at every moment (V6). | Permutation test. |
 
-### 3.3 The finalisation layer
+### 4.3 The finalisation layer [D6, approved]
 
-After a live session, an optional **finalisation pass** may add revisions that were not available live:
-late stewards' decisions, provider corrections published after the session, and the result of full-rule
-(batch) position grading (§6.5).
-
-- **F1** Finalisation revisions carry `layer: "final"` [Decision D6] and no `kt` (K8). They have higher
-  `rev` than the live revisions they supersede, and their `rx` is the receipt time of the provider data they
-  come from, or `null` when they are a re-derivation.
-- **F2** They are excluded from every as-known snapshot and included in every as-finalised one.
-- **F3** The finalisation pass MUST record what it ran (method, inputs, time) in the capture record's
-  `finalisation` entry, so every as-finalised difference can be traced.
-- **F4** A finalisation pass never alters or removes a live revision; it only adds revisions.
-
-### 3.4 After the session
-
-- **R7** Revisions accepted after the live session has ended (the upstream closed) are finalisation
-  revisions, not live ones, even if a provider sends them on the same connection. The as-known reading is
-  therefore the session exactly as it was shown [Decision D13].
+- **F1** Finalisation revisions carry `layer: "final"` and no `kt`; they follow `close` in the log (L5).
+- **F2** Excluded from as-known; included in as-finalised.
+- **F3** Each pass is announced by a `finalisation` record with its method and inputs.
+- **F4** A finalisation pass only adds revisions (a retraction is an added revision).
+- **R7** Revisions that arrive after `close`, even on the same connection, are finalisation revisions
+  [D13, approved].
 
 ---
 
-## 4. Growing facts
+## 5. Growing facts
 
-A growing fact is a fact known in parts. 1.3 uses two mechanisms, and only these:
-**`update` revisions** of one fact (laps, results), and **new kinds** where the 1.2 kind cannot express the
-partial state without changing an existing field's meaning (pit entry, clock, schedule, entry list).
+Two mechanisms only: **`update` revisions** of one fact, and **new kinds** where a 1.2 kind cannot express
+the partial state without changing an existing field's meaning.
 
-### 4.1 Laps known sector by sector (no new kind)
+### 5.1 Laps known sector by sector (no new kind)
 
-A live adapter emits a lap as successive revisions of `lap/<driver>/<lap>`:
+| `rev` | `amend` | When sent | `data` | τ |
+|---|---|---|---|---|
+| 0 | — | The lap starts | `lap`, `pit_out`, `time_s: null`, `sectors_s: [null, null, null]` | `t` |
+| 1 | `update` | Sector 1 completed | `sectors_s: [s1, null, null]` | `t + s1` |
+| 2 | `update` | Sector 2 completed | `sectors_s: [s1, s2, null]` | `t + s1 + s2` |
+| 3 | `update` | The lap ends | `sectors_s: [s1, s2, s3]`, `time_s` | `t + time_s` |
+| 4… | `correction` | A value re-published differently | changed values | reveal time of the first changed value |
 
-| `rev` | `amend` | When sent | `data` |
-|---|---|---|---|
-| 0 | — | The car crosses the line to start the lap | `lap`, `pit_out`, `time_s: null`, `sectors_s: [null, null, null]` |
-| 1 | `update` | Sector 1 completed | `sectors_s: [s1, null, null]` |
-| 2 | `update` | Sector 2 completed | `sectors_s: [s1, s2, null]` |
-| 3 | `update` | The lap ends | `sectors_s: [s1, s2, s3]`, `time_s` |
-| 4… | `correction` | The provider re-publishes a different value | changed values |
+- **G1** A null is unknown; completion state (1.2: `pending` while in progress, `none` after) says whether more
+  can come.
+- **G2** The 1.2 reveal arithmetic applies to each selected revision.
+- **G3** The lap's `t` (its start) does not change as it grows.
 
-- **G1** Semantics are those of 1.2: a null sector or lap time is unknown. Whether it is "not yet known" or
-  "never sent" follows from the lap's completion state, which 1.2 already derives (`pending` while the lap is
-  in progress, `none` once the next lap has begun).
-- **G2** The 1.2 reveal arithmetic still applies to each selected revision (§1.5).
-- **G3** The lap's `t` is its start and does not change as it grows.
+### 5.2 `pit_entry` (new kind; proposal C)
 
-### 4.2 `pit_entry` (new kind; proposal C)
-
-Stream `tyres`. A car entered the pit lane at `t`. The completed transit stays the 1.2 `pit` kind, unchanged.
+Stream `tyres`; `driver` required; id `pit_entry/<driver>/<t>`. A car entered the pit lane at `t`.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `lap` | int \| null | Lap on which the car entered, if the provider states it. |
+| `lap` | int \| null | Lap on which the car entered, if stated. |
 
-Envelope: `driver` required. Id: `pit_entry/<driver>/<t>`.
+- **G4** A car is in the pit lane at T when a present `pit_entry` has `t ≤ T` and is not closed, or (as 1.2) a
+  present `pit` has `entry_t ≤ T < exit_t`.
+- **G5** A `pit_entry` is closed at T by the first present `pit` of the same driver with `exit_t > t`,
+  `entry_t` null or equal to the entry's `t`, and `exit_t ≤ T`; or by the driver's present `result`.
+- **G6** A `pit` whose `entry_t` disagrees with the matching `pit_entry` is counted in the quality report.
+- **G7** With no `pit_entry` in a session, G4 is the 1.2 rule.
 
-Semantics at (T, K):
-- **G4** A car is **in the pit lane** at T when an admitted, present `pit_entry` has `t ≤ T` and is not yet
-  closed, **or** (as 1.2) an admitted `pit` has `entry_t ≤ T < exit_t`.
-- **G5** A `pit_entry` is **closed** by the first admitted `pit` for the same driver whose `exit_t > t` of the
-  entry and whose `entry_t` is null or equal to the entry's `t`, once that `pit`'s `exit_t ≤ T`; or by the
-  driver's admitted `result`. A car that retires in the pit lane therefore stays "in the pit lane" until its
-  result, never silently back on track.
-- **G6** When a `pit` is present, its `entry_t` SHOULD equal the matching `pit_entry`'s `t`. A disagreement
-  is counted in the quality report; the `pit` record is used for the completed stop.
-- **G7** Batch files have no `pit_entry`; G4 then reduces to the 1.2 rule exactly.
+### 5.3 `session_clock` (new kind; proposal D)
 
-### 4.3 `session_clock` (new kind; proposal D)
-
-Stream `session`, `driver: null`. The provider's official session clock, as the provider states it.
+Stream `session`; `driver: null`; id `session_clock/<t>`; sampled (latest at T).
 
 | Field | Type | Meaning |
 |---|---|---|
-| `segment` | enum \| null | As `session_status.segment`; null for sessions without segments. |
-| `remaining_s` | number \| null | Remaining time on the official clock at `t`. Null: the provider stated no value. |
+| `segment` | enum \| null | As `session_status.segment`. |
+| `remaining_s` | number \| null | The official clock's remaining time at `t`; null if not stated. |
 | `running` | bool | Whether the official clock was counting down at `t`. |
 
-Id: `session_clock/<t>` (a sampled kind: read as "latest at T").
+- **G8** If the latest present `session_clock` at T is for the current segment:
+  `remaining_s(T) = running ? max(0, remaining_s − (T − t)/1000) : remaining_s`, basis `provider_clock`,
+  the countdown labelled `derived`.
+- **G9** Otherwise the 1.2 derived clock applies. A finished segment shows `null`.
+- **G10** A provider clock at zero shows zero; `overrun_s` applies only to the derived clock.
+- **G11** In races the provider clock (time limit) is reported as `clock.limit_remaining_s`, only when present,
+  and never replaces the lap counter [D10, approved].
 
-Semantics:
-- **G8** At T, if the latest present `session_clock` with `t ≤ T` is for the current segment, the clock is
-  the provider's: `remaining_s(T) = running ? max(0, remaining_s − (T − t)/1000) : remaining_s`, with
-  `remaining_basis: "provider_clock"`. The countdown between statements is labelled `derived`
-  ("provider clock, counted down from its last statement").
-- **G9** Otherwise the 1.2 derived clock applies unchanged (segment durations, then the scheduled end).
-  A finished segment shows `remaining_s: null`, as 1.2.
-- **G10** A provider clock reaching zero shows zero; 1.2's `overrun_s` applies only to the derived clock.
-- **G11** For races, a provider clock (the time limit) is reported in a separate field
-  `clock.limit_remaining_s` and never replaces the lap counter [Decision D10].
+### 5.4 `schedule` (new kind; proposal E)
 
-### 4.4 `schedule` (new kind; proposal E)
-
-Stream `session`, `driver: null`. A scheduled value of the session changed.
+Stream `session`; `driver: null`; id `schedule/<item>/<segment or blank>/<t>`.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `item` | enum | `start` (scheduled start), `end` (scheduled end), `laps` (scheduled race distance), `segment_duration`. |
-| `segment` | enum \| null | Required for `segment_duration`; null otherwise. |
-| `value` | int \| number \| null | New value: ms (P) for `start`/`end`, laps for `laps`, seconds for `segment_duration`. Null: no longer known. |
-| `reason` | string \| null | As stated by the provider or race control, verbatim. |
+| `item` | enum | `start`, `end`, `laps`, `segment_duration`. |
+| `segment` | enum \| null | Required for `segment_duration`. |
+| `value` | int \| number \| null | ms (P) for `start`/`end`; laps; seconds. Null: no longer known. |
+| `reason` | string \| null | As stated, verbatim. |
 
-Id: `schedule/<item>/<segment or blank>/<t>`.
+- **G12** The manifest holds the initial schedule and never changes; at T each value is the latest present
+  `schedule` for that item with `t ≤ T`, else the manifest's.
+- **G13** Affects the lap total and cap, the derived clock's durations and scheduled-end fallback, and the
+  scheduled window shown. It never creates a `session_status`.
+- **G14** The validator's acceptance window stays the manifest's (scheduled ± 6 h) (A4).
+- **G15** A value read from race-control text carries `derived` naming the message.
 
-Semantics:
-- **G12** The manifest holds the **initial** schedule and never changes. At T, each scheduled value is the
-  latest present `schedule` for that item with `t ≤ T`, else the manifest's value.
-- **G13** It affects: the race lap total and its cap (`laps`); the derived clock's durations
-  (`segment_duration`) and scheduled-end fallback (`end`); the scheduled window shown (`start`, `end`). It
-  never creates a `session_status`: an actual start is still a `started` event.
-- **G14** The validator's acceptance window stays the manifest's (scheduled ± 6 h) (assumption A4).
-- **G15** A value read from race-control text by the adapter, rather than sent as a structured value, carries
-  `derived` naming the message it came from.
+### 5.5 `entry` (new kind; proposal F) — active entry-list semantics (revised)
 
-### 4.5 `entry` (new kind; proposal F)
-
-Stream `session`. The entry list changed. `driver` is the car concerned.
+Stream `session`; `driver` is the car concerned; id `entry/<driver>/<t>`.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `action` | enum | `add` (a car joins the entry list) or `update` (fields of an entered car change). |
-| `code`, `first_name`, `last_name`, `team`, `colour` | as manifest `drivers[]` | For `add`: the car's details (as the manifest requires). For `update`: fields present replace; absent fields are unchanged; `null` means now unknown. |
-| `replaces` | int \| null | For `add`: the car number this entry replaces, if stated. Informative only. |
+| `action` | enum | `add`: the car joins the entry list from `t`. `withdraw`: the car leaves the entry list from `t`. `update`: details of an entered car change from `t`. |
+| `code`, `first_name`, `last_name`, `team`, `colour` | as manifest `drivers[]` | `add`: required as the manifest requires. `update`: present fields replace, absent fields unchanged, `null` means now unknown. `withdraw`: not used. |
+| `replaces` | int \| null | `add` only: the car this entry replaces. **Active**: it withdraws that car at the same `t` (G28). |
 | `reason` | string \| null | As stated. |
 
-Id: `entry/<driver>/<t>`.
+**Entry state.** For each car number n and each (T, K), n is **active** or **inactive**:
 
-Semantics:
-- **G16** The manifest's `drivers[]` is the **initial** entry list and never changes. At (T, K) the entry list
-  is the manifest's, with every present `entry` with `t ≤ T` applied in `t` order.
-- **G17** A car added at `t` has a tower row and a map marker only for T ≥ t.
-- **G18** A correction of a manifest value that was wrong from the start (a team colour) is an `update` whose
-  `t` is the start of the validation window (manifest scheduled start − 6 h), so it applies to the whole
-  session in as-finalised, and from its `kt` in as-known.
-- **G19 Ordering.** The session authority MUST accept an `entry` `add` before any event for that car, and
-  rejects events for a car earlier than its `add`'s `t`. A store that receives an event for a car it does not
-  know rejects it, as 1.2 [Decision D8].
-- **G20** `entry` is exempt from the rule that `driver` must already be in the entry list.
+- **G16** Initial state: every manifest car is active from the beginning of the session window; every other
+  number is inactive.
+- **G28 Transitions.** The present `entry` facts with `t ≤ T`, applied in 1.2 event order (`t`, `seq`, `id`):
+  `add` makes its car active; `withdraw` makes its car inactive; an `add` with `replaces: m` also makes m
+  inactive, exactly as a `withdraw` of m at the same `t` would. An `add` for an active car, or a `withdraw` of an
+  inactive one, changes nothing and is counted. A car may be added again after withdrawal.
+- **G17 Rows.** A car has a tower row and a map entry at (T, K) when it is active at T, **or** it has any present
+  fact with `t ≤ T`. Entry changes never hide facts; they decide only which cars without facts are listed.
+  A present fact dated while its car was inactive is counted (`fact outside the entry list`).
+- **G18** A manifest value wrong from the start is corrected by an `update` whose `t` is the window start
+  (scheduled start − 6 h): as finalised it applies to the whole session, as known from its `kt`.
+- **G20** An `entry` `add` is exempt from the rule that `driver` must already be in the entry list. An `update` or
+  `withdraw` requires the car to have been entered (in the manifest or by an accepted `add`); otherwise it is
+  pending (G19).
+- **G29** The car number identifies one driver for the session (A8). A different driver in the same car is an
+  `update` of the names, not a new car.
 
-### 4.6 Provisional results (proposal I)
+### 5.6 Pending revisions and out-of-order entry events [D8, revised; D22 new]
 
-New optional field on `result`:
+A revision is **acceptable** when (i) it is valid (1.2 §8.3 and the rules above) and (ii) its car, if any, is
+active at the revision's `t` under the entry facts the authority has accepted so far (K = ∞ at the authority).
+
+- **G19 Pending, not rejected.** At the authority, a valid revision whose car is not active at its `t`
+  (reason `car_not_entered`), or that arrives before the edge is established (reason `no_edge`, E10), is
+  placed in the **pending set** and recorded (`pending` record, L2). It is not in the canonical log as an
+  event, has no `a` or `kt`, is never visible and is never sent to viewers.
+- **G25 Release.** When an accepted record makes a pending revision acceptable (an `entry` that activates its
+  car at its `t`; the first `clock` record that establishes the edge), the revision is accepted immediately
+  after that record: its `a` is the release moment and its `kt = E(a)`. Released revisions are appended in
+  their order of receipt (`rx`, then receipt order). Pending therefore **delays knowledge time honestly**:
+  `kt(released) ≥ kt(releasing record)`, and the revision is as late as its wait.
+- **G30 Expiry.** A pending revision not released within `P_max` of its `rx` (S) is rejected with its reason,
+  recorded (`pending_expired`) and reported in the quality report. The pending set is bounded (per car and in
+  total); when a bound is reached the oldest pending revision expires early, counted. `P_max` and the bounds
+  are set from measurement in Phase 2E, not here [D22].
+- **G31 Retroactive entry changes.** An `entry` accepted later with an earlier `t` (a withdrawal dated before
+  facts already accepted) never removes accepted facts: they stay, and G17 keeps their rows; the quality report
+  counts them. Only future acceptance is affected.
+- **G32 Batch captures** have no pending set: the store evaluates the entry state from **all** `entry` facts in
+  the file before validating other events, so acceptance is independent of the order of lines (V6).
+- **G33 Viewers** receive the log in offset order, in which an activating `entry` always precedes the events it
+  released (L6). A viewer store that meets an event for a car not active at its `t` has a gap in its log: it
+  rejects the event, counts it and asks the transport to resynchronise. This is a transport fault, not a data
+  policy.
+- **G34 Finalisation.** Revisions that expired may be re-added by the finalisation layer if the provider's
+  final data contains them; they are then present in as-finalised only.
+
+### 5.7 Provisional results (proposal I)
 
 | Field | Type | Meaning |
 |---|---|---|
-| `provisional` | bool \| null | `true`: published pending officials' decisions. `false`: stated by the provider to be final. Absent or `null`: not stated (every 1.2 file). |
+| `result.provisional` | bool \| null | `true`: pending officials' decisions; `false`: stated final; absent/null: not stated (every 1.2 file). |
 
-- **G21** A stewards' change to a published result is a `correction` revision of each affected
-  `result/<driver>`, keeping the fact's `t` (the publication time) and admitted from its own `kt`.
-- **G22** The result's final status is a `correction` with `provisional: false`.
-- **G23** The store copies `provisional` into the row's `result` as it copies every result field today; with
-  the field absent, the snapshot is unchanged.
-- **G24** 1.2's historical rule for the result's `t` (the earliest moment it could be known) applies to batch
-  adapters only. A live adapter uses the provider's publication; its `kt` is then the real knowledge time.
+- **G21** A stewards' change is a `correction` of each affected `result/<driver>`, keeping the fact's `t` (its
+  publication time) and admitted from its own `kt`.
+- **G22** The final status is a `correction` with `provisional: false`.
+- **G23** The row's `result` carries `provisional` when present; otherwise unchanged.
+- **G24** 1.2's historical rule for a result's `t` applies to batch adapters only.
 
 ---
 
-## 5. Provenance and coverage
+## 6. Provenance and coverage
 
-### 5.1 Capture mode (proposal J)
+### 6.1 Capture mode (proposal J)
 
-New manifest field **`provenance.capture`**: `batch` or `live`.
+Manifest field **`provenance.capture`**: `batch` (or absent: every 1.2 file) or `live`.
 
-| Value | Meaning | `rx` | `kt` | Capture record |
+| Value | `rx` | `kt` | Events stored as | Capture record |
 |---|---|---|---|---|
-| `batch` (or absent: every 1.2 file) | Made from a finished session by a batch adapter. Final by construction. | `null` | none | none |
-| `live` | Recorded by a session authority as it happened, possibly with a finalisation layer. | required | required on live-layer revisions | required |
+| `batch` | `null` | none | `events.jsonl` (as 1.2), or `events.req.jsonl` if `requires` is non-empty (B5) | none |
+| `live` | required | on every live-layer revision | `log.jsonl` (§3.3) | `capture.json` |
 
-`provenance.mode` keeps its 1.2 meaning and labels (`historical`, `live`, `simulated`). An archived live
-session replayed later has `mode: "historical"` and `capture: "live"`; a simulated feed passed through the
-relay has `mode: "simulated"` and `capture: "live"`.
+`provenance.mode` keeps its 1.2 meaning. An archived live session has `mode: "historical"`, `capture: "live"`;
+a simulated feed through the relay has `mode: "simulated"`, `capture: "live"`.
 
-### 5.2 The capture record (proposals A and J) [Decision D7]
+### 6.2 The capture record `capture.json` [D7, approved; content revised]
 
-A live capture has a third part on disk, `capture.json`, beside the manifest and the events. It is written
-by the session authority as the session runs (its growing parts reach viewers through the transport) and
-closed by the archiver. It holds no session facts.
+Configuration, plus summaries that the audit re-derives from the log (§3.4). The ordered observations and
+transitions live in the log, where offsets order them (L4); the record does not duplicate them.
 
 | Field | Type | Purpose and meaning |
 |---|---|---|
 | `presentation_delay_ms` | int | D (K9). |
-| `edge.method` | string | The estimator (§1.4), in plain words, e.g. `minimum offset`. |
-| `edge.window_ms` | int | W. |
-| `edge.source` | string | Which provider messages give clock observations. |
-| `edge.observations` | [[s, p], …] | Every clock observation (S, P). Lets E be recomputed and every `kt` audited (E5). |
-| `upstream` | list | Connection intervals: `{state: "connected" \| "down", from_s, to_s, from_p, to_p}`. `from_p`/`to_p` are `E` at the interval's ends. The open interval has `to_s: null`. |
-| `backfill` | list | Each request after an outage: `{from_p, to_p, streams, requested_s, completed_s, outcome}`. `outcome`: `received`, `partial`, `refused`, `unsupported`. |
-| `finalisation` | list | Each finalisation pass (F3): `{method, inputs, ran_at, revisions}`. |
+| `presentation_delay_basis` | object | How D was chosen (K17): `{method, percentile, streams, measured_on, note}`. |
+| `server_clock` | object | `{kind: "monotonic, anchored to UTC", anchor_record_offset}` (K15). |
+| `edge` | object | `{method, window_ms (W), source, reset_on_reconnect: true, plausibility: {jump_ms (J), confirm (M)}}` (§1.4). |
+| `pending` | object | `{timeout_ms (P_max), max_per_car, max_total}` (G30). |
+| `grading` | object | Per stream: `{hold_ms (H), rules: "<document reference>"}` (§7). |
+| `summary.upstream` | list | `{state, from_s, to_s, from_p, to_p}`; `from_p`, `to_p` are E at the ends. |
+| `summary.edge_stalls`, `summary.suspect_observations` | lists | Derived (E8, E9). |
+| `summary.backfill` | list | From the `backfill` records. |
+| `summary.on_time` | object | Per stream: on-time fraction and λ percentiles (K17). |
+| `summary.finalisation` | list | From the `finalisation` records. |
 
-The record is evidence, not data for display: the store reads only `presentation_delay_ms` and `upstream`.
+The store reads only `presentation_delay_ms` and `summary.upstream`.
 
-### 5.3 Coverage in snapshots
+### 6.3 Coverage in snapshots
 
-- **P1** A **coverage hole** is a `down` upstream interval, mapped onto P as `[from_p, to_p)`.
-- **P2** In a live capture, each stream's freshness entry carries `coverage: "hole"` when T lies in a hole
-  (or `coverage: "covered"`). In a batch capture the field is omitted, so 1.2 snapshots are unchanged.
-- **P3 Completeness of bests** [Decision D9]. 1.2 withholds session-best marks while any driver has a missing
-  lap. Recommended: keep that rule unchanged, and in live captures add the reason "coverage hole" to
-  `bests.withheld_because` when the missing lap falls in a hole that was not backfilled. Alternative in the
-  review: keep marks but label them incomplete.
+- **P1** A coverage hole is a `down` interval mapped onto P as `[from_p, to_p)`.
+- **P2** In live captures, each stream's freshness entry carries `coverage: "hole"` or `"covered"`. Omitted for
+  batch [D14, approved].
+- **P3** Bests keep 1.2's withholding; live captures add "coverage hole" to `withheld_because` when the missing
+  lap lies in a hole not backfilled [D9, approved].
 
-### 5.4 Expected rates and identity basis (proposals K and H)
-
-New optional manifest fields, per stream:
+### 6.4 Expected rates and identity basis (proposals K and H)
 
 | Field | Type | Purpose and meaning |
 |---|---|---|
-| `streams.<s>.expected_interval_ms` | int \| null | The nominal spacing of a sampled stream (positions, telemetry, gaps, weather), as documented or measured for the provider. Null for event-driven streams or when unknown. |
-| `streams.<s>.expected_interval_source` | string | Required with the above: the provider document or the measurement it came from. |
-| `streams.race_control.id_basis` | `provider` \| `hash` | Whether race-control ids come from the provider's message ids (edits become corrections) or from the message text (edits appear as new messages). |
+| `streams.<s>.expected_interval_ms` | int \| null | Nominal spacing of a sampled stream, documented or measured. |
+| `streams.<s>.expected_interval_source` | string | Required with it. |
+| `streams.race_control.id_basis` | `provider` \| `hash` | Whether message edits can be corrections. |
 
-- **P4** In 1.3 `expected_interval_ms` is informative: it is shown in the data-quality view and used by
-  tests. The freshness thresholds of 1.2 §6 are unchanged [Decision D11].
+- **P4** `expected_interval_ms` is informative; 1.2 §6 thresholds are unchanged [D11, approved].
 
-### 5.5 Missing data and confidence
+### 6.5 Missing data and confidence
 
-1.3 adds no numeric confidence or quality score. A score would itself be an invented value. Uncertainty is
-represented only by these explicit, testable states, most of which exist today:
+No numeric confidence score (it would be an invented value). Uncertainty is represented only by explicit,
+testable states:
 
-| What is uncertain | How it is represented | New? |
+| What is uncertain | Representation | New? |
 |---|---|---|
-| A value the provider did not give | `null` | 1.2 |
-| A value computed, not sent | `derived` (event) / `derived: true` (snapshot) | 1.2 |
-| A stream the session does not have | `UNAVAILABLE` | 1.2 |
-| A hole in the recording | `gap` (batch, by age); `coverage: "hole"` (live, by the upstream record) | P2 is new |
-| A car position's age | `fresh` / `delayed` / `lost` / `pit` | 1.2 |
-| Bests that cannot be claimed | `bests.complete`, `withheld_because`, `laps_without_time` | 1.2 (+P3) |
-| A result not yet final | `result.provisional`; derived classification's `provisional` | G-rules new |
+| A value not given | `null` | 1.2 |
+| A computed value | `derived` | 1.2 |
+| A stream not present | `UNAVAILABLE` | 1.2 |
+| A hole in the recording | `gap` (batch); `coverage: "hole"` (live) | P2 |
+| A position's age | `fresh` / `delayed` / `lost` / `pit` | 1.2 |
+| Bests not claimable | `bests.complete`, `withheld_because`, `laps_without_time` | 1.2 + P3 |
+| A result not final | `result.provisional` | G21–G23 |
 | Unverified provider colouring | `minisectors_verified` | 1.2 |
-| A fact changed after it was shown | its revision history (`amend`, `kt`) | New |
+| A fact changed after it was shown | its revision history | V1 |
+| Contradictory data | the fact withheld, conflict counted | V12 |
+| A revision shown late | derivable: λ > D | K16, K17 |
 
-### 5.6 Local time (proposal G)
+### 6.6 Local time (proposal G)
 
-New optional manifest fields **`session.utc_offset_min`** (int: minutes to add to UTC for the circuit's local
-time during the session) and **`session.utc_offset_source`** (string, required with it). Purpose: race-control
-texts quote local times; the offset lets the interface relate them to the clock. It changes no rule.
+`session.utc_offset_min` (int) and `session.utc_offset_source` (string, required with it). Informative.
 
 ---
 
-## 6. Causal position grading
+## 7. Causal position grading
 
-### 6.1 Definitions
+### 7.1 Definitions
 
-- **Batch grading** (1.2 §8.4): the OpenF1 adapter's rules, some of which use the whole lap (the line-crossing
-  check rejects the laps either side of a bad crossing; a backward jump is judged by later samples).
-- **Causal grading**: a grader whose decision to accept a sample uses only provider messages received up to
-  the moment it emits the sample, and which never withdraws an emitted sample.
-- **Grading hold H**: how long a causal grader may wait after a sample's event time before deciding (for
-  example to see whether a backward jump is back on course within 2 s).
+- **Batch grading** (1.2 §8.4): the adapter's rules, some using the whole lap.
+- **Causal grading**: each accept decision uses only provider messages the authority has accepted by the moment
+  of decision; an emitted sample is never withdrawn in the live layer.
+- **Hold H**: the grader's look-ahead on the provider axis: a decision for a sample at `t` may wait for evidence
+  up to `t + H`.
+- **Evidence** for a decision: the samples, laps and crossings a batch rule consults. Evidence is **timely** if
+  it was accepted before the sample's decision had to be made under Q4, **delayed** otherwise.
 
-### 6.2 Obligations for live adapters (proposal L)
+### 7.2 Obligations for live adapters (proposal L)
 
-- **Q1** A live adapter MUST grade causally. It emits an accepted sample once decided; it never emits a
-  sample it has not decided, and never retracts one in the live layer.
-- **Q2** It MUST apply every batch rule that is decidable within its hold H. It MUST NOT accept a sample that
-  such a rule rejects.
-- **Q3** A rejected sample is never shown (principle 6) and goes to the quality report with its reason, as 1.2.
-- **Q4** `H` and the adapter's rules are documented; `D ≥ H +` the typical delivery delay, so accepted samples
-  are normally on time (§1.7). A sample decided later than D after its event time is shown as it is: late, so
-  its position state is `delayed` by age, never moved or extrapolated (principle 7).
-- **Q5** When evidence of a fault (for example a line crossing that disagrees with the timing stream by more
-  than 1 s) arrives, the grader stops accepting samples from that car until the fault is cleared by the rule
-  that cleared it in batch (the next agreeing crossing). Samples already shown stay shown in the live layer.
+- **Q1** A live adapter MUST grade causally.
+- **Q2** It MUST apply every batch rule whose evidence is timely, and MUST NOT accept a sample such a rule
+  rejects.
+- **Q3** A rejected sample is never shown and is reported with its reason (as 1.2).
+- **Q4 Decide after the hold, not before.** A sample is decided once evidence up to `t + H` has been accepted,
+  or once it is known that none will come (Q6). It is emitted only then.
+- **Q5 Faults found late.** When evidence of a fault arrives (for example a crossing that disagrees with the
+  timing stream by more than 1 s), the grader stops accepting that car's samples until the fault is cleared by
+  the rule that clears it in batch. Samples already shown stay shown in the live layer.
+- **Q6 Holes.** If `[t, t + H]` overlaps a coverage hole, the sample is held until that hole's backfill outcome
+  is recorded, then decided with the samples then held, exactly as batch grading would decide with them. (So a
+  sample next to an outage is late, never guessed.)
+- **Q7 Laps that cannot be checked** (no crossing data: after a reconnection without backfill, lap 1, out laps,
+  restarts) are treated as batch treats them: not rejected for the missing check. This keeps parity with batch;
+  it does not weaken it.
+- **Q8 Out-of-order samples.** A sample received after a later sample of the same car is graded with the
+  evidence then accepted. It never changes a decision already emitted. If emitting it would create a
+  same-`t` conflict with an emitted sample, it is rejected (`time_conflict`), not emitted (V16).
+- **Q9 Timing revisions.** Decisions use the lap revisions admitted at decision time. A later correction of a
+  lap's start does not retract emitted samples; finalisation re-grades.
 
-### 6.3 How holding works with knowledge time
+### 7.3 Holding and knowledge time
 
-A held sample is accepted at `a = rx + hold`; its `kt = E(a)`. It is shown at cursor `max(t, kt − D)`.
-So the hold is absorbed by the presentation delay when `λ ≤ D`, and otherwise the sample is honestly late.
-No new field is needed.
+A held sample is accepted at `a` = its decision moment, with `kt = E(a)`; it is shown from `max(t, kt − D)`.
+Whether that is on time is measured per sample (K16–K19), not assumed.
 
-### 6.4 Measurable criteria
+### 7.4 Measurable metrics
 
-Measured on every held session, privately and locally, by replaying the provider's raw samples as a
-simulated live feed (with invented delivery delays) through the causal grader, and comparing with the batch
-grader's output on the same samples. Let U be the raw samples, A_B the batch-accepted set and A_C the
-causally accepted set.
+Measured privately and locally, by replaying held sessions' raw samples as simulated live feeds (invented
+delivery models) through the causal grader and comparing with batch grading of the same samples. U: raw
+samples; A_B, A_C: batch- and causally-accepted sets.
 
 | # | Metric | Definition |
 |---|---|---|
-| **M1** | Agreement | \|A_B ∩ A_C\| / \|A_B\|, per car and per session. |
-| **M2** | False acceptances | FA = A_C \ A_B, by the batch rejection reason (`zero`, `time_conflict`, `stale_repeat`, `outlier`, `time_inconsistent`), as a count and as total time shown. |
-| **M3** | Over-rejections | OR = A_B \ A_C, by the causal reason. Withheld, not wrong. |
-| **M4** | Display effect | At the 2.0 harness moments, between the batch-graded session (as finalised) and the causally graded one (as known): cars whose map state differs, cars whose drawn x, y differ, and the largest difference in position age. |
-| **M5** | On-time rate | Fraction of A_C with λ ≤ D. |
-| **M6** | Causality | Running the grader on every prefix of the feed: no decision ever changes as the prefix grows, and the output for a prefix equals the full output restricted to samples emitted by then. |
-| **M7** | Finalisation exactness | After the finalisation layer's full-rule re-grade, the as-finalised position set equals A_B exactly. |
+| M1 | Agreement | \|A_B ∩ A_C\| / \|A_B\|, per car and session. |
+| M2 | False acceptances | FA = A_C \ A_B, by batch reason and by evidence status (timely / delayed), as counts and time shown. |
+| M3 | Over-rejections | OR = A_B \ A_C, by causal reason. |
+| M4 | Display effect | At the 2.0 harness moments: cars whose map state or drawn x, y differ between batch (as finalised) and causal (as known); the largest difference in position age. |
+| M5 | On-time rate | Fraction of A_C with λ ≤ D; λ percentiles. |
+| M6 | Causality | On every prefix of the arrival sequence, no emitted decision changes, and the prefix output equals the full output restricted to samples emitted by then. |
+| M7 | Finalisation exactness | After finalisation's full-rule re-grade, the as-finalised set equals A_B. |
+| M8 | Hold latency | Distribution of `a − rx` for held samples (S). |
 
-**Acceptance criteria** (thresholds marked are JP's to set, [Decision D12]):
+### 7.5 Acceptance criteria [D12, approved: numbers for QC4 and QC5 deferred to 2H evidence]
 
-| # | Criterion | Proposed |
+| # | Criterion | Status |
 |---|---|---|
-| **QC1** | No false acceptance in any class decidable within H (`zero`, `time_conflict`, `stale_repeat`, `outlier`). | **Zero**, on every held session. Mandatory. |
-| **QC2** | Every false acceptance in the lap-scale class (`time_inconsistent`) is attributed: the batch evidence that rejected it arrived after the sample's display time. An unattributed FA fails. | Mandatory. |
-| **QC3** | Lap-scale FA is bounded: per fault episode, only samples from the last agreeing crossing to the evidence. | Mandatory; totals reported. |
-| **QC4** | Lap-scale FA in total | Threshold for JP [D12]. |
-| **QC5** | Over-rejection | Reported; threshold for JP [D12]. |
-| **QC6** | M6 causality | 100 %. Mandatory. |
-| **QC7** | M7 finalisation exactness | Exact. Mandatory. |
-| **QC8** | Positional accuracy is never traded for continuity: where in doubt, the causal grader withholds. | Verified by QC1–QC3. |
+| **QC1** | No false acceptance whose batch evidence was **timely**, in any class. | Mandatory; zero. |
+| **QC2** | Every false acceptance is **attributed**: its evidence was delayed (accepted after the sample was emitted), or it lies in a lap-scale fault episode found late (Q5). An unattributed FA fails. | Mandatory. |
+| **QC3** | Lap-scale FA per episode is confined to samples from the last agreeing crossing to the evidence. | Mandatory. |
+| **QC4** | Total attributed FA (count and time shown) | **No threshold yet.** Reported in 2H; JP sets the threshold on that evidence. |
+| **QC5** | Over-rejection | **No threshold yet.** Reported in 2H; JP sets it. |
+| **QC6** | M6 causality. | Mandatory; 100 %. |
+| **QC7** | M7 finalisation exactness. | Mandatory; exact. |
+| **QC8** | Where in doubt the grader withholds (Q4, Q6, Q8). | Verified by QC1–QC3 and the boundary scenarios. |
+| **QC9** | No sample is accepted by default when its evidence is missing because of a hole, except as batch itself would (Q6, Q7). | Mandatory. |
 
-### 6.5 Live versus historical processing
+### 7.6 Live versus historical processing
 
-- The **as-finalised** reading of a live capture, after finalisation, uses batch grading (M7). The
-  **as-known** reading uses causal grading. The difference between them in the map is exactly FA (shown live,
-  removed by finalisation as retractions) and OR (withheld live, added by finalisation).
-- Held batch sessions are not re-graded: their positions remain the batch grader's, in both readings (R5).
+As finalised (after finalisation) uses batch grading (M7); as known uses causal grading. Their map difference is
+exactly FA (retracted by finalisation) and OR (added by finalisation). Held batch sessions are not re-graded.
 
 ---
 
-## 7. Backward compatibility
+## 8. Backward compatibility and version safety
 
-### 7.1 Every 1.2 file is a valid 1.3 file
+### 8.1 Every 1.2 file is a valid 1.3 file
 
 | 1.3 element | On a 1.2 file | Result |
 |---|---|---|
-| `provenance.capture` | absent | Means `batch`. |
-| `kt` | absent | K7: known at −∞; admission always passes. |
-| `amend` | absent | On `rev` ≥ 1 it means `correction`: 1.2's meaning. (Held files have no rev ≥ 1.) |
-| `layer` | absent | Live layer. No finalisation revisions exist. |
-| New kinds | none present | The store's output is unchanged: G4, G8–G9, G12, G16 reduce to 1.2 when their kinds are absent. |
-| `result.provisional` | absent | Not stated; the row's `result` object is unchanged. |
-| New manifest fields | absent | No effect; `utc_offset_min`, `expected_interval_ms`, `id_basis` are informative. |
-| Snapshot additions (`coverage`, `limit_remaining_s`, a reading label) | omitted for batch captures | The snapshot is byte-for-byte as 1.2 produces it [Decision D14]. |
+| `provenance.capture` | absent | `batch`. |
+| `requires` | absent | Empty: no feature required. |
+| `kt`, `amend`, `layer` | absent | K7; `correction` meaning for rev ≥ 1 (none held); live layer. |
+| New kinds | none | G4, G8–G9, G12, G16–G17 reduce to 1.2. Rows: every manifest car is active at every T, as today. |
+| `result.provisional` | absent | Row unchanged. |
+| Conflicts | none (ids unique, V-5) | V12 never fires. |
+| Pending | batch has none (G32) | — |
+| Snapshot additions | omitted for batch (D14) | Byte-identical snapshots. |
 
-No 1.2 field changes meaning. No 1.2 rule is removed. The existing reveal rules are untouched and remain the
-sole protection against the future for batch captures.
+- **B1** For every held session and every T, the 1.3 store's snapshot in both readings MUST equal the 1.2 store's
+  canonically: zero differences in the 2.0 harness, same digests as the frozen baseline.
+- **B2** Packages of sessions with empty `requires` are unchanged (`PACK_VERSION` 1).
 
-### 7.2 Behaviour is preserved
+### 8.2 Fail-closed safeguard for unsupported versions [D20, revised]
 
-- **B1** For every held session and every T, the 1.3 store's snapshot in both readings MUST equal the 1.2
-  store's snapshot canonically: zero differences in the 2.0 harness, with the same per-session digests and
-  run digest as the frozen baseline. Any difference is a defect unless JP approves it in the harness's
-  allowlist with a reason (none are expected).
-- **B2** Session packages of batch captures are unchanged (`PACK_VERSION` 1).
+- **B3 Must-understand features.** New manifest field **`requires`**: the list of features a reader must
+  implement to present the session correctly. Defined names: `knowledge_time`, `revisions` (update, correction,
+  retraction, conflict and selection), `entry_changes`, `schedule_changes`, `pit_entry`, `session_clock`,
+  `provisional_results`. A session MUST list every feature it uses. A live capture always lists
+  `knowledge_time` and `revisions`.
+- **B4 Reader rule.** A 1.3 or later reader MUST refuse to open a session (no partial display, a stated error)
+  whose `jpsf` major it does not support, or whose `requires` names any feature it does not implement. A higher
+  minor version with no unknown required feature is opened, ignoring unknown kinds and fields (1.2 §9).
+- **B5 Storage that old code cannot open.** A session with a non-empty `requires` MUST NOT store its events as
+  `events.jsonl`: live captures use `log.jsonl` (§3.3), batch sessions use `events.req.jsonl`. Its packages MUST
+  use `PACK_VERSION` 2 or higher.
+- **B6 Effect on the 1.2 code that exists today** (read from the source, not assumed):
 
-### 7.3 Forward compatibility and its limit
+| 1.2 code path | Given a session with non-empty `requires` | Fails closed? |
+|---|---|---|
+| `ReplaySource.open` (`src/replay.mjs`, the app's only loader) | Package version 2 | **Yes**: throws `Unsupported package version 2`. |
+| `build_pack.mjs`, `derive_locations.mjs` | Directory without `events.jsonl` | **Yes**: the file read fails. |
+| `SessionStore` fed `log.jsonl` records | Records have no `id`, `kind`, `t` | **Yes**: every record is rejected (`id missing`). Nothing is shown. |
+| `validateManifest` | `jpsf: "1.3"` (major 1) | **No**: accepted. The manifest alone is not a safeguard. |
+| `SessionStore` fed the unwrapped events of a live capture by code written for the purpose | Events valid in 1.2 | **No** (residual risk LM4). No such code exists; writing it means deliberately unwrapping the log. Closing it would require a major version (D20's alternative). |
 
-1.2 says consumers ignore unknown kinds and fields. A 1.2 store reading a **live** capture would ignore `kt`,
-`amend`, `layer` and the new kinds: it would show corrections before they were known and cars in the pit lane
-only once they had left it. That is acceptable only because the 1.2 store is this project's only consumer and
-will be replaced by the 1.3 store before any live capture exists. A live capture MUST declare
-`"jpsf": "1.3"`; the protection against an older reader is that no older reader remains [Decision D20].
+- **B7** The Live Transport document (D15) carries its own version handshake; a viewer refuses an unsupported
+  protocol or `requires` before showing anything.
 
-### 7.4 Versioning
+### 8.3 Versioning
 
-1.3 is a **minor** version under 1.2 §9: additions only (new kinds, new optional fields, new enum values in
-new fields). It needs no store major version and no conversion of stored sessions.
+1.3 is a minor version under 1.2 §9: additions only. Two deliberate semantic refinements of 1.2 behaviour, both
+for situations no held session contains, are declared: conflict withholding (§2.2) instead of first arrival,
+and `requires` with fail-closed storage (§8.2).
 
 ---
 
-## 8. Worked timelines
+## 9. Worked timelines
 
-Common to all: invented cars 7 (`AAA`) and 8 (`BBB`); server clock 2.0 s ahead of the provider clock;
-clock observations arrive 0.4 s after they leave the provider, so E(s) = s − 2 400 (§1.4); a fact at provider
-time p reaches the feed 0.4 s later and arrives 0.4 s after that, so `rx = p + 2 800` (S) and, with
-processing ignored, it is accepted at `a = rx`, with `kt = E(a) = p + 400` (P). **D = 3 000 ms is an illustrative value, not
-a proposal.** Times are offsets from t₀ in ms; "AK" is as known, "AF" as finalised.
+Common model (all invented): cars 7 (`AAA`) and 8 (`BBB`). Server clock 2.0 s ahead of the provider clock.
+Clock observations arrive 0.4 s after sending, so `E(s) = s − 2 400` once established (the edge lags the
+provider by 0.4 s). A fact at provider time p reaches the feed 0.4 s later and arrives 0.4 s after that:
+`rx = p + 2 800`, and with no hold `a = rx`, so `kt = E(a) = p + 400`. **D = 3 000 ms is illustrative, not a
+proposal.** The upstream is connected from provider-equivalent t₀ − 3 600 000. Times are offsets from t₀.
 
-### 8.1 A lap known sector by sector (update only, on time)
+### 9.1 A lap known sector by sector (updates, on time)
 
 Car 7, lap 12: start +60 000; sectors 30.1, 31.2, 29.4 s; lap 90.7 s.
 
-| rev | amend | sent at (p) | `rx` (S) | `kt` (P) | data |
-|---|---|---|---|---|---|
-| 0 | — | +60 000 | +62 800 | +60 400 | sectors [–, –, –], time – |
-| 1 | update | +90 100 | +92 900 | +90 500 | [30.1, –, –] |
-| 2 | update | +121 300 | +124 100 | +121 700 | [30.1, 31.2, –] |
-| 3 | update | +150 700 | +153 500 | +151 100 | [30.1, 31.2, 29.4], 90.7 |
-
-```json
-{ "id": "lap/7/12", "kind": "lap", "t": 1900000060000, "rx": 1900000092900, "kt": 1900000090500,
-  "driver": 7, "rev": 1, "amend": "update",
-  "data": { "lap": 12, "time_s": null, "sectors_s": [30.1, null, null], "pit_out": false } }
-```
-
-| Cursor T | K = T + D | Revision selected (AK) | Sector 1 shown | Sector 2 | Lap time | AF shows |
+| rev | amend | τ (P) | `rx` = `a` (S) | `kt` (P) | λ | data |
 |---|---|---|---|---|---|---|
-| +60 000 | +63 000 | 0 | pending | pending | – | same |
-| +90 100 | +93 100 | 1 | **30.1** (revealed: +60 000 + 30 100 ≤ T) | pending | – | same |
-| +121 300 | +124 300 | 2 | 30.1 | **31.2** | – | same |
-| +150 700 | +153 700 | 3 | 30.1 | 31.2 | **90.7** | same |
+| 0 | — | +60 000 | +62 800 | +60 400 | 400 | [–, –, –] |
+| 1 | update | +90 100 | +92 900 | +90 500 | 400 | [30.1, –, –] |
+| 2 | update | +121 300 | +124 100 | +121 700 | 400 | [30.1, 31.2, –] |
+| 3 | update | +150 700 | +153 500 | +151 100 | 400 | [30.1, 31.2, 29.4], 90.7 |
 
-Every λ is 400 ms ≤ D, so AK and AF are identical at every T (R4 finds no difference to explain). Had D
-been 300 ms, at T = +90 100 AK would still select revision 0 (kt +90 500 > +90 400) and show sector 1
-pending until T = +90 200: a late update, one of R4's explained differences.
-
-### 8.2 A result corrected by the stewards
-
-Chequered flag +7 200 000. The provisional classification is published at +7 230 000. At +7 800 000 the
-stewards add an invented time penalty to car 7, which swaps the first two places.
-
-| Revision | t (P) | kt (P) | data |
-|---|---|---|---|
-| `result/7` rev 0 | +7 230 000 | +7 230 400 | position 1, provisional true |
-| `result/8` rev 0 | +7 230 000 | +7 230 400 | position 2, provisional true |
-| `result/7` rev 1, correction | +7 230 000 (unchanged) | +7 800 400 | position 2, provisional true |
-| `result/8` rev 1, correction | +7 230 000 | +7 800 400 | position 1, provisional true |
-
-| Cursor T | AK (K = T + 3 000) | AF (K = ∞) |
-|---|---|---|
-| +7 229 000 | no result | no result (t not reached) |
-| +7 230 000 | 7 first, 8 second, provisional | **8 first, 7 second**, provisional |
-| +7 797 400 | 8 first, 7 second (the correction is admitted: kt ≤ T + D) | 8 first, 7 second |
-
-Between +7 230 000 and +7 797 400 the readings differ, and R4 attributes the difference to the two
-corrections with kt > T + D. The provisional order is preserved in the history; nothing was overwritten.
-
-### 8.3 An upstream outage with backfill
-
-The upstream connection drops at provider-equivalent +3 000 000 and returns at +3 045 000. The provider
-supports backfill; car 7's positions for the hole are received 2 s after reconnection.
-
-| Server moment | E(s) | Live cursor C(s) | Live view |
-|---|---|---|---|
-| just before the drop | +3 000 000 | +2 997 000 | normal |
-| during the outage | held at +3 000 000 (E4) | held at +2 997 000 | frozen, says "upstream down" |
-| reconnection | +3 045 000 (first new observation) | jumps to +3 042 000 | cars `lost` (no data after +3 000 000) |
-| backfill accepted | +3 047 000 | +3 044 000 | car 7 `fresh` again: its backfilled samples have kt = +3 047 000 and t up to +3 045 000 |
-
-Capture record entries:
+Log record for revision 1:
 
 ```json
-{ "upstream": [ { "state": "connected", "from_s": 1899999990000, "to_s": 1900003002400,
-                  "from_p": 1899999987600, "to_p": 1900003000000 },
-                { "state": "down", "from_s": 1900003002400, "to_s": 1900003047400,
-                  "from_p": 1900003000000, "to_p": 1900003045000 } ],
-  "backfill": [ { "from_p": 1900003000000, "to_p": 1900003045000, "streams": ["positions"],
-                  "requested_s": 1900003047500, "completed_s": 1900003049400, "outcome": "received" } ] }
+{ "offset": 1207, "a": 1900000092900, "type": "event",
+  "event": { "id": "lap/7/12", "kind": "lap", "t": 1900000060000, "rx": 1900000092900,
+             "kt": 1900000090500, "driver": 7, "rev": 1, "amend": "update",
+             "data": { "lap": 12, "time_s": null, "sectors_s": [30.1, null, null], "pit_out": false } } }
 ```
+
+| Cursor T | K = T + D | Selected (AK) | Sector 1 | Sector 2 | Lap time | AF |
+|---|---|---|---|---|---|---|
+| +60 000 | +63 000 | rev 0 | pending | pending | – | same |
+| +90 100 | +93 100 | rev 1 | **30.1** | pending | – | same |
+| +121 300 | +124 300 | rev 2 | 30.1 | **31.2** | – | same |
+| +150 700 | +153 700 | rev 3 | 30.1 | 31.2 | **90.7** | same |
+
+Every λ ≤ D, so AK and AF coincide (R4 has nothing to explain). With D = 300 ms, at T = +90 100 AK would select
+rev 0 (kt +90 500 > K +90 400) and show sector 1 only from T = +90 200 = kt − D: a late update.
+
+### 9.2 A result corrected by the stewards
+
+| Revision | t | `a` (S) | `kt` | data |
+|---|---|---|---|---|
+| `result/7` rev 0 | +7 230 000 | +7 232 800 | +7 230 400 | P1, provisional |
+| `result/8` rev 0 | +7 230 000 | +7 232 800 | +7 230 400 | P2, provisional |
+| `result/7` rev 1, correction | +7 230 000 | +7 802 800 | +7 800 400 | P2, provisional |
+| `result/8` rev 1, correction | +7 230 000 | +7 802 800 | +7 800 400 | P1, provisional |
+
+The corrections supersede by `rev` (rule 1). τ of each correction is +7 230 000 (the value it changes is
+revealed from the result's `t`), so λ = 570 400: a late correction.
+
+| Cursor T | AK (K = T + 3 000) | AF |
+|---|---|---|
+| +7 229 000 | none | none (t not reached) |
+| +7 230 000 | 7 first, 8 second | 8 first, 7 second |
+| +7 797 400 | 8 first, 7 second (kt ≤ K) | 8 first, 7 second |
+
+### 9.3 An outage with backfill
+
+Log excerpt (offsets invented):
+
+```json
+{ "offset": 41210, "a": 1900003002350, "type": "clock", "clock": { "p": 1900002999950 } }
+{ "offset": 41211, "a": 1900003002400, "type": "upstream", "upstream": { "state": "down" } }
+{ "offset": 41212, "a": 1900003047400, "type": "upstream", "upstream": { "state": "connected" } }
+{ "offset": 41213, "a": 1900003047400, "type": "clock", "clock": { "p": 1900003045000 } }
+{ "offset": 41214, "a": 1900003047500, "type": "backfill",
+  "backfill": { "from_p": 1900003000000, "to_p": 1900003045000, "streams": ["positions"], "state": "requested" } }
+{ "offset": 41390, "a": 1900003049400, "type": "event",
+  "event": { "id": "position/7/1900003020000", "kind": "position", "t": 1900003020000, "rx": 1900003049300,
+             "kt": 1900003047000, "driver": 7, "data": { "x": 1200, "y": -340, "z": null } } }
+{ "offset": 41391, "a": 1900003049400, "type": "backfill",
+  "backfill": { "from_p": 1900003000000, "to_p": 1900003045000, "streams": ["positions"], "state": "completed" } }
+```
+
+Checks: record 41210 gives o = 2 400, so at the drop (41211) E = 1900003000000 and is frozen (E4). At 41212 the
+window is reset (E7); 41213 re-establishes o = 2 400, so E jumps to 1900003045000. The backfilled sample at
+`a` 1900003049400 has `kt = a − 2 400 = 1900003047000` (L4), and λ = 27 000.
+
+| Server moment | E | Live cursor C | Live view |
+|---|---|---|---|
+| before the drop | +3 000 000 | +2 997 000 | normal |
+| outage | frozen at +3 000 000 | frozen at +2 997 000 | frozen; "upstream down" |
+| reconnection | +3 045 000 | +3 042 000 | car 7 `lost` |
+| backfill accepted | +3 047 000 | +3 044 000 | car 7 `fresh` |
 
 | Cursor T | AK | AF |
 |---|---|---|
-| +3 005 000 | car 7 `delayed` (last known sample about 5 s old), freshness `coverage: "hole"` | car 7 `fresh` (backfilled samples) |
-| +3 020 000 | car 7 `lost` | car 7 `fresh` |
-| +3 043 000 | car 7 `lost` (backfill not yet admitted: kt +3 047 000 > K +3 046 000) | car 7 `fresh` |
-| +3 044 000 | car 7 `fresh` | car 7 `fresh` |
+| +3 005 000 | car 7 `delayed` (last sample about 5 s old), `coverage: "hole"` | `fresh` |
+| +3 020 000 | `lost` | `fresh` |
+| +3 043 000 | `lost` (backfill kt +3 047 000 > K +3 046 000) | `fresh` |
+| +3 044 000 | `fresh` | `fresh` |
 
-AK at +3 042 000 to +3 044 000 equals what the live view showed (R1). AK between +2 997 000 and
-+3 042 000 shows what the engine knew at that cursor although the live view skipped those cursors; that is by
-definition, and the capture record explains it.
+The live view displayed cursors up to +2 997 000, then from +3 042 000: R1 applies at those. AK between them
+shows what the engine held at those cursors, which the live view skipped; the log explains it.
 
-### 8.4 A car in the pit lane before its exit is known
+### 9.4 Pit entry before the exit is known
 
-Car 8 enters the pit lane at +1 800 000 and leaves at +1 822 500.
-
-| Event | t | kt |
+| Event | t | `kt` |
 |---|---|---|
 | `pit_entry/8/1900001800000` | +1 800 000 | +1 800 400 |
 | `pit/8/1900001822500` (`entry_t` +1 800 000, `exit_t` +1 822 500, `lane_s` 22.5) | +1 822 500 | +1 822 900 |
 
-| Cursor T | AK with `pit_entry` | AK without it (a 1.2 live feed) | AF |
+| Cursor T | AK with `pit_entry` | AK without it | AF |
 |---|---|---|---|
-| +1 800 000 | in the pit lane | on track (the `pit` is not yet known) | in the pit lane |
-| +1 819 900 | in the pit lane | **in the pit lane only from here** | in the pit lane |
+| +1 800 000 | in the pit lane | on track | in the pit lane |
+| +1 819 900 | in the pit lane | in the pit lane from here (kt − D) | in the pit lane |
 | +1 822 500 | stop completed | stop completed | stop completed |
 
-This is why `pit_entry` exists: without it, as known could show the car in the pit lane only for the last
-2.6 s of its 22.5 s transit (from `kt − D` of the completed `pit` record).
+Without `pit_entry`, as known could show the car in the pit lane only for the last 2.6 s of its 22.5 s transit.
 
-### 8.5 A race-control message edited, then withdrawn
+### 9.5 A race-control message edited, then withdrawn (provider ids)
 
-The provider gives message ids. Invented id `rc-17`.
-
-| rev | amend | t | kt | message |
+| rev | amend | t | `kt` | message |
 |---|---|---|---|---|
 | 0 | — | +2 400 000 | +2 400 400 | `CAR 8 (BBB) NOTED - INVENTED INCIDENT AT INVENTED TURN 2` |
 | 1 | correction | +2 400 000 | +2 430 400 | `CAR 8 (BBB) NOTED - INVENTED INCIDENT AT INVENTED TURN 3` |
@@ -817,13 +1031,11 @@ The provider gives message ids. Invented id `rc-17`.
 |---|---|---|
 | +2 400 000 | "TURN 2" | absent |
 | +2 427 400 | "TURN 3" | absent |
-| +2 457 400 | absent | absent |
+| +2 457 400 | absent [D19, approved] | absent |
 
-### 8.6 A substitute driver and a corrected colour
+### 9.6 A substitution that deactivates the replaced car, and a corrected colour
 
-The manifest lists car 8 (`BBB`). Twenty minutes before the scheduled start (t₀), a substitution is published:
-car 38 (`CCC`, invented) replaces car 8. During the session, car 7's team colour in the manifest is found to be
-wrong.
+Twenty minutes before the scheduled start, car 38 (`CCC`, invented) replaces car 8.
 
 ```json
 { "id": "entry/38/1899998800000", "kind": "entry", "t": 1899998800000, "rx": 1899998802800,
@@ -834,94 +1046,152 @@ wrong.
   "kt": 1900000900400, "driver": 7, "data": { "action": "update", "colour": "#CC6633" } }
 ```
 
-Car 38 has a row from t₀ − 1 200 000. Car 7's colour update has t = window start (t₀ − 6 h): as finalised it is
-the corrected colour for the whole session; as known it changes at T = +897 400.
+| Cursor T | AK entry list | AF entry list |
+|---|---|---|
+| before t₀ − 1 200 000 | 7, 8 | 7, 8 |
+| from t₀ − 1 200 000 | 7, **38** (8 withdrawn by `replaces`; it has no facts, so no row) | 7, 38 |
 
-### 8.7 A delayed start and a shortened race
+The substitution is on time (λ = 400 ≤ D: admitted from kt − D = t₀ − 1 202 600, revealed from its `t`), so the
+readings agree. §9.7 shows the same substitution arriving late.
+
+Car 7's colour: AF shows the corrected colour at every T (the update's `t` is the window start); AK from
+T = +897 400. If the provider later sent a fact for car 8 dated after the substitution, the authority would hold
+it pending (G19) and, with no reactivation, reject it on expiry (G30).
+
+### 9.7 A car's events before its entry (pending)
+
+A variant of §9.6: the entry for car 38 is published at t₀ − 1 200 000 but reaches us late, at rx = +68 000. Car 38's lap 1 starts
+at +60 000 and its first revision arrives at rx = +62 800.
+
+| Log | `a` (S) | Record | `kt` |
+|---|---|---|---|
+| 5002 | +62 800 | `pending` {id `lap/38/1`, rev 0, rx +62 800, reason `car_not_entered`} | — |
+| 5017 | +68 000 | `event`: `entry/38/…` add | +65 600 |
+| 5018 | +68 000 | `event`: `lap/38/1` rev 0 (released) | +65 600 |
+
+λ of the lap start = 65 600 − 60 000 = 5 600 > D: late, because it waited 5.2 s for its entry. AK shows car 38 and
+its lap from T = +62 600 (kt − D); AF shows the lap from +60 000 and the car from t₀ − 1 200 000. Had the entry not
+arrived within `P_max`, record 5002 would be followed by `pending_expired` and the lap would never be shown
+(except by finalisation, G34).
+
+### 9.8 A delayed start and a shortened race
 
 | Event | t | data |
 |---|---|---|
 | `schedule/start//1899999700000` | t₀ − 300 000 | `start` → t₀ + 1 800 000, reason "DELAYED - INVENTED WEATHER" |
-| `schedule/laps//1900005400000` | +5 400 000 | `laps` → 44 (manifest: 50), reason "RACE DISTANCE REDUCED - INVENTED" |
+| `schedule/laps//1900005400000` | +5 400 000 | `laps` → 44 (manifest 50), reason "RACE DISTANCE REDUCED - INVENTED" |
 
-At T < +5 400 000 the lap total is 50; from +5 400 000 it is 44, in both readings (the fact happened at its
-t). No `started` event is implied by the schedule change.
+Lap total 50 for T < +5 400 000 and 44 from then, in both readings once admitted.
 
-### 8.8 A provider session clock through a red flag
-
-Qualifying, segment Q1.
+### 9.9 A provider clock through a red flag
 
 | `session_clock` t | running | remaining_s |
 |---|---|---|
 | +0 | true | 1 080.0 |
-| +468 000 (red flag) | false | 612.0 |
-| +1 368 000 (resumption) | true | 612.0 |
+| +468 000 | false | 612.0 |
+| +1 368 000 | true | 612.0 |
 
-At T = +300 000: 1 080 − 300 = 780 s, basis `provider_clock`, derived countdown. At T = +900 000: 612 s
-(stopped). At T = +1 668 000: 612 − 300 = 312 s.
+T = +300 000: 780 s. T = +900 000: 612 s. T = +1 668 000: 312 s. Basis `provider_clock`.
 
-### 8.9 A held sample and a false acceptance
+### 9.10 A conflict
 
-Causal hold H = 2 000 ms. A position of car 7 at +4 000 000 is decided at provider-equivalent +4 002 000 and
-accepted then: kt = +4 002 400, λ = 2 400 ≤ D, so it is shown at its own time, T = +4 000 000.
+Two revisions of `lap/7/13` rev 2 arrive with the same `rx` (+245 000) and different sector 2 times (31.0 and
+31.1). Neither supersedes the other: conflict.
 
-At lap start +4 090 000 car 7's line crossing disagrees with the timing stream by 1.6 s. Batch grading rejects
-laps either side (+4 000 000 to +4 180 000). The causal grader rejects from the evidence onwards
-(+4 090 000 to the next agreeing crossing) but has already shown +4 000 000 to +4 090 000: those samples are
-false acceptances of class `time_inconsistent`, attributed (QC2) and bounded by one lap (QC3). The finalisation
-layer retracts them: AF matches batch exactly (M7); AK still shows what the live view showed.
+| Cursor T | AK | AF |
+|---|---|---|
+| after both are admitted | lap 13 withheld (absent); car 7 has a missing lap, so session-best marks are withheld with the reason "car 7 lap 13 conflicted" | same |
+| after a rev 3 arrives (kt k₃) | lap 13 from rev 3, from T = k₃ − D | lap 13 from rev 3 |
+
+The result is the same in any arrival order (V6).
+
+### 9.11 A held sample, and a fault found late
+
+H = 2 000 ms. A sample of car 7 at +4 000 000 is decided once evidence to +4 002 000 is accepted: `a` =
++4 004 800, kt = +4 002 400, λ = 2 400 ≤ D, shown from T = +4 000 000. (λ includes the hold; with H = 3 000 this
+sample would be late.)
+
+At the lap start +4 090 000 the crossing disagrees with timing by 1.6 s. Batch rejects +4 000 000 to +4 180 000.
+Causally, +4 000 000 to +4 090 000 were already shown: false acceptances, attributed (the evidence arrived after
+they were emitted, QC2) and confined to one episode (QC3). Finalisation retracts them (M7).
 
 ---
 
-## 9. Ambiguities, assumptions and unresolved points
+## 10. Ambiguities, assumptions and limitations
 
-### 9.1 Ambiguities resolved by this draft
+### 10.1 Ambiguities resolved
 
 | # | Ambiguity | Resolution |
 |---|---|---|
-| AM1 | "Knowable to the engine": the authority or a viewer? | The authority, at acceptance (K3, K4). A viewer's lag is a transport matter. |
-| AM2 | Is knowledge time on the server or the provider axis? | Provider axis, through E, so it compares with the cursor (K1, §1.5). |
-| AM3 | Does a correction move a fact's event time? | No, unless it corrects `t` itself (V4, G21). |
-| AM4 | A null in a growing fact: "not yet" or "never"? | Unknown in both cases; completion state tells them apart (G1). |
-| AM5 | A car that retires in the pit lane. | In the pit lane until its result (G5). |
-| AM6 | Revisions arriving after the session ends. | Finalisation layer (R7). |
-| AM7 | A wrong manifest value. | `entry` update from the window start (G18); the manifest never changes. |
+| AM1 | "Knowable to the engine": authority or viewer? | Authority, at acceptance (K3, K4). |
+| AM2 | Knowledge time on which axis? | Provider, through E (K1, §1.5). |
+| AM3 | Does a correction move a fact's event time? | No, unless it corrects `t` (V4, G21). |
+| AM4 | A null in a growing fact: "not yet" or "never"? | Unknown; completion state distinguishes (G1). |
+| AM5 | A car retiring in the pit lane. | In the pit lane until its result (G5). |
+| AM6 | Revisions after the session. | Finalisation (R7). |
+| AM7 | A wrong manifest value. | `entry` update from the window start (G18). |
+| AM8 | What a live view "showed" at a cursor value held for a while. | The last state at that value (K11, R1). |
+| AM9 | Lateness of an update whose event time is the lap start. | Measured from information time τ (K16). |
+| AM10 | Revisions before the edge exists. | Pending (K6, E10). |
+| AM11 | Whether `replaces` removes the replaced car. | Yes, as a withdrawal at the same `t` (G28). |
 
-### 9.2 Assumptions
+### 10.2 Assumptions
 
 | # | Assumption | If false |
 |---|---|---|
-| A1 | The provider has one reference timing clock for `t` (K2). | Adapters grade the other clocks; no JPSF change. |
-| A2 | The authority's clock is monotone in practice and NTP-disciplined; `rx`, `a` and `s` come from it. | E and freshness degrade; the capture record shows it. |
-| A3 | The provider clock runs at the server clock's rate to within the drift the window W absorbs. | E lags or leads; W is re-measured. |
-| A4 | Schedule changes stay within the validation window (scheduled ± 6 h). | Events beyond it are rejected and reported. |
-| A5 | A live provider's facts can be given stable ids (the 1.2 patterns, or provider ids). | Duplicates after reconnection; the adapter obligation fails. |
-| A6 | No provider is chosen. Every number here (D, W, H) is to be measured, not assumed. | — |
-| A7 | One viewer (JP); the design stays multi-viewer capable (Phase 2 decision 5). | — |
+| A1 | One provider reference clock for `t` (K2). | Other clocks are graded; no JPSF change. |
+| A2 | The authority's oscillator error is small over a session (K15). | Lag and freshness drift slowly; measurable in the offsets. |
+| A3 | Provider clock rate within ρ_max of the server's. | E error up to ρ·W; non-optimism may fail. |
+| A3b | Provider clock steps are rare. | Bounded transient optimism (§1.4.3). |
+| A4 | Schedule changes stay within scheduled ± 6 h. | Events beyond are rejected and reported. |
+| A5 | Facts can be given stable ids. | Duplicates after reconnection. |
+| A6 | No provider chosen; D, W, J, M, H, P_max are measured later. | — |
+| A7 | One viewer; multi-viewer capable. | — |
+| A8 | A car number identifies one driver per session. | Names changed by `update`. |
+| A9 | Heartbeat stamps are truthful; event stamps are not ahead of the provider clock. | E may be optimistic; E9 bounds a single bad stamp. |
+| A10 | Every delivery has a delay floor above ρ_max·W. | Non-optimism may fail by at most ρ_max·W. |
 
-### 9.3 Unresolved
+### 10.3 Limitations (not resolved by this draft)
 
-All unresolved points are decisions, listed with recommendations in `JPSF-1.3-REVIEW.md` §3 (D1–D20).
+| # | Limitation |
+|---|---|
+| LM1 | The absolute lag of E behind the provider is not observable from the feed (§1.4.5). |
+| LM2 | D gives no on-time guarantee; only measured rates (K17). |
+| LM3 | Causal grading cannot avoid false acceptances whose evidence arrives later (QC2); it can only attribute and bound them. |
+| LM4 | A 1.2 store fed the unwrapped events of a live capture by purpose-written code would misread it (B6). |
+| LM5 | Pending expiry (G30) can lose revisions whose entry arrives too late; only finalisation can recover them. |
+| LM6 | Conflict withholding (V12) can hide a fact until the provider supersedes it. |
+| LM7 | The estimator's parameters and the pending bounds are unmeasured until a provider is chosen. |
 
 ---
 
-## 10. Index of proposed fields
+## 11. Index of proposed fields and records
 
-Every field this draft proposes, with its purpose. Nothing else is added.
-
-| Where | Field | Purpose | Defined in |
+| Where | Field or record | Purpose | Defined in |
 |---|---|---|---|
-| Envelope | `kt` | When the engine learnt this revision, on the cursor axis | §1.5 |
-| Envelope | `amend` | Update, correction or retraction | §2.1 |
-| Envelope | `layer` | Marks finalisation revisions | §3.3 |
-| Kind | `pit_entry` (`lap`) | A car in the pit lane before its exit is known | §4.2 |
-| Kind | `session_clock` (`segment`, `remaining_s`, `running`) | The provider's official clock | §4.3 |
-| Kind | `schedule` (`item`, `segment`, `value`, `reason`) | A changed scheduled value | §4.4 |
-| Kind | `entry` (`action`, driver fields, `replaces`, `reason`) | A changed entry list | §4.5 |
-| `result` | `provisional` | Whether a result is final | §4.6 |
-| Manifest | `provenance.capture` | Batch or live recording | §5.1 |
-| Manifest | `session.utc_offset_min`, `utc_offset_source` | Circuit local time | §5.6 |
-| Manifest | `streams.<s>.expected_interval_ms`, `expected_interval_source` | Nominal stream rates | §5.4 |
-| Manifest | `streams.race_control.id_basis` | Whether message edits can be corrections | §5.4 |
-| Capture record | `presentation_delay_ms`, `edge.*`, `upstream`, `backfill`, `finalisation` | Reproduce and audit knowledge time and coverage | §5.2 |
-| Snapshot (live captures only) | `freshness.<s>.coverage`, `session.clock.limit_remaining_s`, the reading (`as_known` / `as_finalised`, with K) | Show holes, time limits and which reading is displayed | §5.3, §4.3, D14 |
+| Envelope | `kt` | Knowledge time, set by the authority | §1.5, L4 |
+| Envelope | `amend` | update, correction, retraction | §2.1 |
+| Envelope | `layer` | Finalisation revisions | §4.3 |
+| Kind | `pit_entry` (`lap`) | Car in the pit lane before its exit is known | §5.2 |
+| Kind | `session_clock` (`segment`, `remaining_s`, `running`) | Official clock | §5.3 |
+| Kind | `schedule` (`item`, `segment`, `value`, `reason`) | Changed scheduled value | §5.4 |
+| Kind | `entry` (`action` add/withdraw/update, driver fields, `replaces`, `reason`) | Active entry list | §5.5 |
+| `result` | `provisional` | Final or not | §5.7 |
+| Manifest | `provenance.capture` | Batch or live | §6.1 |
+| Manifest | `requires` | Must-understand features | §8.2 |
+| Manifest | `session.utc_offset_min`, `utc_offset_source` | Local time | §6.6 |
+| Manifest | `streams.<s>.expected_interval_ms`, `expected_interval_source` | Nominal rates | §6.4 |
+| Manifest | `streams.race_control.id_basis` | Whether edits are corrections | §6.4 |
+| Log | records `open`, `clock`, `upstream`, `event`, `pending`, `pending_expired`, `backfill`, `close`, `finalisation`, each with `offset` and `a` | Persist acceptance time and everything E depends on | §3 |
+| Files | `log.jsonl`, `capture.json`, `events.req.jsonl` | Live captures; batch with required features | §3.3, §6, B5 |
+| Capture record | `presentation_delay_ms`, `presentation_delay_basis`, `server_clock`, `edge`, `pending`, `grading`, `summary.*` | Configuration and re-derivable summaries | §6.2 |
+| Package | `PACK_VERSION` 2 for non-empty `requires` | Fail closed in old readers | B5 |
+| Snapshot (live captures only) | `freshness.<s>.coverage`, `clock.limit_remaining_s`, the reading and K | Holes, time limits, reading shown | §6.3, G11, D14 |
+
+### Rule index
+
+K1–K19 time; E1–E10 edge (E1 causal, E2 monotone, E3 rate: E advances at rate 1 while tracking, 0 while held or
+stalled, and jumps forward only when an observation is admitted; E4 freeze; E5 recorded; E6 not optimistic,
+conditional; E7–E10 as above); V1–V16 revisions; L1–L6 log; R1–R8 readings; F1–F4 finalisation; G1–G34 growing
+facts and entries; P1–P4 coverage; Q1–Q9 grading obligations; M1–M8 metrics; QC1–QC9 criteria; B1–B7
+compatibility.

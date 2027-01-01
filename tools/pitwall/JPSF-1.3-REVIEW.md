@@ -1,202 +1,279 @@
-# JPSF 1.3 draft: review pack
+# JPSF 1.3 draft, revision 2: review pack
 
-> Companion to `JPSF-1.3-DRAFT.md`. **For review. Nothing here is implemented or approved.** No file under
-> `src/`, `adapters/`, `app/` or `test/`, no data format and `JPSF.md` itself have been changed. This pack
-> holds what the specification deliberately does not: traceability to the approved Phase 2 plan, the effect of
-> each change on the existing engine, the outstanding decisions and the proposed validation strategy. It
-> describes effects and checks, not an implementation plan.
+> Companion to `JPSF-1.3-DRAFT.md` (revision 2). **For review. Nothing here is implemented or approved for
+> implementation.** No file under `src/`, `adapters/`, `app/` or `test/`, no existing data format and `JPSF.md`
+> itself have been changed. This pack holds traceability, the effect on the existing engine, the decision
+> register and the validation strategy. It describes effects and checks, not an implementation plan. What
+> changed since revision 1 is in `JPSF-1.3-CHANGES.md`.
 
 ---
 
 ## 1. Traceability
 
-### 1.1 JP's eight required topics
+### 1.1 JP's eight topics
 
 | # | Topic | Draft sections |
 |---|---|---|
-| 1 | Knowledge time, late arrivals, corrections | §1.5 (K3–K8), §1.7, §2 |
-| 2 | Clock mapping: event, receipt, server and replay time | §1.1–§1.4, §1.6, §1.8 |
-| 3 | As known versus as finalised | §3 (R1–R7), §1.6 table |
-| 4 | Corrections and revisions without destroying knowledge | §2 (V1–V11) |
-| 5 | Causal position grading: measurable criteria; live versus historical | §6 (Q1–Q5, M1–M7, QC1–QC8) |
-| 6 | Growing facts: pit entry, session clocks, schedules, entry lists, provisional results | §4 (G1–G24) |
-| 7 | Provenance, coverage, missing data, expected rates, confidence | §5 (P1–P4) |
-| 8 | Backward compatibility | §7 (B1–B2) |
+| 1 | Knowledge time, late arrivals, corrections | §1.5, §1.7, §1.8, §2, §5.6 |
+| 2 | Clock mapping | §1.1–§1.4, §1.6, §1.9, §3 |
+| 3 | As known versus as finalised | §4 |
+| 4 | Corrections and revisions | §2, §3 |
+| 5 | Causal position grading | §7 |
+| 6 | Growing facts | §5 |
+| 7 | Provenance and coverage | §6, §3 |
+| 8 | Backward compatibility | §8 |
 
-JP's plan-approval clarifications are each answered: event, receipt and knowledge time and the live edge are
-defined in §1.2; the cursor-to-knowledge cutoff is K11 (K = T + D); presentation delay, late arrivals,
-backfill and corrections are defined in §1.6 and §1.7; the two readings have independent criteria R1–R6;
-causal grading has metrics and a comparison with batch grading on held sessions (§6.4), including
-disagreements (M1), rejected positions (M3), false-acceptance risk (M2, QC1–QC4) and the effect on displayed
-positions (M4), with withholding preferred to inaccuracy (Q2, QC8).
+### 1.2 JP's review of revision 1
 
-### 1.2 The approved proposals A–L (PHASE2-PLAN.md §3)
+| Item | Where answered |
+|---|---|
+| D3: revisit the estimator; monotonicity is not conservativeness | §1.4.2–§1.4.5; E6 now conditional; clamp analysis §1.4.3 |
+| D7: persist `a` so every `kt` can be audited | §3 (L1–L6, audit §3.4) |
+| D8: explicit pending, buffering or rejection policy | §5.6 (G19, G25, G30–G34) |
+| D12: defer QC4/QC5 numbers | §7.5 |
+| D17: no first-arrival-wins; resolve the conflict with T-5 | §2.2 (V6, V12–V16) |
+| D20: technical fail-closed safeguard | §8.2 (B3–B7) |
+| Revision 1: substitution must deactivate the replaced driver | §5.5 (G16, G17, G28) |
+| Revision 2: estimator mathematics | §1.4.3 (delay, drift, expiry, monotonicity, reconnection), guaranteed vs conditional |
+| Revision 3: out-of-order entry events; effect on `a` and `kt` | §5.6, §9.7, L6 |
+| Revision 4: grading boundary conditions | §7.2 (Q4–Q9), §7.5 (QC9), §4.6 below |
+| Revision 5: D, H and latency honestly | §1.7 (K16–K19), §6.2 `presentation_delay_basis`, LM2 |
+| Revision 6: worked examples consistent | §9, re-derived; corrections listed in `JPSF-1.3-CHANGES.md` |
 
-| Plan | Proposal | In the draft | As planned? |
+### 1.3 The approved proposals A–L (PHASE2-PLAN.md §3)
+
+| Plan | Proposal | In revision 2 | Relation to plan |
 |---|---|---|---|
-| A | Knowledge time and revision history | §1.5, §2.4 | **Made concrete**: the plan said "semantics of `rev` extended"; a precise, reproducible definition needs a stored value, so the draft adds the envelope field `kt` and the capture record's clock observations (D1, D7). |
-| B | `amend`: update or correction | §2.1 | **Extended** with `retraction` (D5). |
-| C | `pit_entry` | §4.2 | Yes |
-| D | `session_clock` | §4.3 | Yes; the race time-limit reading is D10. |
-| E | `schedule` | §4.4 | Yes |
-| F | `entry` | §4.5 | Yes; ordering rule D8. |
-| G | `session.utc_offset_min` and source | §5.6 | Yes |
-| H | Race-control identity from provider ids | §2.3 V8, §5.4 `id_basis` | Yes, plus the declared `id_basis` field. |
-| I | `result.provisional` | §4.6 | Yes |
-| J | `provenance.capture` and coverage | §5.1–§5.3 | **Moved**: the plan put coverage in the manifest; the draft puts it in a separate capture record, because the manifest is sent first and never changes while coverage grows (D7). |
-| K | `streams.<s>.expected_interval_ms` | §5.4 | **Narrowed**: informative only; freshness thresholds unchanged (D11). |
-| L | Causal grading obligation; archive may re-grade | §6, §3.3 | Yes, with measurable criteria. |
+| A | Knowledge time and revision history | §1.5, §2, §3 | Made concrete: `kt`, acceptance time in the canonical log (D1, D7) |
+| B | `amend` | §2.1 | Extended with `retraction` (D5, approved) |
+| C | `pit_entry` | §5.2 | As planned |
+| D | `session_clock` | §5.3 | As planned; race time limit (D10, approved) |
+| E | `schedule` | §5.4 | As planned |
+| F | `entry` | §5.5, §5.6 | Extended: `withdraw`, active `replaces`, pending policy (D8, D23) |
+| G | `utc_offset_min` | §6.6 | As planned |
+| H | Race-control provider ids | §2.3, §6.4 | As planned, with `id_basis` |
+| I | `result.provisional` | §5.7 | As planned |
+| J | Capture and coverage | §6.1–§6.3, §3 | Moved from the manifest to `capture.json` and the log (D7, approved) |
+| K | Expected rates | §6.4 | Informative only (D11, approved) |
+| L | Causal grading | §7, §4.3 | As planned, with criteria and boundary rules |
 
-### 1.3 Additions beyond A–L (flagged, each needs JP's approval)
+### 1.4 Additions beyond A–L
 
-| Addition | Why it is needed | Decision |
-|---|---|---|
-| Envelope `kt` | Proposal A cannot be reproduced or audited without a recorded knowledge time. | D1 |
-| `amend: "retraction"` | Topic 4 requires deletions; 1.2 has no way to withdraw a fact. | D5 |
-| Envelope `layer: "final"` | The finalisation pass (plan §2.2 Archiver step 3) must be distinguishable from live knowledge. | D6 |
-| Capture record (`capture.json`) | Holds D, the edge estimator and its observations, coverage and backfill (topics 2 and 7). | D7 |
-| Snapshot fields for live captures only (`coverage`, `limit_remaining_s`, reading label) | Make holes, time limits and the reading visible; omitted for batch so the harness is unaffected. | D14, D10 |
+| Addition | Needed for | Decision | Status |
+|---|---|---|---|
+| Envelope `kt` | Proposal A, auditable | D1 | Approved |
+| `amend: "retraction"` | Topic 4 | D5 | Approved |
+| `layer: "final"` | Finalisation | D6 | Approved |
+| `capture.json` | Topics 2, 7 | D7 | Approved |
+| Canonical log records (§3) | D7's audit requirement | D7 | Persistence defined; awaiting confirmation |
+| Snapshot fields for live captures only | Holes, time limits, reading | D14, D10 | Approved |
+| Monotonic server clock (K15) | Stable S for E and the audit | D24 | New |
+| Plausibility guard (E9) | Bounding optimism the clamp cannot undo | D21 | New |
+| Conflict quarantine (V12–V16) | D17 | D17 | Revised |
+| Pending set and its log records (G19–G34) | D8, revision 3 | D8, D22 | Revised / new |
+| `entry` `withdraw`, active `replaces`, row rule | Revision 1 | D23 | New |
+| Manifest `requires`; `events.req.jsonl`; `PACK_VERSION` 2 | D20 | D20 | Revised |
 
-Nothing else is added. No new requirement is placed on historical (batch) sessions.
+Definitions added without new fields: information time τ (K16), the lateness rules K17–K19, the revised R1,
+R8. No new requirement is placed on historical (batch) sessions.
 
 ---
 
 ## 2. Effect on the existing session engine
 
-"Batch effect" is the effect on every session held today. Every row must satisfy B1: **none**.
+"Batch effect" is the effect on every session held today; B1 requires it to be none.
 
-| Change | Engine today (`src/`) | Effect when implemented | Batch effect |
+| Change | Engine today | Effect when implemented | Batch effect |
 |---|---|---|---|
-| Revision history (V1) | `ingest` replaces the old event in `byId` and in its series list. | Each fact keeps its revisions; series hold facts, each resolving to `selected(K)`. | None: one revision per fact. |
-| Knowledge cutoff K (§1.6) | `snapshot(T)` has one argument; every lookup (`_lastAt`, `_upTo`, `_lapsAt`, `_first`, `_lastWhere`) uses `t ≤ T` only. | `snapshot(T, K)`; every lookup resolves each fact at K before the `t ≤ T` test. For sampled kinds, "latest `t ≤ T`" is taken over facts present at K. | None: K7 makes every revision admitted. |
-| Signature and duplicates | `signature()` covers kind, t, driver, data, derived. | Unchanged; `amend`, `layer` and `kt` are not content, so a re-send is still a duplicate. | None. |
-| `amend` accounting (V11) | One `corrected` counter. | Separate counters; `corrected` kept as their sum. | None: counters stay 0. |
-| Retraction (§2.1) | Not possible; the validator would reject `data: {}`. | Validator exemption for retractions; selection can yield "absent". | None. |
-| Compaction and keyframes (V10) | `compact()` keeps the newest event before the cut of latest-only kinds; keyframes use the same rule; `buildPackage` refuses duplicate ids. | The rule is applied per (fact, revision) for live captures; packages of live captures need a new `PACK_VERSION` (Phase 2G). | None: `PACK_VERSION` 1 unchanged. |
-| `pit_entry` (G4–G7) | `_row` derives in-pit only from `pit` events; `availableAt` in `pack.mjs` uses `entry_t`. | In-pit also from unclosed `pit_entry`; `availableAt(pit_entry) = t`. | None: no `pit_entry` events. |
-| `session_clock` (G8–G11) | `_clock` derives from segments or the scheduled end. | Prefers the provider clock when present; new basis `provider_clock`; races gain `limit_remaining_s` only when present. | None. |
-| `schedule` (G12–G15) | Lap total and clock use manifest values. | Scheduled values resolved at T. | None. |
-| `entry` (G16–G20) | `this.drivers` and `ctx.drivers` fixed from the manifest; rows iterate the manifest's drivers. | Entry list resolved at (T, K); validation set widened by accepted `add`s; rows only for entered cars at T. | None: row order and content unchanged. |
-| `result.provisional` (G23) | Row's `result` is `{...result.data}`. | Carries the field when present. | None: absent. |
-| Freshness in S (K13) | `_freshness` compares `lastRx` with `this.now()` (the browser clock by default). | `now()` must return the server-time estimate (the transport supplies it). | None: only live mode reads `now()`. |
-| Coverage (P1–P3) | Batch `gap` flag by age. | Live captures add `coverage` per stream and a `withheld_because` reason. | None: fields omitted for batch. |
-| Race-control identity (V8) | `race_control/<t>/<hash>`; `_rcMemo` keyed by id, rev and message. | Provider ids for new data; memo already keyed on rev and text, so an edit re-derives car references. | None. |
-| Validator (`src/jpsf.mjs`) | 15 kinds; no `kt`/`amend`/`layer`; manifest without capture fields. | 19 kinds; new envelope and manifest checks; the doc-validator parity test extended. | Every 1.2 file still validates (validation strategy V-1). |
-| Batch OpenF1 adapter (Python) | Writes `"jpsf": "1.1"`. | Unchanged. It may later declare 1.3 with `capture: "batch"`; no output changes. | None. |
-| Views and controller | Read the snapshot; replay only. | Not changed by 1.3 itself. The reading choice and labels are Phase 2D/2F/2G work. | None. |
+| Revision history (V1) | `ingest` replaces the old event | Facts keep revisions; series resolve each fact at K | None |
+| Cutoff K (§1.6) | `snapshot(T)`; lookups use `t ≤ T` | `snapshot(T, K)`; each lookup resolves facts at K first | None (K7) |
+| Conflict withholding (V12) | Same rev, no rx: first arrival kept, later counted `stale_correction` | Both kept; fact withheld while both admitted; sampled kinds unknown (V14) | None: no held session has a repeated id (V-5) |
+| `amend` accounting (V11) | one `corrected` counter | separate counters | Counters 0 |
+| Retraction | impossible | validator exemption; selection may yield absent | None |
+| Pending (§5.6) | unknown car: rejected | authority: pending set with release and expiry; batch: entry state resolved from the whole file first (G32); viewer: resync | None: no `entry` events |
+| Entry state and rows (G16–G17, G28) | rows for every manifest driver at every T | rows for active cars and cars with facts | None: every manifest car is active at every T |
+| Canonical log (§3) | none | the authority appends records; archive keeps `log.jsonl` | None |
+| Compaction, keyframes (V10) | latest-only rule; `buildPackage` refuses repeated ids | per (fact, revision) for live captures; `PACK_VERSION` 2 | None: `PACK_VERSION` 1 |
+| `pit_entry`, `session_clock`, `schedule`, `result.provisional` | absent | as §5 | None |
+| Freshness in S (K13) | `now()` defaults to the browser clock | `now()` is the server-time estimate | None: replay does not read `now()` |
+| Coverage (§6.3) | batch `gap` flag | live captures add `coverage` and a `withheld_because` reason | Omitted for batch |
+| `requires` (B3–B5) | not read | 1.3 reader refuses unknown features; storage forms as B5 | Absent: no effect |
+| Validator | 15 kinds | 19 kinds; new envelope, manifest and log-record checks; parity test extended | Every 1.2 file validates (V-1) |
+| Batch OpenF1 adapter | writes `"jpsf": "1.1"` | unchanged | None |
+| Views, controller | replay only | not changed by 1.3 itself (2D, 2F, 2G) | None |
 
 ---
 
-## 3. Outstanding decisions
+## 3. Decision register
 
-Each needs JP's answer before the specification can be approved. The recommendation is listed first.
+Status: **Approved** (JP, review of revision 1); **Revised** (changed in response; awaiting approval);
+**New** (raised by revision 2; awaiting approval). Recommendation first.
 
-| # | Decision | Recommendation | Alternative(s) |
-|---|---|---|---|
-| **D1** | Where knowledge time lives. | `kt` in the JPSF envelope (set once by the authority); acceptance time `a` in the canonical log wrapper (transport/archive), for audit. | Store only `a` and recompute `kt` from the recorded clock map when replaying (smaller events, but every reader must reimplement E exactly). |
-| **D2** | Presentation delay. | A constant per session, chosen per provider from measurement (λ distribution plus grading hold), recorded in the capture record. No default value is set now. | A delay that may change during a session by slewing (more complex; breaks the simple cutoff K = T + D). |
-| **D3** | Live-edge estimator. | "Minimum offset" over a window W, clamped monotone, frozen while disconnected (§1.4). W and the observation source measured in 2E/2H. | A provider-supplied clock without estimation (if a provider offers one); or a smoothed (averaging) estimator, which can be optimistic. |
-| **D4** | Knowledge cutoff for a time-shifted live viewer. | As known (K = T + D): rewinding shows exactly what was shown live, consistent with the approved default reading. | "Latest known" (K = E(now)): rewinding shows everything learnt since, including corrections. Could be offered as a toggle later. |
-| **D5** | Retraction. | Approve `amend: "retraction"`, not in the approved A–L list. | No retraction: provider deletions become corrections to an empty message (dishonest), or are ignored. |
-| **D6** | Marking finalisation revisions. | `layer: "final"` on the revision, with no `kt`. | A separate finalisation file beside the events (clean separation, but two event sources to merge). |
-| **D7** | Where coverage and clock observations live. | A separate `capture.json`, because the manifest is immutable and coverage grows. This deviates from plan J's wording. | Written into the manifest by the archiver at the end (the live manifest would then differ from the archived one). |
-| **D8** | Events for a car not yet entered. | The authority guarantees `entry add` before any event for that car; a store rejects unknown cars as today. | The store holds such events pending until an entry arrives (order-independent, but adds buffering to the store). |
-| **D9** | Bests under coverage holes. | Keep 1.2's withholding; add the reason "coverage hole" for live captures. | Keep marks but label them incomplete (plan §2.4 wording); honest, but a purple mark could later prove wrong. |
-| **D10** | Provider clock in races (time limit). | Report as `clock.limit_remaining_s`, only when present. | Defer to a later minor version. |
-| **D11** | Use of `expected_interval_ms`. | Informative in 1.3; thresholds stay as 1.2 §6 until measured against a real feed. | Derive freshness thresholds from it now (unvalidated). |
-| **D12** | Causal-grading thresholds. | QC1, QC2, QC3, QC6, QC7 mandatory as drafted; JP sets QC4 (total lap-scale false acceptance) and QC5 (over-rejection) after the first measurement in 2H, where the numbers will be reported. | Fix numeric thresholds now (no evidence yet). |
-| **D13** | Revisions after the session ends. | Finalisation layer only; the as-known reading is the session exactly as shown. | Extend the as-known span to include post-session decisions. |
-| **D14** | Snapshot additions for live captures. | Omit `coverage`, `limit_remaining_s` and the reading label for batch captures, so snapshots of held sessions stay byte-identical. | Always emit them (the harness would then need approved allowlist entries for every held session). |
-| **D15** | The JPSF Live Transport document. | A separate draft, reviewed after this specification is approved and before 2A closes, because `kt`, E and K13 depend on its clock messages. | Defer it to Phase 2E. |
-| **D16** | What 2A implements after approval. | As the plan says for 2A: the `JPSF.md` 1.3 text, validator support and its tests only; no store behaviour (that is 2B). Started only on JP's explicit go-ahead. | Fold the validator into 2B. |
-| **D17** | Two different revisions with the same `id`, `rev` and `rx`. | Keep 1.2 (first held wins, the other counted stale) and forbid it as an adapter obligation. | Reject both and flag the fact as conflicting. |
-| **D18** | A corrected time inside an id (`pit`, `pit_entry`). | Retraction of the old id plus a new fact. | Live adapters use ids without times (e.g. `pit/<driver>/<n-th stop>`), which changes the 1.2 pattern for new data. |
-| **D19** | How a retracted race-control message appears as known after its retraction. | Absent from the list from its `kt` (the spec's rule); how the interface mentions withdrawn messages is 2F. | Keep it listed with a `retracted_t` marker in the snapshot. |
-| **D20** | Old readers and live captures. | Live captures declare `"jpsf": "1.3"`. The safeguard is procedural: the 1.2 store is this project's only reader and is replaced by the 1.3 store before any live capture exists; no format mechanism is added. | Add a manifest field that a 1.2 validator would reject (a breaking signal inside a minor version); or rely on "ignore unknown fields" alone, which would leak corrections (§7.3). |
+| # | Decision | Status | Revision 2 position | Alternative |
+|---|---|---|---|---|
+| D1 | `kt` in the envelope; `a` in the canonical log | Approved | As approved; association defined (L3) | — |
+| D2 | D constant per session, measured | Approved | As approved; K17 states it guarantees nothing | — |
+| D3 | Live-edge estimator | **Revised** | Windowed minimum offset, clamped; reset on reconnection (E7); stall on empty window (E8); plausibility guard (E9, D21); establishment (E10). Properties split into guaranteed and conditional (§1.4.3) | A provider-supplied clock used directly (if one exists); an averaging estimator (can be optimistic; not recommended) |
+| D4 | Time-shift cutoff K = T + D | Approved | — | — |
+| D5 | Retraction | Approved | — | — |
+| D6 | `layer: "final"` | Approved | — | — |
+| D7 | `capture.json` | Approved, persistence required | `a` persisted as the `a` of each log record; every input to E is a log record ordered by offset; `capture.json` holds configuration and re-derivable summaries only. **Please confirm** that clock observations and upstream transitions live in the log (needed for an unambiguous order), not in `capture.json` as revision 1 said | Keep observations in `capture.json` and define a tie-break between files (more fragile) |
+| D8 | Out-of-order entry events | **Revised** | Authority pending set: release on activation with `a`/`kt` at release; expiry after `P_max`; bounded; logged. Batch: whole-file entry resolution. Viewers: resync | Reject immediately (loses facts on any reordering); unbounded buffering (denial-of-service risk) |
+| D9 | Bests under coverage holes | Approved | — | — |
+| D10 | `limit_remaining_s` in races | Approved | — | — |
+| D11 | `expected_interval_ms` informative | Approved | — | — |
+| D12 | Grading criteria | Approved; numbers deferred | QC1–QC3, QC6, QC7 mandatory; QC9 added (**please approve**); QC4, QC5 numbers after 2H | — |
+| D13 | Post-session revisions are finalisation | Approved | — | — |
+| D14 | Live-only snapshot fields | Approved | — | — |
+| D15 | Separate Live Transport document | Approved | Not yet drafted; follows approval of this spec | — |
+| D16 | 2A implementation = `JPSF.md` text, validator and its tests only, on explicit go-ahead | Approved | — | — |
+| D17 | Conflicting revisions | **Revised** | First-arrival-wins removed. Conflicts are withheld (quarantined) while both are admitted, judged at K, resolved only by a superseding revision; sampled kinds become unknown. T-5/R8 now hold without exception | Reject the second arrival (order-dependent: rejected); pick by content hash (deterministic but arbitrary, would show a possibly wrong value) |
+| D18 | Corrected time inside an id | Approved | — | — |
+| D19 | Retracted message absent | Approved | — | — |
+| D20 | Version safety | **Revised** | `requires` must-understand list; 1.3+ readers refuse unknown major or feature; sessions with required features never stored as `events.jsonl` and packaged as `PACK_VERSION` 2, which today's `ReplaySource` already refuses. Residual risk LM4 documented | A major version (`"2.0"`) for live captures: closes LM4, but breaks the "additions only" versioning and the claim that 1.3 is minor |
+| D21 | Plausibility guard J, M | **New** | Adopt E9; J and M measured on the provider (2E/2H) | No guard (a single bad stamp shifts the edge until it expires, §1.4.3) |
+| D22 | Pending timeout and bounds | **New** | `P_max`, per-car and total bounds set from measurement in 2E and recorded in `capture.json` | Fixed values now (no evidence) |
+| D23 | Entry-list semantics | **New** | `add`/`withdraw`/`update`; `replaces` withdraws the replaced car; rows for active cars and cars with facts; entry changes never hide facts | `replaces` informative and an explicit `withdraw` required (two events to get one meaning right) |
+| D24 | Server time from a monotonic clock anchored to UTC (K15) | **New** | Adopt | The system clock (can step; would break a non-decreasing `a` and the estimator) |
 
 ---
 
-## 4. Proposed validation strategy
+## 4. Validation strategy
 
 All committed tests use invented data only. Anything derived from OpenF1 stays on this machine and is never
 committed, published or deployed. Nothing below is built until the specification is approved (D16).
 
-### 4.1 Specification checks (2A, after approval)
+### 4.1 Specification checks (2A implementation step, after approval)
 
 | ID | Check | Pass |
 |---|---|---|
-| V-1 | Every held 1.2 session, manifest and event, validates unchanged under the 1.3 validator. | All nine, zero new rejections. |
-| V-2 | The doc-validator parity test (every documented kind is known to the validator and vice versa) extended to the four new kinds and the new envelope fields. | Passes. |
-| V-3 | Each numbered rule with a validation consequence (V2, V3, G19, G20, K3, F1) has a positive and a negative invented example. | Each example accepted or rejected as the rule says. |
-| V-4 | The examples in the draft's §8 are machine-checked: every JSON example validates, and every table's AK/AF row is reproduced by a reference evaluation of the selection and reveal rules. | All rows reproduced. |
+| V-1 | Every held session validates unchanged under the 1.3 validator. | All nine; zero new rejections. |
+| V-2 | Doc-validator parity extended to 19 kinds, the new envelope fields, the manifest fields and the log record types. | Passes. |
+| V-3 | Each rule with a validation consequence (V2, V3, V16, G20, K3, F1, L1–L6, B3) has a positive and a negative invented example. | As the rule says. |
+| V-4 | Every example in the draft's §9 and the table in §1.4.4 is machine-checked by a reference evaluator of E, selection and the reveal rules, written independently of the store. | Every row reproduced. |
+| V-5 | No held session contains two events with the same id (so V12 cannot change them). | Zero on all nine. |
 
-### 4.2 Backward compatibility (2B onwards)
-
-| ID | Check | Pass |
-|---|---|---|
-| B-1 | The 2.0 snapshot harness, FULL mode, all nine held sessions, **as known and as finalised**, against the frozen baseline. | Zero differences in both readings; per-session digests and run digest equal to the baseline's (`abb79db4…` for the current moment set). |
-| B-2 | Whole, chunked and package comparisons (as 2.0). | Zero differences. |
-| B-3 | Unit tests (343) and browser checks (53) unchanged. | Same counts, same names, all pass. |
-| B-4 | Harness self-test: the existing 15 mutants still detected; new mutants for the new rules (4.4). | All detected. |
-
-### 4.3 Time-model and reading properties (invented sessions)
-
-| ID | Property | Rule |
-|---|---|---|
-| T-1 | **No future knowledge**: for random T, deleting or altering every revision with `kt > T + D` and every finalisation revision leaves AK(T) identical. | R2 |
-| T-2 | **Finalised is latest**: AF(T) equals a 1.2 store holding only final revisions. | R3 |
-| T-3 | **Attribution**: every AK/AF difference is explained by a revision. | R4 |
-| T-4 | **Monotone knowledge** in K. | R6 |
-| T-5 | **Order independence**: any ingestion order and any duplication of revisions gives identical AK and AF at every moment. | V6 |
-| T-6 | **Edge properties**: E causal, monotone, frozen while down, forward jump on reconnection; `kt = E(a)` recomputed from the capture record equals the stored `kt` for every revision. | E1–E5, K3 |
-| T-7 | **Clock independence**: shifting the server clock by ±30 s, or a viewer's clock by ±30 s, changes no `kt`, no AK snapshot and no freshness label (the server-time estimate absorbs it). | K1, K13 |
-| T-8 | **Live equality**: a simulated live run (2E) records live snapshots at sampled server times; the archive's AK at C(s) equals each exactly. | R1 |
-| T-9 | **Keyframe exactness with revisions**: keyframe + tail equals the whole store in both readings. | V10 |
-
-### 4.4 Growing-fact and correction scenarios (invented, committed)
-
-Each scenario is a small invented session with expected snapshots at named moments, in both readings:
-
-1. A lap arriving sector by sector, on time and late (§8.1).
-2. A correction issued after the fact, absent before its knowledge time (§8.2).
-3. An outage with backfill received, partial and refused (§8.3).
-4. A car in the pit lane with no exit yet; a car retiring in the pit lane (§8.4, G5).
-5. A race-control message edited and withdrawn, with provider ids and with hashed ids (§8.5).
-6. A substitute driver and a corrected colour (§8.6).
-7. A delayed start and a shortened race (§8.7).
-8. A provider clock through a red flag, and a segment with no provider clock (§8.8).
-9. A provisional result corrected and made final (§8.2, G21–G22).
-10. Duplicates, stale corrections and same-rev conflicts (V6, V7, D17).
-
-New harness mutants, one per rule family, each of which the scenarios must detect: cutoff off by D; `kt`
-ignored; retraction ignored; finalisation revision admitted as known; `pit_entry` never closed; provider clock
-ignored; schedule applied before its `t`; entry applied before its `t`.
-
-This follows the Phase 2.0 finding that held data cannot exercise live-only rules (the M8 limitation):
-every new rule has invented scenarios, because the held sessions contain none of these kinds.
-
-### 4.5 Causal grading (2H; private and local only)
+### 4.2 Backward compatibility and version safety
 
 | ID | Check | Pass |
 |---|---|---|
-| G-1 | Replay each held session's raw position samples as a simulated live feed with invented delivery delays; run the causal and the batch grader. | Metrics M1–M7 reported per car and session. |
-| G-2 | QC1, QC2, QC3, QC6, QC7. | As drafted (mandatory). |
-| G-3 | QC4, QC5 against the thresholds JP sets (D12). | JP's thresholds. |
-| G-4 | Display effect M4 at the harness moments, with every differing car listed. | Reported; each difference attributed to FA or OR. |
+| B-1 | 2.0 harness, FULL, all nine held sessions, as known and as finalised, against the frozen baseline. | Zero differences; digests equal to the baseline's. |
+| B-2 | Whole, chunked and package comparisons. | Zero differences. |
+| B-3 | Unit tests (343) and browser checks (53). | Same names, all pass. |
+| B-4 | Harness self-test: the 15 existing mutants and the new ones (§4.5). | All detected. |
+| F-1 | Today's `ReplaySource` given an invented `PACK_VERSION` 2 package. | Refuses with "Unsupported package version 2". |
+| F-2 | Today's `build_pack.mjs` and `derive_locations.mjs` given an invented live-capture directory. | Fail; no package written. |
+| F-3 | Today's `SessionStore` given invented `log.jsonl` records. | Every record rejected; empty snapshot. |
+| F-4 | The 1.3 reader given unknown major, unknown `requires` feature, and a higher minor with no unknown feature. | Refuses, refuses, opens. |
+| F-5 | The residual path LM4 (unwrapped live events into a 1.2 store) demonstrated and documented, not hidden. | Behaviour recorded in the report. |
 
-The raw samples are OpenF1-derived, so G-1 to G-4 run only on this machine; only the aggregate numbers
-appear in a report, and no sample, position or derived location is committed.
+F-1 to F-3 run unchanged 1.2 code against invented inputs; they change no code.
 
-### 4.6 Evidence
+### 4.3 Live edge and audit
 
-As in Phase 2.0: raw outputs kept privately under `data/` (git-ignored); a completion report per milestone;
-no automatic progression.
+Invented clock sequences with a known ground truth π (the simulation knows it):
+
+| ID | Check | Kind |
+|---|---|---|
+| E-1 | E never decreases; E(s) is unchanged by any record after s (prefix invariance). | Guaranteed: must always pass, under adversarial inputs |
+| E-2 | Freeze while down; reset on reconnection; stall on an empty window; establishment. | Guaranteed |
+| E-3 | Rate 0 or 1 between admitted observations; forward jumps only at admitted observations. | Guaranteed |
+| E-4 | With A3, A9 and A10 true (random delays above a floor, drift within ρ_max): E ≤ π throughout. | Conditional: must pass when its assumptions hold |
+| E-5 | Backward provider step Δ: optimism ≤ Δ and lasts ≤ W + Δ. Single stamp ahead by X ≤ J: optimism ≤ X. Stamp ahead by X > J: excluded unless confirmed by M. | Bounds of §1.4.3 |
+| E-6 | Floor rise δ: stall ≤ δ; floor fall: jump ≤ current lag. | Bounds |
+| E-7 | A-1 audit (§3.4) recomputes every `kt` of invented captures exactly. | Guaranteed |
+| E-8 | Tampering (change one `a`, one `kt`, remove a `clock` record, reorder two records, drop a `pending_expired`): the audit fails, naming the record. | Guaranteed |
+
+### 4.4 Readings, revisions, entries and pending (invented sessions)
+
+| ID | Property | Rules |
+|---|---|---|
+| T-1 | No future knowledge. | R2 |
+| T-2 | Finalised is latest (reduced-session comparison). | R3 |
+| T-3 | Every AK/AF difference attributed. | R4 |
+| T-4 | Monotone knowledge, with conflicts appearing and resolving. | R6, V13, V15 |
+| T-5 | Order independence: every permutation and duplication, **including conflicting pairs**, gives identical snapshots in both readings. No exception. | V6, R8 |
+| T-6 | Conflicts: withheld while both admitted; not before the second's `kt` in AK; sampled kinds unknown; resolved by a higher rev. | V12–V15 |
+| T-7 | Clock independence: shifting server or viewer clocks by ±30 s changes no `kt`, snapshot or freshness label. | K1, K13, K15 |
+| T-8 | Live equality: last authority snapshot per displayed cursor value equals AK. | R1, K11 |
+| T-9 | Keyframe exactness with revisions. | V10 |
+| T-10 | Pending release: `kt(released) ≥ kt(releasing record)`, `a` after it in offset order, content unchanged. | G25, L6 |
+| T-11 | Pending expiry and bounds: expired revisions never shown; counted; logged. | G30 |
+| T-12 | Entry state machine: add, withdraw, `replaces`, re-add, no-op transitions, ties at one `t`. | G16, G28 |
+| T-13 | Rows: active cars, or cars with facts; a retroactive withdrawal never hides accepted facts. | G17, G31 |
+| T-14 | Batch entry resolution independent of line order. | G32 |
+| T-15 | Viewer meeting an unknown car requests resync. | G33 |
+| T-16 | Lateness: λ computed from τ; on-time fractions in the summary equal those recomputed from the log. | K16, K17 |
+
+### 4.5 Growing-fact scenarios and mutants (invented, committed)
+
+Scenarios with expected snapshots at named moments in both readings: the eleven timelines of §9, plus a car
+retiring in the pit lane, a segment with no provider clock, hashed race-control ids, partial and refused
+backfill, and a pending revision that expires.
+
+New mutants, each of which some scenario must detect: cutoff off by D; `kt` ignored; retraction ignored;
+finalisation admitted as known; `pit_entry` never closed; provider clock ignored; schedule applied before its
+`t`; entry applied before its `t`; `replaces` ignored; conflict resolved by first arrival; pending released
+with the receipt time instead of the release time; window not reset on reconnection; clamp removed.
+
+This responds to the Phase 2.0 finding that held data cannot exercise live-only rules (the M8 limitation).
+
+### 4.6 Causal grading (2H)
+
+**Boundary scenarios, invented feeds, committed.** Each states the expected decision for every sample and the
+criterion it exercises:
+
+| # | Scenario | Exercises |
+|---|---|---|
+| CG-1 | Outlier evidence (return to course) arrives within H | Q2, QC1 |
+| CG-2 | The same evidence delayed beyond the point of decision | Q4 (held longer, never accepted early), QC1 |
+| CG-3 | A same-`t` duplicate arriving after the first was emitted | Q8, V16, QC2 |
+| CG-4 | A bad crossing found at lap start, after the lap was shown | Q5, QC2, QC3 |
+| CG-5 | Two candidate crossings near the line, the nearer arriving out of order | Q8, QC2 |
+| CG-6 | A lap-start revision corrected after decisions were made | Q9 |
+| CG-7 | An outage inside the hold window, backfill received / refused / unsupported | Q6, QC9 |
+| CG-8 | Reconnection without backfill: the first lap cannot be checked | Q7 (batch parity) |
+| CG-9 | Samples reordered within H and beyond H | Q8, M6 |
+| CG-10 | Session end during a hold | Q6 (decided as batch would with what is held) |
+| CG-11 | A grader mutant that decides before the hold, one that ignores holes, one that retracts in the live layer | QC1, QC9, Q1 (must be detected) |
+
+**Held-session replays, private and local only.** Each held session's raw position samples replayed through
+the causal grader under several invented delivery models (constant; jitter; heavy-tailed; bursts), with
+injected outages and reordering. Report M1–M8 per car and session; QC1–QC3, QC6, QC7 and QC9 must pass; QC4 and
+QC5 are reported as evidence for JP's thresholds (D12). Only aggregate numbers appear in the report; no sample,
+position or derived location is committed.
+
+### 4.7 Rule-to-test map (revised semantics)
+
+| Rules | Tests |
+|---|---|
+| E1–E10 | E-1 to E-6, V-4 (§1.4.4) |
+| K3–K19 | E-7, T-1, T-7, T-8, T-16 |
+| L1–L6 | V-3, E-7, E-8, T-10 |
+| V1–V16 | V-3, V-5, T-2, T-5, T-6, T-9 |
+| R1–R8 | T-1 to T-5, T-8, B-1 |
+| G1–G34 | §4.5 scenarios, T-10 to T-15 |
+| P1–P4 | §4.5 scenarios (outage timelines) |
+| Q1–Q9, QC1–QC9 | CG-1 to CG-11, held replays |
+| B1–B7 | B-1 to B-4, F-1 to F-5, V-1 |
 
 ---
 
-## 5. What this draft does not do
+## 5. Limitations carried forward
 
-- It does not change `JPSF.md`, `src/`, `adapters/`, `app/`, `test/` or any data format.
-- It does not start 2A's implementation step, 2B or any later milestone.
-- It does not choose a provider, set D, W or H, or assume any redistribution right.
-- It does not specify the transport, the interface or hosting.
+From this draft (§10.3 of the draft): LM1 the edge's absolute lag is unobservable; LM2 D guarantees nothing;
+LM3 attributed false acceptances are unavoidable; LM4 the residual 1.2 path; LM5 pending expiry can lose
+revisions; LM6 conflict withholding can hide a fact; LM7 parameters unmeasured.
+
+From the Phase 2.0 closure (unchanged): held-data limits and the need for synthetic scenarios (M8); map label
+placement debt (2F); the iPad hitch under observation; the unsaved release-cache logs; test hooks in the
+release build (2I).
+
+---
+
+## 6. What this revision does not do
+
+- It does not change `JPSF.md`, `src/`, `adapters/`, `app/`, `test/` or any existing data format.
+- It does not begin 2A's implementation step, 2B or any later milestone.
+- It does not choose a provider or set D, W, J, M, H or `P_max`.
+- It does not draft the Live Transport document (D15: after this specification is approved).
