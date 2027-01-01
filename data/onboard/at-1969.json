@@ -1,0 +1,38 @@
+{
+ "_about": "JP's onboard lap of Red Bull Ring (2027 car, EA Sports F1 26, Time Trial, T-cam), edited with tools/onboard/render.py. Times are seconds in the edited video: the line, then each corner's turn-in, found from the footage and checked frame by frame. The lap ends where the start-light gantry passes again. Gears: read off the wheel display, see tools/onboard/at-1969.json.",
+ "video": {
+  "hls": "media/onboard/red-bull-ring/index.m3u8",
+  "poster": "media/onboard/red-bull-ring/poster.jpg"
+ },
+ "game": "EA Sports F1 26",
+ "mode": "Time Trial",
+ "camera": "T-cam",
+ "line": [
+  4.61,
+  71.13
+ ],
+ "corners": {
+  "1": 8.05,
+  "2": 16.35,
+  "3": 22.03,
+  "4": 35.32,
+  "5": 40.31,
+  "6": 44.0,
+  "7": 49.37,
+  "8": 53.09,
+  "9": 59.65,
+  "10": 63.52
+ },
+ "gears": {
+  "1": 3,
+  "2": 7,
+  "3": 2,
+  "4": 2,
+  "5": 5,
+  "6": 5,
+  "7": 5,
+  "8": 5,
+  "9": 6,
+  "10": 4
+ }
+}

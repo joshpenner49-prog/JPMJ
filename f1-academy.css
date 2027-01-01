@@ -1,0 +1,173 @@
+/* F1 Academy section. Uses the site's own tokens (styles.css); nothing new but
+   one darker gold for small text, because --gold on ivory is 3.3:1 and fails AA
+   below large sizes. The section's own thing is the numbered plate. */
+:root { --fa-gold-text: #86621a; /* 4.98:1 on --ivory */ }
+
+.fa h2, .fa h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+.fa-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fa-gold-text); }
+.fa-small { font-family: var(--mono); font-size: 12px; color: var(--grey); line-height: 1.6; max-width: 80ch; }
+.fa-small a, .fa-last a { color: inherit; }
+.fa-lede { max-width: 60ch; font-size: 17px; line-height: 1.6; margin: 0 0 24px; }
+.fa-empty { font-size: 16px; color: var(--charcoal); border-left: 2px solid var(--gold); padding: 4px 0 4px 14px; max-width: 60ch; }
+.fa-placeholder {
+  display: inline-block; font-family: var(--mono); font-size: 13px; color: var(--red);
+  border: 1px dashed var(--red); padding: 6px 10px; margin: 6px 0;
+}
+.fa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fa-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fa-gold-text); border: 1px solid currentColor; padding: 1px 5px; vertical-align: 2px; white-space: nowrap; font-weight: 400; }
+.fa-tag.is-rookie { color: var(--charcoal); }
+.fa-disclaimer { margin-top: 48px; margin-bottom: 40px; }
+
+/* section sub-navigation */
+.fa-subnav { display: flex; flex-wrap: wrap; gap: 4px 22px; padding-top: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.fa-subnav a { color: var(--grey); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+.fa-subnav a:hover, .fa-subnav a[aria-current="page"] { color: var(--charcoal); border-color: var(--gold); }
+
+/* ---------------------------------------------------------------- the plate */
+.fa-num {
+  display: inline-grid; place-items: center; flex: none; width: 52px; height: 52px;
+  background: var(--charcoal); color: var(--ivory); border-top: 3px solid var(--gold);
+  font-family: var(--serif); font-size: 26px; line-height: 1;
+}
+.fa-num.is-flipped { background: var(--gold); color: var(--charcoal); border-top-color: var(--charcoal); }
+
+/* ---------------------------------------------------------------- hero + ring */
+.fa-hero { display: grid; gap: 32px; padding-top: 36px; padding-bottom: 8px; align-items: center; }
+.fa-hero h1 { font-size: clamp(48px, 10vw, 104px); line-height: 0.95; margin: 10px 0 18px; }
+.fa-hero .lede { max-width: 42ch; font-size: 19px; line-height: 1.55; margin: 0 0 12px; }
+.fa-hero-small { display: block; }
+.fa-hero-small h1 { font-size: clamp(40px, 8vw, 72px); }
+.fa-ring { width: 100%; max-width: 340px; display: block; margin: 0 auto; }
+.fa-seg { fill: none; stroke: var(--charcoal); stroke-width: 1.5; }
+.fa-seg.is-won { fill: var(--gold); stroke: var(--gold); }
+.fa-seg-n { font-family: var(--mono); font-size: 13px; fill: var(--grey); text-anchor: middle; dominant-baseline: middle; }
+.fa-ring-c { font-family: var(--serif); font-size: 50px; fill: var(--charcoal); text-anchor: middle; }
+.fa-ring-s { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--fa-gold-text); text-anchor: middle; }
+.fa-ring-key { list-style: none; padding: 0; margin: 18px auto 0; max-width: 340px; font-family: var(--mono); font-size: 12px; }
+.fa-ring-key li { display: grid; grid-template-columns: 2em 1fr auto; padding: 5px 0; border-bottom: 1px solid var(--rule); color: var(--grey); }
+.fa-lw { color: var(--charcoal); }
+@media (min-width: 900px) { .fa-hero { grid-template-columns: 1.15fr 1fr; gap: 56px; } }
+
+/* ---------------------------------------------------------------- sections */
+.fa-sec, .fa-next { padding-top: 40px; padding-bottom: 40px; border-top: 1px solid var(--rule); margin-top: 32px; }
+.fa-sec h2, .fa-next h2 { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; margin: 8px 0 12px; }
+
+/* next round */
+.fa-next { display: grid; gap: 24px; }
+.fa-next-map { background: var(--charcoal); border-top: 3px solid var(--gold); display: grid; place-items: center; padding: 22px; height: 240px; }
+.fa-trace { width: 100%; height: 100%; }
+.fa-trace path { fill: none; stroke: var(--ivory); stroke-width: 26; stroke-linejoin: round; }
+.fa-next-when { font-family: var(--mono); font-size: 14px; margin: 0; }
+.fa-count { font-family: var(--serif); font-size: 28px; margin: 10px 0 8px; min-height: 1.2em; }
+.fa-last { margin: 18px 0; }
+.fa-last h3, .fa-step h3, .fa-battle h3, .fa-race h3, .fa-josh h4 { font-family: var(--sans); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 8px; }
+.fa-last ul { list-style: none; padding: 0; margin: 0 0 6px; }
+.fa-last li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.fa-cta { display: inline-block; background: var(--charcoal); color: var(--ivory); text-decoration: none; padding: 12px 18px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; }
+@media (min-width: 900px) { .fa-next { grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; } .fa-next-map { height: 400px; } }
+
+/* how a weekend works */
+.fa-steps { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 28px; }
+.fa-step { border-top: 2px solid var(--charcoal); padding-top: 14px; }
+.fa-step p { margin: 0 0 12px; line-height: 1.55; }
+.fa-step-n { font-family: var(--serif); font-size: 18px; color: var(--fa-gold-text); margin-right: 6px; letter-spacing: 0; }
+.fa-mini { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.fa-mini .fa-num { width: 100%; height: auto; aspect-ratio: 1; font-size: clamp(14px, 3.6vw, 20px); border-top-width: 2px; }
+.fa-pts { font-family: var(--mono); font-size: 12px; color: var(--charcoal); }
+@media (min-width: 900px) { .fa-steps { grid-template-columns: repeat(3, 1fr); } .fa-mini .fa-num { font-size: 16px; } }
+
+/* calendar */
+.fa-cal { list-style: none; padding: 0; margin: 0 0 12px; display: grid; }
+.fa-cal-item { display: grid; grid-template-columns: 2.2em 64px 1fr; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.fa-cal-n { font-family: var(--mono); font-size: 13px; color: var(--grey); }
+.fa-cal-map { width: 64px; height: 52px; display: grid; place-items: center; }
+.fa-cal-map .fa-trace path { stroke: var(--charcoal); stroke-width: 70; }
+.fa-cal-txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.fa-cal-place { font-family: var(--serif); font-size: 24px; width: 100%; }
+.fa-cal-place a { color: inherit; }
+.fa-cal-meta { font-family: var(--mono); font-size: 12px; color: var(--grey); }
+.fa-status { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--charcoal); border: 1px solid var(--rule); padding: 1px 6px; }
+.fa-status.is-next { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+.fa-status.is-new { color: var(--fa-gold-text); border-color: currentColor; }
+@media (min-width: 900px) { .fa-cal { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
+
+/* tables */
+.fa-table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 10px; }
+.fa-table th, .fa-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--rule); }
+.fa-table tbody th { font-weight: 400; }
+.fa-table thead th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey); font-weight: 400; }
+.fa-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.fa-table caption:not(.fa-sr) { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey); padding-bottom: 4px; }
+.fa-na { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--rule) 4px 5px); }
+
+/* rookie watch */
+.fa-rooks { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; }
+.fa-rook { display: grid; grid-template-columns: 52px 1fr; gap: 16px; border-top: 2px solid var(--charcoal); padding-top: 16px; }
+.fa-rook h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 0; }
+.fa-meta { font-family: var(--mono); font-size: 12px; color: var(--grey); margin: 2px 0 8px; display: block; }
+.fa-rook-res { list-style: none; padding: 0; margin: 0 0 8px; font-family: var(--mono); font-size: 12px; }
+.fa-rook-res li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 5px 0; }
+@media (min-width: 900px) { .fa-rooks { grid-template-columns: 1fr 1fr; gap: 40px; } }
+
+/* link cards to the other pages */
+.fa-more { display: grid; gap: 16px; }
+.fa-card { display: block; text-decoration: none; color: var(--ivory); background: var(--charcoal); border-top: 3px solid var(--gold); padding: 22px; }
+.fa-card .fa-kicker { color: var(--gold); }
+.fa-card strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.2; margin-top: 6px; }
+@media (min-width: 900px) { .fa-more { grid-template-columns: 1fr 1fr; } }
+
+/* ---------------------------------------------------------------- driver files */
+.fa-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.fa-chips[hidden] { display: none; }
+.fa-chip { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; background: transparent; color: var(--charcoal); border: 1px solid var(--charcoal); padding: 9px 14px; min-height: 40px; cursor: pointer; }
+.fa-chip[aria-pressed="true"] { background: var(--charcoal); color: var(--ivory); }
+.fa-chip:focus-visible, .fa-file summary:focus-visible, .fa-cta:focus-visible, .fa-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fa-files { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.fa-file[hidden] { display: none; }
+.fa-file details { border: 1px solid var(--rule); background: var(--ivory); }
+.fa-file summary { list-style: none; display: grid; grid-template-columns: 56px 1fr 24px; gap: 14px; align-items: stretch; padding: 0 12px 0 0; cursor: pointer; min-height: 64px; }
+.fa-file summary::-webkit-details-marker { display: none; }
+.fa-file summary .fa-num { height: auto; width: 56px; }
+.fa-who { display: block; padding: 10px 0; }
+.fa-name { display: block; font-weight: 700; font-size: 17px; }
+.fa-who .fa-meta { margin: 2px 0 0; }
+.fa-open { align-self: center; }
+.fa-open::before { content: "+"; font-family: var(--mono); font-size: 22px; color: var(--charcoal); }
+details[open] .fa-open::before { content: "−"; }
+.fa-file-body { padding: 4px 16px 18px; border-top: 1px solid var(--rule); }
+.fa-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.fa-facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey); }
+.fa-facts dd { margin: 2px 0 0; font-size: 15px; }
+.fa-rec { max-width: 420px; }
+.fa-josh { margin-top: 14px; border-left: 2px solid var(--gold); padding-left: 12px; }
+@media (max-width: 520px) { .fa-facts { grid-template-columns: 1fr 1fr; } }
+
+/* F1 team map */
+.fa-tm { list-style: none; padding: 0; margin: 0 0 12px; }
+.fa-tm li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.fa-tm-team { font-weight: 700; min-width: 7.5em; }
+.fa-tm-line { height: 1px; background: repeating-linear-gradient(90deg, var(--grey) 0 2px, transparent 2px 6px); opacity: 0.6; }
+.fa-tm-who { text-align: right; display: flex; flex-wrap: wrap; gap: 4px 8px; justify-content: flex-end; align-items: baseline; }
+.fa .fa-tm-who a { color: var(--charcoal); text-decoration-color: var(--gold); font-family: var(--serif); font-size: 20px; }
+.fa-none { font-family: var(--mono); font-size: 12px; color: var(--grey); }
+
+/* team-mate battles */
+.fa-battles { display: grid; gap: 28px; }
+.fa-battle { border-top: 2px solid var(--charcoal); padding-top: 14px; }
+@media (min-width: 900px) { .fa-battles { grid-template-columns: 1fr 1fr; gap: 40px; } }
+
+/* ---------------------------------------------------------------- article + round */
+.fa-article { max-width: 720px; padding-top: 36px; }
+.fa-article h1 { font-size: clamp(40px, 8vw, 72px); line-height: 1; margin: 10px 0 16px; }
+.fa-article h2 { font-size: 30px; margin: 36px 0 10px; }
+.fa-article p { font-size: 18px; line-height: 1.65; }
+.fa-round { border-top: 0; margin-top: 0; }
+.fa-round h1 { font-size: clamp(48px, 10vw, 96px); line-height: 0.95; margin: 8px 0 12px; }
+.fa-races { display: grid; gap: 28px; }
+@media (min-width: 900px) { .fa-races { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+.fa-verdict { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.fa-verdict strong { font-family: var(--serif); font-size: 40px; font-weight: 400; }
+.fa-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fa-gold-text); }
+.fa-entry { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.fa-entry li { display: flex; align-items: center; gap: 12px; border: 1px solid var(--rule); padding-right: 10px; font-weight: 700; }
+.fa-entry .fa-num { width: 44px; height: 44px; font-size: 20px; }

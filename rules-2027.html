@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-race-week="annual">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2027 F1 rules, explained — JP Motorsport Journal</title>
+<meta name="description" content="What changes in Formula 1 for 2027: more fuel energy for the engine, a simpler cap on electric power, a bigger battery window, shorter races, faster active aero and four days of testing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The 2027 F1 rules, explained — JP Motorsport Journal">
+<meta property="og:description" content="What changes in Formula 1 for 2027: more fuel energy for the engine, a simpler cap on electric power, a bigger battery window, shorter races, faster active aero and four days of testing.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:site_name" content="JP Motorsport Journal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The 2027 F1 rules, explained — JP Motorsport Journal">
+<meta name="twitter:description" content="What changes in Formula 1 for 2027: more fuel energy for the engine, a simpler cap on electric power, a bigger battery window, shorter races, faster active aero and four days of testing.">
+<meta name="twitter:image" content="og-image.png">
+
+<link rel="icon" href="img/insignia.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#191A1C">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<!-- fonts load without blocking first paint; text shows in a size-matched fallback until they arrive -->
+<link rel="preload" href="fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="race-week.css">
+<style>
+.rg{padding-top:44px;padding-bottom:56px;max-width:980px}
+.rg-kicker{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.rg h1{font:400 clamp(44px,7vw,84px)/1 var(--serif);margin:12px 0 18px}
+.rg-lede{font:400 clamp(19px,2.2vw,23px)/1.5 var(--serif);max-width:60ch;margin:0 0 26px}
+.rg-toc{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 40px}
+.rg-toc a{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--gold);color:inherit;text-decoration:none}
+.rg-toc a:hover,.rg-toc a:focus-visible{background:var(--gold);color:#111}
+.rg-sec{margin-top:52px}
+.rg-sec>p{font:400 17px/1.65 var(--sans);max-width:66ch}
+.rg h2{font:400 clamp(28px,3.6vw,40px)/1.1 var(--serif);margin:0 0 16px;display:flex;gap:14px;align-items:baseline}
+.rg h2 span{font:600 14px var(--mono);color:var(--gold);letter-spacing:.1em}
+.rg-card{background:#191A1C;color:#ECE8E1;border-top:3px solid var(--gold);padding:24px 26px;margin-top:20px}
+.rg-card h3{font:400 26px/1.15 var(--serif);margin:0 0 10px}
+.rg-card p{font:400 16px/1.6 var(--sans);color:#d6d1c8;margin:0 0 14px}
+.rg-card b{color:#fff}
+.rg-note{font:500 12px/1.5 var(--mono)!important;color:#8f8a82!important;margin:12px 0 0!important}
+.rg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rg-grid .rg-card{margin-top:20px}
+.rg-svg{display:block;width:100%;height:auto;margin-top:8px;font:500 13px var(--mono);fill:#A29E97}
+.rg-svg .lab{font:600 14px var(--mono)}
+.rg-svg .val{font:400 22px var(--serif)}
+.rg-svg .u{font:500 13px var(--mono)}
+.rg-half{max-width:520px}
+.rg-switch{display:flex;align-items:baseline;gap:18px;margin-top:6px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#A29E97}
+.rg-switch b{font:400 34px/1 var(--serif);letter-spacing:0;text-transform:none;color:#d9b26a}
+.rg-switch b.is-old{color:#8f8a82;text-decoration:line-through;font-size:26px}
+.rg-bats{display:flex;gap:22px;margin-top:8px}
+.rg-bat{display:flex;flex-direction:column;align-items:center;gap:6px;color:#A29E97;font:500 13px var(--mono)}
+.rg-bat b{font:400 22px var(--serif);color:#ECE8E1;font-weight:400}
+.rg-bat-cell{position:relative;width:58px;height:110px;border:3px solid #6f6a62;border-radius:6px;display:flex;align-items:flex-end;padding:4px}
+.rg-bat-cell::before{content:"";position:absolute;top:-9px;left:50%;width:22px;height:6px;margin-left:-11px;background:#6f6a62;border-radius:2px 2px 0 0}
+.rg-bat-cell i{display:block;width:100%;background:#ECE8E1;border-radius:2px}
+.rg-bat.is-on .rg-bat-cell{border-color:#d9b26a}.rg-bat.is-on .rg-bat-cell::before{background:#d9b26a}
+.rg-bat.is-on i{background:#d9b26a}.rg-bat.is-on b{color:#d9b26a}
+.rg-bat.is-next{opacity:.55}
+.rg-time{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.rg-time div{border:1px solid #3a3b3f;padding:12px;display:flex;flex-direction:column;gap:4px}
+.rg-time span{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#A29E97}
+.rg-time b{font:400 22px/1.1 var(--serif);font-weight:400}
+.rg-time .is-old b{text-decoration:line-through;color:#8f8a82}
+.rg-time .is-on{border-color:#d9b26a}.rg-time .is-on b{color:#d9b26a}
+.rg-days{display:flex;gap:8px;align-items:center;margin-top:10px}
+.rg-days span{width:48px;font:600 13px var(--mono);color:#A29E97}
+.rg-days i{flex:1;font:500 11px var(--mono);font-style:normal;text-align:center;padding:12px 0;border:1px solid #3a3b3f;color:#A29E97}
+.rg-days i.is-on{background:#d9b26a;border-color:#d9b26a;color:#111}
+.rg-same{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rg-same li{border:1px solid var(--gold);padding:18px;display:flex;flex-direction:column;gap:6px}
+.rg-same b{font:400 26px/1.1 var(--serif);font-weight:400}
+.rg-same span{font:400 14px/1.45 var(--sans);opacity:.8}
+.rg-src ul{padding-left:18px;font:400 15px/1.6 var(--sans)}
+.rg-src a{color:inherit}
+@media (max-width:760px){.rg-grid,.rg-same{grid-template-columns:1fr}.rg-same{grid-template-columns:1fr 1fr}.rg-card{padding:20px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="masthead-meta">
+      <span>EST. 2026</span>
+      <span>SEASON 2026 · ALL 23 ROUNDS COMPLETE · SEE YOU IN 2027</span>
+    </div>
+    <a href="index.html" class="masthead-brand">
+      <span class="masthead-insignia"><span data-insignia data-size="64" data-theme="light" data-decorative><img src="img/insignia.svg" alt="" width="64" height="64"></span></span>
+      <span class="masthead-wordmark">JP Motorsport Journal</span>
+    </a>
+    <nav class="masthead-nav" aria-label="Primary">
+      <ul>
+        <li><a href="season-2027.html">2027 Season</a></li>
+        <li><a href="archive.html">Archive</a></li>
+        <li><a href="standings.html">Standings</a></li>
+        <li><a href="drivers.html">Drivers</a></li>
+        <li><a href="f1-academy.html">F1 Academy</a></li>
+        <li><a href="verdict.html">The Verdict</a></li>
+        <li><a href="lightsout.html">Lights Out</a></li>
+        <li><a href="raceday.html">JP Race Day</a></li>
+        <li class="nav-search"><a href="search.html">Search</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <article class="rg wrap" aria-labelledby="rg-h">
+    <div class="rg-kicker">The rules · 2027</div>
+    <h1 id="rg-h">What changes in 2027</h1>
+    <p class="rg-lede">2026 brought all-new cars and engines. For 2027 the FIA keeps that formula, but rebalances
+      the power unit towards the engine and away from the battery, shortens the races and tidies up the rest.
+      Here is every change that matters, and what stays the same.</p>
+
+    <nav class="rg-toc" aria-label="On this page">
+      <a href="#power">Power unit</a><a href="#aero">Aero</a><a href="#race">Race weekend</a><a href="#same">What stays</a><a href="#next">2028</a><a href="#sources">Sources</a>
+    </nav>
+
+    <section class="rg-sec" id="power" aria-labelledby="power-h">
+      <h2 id="power-h"><span>01</span>Power unit: more engine, less battery</h2>
+      <p>The 2026 cars ask a lot of the battery, and drivers spent much of the lap managing energy.
+        F1 says the 2027 package is meant to address "energy management and fuel energy flow" and to
+        "make Qualifying more flat-out". In May the FIA described the aim as roughly 50 kW more from the
+        engine and 50 kW less from the battery. Here is how the final rules do it.</p>
+
+      <div class="rg-card">
+        <h3>The engine gets more fuel energy</h3>
+        <p>The fuel energy the engine may burn rises by 5%, so it can make more power. It goes up again in 2028.</p>
+        <div class="rg-half"><svg class="rg-svg" viewBox="0 0 360 142" role="img" aria-label="Maximum fuel energy flow: 3000 MJ/h in 2026, 3150 in 2027, 3400 in 2028"><text class="lab" x="0" y="28" fill="#ECE8E1">2026</text><rect x="52" y="10" width="180.0" height="26" fill="#ECE8E1" opacity="1"/><text class="val" x="242.0" y="31" fill="#ECE8E1">3000<tspan class="u"> MJ/h</tspan></text><text class="lab" x="0" y="74" fill="#d9b26a">2027</text><rect x="52" y="56" width="189.0" height="26" fill="#d9b26a" opacity="1"/><text class="val" x="251.0" y="77" fill="#d9b26a">3150<tspan class="u"> MJ/h</tspan></text><text class="lab" x="0" y="120" fill="#6f6a62">2028</text><rect x="52" y="102" width="204.0" height="26" fill="#6f6a62" opacity="0.55"/><text class="val" x="266.0" y="123" fill="#6f6a62">3400<tspan class="u"> MJ/h</tspan></text></svg></div>
+        <p class="rg-note">Maximum fuel energy flow, Article C5.2.3. 2028 is already approved.</p>
+      </div>
+
+      <div class="rg-card">
+        <h3>A new cap on electric power</h3>
+        <p>In 2026 the electric motor could give up to 350 kW in normal running, and Overtake, the boost a driver
+          gets when close to the car ahead, mainly let it keep that power to a higher top speed. For 2027 the normal limit
+          drops to <b>300 kW</b> while Overtake stays at <b>350 kW</b>, so the boost becomes a clear 50 kW step.
+          As before, electric power fades away at very high speed; for 2027 those speed curves sit in a separate
+          FIA document rather than the rulebook. On some sectors the FIA names at each circuit, a lower 250 kW
+          limit can apply.</p>
+        <div class="rg-half"><svg class="rg-svg" viewBox="0 0 460 250" role="img" aria-label="Most electric power to drive the car, in kW: normal running 350 in 2026 and 300 in 2027; with Overtake 350 in both years"><line x1="10" x2="450" y1="196" y2="196" stroke="#3a3b3f" stroke-width="2"/><rect x="32.0" y="47.2" width="80" height="148.8" fill="#A29E97" opacity="0.6"/><text class="val" x="72.0" y="37.2" text-anchor="middle" fill="#A29E97">350</text><text x="72.0" y="216" text-anchor="middle" fill="#A29E97">2026</text><rect x="128.0" y="68.5" width="80" height="127.5" fill="#d9b26a" opacity="1"/><text class="val" x="168.0" y="58.5" text-anchor="middle" fill="#d9b26a">300</text><text x="168.0" y="216" text-anchor="middle" fill="#d9b26a">2027</text><text class="lab" x="120.0" y="242" text-anchor="middle" fill="#ECE8E1">Normal</text><rect x="252.0" y="47.2" width="80" height="148.8" fill="#A29E97" opacity="0.6"/><text class="val" x="292.0" y="37.2" text-anchor="middle" fill="#A29E97">350</text><text x="292.0" y="216" text-anchor="middle" fill="#A29E97">2026</text><rect x="348.0" y="47.2" width="80" height="148.8" fill="#d9b26a" opacity="1"/><text class="val" x="388.0" y="37.2" text-anchor="middle" fill="#d9b26a">350</text><text x="388.0" y="216" text-anchor="middle" fill="#d9b26a">2027</text><text class="lab" x="340.0" y="242" text-anchor="middle" fill="#ECE8E1">Overtake on</text></svg></div>
+        <p class="rg-note">Most electric power to drive the car, in kW. Articles C5.2.7 and C5.2.8.</p>
+      </div>
+
+      <div class="rg-grid">
+        <div class="rg-card">
+          <h3>A bigger battery window</h3>
+          <p>The battery can swing through more charge between full and empty, so there is more energy to play with each lap.</p>
+          <div class="rg-bats" role="img" aria-label="Usable battery window: 4.0 MJ in 2026, 4.5 MJ in 2027, 5.0 MJ in 2028"><div class="rg-bat"><div class="rg-bat-cell"><i style="height:80%"></i></div><b>4.0 MJ</b><span>2026</span></div><div class="rg-bat is-on"><div class="rg-bat-cell"><i style="height:90%"></i></div><b>4.5 MJ</b><span>2027</span></div><div class="rg-bat is-next"><div class="rg-bat-cell"><i style="height:100%"></i></div><b>5.0 MJ</b><span>2028</span></div></div>
+          <p class="rg-note">Usable state-of-charge window, Article C5.2.9. 2028 is already approved.</p>
+        </div>
+        <div class="rg-card">
+          <h3>More headroom for the motor</h3>
+          <p>The motor's absolute limit rises from <b>350 kW to 375 kW</b> (400 kW in 2028). Power to drive the car is still
+            capped at 350 kW, which means the extra headroom can only be used when recovering energy. The 8.5 MJ limit on energy recovered per lap stays.</p>
+          <svg class="rg-svg" viewBox="0 0 360 142" role="img" aria-label="Absolute MGU-K power: 350 kW in 2026, 375 in 2027, 400 in 2028"><text class="lab" x="0" y="28" fill="#ECE8E1">2026</text><rect x="52" y="10" width="178.5" height="26" fill="#ECE8E1" opacity="1"/><text class="val" x="240.5" y="31" fill="#ECE8E1">350<tspan class="u"> kW</tspan></text><text class="lab" x="0" y="74" fill="#d9b26a">2027</text><rect x="52" y="56" width="191.2" height="26" fill="#d9b26a" opacity="1"/><text class="val" x="253.2" y="77" fill="#d9b26a">375<tspan class="u"> kW</tspan></text><text class="lab" x="0" y="120" fill="#6f6a62">2028</text><rect x="52" y="102" width="204.0" height="26" fill="#6f6a62" opacity="0.55"/><text class="val" x="266.0" y="123" fill="#6f6a62">400<tspan class="u"> kW</tspan></text></svg>
+          <p class="rg-note">Articles C5.2.7 and C5.2.10.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rg-sec" id="aero" aria-labelledby="aero-h">
+      <h2 id="aero-h"><span>02</span>Aero: same idea, quicker wings</h2>
+      <p>Active aerodynamics stays. On the straights the front and rear wings flatten into <b>Straight Mode</b>
+        to cut drag, and they go back to <b>Corner Mode</b> for grip in the corners. For 2027 both wings must make the
+        switch in 0.3 seconds instead of 0.4. Otherwise the aero changes are small details, such as how the front
+        wing is mounted and bits of floor bodywork, rather than a new concept.</p>
+      <div class="rg-card"><svg class="rg-svg" viewBox="0 0 640 150" role="img" aria-label="Wing flaps: steep in Corner Mode, flat in Straight Mode"><path d="M14 92 q70 -12 140 -4 l0 8 q-70 -3 -140 8z" fill="#ECE8E1"/><rect x="0" y="-4.5" width="74" height="9" rx="4.5" fill="#A29E97" transform="translate(150.0 86.0) rotate(-26)"/><rect x="0" y="-4.5" width="56" height="9" rx="4.5" fill="#A29E97" transform="translate(209.3 54.1) rotate(-48)"/><text class="lab" x="14" y="136" fill="#ECE8E1">Corner Mode · more grip</text><text class="val" x="320" y="80" fill="#d9b26a" text-anchor="middle">→</text><path d="M370 92 q70 -12 140 -4 l0 8 q-70 -3 -140 8z" fill="#ECE8E1"/><rect x="0" y="-4.5" width="74" height="9" rx="4.5" fill="#d9b26a" transform="translate(506.0 86.0) rotate(-6)"/><rect x="0" y="-4.5" width="56" height="9" rx="4.5" fill="#d9b26a" transform="translate(571.6 76.1) rotate(-10)"/><text class="lab" x="370" y="136" fill="#d9b26a">Straight Mode · less drag</text></svg><div class="rg-switch"><span>Time allowed to switch</span><b class="is-old">0.4 s</b><b>0.3 s</b></div><p class="rg-note">Mode switching time, Articles C3.10 (front wing) and C3.11 (rear wing). Drawing simplified.</p></div>
+    </section>
+
+    <section class="rg-sec" id="race" aria-labelledby="race-h">
+      <h2 id="race-h"><span>03</span>Race weekend</h2>
+      <div class="rg-grid">
+        <div class="rg-card">
+          <h3>Shorter races</h3>
+          <p>In line with the higher fuel flow, Grands Prix get shorter: the fewest laps that make more than 290 km, down from 305 km.
+            F1 says that is two or three laps fewer. Monaco stays at 260 km.</p>
+          <svg class="rg-svg" viewBox="0 0 360 96" role="img" aria-label="Race distance: 305 km in 2026, 290 km in 2027"><text class="lab" x="0" y="28" fill="#ECE8E1">2026</text><rect x="52" y="10" width="204.0" height="26" fill="#ECE8E1" opacity="1"/><text class="val" x="266.0" y="31" fill="#ECE8E1">305<tspan class="u"> km</tspan></text><text class="lab" x="0" y="74" fill="#d9b26a">2027</text><rect x="52" y="56" width="194.0" height="26" fill="#d9b26a" opacity="1"/><text class="val" x="256.0" y="77" fill="#d9b26a">290<tspan class="u"> km</tspan></text></svg>
+          <p class="rg-note">Article B2.5.2.</p>
+        </div>
+        <div class="rg-card">
+          <h3>Rain-hit races</h3>
+          <p>The two-hour limit on racing stays. The old cap of three hours from start to finish, stoppages included,
+            goes. Instead each race has a fixed <b>cut-off time</b>, which F1 says gives fans the best chance of
+            seeing a full race when there are disruptions. Interrupted practice sessions can also be extended more easily.</p>
+          <div class="rg-time" role="img" aria-label="Two hours of racing, and a fixed cut-off time in place of the three-hour cap">
+            <div><span>Racing</span><b>2 h</b></div><div class="is-old"><span>3-hour cap</span><b>Gone</b></div><div class="is-on"><span>New</span><b>Cut-off time</b></div>
+          </div>
+          <p class="rg-note">Article B2.5.3, and the F1 Commission, 21 September 2026.</p>
+        </div>
+        <div class="rg-card">
+          <h3>One more day of testing</h3>
+          <p>Pre-season testing goes from three days to four, which F1 puts down to how complex these cars are.</p>
+          <div class="rg-days"><span>2026</span><i class="">Day 1</i><i class="">Day 2</i><i class="">Day 3</i></div><div class="rg-days"><span>2027</span><i class="is-on">Day 1</i><i class="is-on">Day 2</i><i class="is-on">Day 3</i><i class="is-on">Day 4</i></div>
+          <p class="rg-note">World Motor Sport Council, 23 June 2026.</p>
+        </div>
+        <div class="rg-card">
+          <h3>Gearboxes</h3>
+          <p>Gearbox homologation, the rule that locks a gearbox design in place, is removed for 2027.
+            F1 says this preserves suppliers' freedom to develop them.</p>
+          <p class="rg-note">F1 Commission, 21 September 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rg-sec" id="same" aria-labelledby="same-h">
+      <h2 id="same-h"><span>04</span>What stays the same</h2>
+      <ul class="rg-same">
+        <li><b>724 kg</b><span>Minimum weight before tyres (726 kg in qualifying)</span></li>
+        <li><b>3400 mm</b><span>Maximum wheelbase</span></li>
+        <li><b>Active aero</b><span>Corner Mode and Straight Mode on both wings</span></li>
+        <li><b>Overtake</b><span>Extra electric power when close to the car ahead</span></li>
+        <li><b>Sustainable fuel</b><span>Fuel made only from advanced sustainable components</span></li>
+        <li><b>8.5 MJ</b><span>Most energy the battery can recover per lap</span></li>
+      </ul>
+    </section>
+
+    <section class="rg-sec" id="next" aria-labelledby="next-h">
+      <h2 id="next-h"><span>05</span>Already set for 2028</h2>
+      <p>The second step of the rebalance is already in the rulebook: fuel energy flow rises to 3400 MJ/h, the motor's
+        absolute limit to 400 kW and the battery window to 5.0 MJ, with turbochargers allowed a little more boost.</p>
+    </section>
+
+    <section class="rg-sec rg-src" id="sources" aria-labelledby="src-h">
+      <h2 id="src-h">Sources</h2>
+      <ul>
+        <li><a href="https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_c_technical_-_iss_05_-_2026-12-10.pdf" rel="noopener">FIA 2027 F1 Regulations, Section C (Technical), Issue 05, 10 December 2026</a></li>
+        <li><a href="https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_b_sporting_-_iss_02_-_2026-12-10.pdf" rel="noopener">FIA 2027 F1 Regulations, Section B (Sporting), Issue 02, 10 December 2026</a></li>
+        <li><a href="https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_21_-_2026-10-19.pdf" rel="noopener">FIA 2026 F1 Regulations, Section C (Technical), Issue 21</a>, for the 2026 figures</li>
+        <li><a href="https://www.formula1.com/en/latest/article/proposals-agreed-in-principle-for-further-evolutionary-changes-to-2026-regulations.2nNLMoEsoD8JYt9rb8zcJB" rel="noopener">Formula 1: proposals agreed in principle (8 May 2026)</a></li>
+        <li><a href="https://www.formula1.com/en/latest/article/agreement-reached-on-proposed-f1-regulatory-changes-for-2027-and-2028.dlv3dZcWoXsXGbhw2WWyb" rel="noopener">Formula 1: agreement reached on changes for 2027 and 2028 (10 June 2026)</a></li>
+        <li><a href="https://www.formula1.com/en/latest/article/various-2027-regulation-tweaks-agreed-during-latest-f1-commission-meeting.4eu25WswZmTMpSfh13eE9A" rel="noopener">Formula 1: various 2027 tweaks agreed (2 June 2026)</a></li>
+        <li><a href="https://www.formula1.com/en/latest/article/fias-wmsc-ratifies-f1-regulatory-changes-for-2027-and-2028.ACyRcPvBKo8LRiOleCSJU" rel="noopener">Formula 1: WMSC ratifies changes for 2027 and 2028 (23 June 2026)</a></li>
+        <li><a href="https://www.formula1.com/en/latest/article/regulatory-changes-for-2026-and-2027-agreed-at-latest-f1-commission-meeting.2wFfaMinLUT40dRVw3FeCC" rel="noopener">Formula 1: F1 Commission, race distance and rain rules (21 September 2026)</a></li>
+      </ul>
+      <p class="rg-note">Simplified for readers. The FIA rulebook is the final word. Checked 31 December 2026.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-wordmark">JP Motorsport Journal</a>
+      <p class="footer-tagline">Breaking news, deep-dive race recaps, and the strategy calls that decide championships — from the paddock to your feed. Written by one person who watches every session.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="#" data-cookie-settings>Cookie choices</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-meta">
+    <span>EST. 2026 · © 2027 JP MOTORSPORT JOURNAL</span>
+    <a href="mailto:joshpenner49@gmail.com">joshpenner49@gmail.com</a>
+    <span>LAST UPDATED DEC 6, 2026</span>
+  </div>
+  <div class="wrap footer-legal">
+    <p>Some links on this site may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
+    <p>Circuit outlines from <a href="https://github.com/bacinger/f1-circuits">f1-circuits</a> by Tomislav Bacinger (<a href="licenses/f1-circuits-LICENSE">MIT</a>). Results and driver statistics from <a href="https://github.com/f1db/f1db">f1db</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="js/precision-mark.js" defer></script>
+<script src="analytics.js" defer></script>
+</body>
+</html>
