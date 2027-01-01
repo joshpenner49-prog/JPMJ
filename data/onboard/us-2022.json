@@ -1,0 +1,56 @@
+{
+ "_about": "JP's onboard lap of Miami (2027 car, EA Sports F1 26, Time Trial, T-cam), edited with tools/onboard/render.py. Times are seconds in the edited video: the line, then each corner's turn-in, found from the footage and checked frame by frame. The lap ends where the frame matches the start frame. Gears: read off the wheel and JP's, see tools/onboard/us-2022.json.",
+ "video": {
+  "hls": "media/onboard/miami/index.m3u8",
+  "poster": "media/onboard/miami/poster.jpg"
+ },
+ "game": "EA Sports F1 26",
+ "mode": "Time Trial",
+ "camera": "T-cam",
+ "line": [
+  3.2,
+  92.1
+ ],
+ "corners": {
+  "1": 8.0,
+  "2": 11.3,
+  "3": 13.0,
+  "4": 20.3,
+  "5": 22.4,
+  "6": 24.9,
+  "7": 27.5,
+  "8": 29.8,
+  "9": 37.2,
+  "10": 39.9,
+  "11": 49.6,
+  "12": 52.6,
+  "13": 56.6,
+  "14": 59.0,
+  "15": 60.4,
+  "16": 62.6,
+  "17": 81.8,
+  "18": 86.5,
+  "19": 88.9
+ },
+ "gears": {
+  "1": 2,
+  "2": 3,
+  "3": 4,
+  "4": 6,
+  "5": 5,
+  "6": 5,
+  "7": 4,
+  "8": 3,
+  "9": 7,
+  "10": 8,
+  "11": 2,
+  "12": 2,
+  "13": 3,
+  "14": 2,
+  "15": 2,
+  "16": 2,
+  "17": 2,
+  "18": 4,
+  "19": 6
+ }
+}

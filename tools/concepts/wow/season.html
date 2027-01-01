@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The season in one line · JPMJ concept</title>
+<meta name="claude:search" content="A concept page for a motorsport journal's season guide: one glowing gold line morphs from circuit to circuit through all 24 rounds of the 2027 calendar as you scroll, with the round, race name, date and track facts set large beside it. A timeline along the bottom jumps to any round. Dark and cinematic.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#08070a}
+#bg{position:fixed;inset:0;transition:background 1.2s}
+#scroll{position:relative}
+.view{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding:0 5vw}
+@media(max-width:860px){.view{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;padding-top:70px}}
+.info{position:relative;z-index:2}
+.rnd{font:400 clamp(110px,19vw,300px)/.78 var(--serif);color:transparent;-webkit-text-stroke:1.2px rgba(217,178,106,.55);letter-spacing:-.04em}
+.gp{margin:22px 0 6px;font:400 clamp(32px,4.4vw,64px)/1 var(--serif);color:var(--champ)}
+.circ{color:var(--dim);font-size:17px}
+.facts{display:flex;gap:30px;margin-top:26px;flex-wrap:wrap}
+.facts div{font:500 12px/1.5 var(--mono);letter-spacing:.12em;color:var(--dim)}
+.facts b{display:block;font:400 34px/1 var(--serif);letter-spacing:0;color:var(--ink)}
+.when{margin-top:26px;font:500 13px var(--mono);letter-spacing:.16em;color:var(--gold)}
+.swap{transition:opacity .35s,transform .35s}
+.swap.out{opacity:0;transform:translateY(12px)}
+.cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.rnd{font-size:96px}.facts{gap:20px}.facts b{font-size:26px}.cta{display:none}}
+.art{position:relative;height:min(82vh,780px)}
+@media(max-width:860px){.art{height:auto;aspect-ratio:1}}
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#glow{fill:none;stroke:var(--gold);stroke-width:16;opacity:.16;filter:blur(10px)}
+#line{fill:none;stroke:url(#gr);stroke-width:3;stroke-linejoin:round}
+#comet{fill:#fff;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px var(--gold))}
+#tail{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.9}
+.rail{position:fixed;left:5vw;right:5vw;bottom:26px;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;z-index:3}
+.rail button{height:44px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.rail button i{display:block;width:100%;height:4px;background:#2c2820;border-radius:2px;transition:background .3s,height .3s}
+.rail button.on i{background:var(--gold);height:10px}
+.rail button.past i{background:#6b5a37}
+.mon{position:fixed;left:5vw;right:5vw;bottom:72px;display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.14em;color:var(--faint);z-index:3}
+.hint{position:fixed;right:5vw;top:22px;font:500 12px var(--mono);letter-spacing:.14em;color:var(--dim);z-index:3}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← All concepts</a>
+<div id="bg"></div>
+<div class="hint" id="hint">SCROLL THROUGH THE SEASON ↓</div>
+<div class="view">
+  <div class="info">
+    <div class="swap" id="sw">
+      <div class="rnd" id="rnd">01</div>
+      <div class="gp" id="gp"></div>
+      <div class="circ" id="circ"></div>
+      <div class="facts" id="facts"></div>
+      <div class="when" id="when"></div>
+    </div>
+    <div class="cta"><a class="btn" id="guide" href="#">Open the circuit guide</a><a class="btn ghost" href="#">Race-week notes</a></div>
+  </div>
+  <div class="art">
+    <svg viewBox="-120 -120 240 240" aria-label="Outline of the circuit for this round">
+      <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfaa"/><stop offset=".5" stop-color="#d9b26a"/><stop offset="1" stop-color="#a8792d"/></linearGradient></defs>
+      <path id="glow"/><path id="line"/><path id="tail"/><circle id="comet" r="2.6"/>
+    </svg>
+  </div>
+</div>
+<div class="mon"><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span></div>
+<nav class="rail" id="rail" aria-label="Rounds"></nav>
+<div id="scroll"></div>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const night = new Set(["Bahrain", "Jeddah", "Marina Bay", "Las Vegas", "Lusail", "Yas Marina"]);
+  const tint = (o) => night.has(o.loc) ? "radial-gradient(120% 90% at 70% 50%,#14182b 0%,#08070a 60%)"
+    : ["Silverstone", "Spa-Francorchamps", "Spielberg", "Montréal", "Budapest", "Monza", "Suzuka", "Shanghai", "São Paulo"].includes(o.loc)
+      ? "radial-gradient(120% 90% at 70% 50%,#121a14 0%,#08070a 60%)" : "radial-gradient(120% 90% at 70% 50%,#22180d 0%,#08070a 60%)";
+  const fmt = (a, b) => { const o = { day: "numeric", month: "short" }, A = new Date(a + "T12:00"), B = new Date(b + "T12:00");
+    return (A.toLocaleDateString("en-GB", o) + " – " + B.toLocaleDateString("en-GB", o)).toUpperCase() + " 2027"; };
+
+  fetch("assets/season.json").then((r) => r.json()).then((S) => {
+    const N = S[0].pts.length / 2;
+    // each outline as points, shifted so neighbouring rounds line up and the morph never twists
+    const R = S.map((o) => { const p = []; for (let i = 0; i < o.pts.length; i += 2) p.push([o.pts[i] * 100, -o.pts[i + 1] * 100]); return p; });
+    for (let k = 1; k < R.length; k++) {
+      let best = 0, bd = Infinity;
+      for (let s = 0; s < N; s += 2) { let d = 0; for (let i = 0; i < N; i += 4) { const a = R[k - 1][i], b = R[k][(i + s) % N]; d += (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2; } if (d < bd) { bd = d; best = s; } }
+      R[k] = R[k].map((_, i) => R[k][(i + best) % N]);
+    }
+    $("#scroll").style.height = S.length * 90 + 10 + "vh";
+    $("#rail").innerHTML = S.map((o, i) => `<button data-i="${i}" aria-label="Round ${o.r}: ${o.gp}"><i></i></button>`).join("");
+    $("#rail").onclick = (e) => { const b = e.target.closest("button"); if (b) scrollTo({ top: (+b.dataset.i / (S.length - 1)) * (document.documentElement.scrollHeight - innerHeight), behavior: "smooth" }); };
+
+    let cur = -1, pos = 0, target = 0, phase = 0;
+    const smooth = (x) => x * x * (3 - 2 * x);
+    function show(i) {
+      if (i === cur) return; cur = i; const o = S[i], sw = $("#sw");
+      sw.classList.add("out");
+      setTimeout(() => {
+        $("#rnd").textContent = String(o.r).padStart(2, "0"); $("#gp").textContent = o.gp;
+        $("#circ").textContent = o.circuit + " · " + o.loc;
+        $("#facts").innerHTML = [["LENGTH", o.km + " km"], ["CORNERS", o.turns], ["LAPS", o.laps]].filter((f) => f[1]).map((f) => `<div>${f[0]}<b>${f[1]}</b></div>`).join("");
+        $("#when").textContent = fmt(o.date, o.end);
+        $("#guide").style.visibility = o.guide ? "visible" : "hidden";
+        sw.classList.remove("out");
+      }, 220);
+      $("#bg").style.background = tint(o);
+      [...$("#rail").children].forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("past", k < i); });
+    }
+    addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      target = (scrollY / max) * (S.length - 1); $("#hint").style.opacity = scrollY > 40 ? 0 : 1;
+    }, { passive: true });
+
+    function frame(ts) {
+      pos += (target - pos) * 0.12;
+      const k = Math.min(S.length - 2, Math.floor(pos)), f = pos - k;
+      const m = smooth(Math.min(1, Math.max(0, (f - 0.3) / 0.4)));    // hold, morph, hold
+      const A = R[k], B = R[k + 1];
+      const P = A.map((a, i) => [a[0] + (B[i][0] - a[0]) * m, a[1] + (B[i][1] - a[1]) * m]);
+      const d = "M" + P.map((p) => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L") + "Z";
+      $("#line").setAttribute("d", d); $("#glow").setAttribute("d", d);
+      show(m > 0.5 ? k + 1 : k);
+      // a comet runs round the lap
+      phase = (phase + 0.0028) % 1; const h = Math.floor(phase * N), tl = [];
+      for (let j = 18; j >= 0; j--) tl.push(P[(h - j + N) % N]);
+      $("#tail").setAttribute("d", "M" + tl.map((p) => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L"));
+      $("#comet").setAttribute("cx", P[h][0]); $("#comet").setAttribute("cy", P[h][1]);
+      requestAnimationFrame(frame);
+    }
+    show(0); requestAnimationFrame(frame);
+  });
+}
+</script>
+</body>
+</html>

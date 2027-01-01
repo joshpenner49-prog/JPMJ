@@ -1,0 +1,524 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 5,
+  "rounds_total": 23,
+  "grand_prix": "Canadian Grand Prix",
+  "circuit_name": "Circuit Gilles Villeneuve",
+  "race_date": "Sunday 24 May 2026",
+  "race_date_iso": "2026-05-24",
+  "race_time": "16:00",
+  "race_laps": 70,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "4.361 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "70",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "305.270 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "14, clockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "1978",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2002 layout)",
+        "value": "1:13.078 (2019)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 4361,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": null,
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, Turns 7 to 8, Turns 9 to 10, and Turns 11 to 13 along the back straight. Overtake detection is just before Turn 13, with activation at the exit of Turn 14.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 4170,
+        "to_m": 380
+      },
+      {
+        "name": "Turns 7 to 8",
+        "from_m": 1530,
+        "to_m": 1990
+      },
+      {
+        "name": "Turns 9 to 10",
+        "from_m": 2250,
+        "to_m": 2850
+      },
+      {
+        "name": "Turns 11 to 13",
+        "from_m": 3000,
+        "to_m": 4040
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4050
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 10.3,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "10",
+        "at": 66.5,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "13",
+        "at": 94.0,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 10 and 13 placed on the official outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turn 10 hairpin",
+        "text": "The slowest corner of the lap, at the end of a Straight Mode zone, and a classic passing spot.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The back straight",
+        "text": "From the hairpin to the final chicane: the longest run on the lap, with the Overtake detection point at its end.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Final chicane",
+        "text": "Turns 13 and 14, with the Wall of Champions on the exit. Hit the kerb too hard and the wall is waiting.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 24 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "A stop-start lap of straights and chicanes: heavy braking, hard acceleration and a lot of energy recovered under braking.",
+    "dek": "Fourteen corners on Île Notre-Dame: long straights, tight chicanes and a hairpin, ending at the Wall of Champions."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 24 s",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 24 s",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 24 s",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "24.1 s in 2023, 24.7 s in 2024, 23.6 s in 2025",
+    "history": [
+      {
+        "year": 2023,
+        "pattern": "Mostly two stops",
+        "detail": "Six stopped twice of the top 10, four stopped once",
+        "kind": "measured"
+      },
+      {
+        "year": 2024,
+        "pattern": "Mostly two stops",
+        "detail": "Seven stopped twice of the top 10, two stopped three times, one stopped once",
+        "kind": "measured"
+      },
+      {
+        "year": 2025,
+        "pattern": "Mostly two stops",
+        "detail": "Six stopped twice of the top 10, three stopped once, one stopped three times",
+        "kind": "measured"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Montreal was 24.1 s in 2023, 24.7 s in 2024, 23.6 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Two stops have been the most common race here in each of the last three years, helped by Safety Cars and changing weather.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli's dry-race view: one stop, medium to hard, stopping between laps 21 and 27. Soft to hard stops between laps 17 and 23, and a reverse plan, hard to medium, stops between laps 38 and 44.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Pirelli's quickest",
+          "sequence": [
+            "M",
+            "H"
+          ],
+          "note": "Stop between laps 21 and 27."
+        },
+        {
+          "label": "One stop",
+          "tag": "Alternative",
+          "sequence": [
+            "S",
+            "H"
+          ],
+          "note": "Stop between laps 17 and 23."
+        },
+        {
+          "label": "One stop",
+          "tag": "Reverse",
+          "sequence": [
+            "H",
+            "M"
+          ],
+          "note": "Stop between laps 38 and 44."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli strategy guide, as published by Formula1.com; dry race assumed."
+    },
+    "one_vs_two": "Pirelli's plan assumes a dry race. Rain, and the Safety Cars Montreal often brings, could turn it into a two-stop race or a wet one.",
+    "pit_window": "Pirelli's window for medium to hard: laps 21 to 27.",
+    "neutralisation": "The walls are close all the way round, and Safety Cars are common here. One inside the window makes a stop cheap for everyone.",
+    "what_to_watch": [
+      "The weather. The biggest strategy question of the day.",
+      "Russell vs Antonelli from the front row, 18 points apart.",
+      "Hamilton from fifth, chasing an eighth Montreal win."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 2,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 3,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 4,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 5,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 6,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 7,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 8,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 9,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 10,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 11,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 12,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 13,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 14,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 15,
+        "driver": "Carlos Sainz",
+        "team": "Williams"
+      },
+      {
+        "pos": 16,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 17,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 18,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 19,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 20,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 21,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": "PL",
+        "driver": "Lance Stroll",
+        "team": "Aston Martin",
+        "note": "pit lane"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Lance Stroll starts from the pit lane. Pole: Russell, 1:12.578.",
+    "schedule": [
+      {
+        "day": "Fri 22 May",
+        "session": "Practice 1",
+        "time": "12:30"
+      },
+      {
+        "day": "Fri 22 May",
+        "session": "Sprint Qualifying",
+        "time": "16:30"
+      },
+      {
+        "day": "Sat 23 May",
+        "session": "Sprint (23 laps)",
+        "time": "12:00"
+      },
+      {
+        "day": "Sat 23 May",
+        "session": "Qualifying",
+        "time": "16:00"
+      },
+      {
+        "day": "Sun 24 May",
+        "session": "Grand Prix (70 laps)",
+        "time": "16:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 106, Russell 88."
+      },
+      {
+        "title": "Third",
+        "text": "Leclerc 63, Norris 58, Hamilton 54."
+      },
+      {
+        "title": "Constructors",
+        "text": "Ferrari 117, McLaren 106."
+      }
+    ],
+    "five_things": [
+      "Russell from pole after winning the Sprint.",
+      "Antonelli going for a fourth win in a row.",
+      "McLaren's Norris and Piastri on the second row.",
+      "Hamilton's chance at an eighth Montreal win.",
+      "Stroll from the pit lane."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-canadian-grand-prix.2Olo6kVcWh1n3FfU0OancF"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy guide: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/pirelli-strategy-guide-what-are-the-possible-race-strategies-for-the.3Bb5DCdyBrWO26cAVsvRdD"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-circuit-gilles-villeneuve.5RUqO9YE80jmCiuODWNX9g"
+    },
+    "rain": {
+      "label": "Rain forecast: F1Technical",
+      "url": "https://www.f1technical.net/news/28554"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "short_name": "Canadian GP",
+  "slug": "canada",
+  "circuit_id": "ca-1978",
+  "location": "Montreal",
+  "timezone_label": "EDT (UTC−4), local time in Montreal",
+  "tz_abbr": "EDT",
+  "filename": "JP-Race-Day-Canadian-GP-2026.pdf",
+  "cover": {
+    "headline": "Russell strikes back",
+    "standfirst": "Last year's winner here takes pole and the Sprint. Antonelli has won three in a row; Hamilton starts fifth, one win from a record of his own.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "George Russell took pole with a 1:12.578, 0.068 seconds ahead of Kimi Antonelli, and won Saturday's Sprint. Antonelli has won the last three races and leads Russell by 18 points. The first Canadian Grand Prix with a Sprint is 70 laps on Sunday at 4pm, with rain forecast.",
+  "storylines": [
+    {
+      "title": "Eighteen points",
+      "text": "Antonelli 106, Russell 88. Antonelli has won China, Japan and Miami; Russell has pole and the Sprint this weekend, and won here last year.",
+      "kind": "verified"
+    },
+    {
+      "title": "Hamilton's record",
+      "text": "Hamilton and Michael Schumacher have won seven times each in Montreal. An eighth would be a record of his own. He starts fifth.",
+      "kind": "verified"
+    },
+    {
+      "title": "Rain",
+      "text": "Forecasts gave around a 60% chance of rain during the race, which would make Pirelli's dry plan irrelevant.",
+      "kind": "estimate",
+      "basis": "Pre-race forecasts as reported."
+    }
+  ]
+}

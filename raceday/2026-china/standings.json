@@ -1,0 +1,161 @@
+{
+  "season": 2026,
+  "after_round": 1,
+  "rounds_total": 23,
+  "drivers": [
+    {
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 33
+    },
+    {
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "points": 22
+    },
+    {
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 22
+    },
+    {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 18
+    },
+    {
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 15
+    },
+    {
+      "name": "Max Verstappen",
+      "team": "Red Bull",
+      "points": 8
+    },
+    {
+      "name": "Oliver Bearman",
+      "team": "Haas",
+      "points": 7
+    },
+    {
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "points": 4
+    },
+    {
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "points": 3
+    },
+    {
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "points": 2
+    },
+    {
+      "name": "Liam Lawson",
+      "team": "Racing Bulls",
+      "points": 2
+    },
+    {
+      "name": "Pierre Gasly",
+      "team": "Alpine",
+      "points": 1
+    },
+    {
+      "name": "Esteban Ocon",
+      "team": "Haas",
+      "points": 0
+    },
+    {
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 0
+    },
+    {
+      "name": "Franco Colapinto",
+      "team": "Alpine",
+      "points": 0
+    },
+    {
+      "name": "Carlos Sainz",
+      "team": "Williams",
+      "points": 0
+    },
+    {
+      "name": "Sergio Pérez",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "points": 0
+    },
+    {
+      "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "points": 0
+    },
+    {
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "points": 0
+    },
+    {
+      "name": "Valtteri Bottas",
+      "team": "Cadillac",
+      "points": 0
+    }
+  ],
+  "constructors": [
+    {
+      "name": "Mercedes",
+      "points": 55
+    },
+    {
+      "name": "Ferrari",
+      "points": 40
+    },
+    {
+      "name": "McLaren",
+      "points": 18
+    },
+    {
+      "name": "Red Bull",
+      "points": 8
+    },
+    {
+      "name": "Haas",
+      "points": 7
+    },
+    {
+      "name": "Racing Bulls",
+      "points": 6
+    },
+    {
+      "name": "Audi",
+      "points": 2
+    },
+    {
+      "name": "Alpine",
+      "points": 1
+    },
+    {
+      "name": "Williams",
+      "points": 0
+    },
+    {
+      "name": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Aston Martin",
+      "points": 0
+    }
+  ],
+  "race": "Australian Grand Prix",
+  "includes_sprint": true,
+  "note": "Standings after Round 1 (Australian Grand Prix), plus this weekend's Sprint, from f1db. A snapshot for this edition: it never changes."
+}

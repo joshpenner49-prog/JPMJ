@@ -1,0 +1,288 @@
+{
+ "_about": "JP's driver ratings for 2027: one score per driver per race, 1 to 10, half points allowed. Only JP's own scores go here (tools/rate.py adds a round). A driver who did not race is left out of that round.",
+ "season": 2027,
+ "scale": [
+  1,
+  10
+ ],
+ "drivers": [
+  {
+   "id": "kimi-antonelli",
+   "name": "Kimi Antonelli",
+   "team": "Mercedes",
+   "page": "drivers/12/index.html"
+  },
+  {
+   "id": "george-russell",
+   "name": "George Russell",
+   "team": "Mercedes",
+   "page": "drivers/63/index.html"
+  },
+  {
+   "id": "lewis-hamilton",
+   "name": "Lewis Hamilton",
+   "team": "Ferrari",
+   "page": "drivers/44/index.html"
+  },
+  {
+   "id": "charles-leclerc",
+   "name": "Charles Leclerc",
+   "team": "Ferrari",
+   "page": "drivers/16/index.html"
+  },
+  {
+   "id": "max-verstappen",
+   "name": "Max Verstappen",
+   "team": "Red Bull",
+   "page": "drivers/3/index.html"
+  },
+  {
+   "id": "isack-hadjar",
+   "name": "Isack Hadjar",
+   "team": "Red Bull",
+   "page": "drivers/6/index.html"
+  },
+  {
+   "id": "lando-norris",
+   "name": "Lando Norris",
+   "team": "McLaren",
+   "page": "drivers/1/index.html"
+  },
+  {
+   "id": "oscar-piastri",
+   "name": "Oscar Piastri",
+   "team": "McLaren",
+   "page": "drivers/81/index.html"
+  },
+  {
+   "id": "liam-lawson",
+   "name": "Liam Lawson",
+   "team": "Racing Bulls",
+   "page": "drivers/30/index.html"
+  },
+  {
+   "id": "arvid-lindblad",
+   "name": "Arvid Lindblad",
+   "team": "Racing Bulls",
+   "page": "drivers/41/index.html"
+  },
+  {
+   "id": "pierre-gasly",
+   "name": "Pierre Gasly",
+   "team": "Alpine",
+   "page": "drivers/10/index.html"
+  },
+  {
+   "id": "franco-colapinto",
+   "name": "Franco Colapinto",
+   "team": "Alpine",
+   "page": "drivers/43/index.html"
+  },
+  {
+   "id": "oliver-bearman",
+   "name": "Oliver Bearman",
+   "team": "Haas",
+   "page": "drivers/87/index.html"
+  },
+  {
+   "id": "rafael-camara",
+   "name": "Rafael Câmara",
+   "team": "Haas",
+   "page": "drivers/51/index.html"
+  },
+  {
+   "id": "nico-hulkenberg",
+   "name": "Nico Hülkenberg",
+   "team": "Audi",
+   "page": "drivers/27/index.html"
+  },
+  {
+   "id": "gabriel-bortoleto",
+   "name": "Gabriel Bortoleto",
+   "team": "Audi",
+   "page": "drivers/5/index.html"
+  },
+  {
+   "id": "carlos-sainz",
+   "name": "Carlos Sainz",
+   "team": "Williams",
+   "page": "drivers/55/index.html"
+  },
+  {
+   "id": "alexander-albon",
+   "name": "Alexander Albon",
+   "team": "Williams",
+   "page": "drivers/23/index.html"
+  },
+  {
+   "id": "fernando-alonso",
+   "name": "Fernando Alonso",
+   "team": "Aston Martin",
+   "page": "drivers/14/index.html"
+  },
+  {
+   "id": "lance-stroll",
+   "name": "Lance Stroll",
+   "team": "Aston Martin",
+   "page": "drivers/18/index.html"
+  },
+  {
+   "id": "sergio-perez",
+   "name": "Sergio Pérez",
+   "team": "Cadillac",
+   "page": "drivers/11/index.html"
+  },
+  {
+   "id": "valtteri-bottas",
+   "name": "Valtteri Bottas",
+   "team": "Cadillac",
+   "page": "drivers/77/index.html"
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "event": "Bahrain Grand Prix",
+   "short": "Bahrain",
+   "ratings": {}
+  },
+  {
+   "round": 2,
+   "event": "Saudi Arabian Grand Prix",
+   "short": "Jeddah",
+   "ratings": {}
+  },
+  {
+   "round": 3,
+   "event": "Australian Grand Prix",
+   "short": "Melbourne",
+   "ratings": {}
+  },
+  {
+   "round": 4,
+   "event": "Japanese Grand Prix",
+   "short": "Suzuka",
+   "ratings": {}
+  },
+  {
+   "round": 5,
+   "event": "Chinese Grand Prix",
+   "short": "Shanghai",
+   "ratings": {}
+  },
+  {
+   "round": 6,
+   "event": "Miami Grand Prix",
+   "short": "Miami",
+   "ratings": {}
+  },
+  {
+   "round": 7,
+   "event": "Canadian Grand Prix",
+   "short": "Montréal",
+   "ratings": {}
+  },
+  {
+   "round": 8,
+   "event": "Monaco Grand Prix",
+   "short": "Monaco",
+   "ratings": {}
+  },
+  {
+   "round": 9,
+   "event": "Portuguese Grand Prix",
+   "short": "Portimão",
+   "ratings": {}
+  },
+  {
+   "round": 10,
+   "event": "British Grand Prix",
+   "short": "Silverstone",
+   "ratings": {}
+  },
+  {
+   "round": 11,
+   "event": "Austrian Grand Prix",
+   "short": "Spielberg",
+   "ratings": {}
+  },
+  {
+   "round": 12,
+   "event": "Belgian Grand Prix",
+   "short": "Spa",
+   "ratings": {}
+  },
+  {
+   "round": 13,
+   "event": "Hungarian Grand Prix",
+   "short": "Budapest",
+   "ratings": {}
+  },
+  {
+   "round": 14,
+   "event": "Italian Grand Prix",
+   "short": "Monza",
+   "ratings": {}
+  },
+  {
+   "round": 15,
+   "event": "Spanish Grand Prix",
+   "short": "Madrid",
+   "ratings": {}
+  },
+  {
+   "round": 16,
+   "event": "Azerbaijan Grand Prix",
+   "short": "Baku",
+   "ratings": {}
+  },
+  {
+   "round": 17,
+   "event": "Turkish Grand Prix",
+   "short": "Istanbul",
+   "ratings": {}
+  },
+  {
+   "round": 18,
+   "event": "Singapore Grand Prix",
+   "short": "Singapore",
+   "ratings": {}
+  },
+  {
+   "round": 19,
+   "event": "United States Grand Prix",
+   "short": "Austin",
+   "ratings": {}
+  },
+  {
+   "round": 20,
+   "event": "Mexican Grand Prix",
+   "short": "Mexico City",
+   "ratings": {}
+  },
+  {
+   "round": 21,
+   "event": "São Paulo Grand Prix",
+   "short": "São Paulo",
+   "ratings": {}
+  },
+  {
+   "round": 22,
+   "event": "Las Vegas Grand Prix",
+   "short": "Las Vegas",
+   "ratings": {}
+  },
+  {
+   "round": 23,
+   "event": "Qatar Grand Prix",
+   "short": "Lusail",
+   "ratings": {}
+  },
+  {
+   "round": 24,
+   "event": "Abu Dhabi Grand Prix",
+   "short": "Abu Dhabi",
+   "ratings": {}
+  }
+ ]
+}

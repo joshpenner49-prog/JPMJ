@@ -1,0 +1,157 @@
+{
+ "src": "PATH/TO/JP-original-clip.mp4",
+ "in": 4.5,
+ "out": 118.9,
+ "line": [
+  9.66,
+  117.06
+ ],
+ "ref_t": 8.0,
+ "corners": {
+  "1": 12.6,
+  "2": 24.0,
+  "3": 25.2,
+  "4": 27.2,
+  "5": 40.4,
+  "6": 42.5,
+  "7": 44.8,
+  "8": 50.6,
+  "9": 56.8,
+  "10": 64.4,
+  "11": 67.5,
+  "12": 73.4,
+  "13": 76.3,
+  "14": 81.2,
+  "15": 85.3,
+  "16": 94.7,
+  "17": 99.2,
+  "18": 107.1,
+  "19": 109.2
+ },
+ "dirs": {
+  "1": "right",
+  "2": "left",
+  "3": "right",
+  "4": "left",
+  "5": "right",
+  "6": "left",
+  "7": "right",
+  "8": "right",
+  "9": "left",
+  "10": "left",
+  "11": "left",
+  "12": "right",
+  "13": "left",
+  "14": "right",
+  "15": "right",
+  "16": "left",
+  "17": "left",
+  "18": "right",
+  "19": "left"
+ },
+ "name": "Circuit de Spa-Francorchamps",
+ "short": "Spa",
+ "facts": "SPA-FRANCORCHAMPS  ·  7.004 KM  ·  19 CORNERS",
+ "sub": "ROUND 12 OF THE 2027 SEASON",
+ "endline": "CIRCUIT DE SPA-FRANCORCHAMPS  ·  ONBOARD LAP",
+ "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
+ "gears": {
+  "1": 2,
+  "2": 7,
+  "3": 7,
+  "4": 7,
+  "5": 4,
+  "6": 4,
+  "7": 4,
+  "8": 3,
+  "9": 4,
+  "10": 7,
+  "11": 7,
+  "13": 4,
+  "14": 3,
+  "15": 5,
+  "16": 7,
+  "17": 7,
+  "18": 2,
+  "19": 2
+ },
+ "_gears": "Gear through each corner in JP's lap (F1 26), read off the wheel display (JP asked for no input, 28 Dec 2026). Turn 12 is left out: 5th shows before a glove covers the display and 4th only on the way into Turn 13, so the apex gear could be either. A glove also covers the apex at 1, 8, 14 and 18: 1 and 18 are 2nd on both sides; 8 and 14 are the 3 shown just after the apex.",
+ "_line": "JP gave no line time. Taken where the start-light gantry and painted line pass the car (9.66 s). The lap ends at 117.06 s, lined up on the same gantry frame by frame (107.40 s line to line); whole-frame matching was unreliable here because the shadows differ between laps. The clip opens in the Bus Stop of the previous lap, so the edit starts at 4.5 s.",
+ "halo": {
+  "arch": [
+   [
+    310,
+    613
+   ],
+   [
+    395,
+    560
+   ],
+   [
+    450,
+    530
+   ],
+   [
+    530,
+    500
+   ],
+   [
+    640,
+    478
+   ],
+   [
+    750,
+    500
+   ],
+   [
+    830,
+    523
+   ],
+   [
+    885,
+    560
+   ],
+   [
+    970,
+    613
+   ]
+  ],
+  "wm_px": 13,
+  "est_px": 10,
+  "gap": 6,
+  "left_end": 562,
+  "mark": "jp-letters.png",
+  "mark_px": 18,
+  "mark_wide": 1.15,
+  "italic": 0.25,
+  "mark_x": 649,
+  "mark_n": 0,
+  "num_px": 19,
+  "num_x": 798,
+  "num_n": 0
+ },
+ "flag": "be",
+ "names": {
+  "1": "La Source",
+  "2": "Eau Rouge",
+  "3": "Raidillon",
+  "4": "Raidillon",
+  "5": "Les Combes",
+  "6": "Les Combes",
+  "7": "Malmedy",
+  "8": "Bruxelles",
+  "9": "Jacky Ickx Curve",
+  "10": "Pouhon",
+  "11": "Pouhon",
+  "12": "Fagnes",
+  "13": "Fagnes",
+  "14": "Campus",
+  "15": "Curve Paul Frere",
+  "16": "Blanchimont",
+  "17": "Blanchimont",
+  "18": "Bus Stop",
+  "19": "Bus Stop"
+ },
+ "_corners": "Turn-ins from tools/onboard/corners_flow.py matched in order to the F1 numbering, each checked on a contact sheet. Eau Rouge/Raidillon (2-4) is taken flat in 7th and only lightly shows in the turning signal; the three stops were placed on frames. Pouhon (10/11) is split where the turning eases between its two apexes.",
+ "_names": "F1, 'EXPLAINED: How every corner at the Circuit de Spa-Francorchamps got its name' (formula1.com, read 28 Dec 2026). F1 heads Turns 2-4 'Le Raidillon de l'Eau Rouge' and says Eau Rouge is only the bottom of the hill and Raidillon the climb, so 2 is Eau Rouge and 3-4 Raidillon. 14/15 are 'Campus and Curve Paul Frere' in that order."
+}

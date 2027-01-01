@@ -1,0 +1,126 @@
+{
+ "src": "PATH/TO/JP-original-clip.mp4",
+ "in": 23.0,
+ "out": 119.6,
+ "line": [
+  27.0,
+  117.98
+ ],
+ "ref_t": 30.0,
+ "decal": [
+  640,
+  479
+ ],
+ "corners": {
+  "1": 36.0,
+  "2": 39.5,
+  "3": 42.7,
+  "4": 49.9,
+  "5": 54.8,
+  "6": 57.2,
+  "7": 59.6,
+  "8": 63.8,
+  "9": 71.7,
+  "10": 74.0,
+  "11": 86.1,
+  "12": 92.2,
+  "13": 96.6,
+  "14": 109.5,
+  "15": 112.1
+ },
+ "dirs": {
+  "1": "right",
+  "2": "left",
+  "3": "right",
+  "4": "right",
+  "5": "left",
+  "6": "right",
+  "7": "left",
+  "8": "right",
+  "9": "left",
+  "10": "left",
+  "11": "left",
+  "12": "right",
+  "13": "right",
+  "14": "right",
+  "15": "right"
+ },
+ "name": "Bahrain International Circuit",
+ "short": "Sakhir",
+ "facts": "SAKHIR  \u00b7  5.412 KM  \u00b7  15 CORNERS",
+ "sub": "ROUND 1 OF THE 2027 SEASON",
+ "endline": "BAHRAIN INTERNATIONAL CIRCUIT  \u00b7  ONBOARD LAP",
+ "legal": "Recorded in EA Sports F1 26. Game footage; not affiliated with or endorsed by Electronic Arts, Codemasters or Formula 1.",
+ "gears": {
+  "1": 2,
+  "2": 3,
+  "3": 5,
+  "4": 3,
+  "5": 4,
+  "6": 6,
+  "7": 5,
+  "8": 2,
+  "9": 2,
+  "10": 2,
+  "11": 4,
+  "12": 6,
+  "13": 3,
+  "14": 3,
+  "15": 4
+ },
+ "_gears": "Lowest gear through each corner in JP's lap (F1 26, 2027 car): 1,3,5,6,7,8,10,12 read off the wheel display in the footage; 2,4,9,11,13,14,15 from JP. T2 is 3rd in, 4th out.",
+ "halo": {
+  "arch": [
+   [
+    310,
+    613
+   ],
+   [
+    395,
+    560
+   ],
+   [
+    450,
+    530
+   ],
+   [
+    530,
+    500
+   ],
+   [
+    640,
+    478
+   ],
+   [
+    750,
+    500
+   ],
+   [
+    830,
+    523
+   ],
+   [
+    885,
+    560
+   ],
+   [
+    970,
+    613
+   ]
+  ],
+  "wm_px": 13,
+  "est_px": 10,
+  "gap": 6,
+  "left_end": 562,
+  "mark": "jp-letters.png",
+  "mark_px": 18,
+  "mark_wide": 1.15,
+  "italic": 0.25,
+  "mark_x": 649,
+  "mark_n": 0,
+  "num_px": 19,
+  "num_x": 798,
+  "num_n": 0
+ },
+ "flag": "bh"
+}

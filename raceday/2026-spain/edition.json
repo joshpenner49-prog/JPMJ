@@ -1,0 +1,485 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 14,
+  "rounds_total": 23,
+  "grand_prix": "Spanish Grand Prix",
+  "circuit_name": "Circuito de Madring",
+  "race_date": "Sunday 13 September 2026",
+  "race_date_iso": "2026-09-13",
+  "race_time": "15:00",
+  "race_laps": 57,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "5.416 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "57",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "308.524 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "22, clockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "2026",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 5416,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": "Turns 3 to 4 zone not drawn: its exact ends were not published",
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Two Straight Mode zones: the main straight and Turns 3 to 4. There is no Straight Mode through La Monumental. Overtake detection is just before Turn 22, with activation on its exit onto the start/finish straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Main straight",
+        "from_m": 5040,
+        "to_m": 220
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4950
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 4.6,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "12",
+        "at": 46.2,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "22",
+        "at": 92.3,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 12 and 22 and the detection point placed on the outline; corner positions on a new track are approximate.",
+    "key_sections": [
+      {
+        "name": "La Monumental",
+        "text": "Turn 12, a long banked corner unlike anything else on the calendar. Straight Mode is off through it.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turn 1",
+        "text": "The end of the main straight, and the clearest chance to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turn 22",
+        "text": "The last corner, with the Overtake detection point just before it.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "New and long. Pre-race estimates put a stop at about 24 to 25 seconds.",
+        "kind": "estimate"
+      }
+    ],
+    "time_gain_loss": "A new surface and a new layout. Teams found high tyre wear through the fast corners in practice.",
+    "dek": "Twenty-two corners on a new circuit around IFEMA in Madrid, with the banked La Monumental at its heart."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 24–25 s",
+        "pit_lane_kind": "estimate",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 24–25 s",
+        "pit_lane_kind": "estimate",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 24–25 s",
+        "pit_lane_kind": "estimate",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "",
+    "history": [],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_lane_text": "about 24–25 s",
+    "pit_lane_kind": "estimate",
+    "pit_loss_notes": [
+      "A new circuit, so nothing has been measured yet. Pre-race estimates put a stop at about 24 to 25 seconds, mostly because the pit lane is long.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_empty": "First race at this circuit: no past races to count.",
+    "history_note": "The first Grand Prix at the Madring.",
+    "tyres": "Pirelli has nominated C2 (hard), C3 (medium) and C4 (soft), the middle of its range, to give teams the most room on an unknown track.",
+    "compounds": {
+      "S": "C4",
+      "M": "C3",
+      "H": "C2"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli first expected two stops, then switched to one because of the long pit lane. On pure race time one and two stops are about the same. One-stop options: soft then hard, stopping between laps 15 and 21, or hard then soft, stopping between laps 36 and 42.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Soft start",
+          "sequence": [
+            "S",
+            "H"
+          ],
+          "note": "Stop between laps 15 and 21."
+        },
+        {
+          "label": "One stop",
+          "tag": "Hard start",
+          "sequence": [
+            "H",
+            "S"
+          ],
+          "note": "Stop between laps 36 and 42."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli, as reported by Sky Sport Italia and Motorsport.com; dry race assumed."
+    },
+    "one_vs_two": "One stop on paper, but wear in practice was high, and a Safety Car on a new street track would change the sums.",
+    "pit_window": "Laps 15 to 21, or 36 to 42.",
+    "neutralisation": "Walls close to the track in places, and no record of how often Safety Cars come out here.",
+    "what_to_watch": [
+      "Norris and Antonelli side by side into Turn 1.",
+      "How the tyres last on a new surface.",
+      "La Monumental at racing speed."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 2,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 3,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 4,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 5,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 6,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 7,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 8,
+        "driver": "Liam Lawson",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 9,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 10,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 11,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 12,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 13,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 14,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 15,
+        "driver": "Yuki Tsunoda",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 16,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 17,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 18,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 19,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 20,
+        "driver": "Carlos Sainz",
+        "team": "Williams",
+        "note": "3-place penalty"
+      },
+      {
+        "pos": 21,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin",
+        "note": "no quali time"
+      },
+      {
+        "pos": "PL",
+        "driver": "Oliver Bearman",
+        "team": "Haas",
+        "note": "pit lane"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Carlos Sainz: 3-place grid penalty; Lance Stroll set no qualifying time; Oliver Bearman starts from the pit lane. Pole: Norris, 1:31.824.",
+    "schedule": [
+      {
+        "day": "Fri 11 Sep",
+        "session": "Practice 1",
+        "time": "13:30"
+      },
+      {
+        "day": "Fri 11 Sep",
+        "session": "Practice 2",
+        "time": "17:00"
+      },
+      {
+        "day": "Sat 12 Sep",
+        "session": "Practice 3",
+        "time": "12:30"
+      },
+      {
+        "day": "Sat 12 Sep",
+        "session": "Qualifying",
+        "time": "16:00"
+      },
+      {
+        "day": "Sun 13 Sep",
+        "session": "Grand Prix (57 laps)",
+        "time": "15:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 267, Russell 201."
+      },
+      {
+        "title": "Third",
+        "text": "Hamilton 191, Norris 171."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 468, Ferrari 346."
+      }
+    ],
+    "five_things": [
+      "Norris from pole by 0.011 seconds.",
+      "Antonelli alongside him.",
+      "Verstappen third, Hamilton fourth.",
+      "A new track that no one has raced on.",
+      "Bearman from the pit lane."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Pirelli",
+      "url": "https://press.pirelli.com/tyre-compounds-selected-for-zandvoort-monza-and-madrid/"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: Sky Sport Italia",
+      "url": "https://sport.sky.it/formula-1/2026/09/13/f1-gp-madrid-2026-spagna-strategie-pirelli"
+    },
+    "strategy_2": {
+      "label": "From two stops to one: Motorsport.com",
+      "url": "https://es.motorsport.com/f1/news/que-esperar-gp-espana-madring-2026/10855299/"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-madring.NF7Mh3iag3w9GUPlihwJA"
+    },
+    "monumental": {
+      "label": "La Monumental: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/madrings-la-monumental-the-banked-corner-thats-unlike-anything-else-in-f1/"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "short_name": "Spanish GP",
+  "slug": "spain",
+  "circuit_id": "es-2026",
+  "location": "Madrid",
+  "timezone_label": "CEST (UTC+2), local time in Madrid",
+  "tz_abbr": "CEST",
+  "filename": "JP-Race-Day-Spanish-GP-2026.pdf",
+  "cover": {
+    "headline": "Madrid's first race",
+    "standfirst": "Norris takes pole on the new Madring by 0.011 seconds. Antonelli, who won from 19th at Monza, starts alongside him.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "The Spanish Grand Prix moves to Madrid and the new Madring around the IFEMA exhibition centre, with the banked La Monumental at Turn 12. Lando Norris took pole with a 1:31.824, 0.011 seconds ahead of Kimi Antonelli, who won at Monza from 19th on the grid. 57 laps on Sunday at 3pm.",
+  "storylines": [
+    {
+      "title": "Sixty-six points",
+      "text": "Antonelli 267, Russell 201, Hamilton 191. Antonelli won at Monza from 19th on the grid.",
+      "kind": "verified"
+    },
+    {
+      "title": "A new track",
+      "text": "No one has raced here before, so there is no lap record and no past race to learn from.",
+      "kind": "verified"
+    },
+    {
+      "title": "The long pit lane",
+      "text": "The pit lane is long, and Pirelli switched its prediction from two stops to one because of it.",
+      "kind": "verified"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "utc_offset": 2,
+  "short_name": "Barcelona-Catalunya GP",
+  "slug": "barcelona-catalunya",
+  "circuit_id": "es-1991",
+  "location": "Barcelona",
+  "timezone_label": "CEST (UTC+2), local time in Barcelona",
+  "tz_abbr": "CEST",
+  "filename": "JP-Race-Day-Barcelona-Catalunya-GP-2026.pdf",
+  "cover": {
+    "headline": "Russell takes pole",
+    "standfirst": "Antonelli has won five in a row and starts third. Hamilton, second in the championship, lines up alongside Russell on the front row.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "George Russell took pole with a 1:14.679, 0.064 seconds ahead of Lewis Hamilton, with Kimi Antonelli third. Antonelli has won the last five races and leads Hamilton by 66 points. The Barcelona-Catalunya Grand Prix, named that way because Madrid now hosts the Spanish Grand Prix, is 66 laps on Sunday at 3pm in heat that is hard on tyres.",
+  "storylines": [
+    {
+      "title": "Sixty-six points",
+      "text": "Antonelli 156, Hamilton 90, Russell 88. Antonelli has won China, Japan, Miami, Canada and Monaco.",
+      "kind": "verified"
+    },
+    {
+      "title": "Hamilton's first",
+      "text": "Hamilton has not yet won a Grand Prix for Ferrari. He starts second.",
+      "kind": "verified"
+    },
+    {
+      "title": "Softer tyres",
+      "text": "Pirelli brought C2, C3 and C4, one step softer than last year, and expects at least two stops.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, Turns 3 to 4, Turns 5 to 7 and Turns 9 to 10. Overtake detection is at Turn 13, with activation just before Turn 14.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 4450,
+        "to_m": 650
+      },
+      {
+        "name": "Turns 3 to 4",
+        "from_m": 1300,
+        "to_m": 1560
+      },
+      {
+        "name": "Turns 5 to 7",
+        "from_m": 2050,
+        "to_m": 2400
+      },
+      {
+        "name": "Turns 9 to 10",
+        "from_m": 2830,
+        "to_m": 3330
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4150
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 716
+      },
+      {
+        "n": "5",
+        "at_m": 2012
+      },
+      {
+        "n": "10",
+        "at_m": 3373
+      },
+      {
+        "n": "13",
+        "at_m": 4199
+      }
+    ],
+    "map_note": "Corners 1, 5, 10 and 13 placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turn 1",
+        "text": "The end of the longest straight, and the main place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turn 3",
+        "text": "A long, fast right that loads the front-left tyre for several seconds.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Final sector",
+        "text": "Turns 13 and 14, restored as fast corners in 2023, lead onto the main straight.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 22 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "A lap that punishes tyres: long, fast corners and track temperatures over 50°C wear the fronts and overheat the rears.",
+    "dek": "Fourteen corners north of Barcelona: a long straight, fast sweepers and a fast final corner, restored in 2023."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Barcelona was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Two stops or more in each of the last three years. In 2025, on harder tyres than this year, most of the top 10 stopped three times.",
+    "tyres": "Pirelli has nominated C2 (hard), C3 (medium) and C4 (soft), one step softer than in 2025.",
+    "compounds": {
+      "S": "C4",
+      "M": "C3",
+      "H": "C2"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects at least two stops. Its preferred plan is medium, hard, hard, stopping between laps 15 and 21 and again between laps 38 and 44. Three stops are possible.",
+      "strategies": [
+        {
+          "label": "Two stops",
+          "tag": "Pirelli's preferred",
+          "sequence": [
+            "M",
+            "H",
+            "H"
+          ],
+          "note": "Stops between laps 15 and 21, and 38 and 44."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli, as reported by Formula1.com and Autosport; dry race assumed."
+    },
+    "one_vs_two": "Two stops is the minimum Pirelli expects. Hot weather and high wear could make a third stop worthwhile.",
+    "pit_window": "Laps 15 to 21, then laps 38 to 44.",
+    "neutralisation": "Wide run-off makes Safety Cars less common here than on street circuits, so plans are more likely to run to the end.",
+    "what_to_watch": [
+      "Russell and Hamilton side by side into Turn 1.",
+      "Antonelli from third, going for six in a row.",
+      "Who tries a third stop, and when."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 156, Hamilton 90."
+      },
+      {
+        "title": "Second",
+        "text": "Hamilton 90, Russell 88, Leclerc 75."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 244, Ferrari 165."
+      }
+    ],
+    "five_things": [
+      "Russell from pole, chasing his second win of the year.",
+      "Hamilton's best chance yet of a first Ferrari win.",
+      "Antonelli from third.",
+      "Two stops or more, in the heat.",
+      "Alonso from the pit lane, at home."
+    ]
+  },
+  "sources": {
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-barcelona-catalunya-grand-prix.2wVnaPZmlQUuj9P72FrjuA"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/strategy-guide-what-are-the-options-for-the-barcelona-catalunya-gp.30bhEEhYsL9XuuPBDleZ3Z"
+    },
+    "strategy_2": {
+      "label": "At least two stops: Autosport",
+      "url": "https://autosport.com/f1/news/at-least-a-two-stop-george-russell-and-lewis-hamilton-expect-barcelona-gp-to-be-hard-on-tyres/10830018/"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-circuit-de-barcelona-catalunya.7i1UoRE8Za0Jk4LI0r68qk"
+    }
+  }
+}

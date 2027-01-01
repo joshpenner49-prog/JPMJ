@@ -1,0 +1,157 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "utc_offset": 8,
+  "short_name": "Singapore GP",
+  "slug": "singapore",
+  "circuit_id": "sg-2008",
+  "location": "Marina Bay, Singapore",
+  "timezone_label": "SGT (UTC+8), local time in Singapore",
+  "tz_abbr": "SGT",
+  "filename": "JP-Race-Day-Singapore-GP-2026.pdf",
+  "cover": {
+    "headline": "Verstappen, again",
+    "standfirst": "Winner in Malaysia, winner of Saturday's Sprint, and on pole by 0.054 seconds. Russell starts 19th.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Max Verstappen took pole with a 1:31.373, 0.054 seconds ahead of Charles Leclerc. He won in Malaysia last Sunday and won the Sprint here on Saturday. Kimi Antonelli starts fourth and leads by 89 points; George Russell starts 19th after a power unit penalty. 62 laps at 8pm, under the lights.",
+  "storylines": [
+    {
+      "title": "Eighty-nine points",
+      "text": "Antonelli 325, Russell 236, Hamilton 221, after the Sprint.",
+      "kind": "verified"
+    },
+    {
+      "title": "Russell's penalty",
+      "text": "Russell retired late in Malaysia with a power unit failure while running third. The replacement takes him over his allocation, so he starts 19th.",
+      "kind": "verified"
+    },
+    {
+      "title": "Pit-lane starters",
+      "text": "Fernando Alonso, Lance Stroll and Isack Hadjar start from the pit lane.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Five Straight Mode zones; their positions were not published. Overtake detection is heading out of Turn 16, with activation at the exit of Turn 17.",
+    "straight_mode_zones": "Five Straight Mode zones: positions not published",
+    "overtake_detection": false,
+    "aero_note": "Detection after Turn 16 not drawn",
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 255
+      },
+      {
+        "n": "3",
+        "at_m": 710
+      }
+    ],
+    "map_note": "Corners 1 and 3 placed on the outline. The Straight Mode zones are not drawn because their positions were not published.",
+    "key_sections": [
+      {
+        "name": "Turns 1 to 3",
+        "text": "A left-right-left after the start, ending in the slow Turn 3: the main place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Out of Turn 3",
+        "text": "A long straight out of the hairpin: the slipstream and Overtake Mode matter here.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The walls",
+        "text": "Nineteen corners between concrete walls, at night, in heat and humidity: small mistakes end races.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 30 seconds from pit entry to exit in 2023 and 2024; 24.1 seconds in 2025.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Slow, short-straight corners one after another: traction and braking stability over top speed.",
+    "dek": "Nineteen corners between the walls of Marina Bay, raced at night since 2008."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Marina Bay was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Mostly one stop in the last three years.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects one stop using the soft and the medium. Two stops are about 10 seconds slower.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Main option",
+          "sequence": [],
+          "note": "Soft and medium"
+        },
+        {
+          "label": "Two stops",
+          "tag": "About 10 s slower",
+          "sequence": []
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race, beyond the 10-second figure.",
+      "source_line": "Pirelli (Mario Marrafuschi), as reported by RacingNews365; dry race assumed. Pit windows not confirmed."
+    },
+    "one_vs_two": "One stop, unless a Safety Car makes a second one cheap.",
+    "pit_window": "Not confirmed.",
+    "neutralisation": "A Safety Car has come out at every Singapore Grand Prix. When it comes decides strategies.",
+    "what_to_watch": [
+      "Verstappen from pole, after wins in Malaysia and the Sprint.",
+      "Russell from 19th.",
+      "The Safety Car, and who pits under it."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 325, Russell 236."
+      },
+      {
+        "title": "Third",
+        "text": "Hamilton 221, Leclerc 197, Verstappen 196."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 561, Ferrari 418."
+      }
+    ],
+    "five_things": [
+      "Verstappen from pole by 0.054 seconds.",
+      "Leclerc and Hamilton behind him.",
+      "Antonelli from fourth.",
+      "Russell from 19th after a power unit penalty.",
+      "Alonso, Stroll and Hadjar from the pit lane."
+    ],
+    "penalties": "Formula 1's official starting grid. Russell: power unit penalty, starts 19th; Alonso, Stroll and Hadjar start from the pit lane. Pole: Verstappen, 1:31.373.",
+    "grid_note_fix": {
+      "george-russell": "PU penalty"
+    }
+  },
+  "sources": {
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: RacingNews365",
+      "url": "https://racingnews365.com/looming-singapore-jeopardy-could-instigate-strategic-mayhem-for-f1-teams"
+    },
+    "zones": {
+      "label": "Overtake detection: Formula1.com circuit guide; Straight Mode zones: PlanetF1",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-marina-bay-street-circuit.3d9yfiqIKoQhcMnRLESWbz"
+    }
+  }
+}

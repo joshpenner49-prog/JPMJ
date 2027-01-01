@@ -1,0 +1,518 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 2,
+  "rounds_total": 23,
+  "grand_prix": "Chinese Grand Prix",
+  "circuit_name": "Shanghai International Circuit",
+  "race_date": "Sunday 15 March 2026",
+  "race_date_iso": "2026-03-15",
+  "race_time": "15:00",
+  "race_laps": 56,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "5.451 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "56",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "305.066 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "16, clockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "2004",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2004 layout)",
+        "value": "1:32.238 (2004)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 5451,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": null,
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, the kilometre-long back straight, the run from Turn 4 to Turn 6, and Turns 10 to 11. Overtake detection is before Turn 16, with activation on the main straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 4850,
+        "to_m": 200
+      },
+      {
+        "name": "Turns 4 to 6",
+        "from_m": 800,
+        "to_m": 1130
+      },
+      {
+        "name": "Turns 10 to 11",
+        "from_m": 2320,
+        "to_m": 2700
+      },
+      {
+        "name": "Back straight",
+        "from_m": 3250,
+        "to_m": 4330
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4680
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 5.5,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "6",
+        "at": 21.9,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "11",
+        "at": 50.5,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "14",
+        "at": 80.8,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 6, 11 and 14 placed on the official outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turns 1 and 2",
+        "text": "A long right-hander that tightens as it goes: easy to run wide, and hard on the front-left tyre.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turn 6 hairpin",
+        "text": "The slow hairpin at the end of the first straight. A natural place to attack after a good exit from Turn 4.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The back straight",
+        "text": "One of the longest straights on the calendar, ending in the Turn 14 hairpin: the main overtaking spot.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 23 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "The long corners at Turns 1–2 and 12–13 load the front-left tyre; the back straight rewards low drag and good energy use.",
+    "dek": "Sixteen corners, clockwise: a tightening Turn 1 spiral, a slow hairpin, and one of the longest back straights in Formula 1."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 23 s",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 23 s",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 23 s",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "23.5 s in 2019, 22.9 s in 2024, 22.7 s in 2025",
+    "history": [
+      {
+        "year": 2019,
+        "pattern": "Mixed",
+        "detail": "Five stopped twice of the top 10, four stopped once, one stopped three times",
+        "kind": "measured"
+      },
+      {
+        "year": 2024,
+        "pattern": "Mostly two stops",
+        "detail": "Six stopped twice of the top 10, three stopped once, one stopped three times",
+        "kind": "measured"
+      },
+      {
+        "year": 2025,
+        "pattern": "One stop",
+        "detail": "All of the top 10 stopped once",
+        "kind": "measured"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Shanghai was 23.5 s in 2019, 22.9 s in 2024, 22.7 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Pirelli's preview put the total cost of a stop at about 24 seconds.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Racing returned to Shanghai in 2024 after four years away. Two stops were common that year; in 2025 every car in the top 10 stopped once.",
+    "tyres": "Pirelli has nominated C2 (hard), C3 (medium) and C4 (soft).",
+    "compounds": {
+      "S": "C4",
+      "M": "C3",
+      "H": "C2"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli's data points to one stop as the quickest route: medium to hard, stopping between laps 17 and 23, or soft to hard, stopping between laps 15 and 21.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Quickest",
+          "sequence": [
+            "M",
+            "H"
+          ],
+          "note": "Stop between laps 17 and 23."
+        },
+        {
+          "label": "One stop",
+          "tag": "Alternative",
+          "sequence": [
+            "S",
+            "H"
+          ],
+          "note": "Stop between laps 15 and 21."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli's data, as reported by F1Technical before the race; stop cost about 24 s (Pirelli preview)."
+    },
+    "one_vs_two": "Last year was a one-stop race, and the Sprint gave teams a first look at the tyres over a race distance. One stop is the plan unless degradation surprises.",
+    "pit_window": "Pirelli's windows: laps 17 to 23 starting on the medium, 15 to 21 on the soft.",
+    "neutralisation": "A Safety Car inside the pit window makes a stop much cheaper; one that comes early could tempt teams to pit and run long to the end on the hard.",
+    "what_to_watch": [
+      "Turn 1. Antonelli and Russell side by side into the long right-hander.",
+      "The back straight. Straight Mode and Overtake Mode on the longest straight so far this year.",
+      "Ferrari. Second and third in the Sprint: can they split the Mercedes?"
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 2,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 3,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 4,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 5,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 6,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 7,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 8,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 9,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 10,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 11,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 12,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 13,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 14,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 15,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 16,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 17,
+        "driver": "Carlos Sainz",
+        "team": "Williams"
+      },
+      {
+        "pos": 18,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 19,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 20,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 21,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 22,
+        "driver": "Alexander Albon",
+        "team": "Williams",
+        "note": "qualified P18"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Alexander Albon qualified 18th and starts 22nd. Pole: Antonelli, 1:32.064.",
+    "schedule": [
+      {
+        "day": "Fri 13 Mar",
+        "session": "Practice 1",
+        "time": "11:30"
+      },
+      {
+        "day": "Fri 13 Mar",
+        "session": "Sprint Qualifying",
+        "time": "15:30"
+      },
+      {
+        "day": "Sat 14 Mar",
+        "session": "Sprint (19 laps)",
+        "time": "11:00"
+      },
+      {
+        "day": "Sat 14 Mar",
+        "session": "Qualifying",
+        "time": "15:00"
+      },
+      {
+        "day": "Sun 15 Mar",
+        "session": "Grand Prix (56 laps)",
+        "time": "15:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "Mercedes",
+        "text": "Antonelli on pole, Russell second and 11 points clear."
+      },
+      {
+        "title": "Ferrari",
+        "text": "Hamilton 3rd, Leclerc 4th."
+      },
+      {
+        "title": "McLaren",
+        "text": "Piastri 5th, Norris 6th."
+      }
+    ],
+    "five_things": [
+      "Antonelli's first pole, the youngest in F1 history.",
+      "Russell, winner of the Sprint, from second.",
+      "Ferrari on the second row after a Sprint podium for both drivers.",
+      "Verstappen from eighth, sixth in Melbourne after starting 20th.",
+      "Albon from the back, 22nd, after qualifying 18th."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-chinese-grand-prix.3XkKc3AWcBACR36IhWpKOS"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: F1Technical",
+      "url": "https://www.f1technical.net/news/28326"
+    },
+    "preview": {
+      "label": "Pirelli preview: Pitpass",
+      "url": "https://new.pitpass.com/82200/Chinese-Grand-Prix-Preview-Pirelli"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "short_name": "Chinese GP",
+  "slug": "china",
+  "circuit_id": "cn-2004",
+  "location": "Shanghai",
+  "timezone_label": "CST (UTC+8), local time in Shanghai",
+  "tz_abbr": "CST",
+  "filename": "JP-Race-Day-Chinese-GP-2026.pdf",
+  "cover": {
+    "headline": "Nineteen, and on pole",
+    "standfirst": "Kimi Antonelli becomes the youngest pole-sitter in Formula 1 history. George Russell, who won in Melbourne and won Saturday's Sprint, starts alongside him.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Kimi Antonelli took his first pole with a 1:32.064, 0.222 seconds clear of George Russell, with Lewis Hamilton and Charles Leclerc on the second row. Russell arrives 11 points clear after winning in Australia and taking Saturday's Sprint. The race is 56 laps of Shanghai on Sunday at 3pm.",
+  "storylines": [
+    {
+      "title": "A record pole",
+      "text": "At 19, Antonelli is the youngest driver ever to qualify on pole for a Grand Prix.",
+      "kind": "verified",
+      "basis": "f1db qualifying results and dates of birth."
+    },
+    {
+      "title": "Russell's weekend so far",
+      "text": "Winner in Melbourne, winner of Saturday's Sprint, and second on the grid: 33 points to Antonelli's 22.",
+      "kind": "verified"
+    },
+    {
+      "title": "Ferrari's second row",
+      "text": "Hamilton and Leclerc start third and fourth, and finished second and third in the Sprint behind Russell.",
+      "kind": "verified"
+    }
+  ]
+}

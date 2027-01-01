@@ -1,0 +1,131 @@
+{
+  "_about": "Verdicts for Rounds 1-14 of 2026, written for The Annual at JP's request (the website's JP's Verdict began at Round 15). Used only by tools/build_annual.py; verdict.html stays the source for Rounds 15-23. Facts are taken from the published recaps in archive.html.",
+  "verdicts": {
+    "1": {
+      "score": "8.2",
+      "tagline": "A new era opened with a genuine fight, not a procession.",
+      "paras": [
+        "The first race of the new regulations had every reason to be a mess, and in places it was: six cars failed to start or finish, including both Aston Martins and a late crash for Oscar Piastri. But the racing at the front answered the biggest question of the winter. Russell and Antonelli traded the lead lap after lap with Boost and Overtake Mode, and the move only stuck when Russell made it stick.",
+        "Strategy split the field too. Mercedes pitted under both Virtual Safety Cars and Ferrari stayed out both times, and only one of those calls looked clever by the flag. Charles Leclerc leading into Turn 1 was a nice early headline, but third, fifteen seconds back, was a fair reflection of where Ferrari stood.",
+        "The drive of the day belonged to Max Verstappen, who started 20th and finished sixth. Antonelli's weekend was a rookie's weekend: a heavy crash in FP3, almost no launch on Sunday, and still second. Remember that one."
+      ]
+    },
+    "2": {
+      "score": "7.0",
+      "tagline": "History made, but the race itself was settled by lap two.",
+      "paras": [
+        "Kimi Antonelli took the youngest-ever pole and then became the second-youngest Grand Prix winner in history, and the first Italian winner since Fisichella in 2006. That's the story, and it deserves the headlines.",
+        "The race itself didn't. Hamilton nicked the lead off the line, Antonelli had it back before the second lap was done, and from there he was never headed. The only real moment of tension was Antonelli running deep at the Turn 14 hairpin with four laps to go, and Russell was still 5.5 seconds back at the flag.",
+        "Hamilton's third gave Ferrari their first podium of the year, though twenty-five seconds off the winner is not a gap to celebrate. Verstappen and both Aston Martins retired. A landmark day for one driver, and an ordinary race for everyone watching."
+      ]
+    },
+    "3": {
+      "score": "6.8",
+      "tagline": "Decided by the timing of a Safety Car, not by the racing.",
+      "paras": [
+        "For twenty-two laps Suzuka looked like McLaren's. Oscar Piastri seized the lead into Turn 1, Antonelli dropped to sixth at a messy start, and the race had a shape to it.",
+        "Then Oliver Bearman crashed heavily at Spoon, the Safety Car came out just after the leaders had pitted, and Antonelli got a free stop and the track position that came with it. From there he controlled the race to the flag. He drove it well, but the result was handed to him by the timing as much as earned on track.",
+        "He left Japan as the youngest championship leader in Formula 1 history. Piastri's second, nearly fourteen seconds back, will sting at McLaren: the pace was there, and the luck was not."
+      ]
+    },
+    "4": {
+      "score": "7.6",
+      "tagline": "Busy, messy and decided by the one driver who didn't blink.",
+      "paras": [
+        "Storms moved the start three hours earlier, and the race never really settled after that. Antonelli survived a three-way fight into Turn 1 with Verstappen and Leclerc, the Red Bull spun out of contention, and early crashes for Hadjar and Gasly brought out the Safety Car.",
+        "The lead changed hands repeatedly through the pit-stop sequence, with Norris, Piastri and Verstappen all taking a turn at the front. That made it entertaining, even if the passing came from strategy rather than wheel-to-wheel racing.",
+        "Antonelli held off Norris at the end by just over three seconds: three wins from three poles, something no driver had managed to open a season. Russell's fourth left him nearly a full race win behind his own teammate, and after Miami that gap started to look structural."
+      ]
+    },
+    "5": {
+      "score": "7.2",
+      "tagline": "The best intra-team fight of the spring, cut short by a power unit.",
+      "paras": [
+        "The first thirty laps in Montreal were the best racing of the season so far: Russell and Antonelli swapping the lead several times, with contact narrowly avoided at the final chicane. Mercedes let them race, and it showed.",
+        "Then Russell's power unit failed on lap 30 and he had to stop on track, and the race went with him. Antonelli cruised home for a fourth straight win and a 43-point lead. Even he admitted it was \"not really the way I wanted\" to win.",
+        "Hamilton's strong second and Verstappen's third rounded out the podium. The race deserved a better ending than a retirement, and Russell deserved better than a reliability failure while racing for the lead."
+      ]
+    },
+    "6": {
+      "score": "6.9",
+      "tagline": "A record-breaking win at a circuit that let the drivers down.",
+      "paras": [
+        "Antonelli took pole by four-hundredths and made it count: the youngest Monaco winner ever, at 19 years and 9 months, taking a record Hamilton had held since 2008. Five wins in a row, at the least forgiving track on the calendar. That deserves real credit.",
+        "The rest of the weekend was hard to defend. Verstappen stalled and retired without completing a lap. Leclerc crashed out late at Anthony Noghes as the track surface broke up, which brought out a red flag. A surface coming apart at Monaco is not good enough for a race of this status.",
+        "Hamilton's second was a record-equalling eighth Monaco podium, and Hadjar's third was a fine result. Russell's weekend of penalties ended in a drive-through. Monaco keeps its glamour, but as a race it gave us little."
+      ]
+    },
+    "7": {
+      "score": "8.7",
+      "tagline": "Ferrari finally made a strategy call that won a race.",
+      "paras": [
+        "This was the day the Scuderia got it right. Russell had pole and looked set to control the race, but Ferrari went for a three-stop strategy, a perfectly timed Virtual Safety Car for Alonso's retirement gave Hamilton a free stop, and he never looked back.",
+        "At 41, Hamilton became the oldest Grand Prix winner since Jack Brabham in 1970, ending a 686-day drought with his first win in Ferrari red. Whatever you think of how the lead came, nineteen seconds clear at the flag is not luck.",
+        "The late drama made it a classic. Antonelli retired from second with an engine failure four laps from the end, Leclerc's power steering failed moments later, and we ended up with the first all-British podium since 1968. Ferrari will want to forget the second car. Everyone else will remember the first."
+      ]
+    },
+    "8": {
+      "score": "8.0",
+      "tagline": "Two seconds covered the podium, and the title race finally tightened.",
+      "paras": [
+        "Russell controlled the Austrian Grand Prix from pole, but it was never comfortable. Verstappen, recovering from a qualifying crash on Saturday, hunted him down through the final stint and finished just 1.611 seconds behind.",
+        "Antonelli had a scrappier afternoon, running wide twice in the opening laps, and fought back to third, less than four tenths behind Verstappen. Under two seconds covered the top three. That's the kind of finish this sport should produce more often.",
+        "It was Russell's first win since Australia, and it brought Antonelli's lead down to 40 points, the first time all year it had genuinely tightened. For the first time in months the championship felt open."
+      ]
+    },
+    "9": {
+      "score": "7.8",
+      "tagline": "Leclerc on a different level, and a dogfight behind him.",
+      "paras": [
+        "Charles Leclerc turned strong Sprint-weekend form into a lights-to-flag win, his first of the season and Ferrari's second in three races. On pace it wasn't close. The finish looked tight on paper, but nobody had anything for the Ferrari.",
+        "The racing was behind him. Russell and Hamilton went wheel to wheel for the remaining podium places, and less than a second covered the top three at the flag. That fight is what gets this race its score.",
+        "Antonelli's weekend was undone by a wheel shield failure that cost him a real shot at victory, and Hamilton's third left him 32 points off the lead. Silverstone gave us a dominant winner and a proper scrap: not a classic, but a good afternoon."
+      ]
+    },
+    "10": {
+      "score": "8.3",
+      "tagline": "Spa gave us overtakes, contact and a winner who had to earn it.",
+      "paras": [
+        "The opening lap set the tone. Verstappen took the lead from Antonelli at Eau Rouge, Antonelli took it back down the Kemmel Straight, and in the same sequence Russell made contact with Hamilton and beached his Mercedes in the gravel. Losing a car to a collision with a title rival is the kind of mistake that decides championships.",
+        "The middle of the race belonged to Ferrari's strategists. A well-timed call put Leclerc in the lead through the pit stops, and for a while it looked like it might hold.",
+        "It didn't. Antonelli hunted him down and made the pass stick with ten laps to go, winning by 1.9 seconds for his sixth victory of the year. Verstappen's third was quietly excellent. This is what Spa should be."
+      ]
+    },
+    "11": {
+      "score": "7.0",
+      "tagline": "Norris was untouchable, and Hamilton was undone by a tenth of a kilometre per hour.",
+      "paras": [
+        "Lando Norris took pole on merit and converted it into his first win of 2026, his second in a row at the Hungaroring. Grid penalties for Hamilton and Antonelli reshuffled the front, but Norris didn't need the help. It was a clean, controlled drive.",
+        "Piastri looked set for a McLaren one-two until contact with a backmarker and a gearbox failure ended his race. Antonelli, from seventh, fought back to third and limited the damage, as championship leaders have to.",
+        "The low point was Hamilton. A pit-lane speeding penalty for exceeding the limit by 0.1 km/h dropped him behind his teammate, extending a miserable run of penalties. The rules are the rules, but it's a hard way to lose a result."
+      ]
+    },
+    "12": {
+      "score": "7.7",
+      "tagline": "A fitting send-off for Zandvoort: a red flag, rain and a deserved winner.",
+      "paras": [
+        "Zandvoort's likely final Formula 1 weekend began with a red flag after one lap, when Max Verstappen lost the rear of his Red Bull and crashed heavily in front of his home crowd. He was unhurt, but his run of three straight Zandvoort wins ended almost before the race started.",
+        "After the restart Antonelli jumped Norris and led deep into the final third, until Norris found the pace to retake him and pull 11.5 seconds clear as the rain arrived. Back-to-back wins for Norris, and this one he took on pace.",
+        "Russell was third and Hamilton fourth. Colapinto and Lawson each got ten-second penalties for not slowing under yellow flags, and Sainz was penalised for causing a collision. Not tidy, but not dull either."
+      ]
+    },
+    "13": {
+      "score": "9.0",
+      "tagline": "From 19th to the top step at Monza: the drive of the season.",
+      "paras": [
+        "Some wins are handed out by Safety Cars. This one was taken. Kimi Antonelli started 19th at his home Grand Prix and won it, the first Italian to win at Monza since Ludovico Scarfiotti in 1966, passing his own teammate for the lead on lap 50 of 53.",
+        "The race had everything: an early red flag after Leclerc's heavy crash at the Parabolica, a standing restart with Russell leading from shock pole-sitter Pierre Gasly, and Antonelli and Verstappen both making an alternative strategy work through a Virtual Safety Car.",
+        "For Ferrari it was a weekend to forget at home: Leclerc out before lap 2 and Hamilton only sixth. That doesn't take anything away from the race. This is the one people will remember from 2026."
+      ]
+    },
+    "14": {
+      "score": "6.5",
+      "tagline": "A new venue, decided by where the leader was when the Safety Car came out.",
+      "paras": [
+        "Formula 1's first race at MADRING should have been Lando Norris's. He led comfortably from pole, then a Virtual Safety Car for Lance Stroll's stopped Aston Martin was called just after he'd passed the pit entry. The rest of the field pitted at reduced cost, and Norris had to complete a full lap before he could stop.",
+        "That handed Antonelli the net lead and the win. He didn't do anything wrong, but he didn't win it on pace either, and a race decided like that is hard to rate highly.",
+        "The first lap had more to it than the rest of the race: Verstappen cut Turn 1 to avoid Hamilton, was told to give the place back, and got it straight back when Hamilton retired with brake failure. Norris recovered to third. The circuit deserves a second chance, but this race won't be remembered fondly."
+      ]
+    }
+  }
+}

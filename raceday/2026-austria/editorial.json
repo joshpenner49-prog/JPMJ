@@ -1,0 +1,200 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "utc_offset": 2,
+  "short_name": "Austrian GP",
+  "slug": "austria",
+  "circuit_id": "at-1969",
+  "location": "Spielberg",
+  "timezone_label": "CEST (UTC+2), local time in Spielberg",
+  "tz_abbr": "CEST",
+  "filename": "JP-Race-Day-Austrian-GP-2026.pdf",
+  "cover": {
+    "headline": "Russell on pole again",
+    "standfirst": "Hamilton won his first Grand Prix for Ferrari last time out and starts third. Antonelli, whose winning run ended in Barcelona, starts fourth.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "George Russell took pole with a 1:06.113, 0.236 seconds ahead of Charles Leclerc. Lewis Hamilton, who won in Barcelona for his first Grand Prix victory with Ferrari, starts third, and championship leader Kimi Antonelli fourth. 71 laps on Sunday at 3pm, in heat that should make it a two-stop race.",
+  "storylines": [
+    {
+      "title": "Forty-one points",
+      "text": "Antonelli 156, Hamilton 115, Russell 106. Antonelli's run of five wins ended in Barcelona, where he did not score.",
+      "kind": "verified"
+    },
+    {
+      "title": "Hamilton the winner",
+      "text": "Barcelona was Hamilton's first Grand Prix win for Ferrari. He starts third, one place ahead of Antonelli.",
+      "kind": "verified"
+    },
+    {
+      "title": "Heat",
+      "text": "Pirelli brought its three softest compounds and expects two stops, with heat the main factor.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, Turns 1 to 3, Turns 3 to 4 and Turns 8 to 9. Overtake detection is just before Turn 10, with activation onto the start/finish straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 3950,
+        "to_m": 250
+      },
+      {
+        "name": "Turns 1 to 3",
+        "from_m": 420,
+        "to_m": 1200
+      },
+      {
+        "name": "Turns 3 to 4",
+        "from_m": 1330,
+        "to_m": 2000
+      },
+      {
+        "name": "Turns 8 to 9",
+        "from_m": 3100,
+        "to_m": 3580
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 3800
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 325
+      },
+      {
+        "n": "3",
+        "at_m": 1261
+      },
+      {
+        "n": "4",
+        "at_m": 2071
+      },
+      {
+        "n": "9",
+        "at_m": 3632
+      }
+    ],
+    "map_note": "Corners 1, 3, 4 and 9 placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turn 3",
+        "text": "A tight right at the top of the hill after a steep climb. The best place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turn 4",
+        "text": "The end of the downhill straight, and the next chance to attack.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Turns 9 and 10",
+        "text": "Two fast rights onto the main straight, where track limits are often enforced.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 22 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "A short lap of straights and heavy braking, with three long full-throttle runs uphill and downhill.",
+    "dek": "Ten corners in the Styrian hills: a short lap with a steep climb to Turn 3 and long straights."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Spielberg was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_fix": {
+      "2023": {
+        "pattern": "Mostly three stops",
+        "detail": "Eight stopped three times of the top 10, two four times, most counting a cheap stop under an early neutralisation"
+      }
+    },
+    "history_note": "Two stops in 2024 and 2025. The 2023 count is high because most drivers stopped under an early neutralisation.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects two stops to be the competitive choice, with a first stop as early as laps 14 to 20. By its simulations one stop is about seven seconds slower. Three stops is also possible in the heat.",
+      "strategies": [
+        {
+          "label": "Two stops",
+          "tag": "Pirelli's quickest",
+          "sequence": [],
+          "note": "First stop as early as laps 14 to 20."
+        },
+        {
+          "label": "One stop",
+          "tag": "About 7 s slower",
+          "sequence": [],
+          "note": "Pirelli's simulation."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli, as reported by F1Technical and GPblog; compound order not published."
+    },
+    "one_vs_two": "Pirelli puts one stop about seven seconds slower than two. Hotter weather could push teams towards three.",
+    "pit_window": "First stops from about lap 14 to 20.",
+    "neutralisation": "A short lap means a Safety Car bunches the field quickly, and a stop under one costs much less.",
+    "what_to_watch": [
+      "Russell vs Leclerc into Turn 3.",
+      "Hamilton and Antonelli side by side on the second row.",
+      "Who stops early, and whether anyone tries three stops."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 156, Hamilton 115."
+      },
+      {
+        "title": "Second",
+        "text": "Hamilton 115, Russell 106."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 262, Ferrari 190."
+      }
+    ],
+    "five_things": [
+      "Russell from pole, as he was in Barcelona.",
+      "Leclerc on the front row.",
+      "Hamilton from third after his first Ferrari win.",
+      "Antonelli from fourth.",
+      "Two stops, decided by the heat."
+    ]
+  },
+  "sources": {
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-austrian-grand-prix.2bhUStvp9xxGLpN2gvTeib"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: F1Technical",
+      "url": "https://www.f1technical.net/news/28781"
+    },
+    "strategy_2": {
+      "label": "Strategy: GPblog",
+      "url": "https://www.gpblog.com/en/news/verstappen-advantage-revealed-as-austrian-gp-tyre-strategies-are-confirmed"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-red-bull-ring.76j6twpa7Be26Prj6fO90F"
+    }
+  }
+}

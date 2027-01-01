@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost lap · JPMJ concept</title>
+<meta name="claude:search" content="A concept for a 3D lap replay: the Suzuka circuit is built in 3D from real elevation data as a dark ribbon with gold edges, and a glowing ghost car with a light trail runs JP's lap in sync with the onboard video shown picture-in-picture. Switch between chase, helicopter and orbit cameras; corner names float above the track as the car arrives.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:#060608;overflow:hidden;height:100vh}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.hud{position:fixed;left:4vw;top:72px;pointer-events:none}
+.hud .k{font:500 12px var(--mono);letter-spacing:.22em;color:var(--gold)}
+.hud h1{margin:8px 0 0;font:400 clamp(34px,4.4vw,60px)/1 var(--serif);color:var(--champ)}
+.turn{position:fixed;left:4vw;bottom:110px;pointer-events:none;transition:opacity .3s}
+.turn .n{font:400 120px/.8 var(--serif);color:var(--champ)}
+.turn .nm{font:400 30px/1.1 var(--serif);color:var(--gold);margin-top:8px}
+.turn .m{font:500 12px var(--mono);letter-spacing:.16em;color:var(--dim);margin-top:6px}
+.pip{position:fixed;right:3vw;bottom:96px;width:min(380px,42vw);aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid rgba(217,178,106,.35);box-shadow:0 20px 60px #000}
+.pip video{width:100%;height:100%;object-fit:cover;display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:0 4vw 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #2c282c;background:rgba(17,15,18,.8);color:var(--dim);font:600 13px var(--sans);cursor:pointer}
+.bar button.on{border-color:var(--gold);color:var(--ink);background:rgba(217,178,106,.14)}
+.bar .play{background:var(--gold);color:#111;border-color:var(--gold)}
+.prog{flex:1;min-width:120px;height:4px;background:#26221c;border-radius:2px;position:relative;cursor:pointer}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:2px}
+.lab{position:fixed;pointer-events:none;font:500 11px var(--mono);letter-spacing:.12em;color:var(--champ);transform:translate(-50%,-130%);white-space:nowrap;text-shadow:0 2px 8px #000;transition:opacity .3s}
+@media(max-width:760px){.pip{left:4vw;right:4vw;width:auto;bottom:auto;top:130px}.turn{bottom:100px}.turn .n{font-size:80px}.turn .nm{font-size:24px}.hud h1{font-size:30px}}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← All concepts</a>
+<canvas id="c" aria-label="Suzuka in 3D with a ghost car running JP's lap"></canvas>
+<div class="hud"><span class="k">GHOST LAP · REAL ELEVATION, ×2.5</span><h1>Suzuka</h1></div>
+<div id="labs"></div>
+<div class="turn" id="turn"><div class="n" id="tn">–</div><div class="nm" id="tnm">Start / finish</div><div class="m" id="tm">5.807 KM · 18 CORNERS</div></div>
+<div class="pip"><video id="v" muted playsinline preload="auto" src="assets/suzuka-lap.mp4"></video></div>
+<div class="bar">
+  <button class="play" id="play">Play the lap</button>
+  <button data-cam="chase" class="on">Chase</button><button data-cam="heli">Helicopter</button><button data-cam="orbit">Orbit</button>
+  <div class="prog" id="prog"><i id="pi"></i></div>
+</div>
+
+<script type="module">
+import * as THREE from "./assets/three.module.js";
+{
+  const $ = (s) => document.querySelector(s), v = $("#v");
+  const T = await (await fetch("assets/suzuka.json")).json();
+  const Track = { distAt(v) { const k = [[T.line[0], 0]]; T.corners.forEach((c) => T.times[c.n] != null && k.push([T.times[c.n], c.at])); k.push([T.line[1], T.len]);
+    if (v <= k[0][0]) return 0; for (let i = 1; i < k.length; i++) if (v <= k[i][0]) return k[i - 1][1] + (v - k[i - 1][0]) / (k[i][0] - k[i - 1][0]) * (k[i][1] - k[i - 1][1]); return T.len; } };
+
+  const R = new THREE.WebGLRenderer({ canvas: $("#c"), antialias: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x060608); scene.fog = new THREE.FogExp2(0x060608, 0.035);
+  const cam = new THREE.PerspectiveCamera(55, 1, 0.05, 200);
+  scene.add(new THREE.HemisphereLight(0x9aa6ff, 0x1a1208, 0.6));
+  const sun = new THREE.DirectionalLight(0xffe3b0, 1.4); sun.position.set(6, 10, 4); scene.add(sun);
+
+  // the circuit, from the site's 3D data: metres → scene units (1 = 100 m), height ×4
+  const S = 0.01, EX = 2.5;
+  const cx = T.pts.reduce((a, p) => a + p[0], 0) / T.pts.length, cy = T.pts.reduce((a, p) => a + p[1], 0) / T.pts.length;
+  const P = T.pts.map(([x, y, e]) => new THREE.Vector3((x - cx) * S, (e - T.emin) * S * EX, -(y - cy) * S));
+  const N = P.length, half = 0.075;
+  const L = [], Rr = [], pos = [], idx = [];
+  for (let i = 0; i < N; i++) {
+    const t = P[(i + 1) % N].clone().sub(P[(i - 1 + N) % N]).normalize(), n = new THREE.Vector3(-t.z, 0, t.x).normalize();
+    const l = P[i].clone().addScaledVector(n, half), r = P[i].clone().addScaledVector(n, -half); L.push(l); Rr.push(r); pos.push(l.x, l.y, l.z, r.x, r.y, r.z);
+    const a = i * 2, b = ((i + 1) % N) * 2; idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); rg.setIndex(idx); rg.computeVertexNormals();
+  scene.add(new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ color: 0x1b1a1e, roughness: 0.75, metalness: 0.1, side: THREE.DoubleSide })));
+  const edgeM = new THREE.LineBasicMaterial({ color: 0xd9b26a });
+  [L, Rr].forEach((E) => scene.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(E), edgeM)));
+  // curtains down to the ground show the elevation
+  const cp = [], ci = [];
+  for (let i = 0; i < N; i++) { const p = P[i]; cp.push(p.x, p.y - 0.004, p.z, p.x, 0, p.z); const a = i * 2, b = ((i + 1) % N) * 2; ci.push(a, b, a + 1, b, b + 1, a + 1); }
+  const cg = new THREE.BufferGeometry(); cg.setAttribute("position", new THREE.Float32BufferAttribute(cp, 3)); cg.setIndex(ci);
+  scene.add(new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: 0xd9b26a, transparent: true, opacity: 0.035, side: THREE.DoubleSide, depthWrite: false })));
+  // ground grid
+  const grid = new THREE.GridHelper(60, 120, 0x2a2418, 0x15130f); grid.position.y = -0.01; scene.add(grid);
+
+  // ghost car and trail
+  const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, "#fff"); gr.addColorStop(0.3, "rgba(255,226,160,.9)"); gr.addColorStop(1, "rgba(255,200,100,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const car = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false })); car.scale.setScalar(0.2); scene.add(car);
+  const light = new THREE.PointLight(0xffd690, 2.2, 2.5); scene.add(light);
+  const TR = 70, trailG = new THREE.BufferGeometry(); trailG.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(TR * 3), 3));
+  const trail = new THREE.Line(trailG, new THREE.LineBasicMaterial({ color: 0xffe3a6, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })); scene.add(trail);
+
+  // named corners float labels
+  $("#labs").innerHTML = T.corners.map((c) => `<div class="lab" data-n="${c.n}">${c.n}${T.names[c.n] ? " · " + T.names[c.n].toUpperCase() : ""}</div>`).join("");
+  const labs = [...document.querySelectorAll(".lab")];
+
+  const at = (d) => { const f = ((d / T.len) * N + N) % N, i = Math.floor(f), j = (i + 1) % N; return P[i].clone().lerp(P[j], f - i); };
+  let mode = "chase", t0 = performance.now(), dist = 0;
+  document.querySelectorAll("[data-cam]").forEach((b) => b.onclick = () => { mode = b.dataset.cam; document.querySelectorAll("[data-cam]").forEach((x) => x.classList.toggle("on", x === b)); });
+  $("#play").onclick = () => { if (v.paused) { if (v.currentTime < T.line[0] || v.ended) v.currentTime = T.line[0] - 0.5; v.play(); $("#play").textContent = "Pause"; } else { v.pause(); $("#play").textContent = "Play the lap"; } };
+  $("#prog").onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); v.currentTime = T.line[0] + ((e.clientX - r.left) / r.width) * (T.line[1] - T.line[0]); };
+  function size() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+  addEventListener("resize", size); size();
+
+  const camPos = new THREE.Vector3(0, 8, 12), look = new THREE.Vector3(), tmp = new THREE.Vector3();
+  (function loop(now) {
+    const playing = !v.paused;
+    // when the video isn't playing, the ghost still circulates slowly so the scene is alive
+    dist = playing || v.currentTime > 0.1 ? Track.distAt(v.currentTime) : ((now - t0) / 1000 * 60) % T.len;
+    const p = at(dist), ahead = at(dist + 40), behind = at(dist - 30), dir = ahead.clone().sub(p).normalize();
+    car.position.copy(p).add(new THREE.Vector3(0, 0.06, 0)); light.position.copy(car.position).add(new THREE.Vector3(0, 0.3, 0));
+    const arr = trailG.attributes.position.array; for (let k = 0; k < TR; k++) { const q = at(dist - k * 6); arr.set([q.x, q.y + 0.05, q.z], k * 3); } trailG.attributes.position.needsUpdate = true;
+    let want;
+    if (mode === "chase") { want = p.clone().addScaledVector(dir, -1.3).add(new THREE.Vector3(0, 0.55, 0)); look.lerp(ahead.clone().add(new THREE.Vector3(0, 0.05, 0)), 0.15); }
+    else if (mode === "heli") { want = p.clone().add(new THREE.Vector3(-2.2, 3.2, 2.2)); look.lerp(p, 0.12); }
+    else { const a = now / 1000 * 0.12; want = new THREE.Vector3(Math.cos(a) * 12, 7, Math.sin(a) * 12); look.lerp(new THREE.Vector3(0, 0, 0), 0.05); }
+    camPos.lerp(want, mode === "chase" ? 0.12 : 0.05); cam.position.copy(camPos); cam.lookAt(look);
+    // corner readout + labels
+    let c = null; T.corners.forEach((k) => { const tt = T.times[k.n]; if (tt != null && tt <= v.currentTime && v.currentTime - tt < 3.5) c = k; });
+    if (c) { $("#tn").textContent = c.n; $("#tnm").textContent = T.names[c.n] || "Turn " + c.n; $("#tm").textContent = c.dir.toUpperCase() + (T.gears[c.n] ? " · GEAR " + T.gears[c.n] : ""); }
+    labs.forEach((el) => { const k = T.corners.find((x) => x.n === +el.dataset.n); tmp.copy(P[k.i % N]).add(new THREE.Vector3(0, 0.25, 0)); const dd = tmp.distanceTo(cam.position); tmp.project(cam);
+      const vis = tmp.z < 1 && dd < (mode === "orbit" ? 30 : 6); el.style.opacity = vis ? (c && c.n === k.n ? 1 : 0.55) : 0; el.style.left = (tmp.x * 0.5 + 0.5) * innerWidth + "px"; el.style.top = (-tmp.y * 0.5 + 0.5) * innerHeight + "px"; });
+    $("#pi").style.width = Math.min(100, (dist / T.len) * 100) + "%";
+    R.render(scene, cam); requestAnimationFrame(loop);
+  })(performance.now());
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "utc_offset": 2,
+  "short_name": "Italian GP",
+  "slug": "italy",
+  "circuit_id": "it-1922",
+  "location": "Monza",
+  "timezone_label": "CEST (UTC+2), local time at Monza",
+  "tz_abbr": "CEST",
+  "filename": "JP-Race-Day-Italian-GP-2026.pdf",
+  "cover": {
+    "headline": "Gasly's pole",
+    "standfirst": "The Alpine driver's first pole in Formula 1. Antonelli, the championship leader, starts 19th after an engine change.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Pierre Gasly took the first pole of his career with a 1:21.786, 0.060 seconds ahead of George Russell, the first French driver on pole since Jean Alesi here in 1997. Oscar Piastri qualified third but has a three-place penalty for impeding. Kimi Antonelli, who leads by 59 points, starts 19th after a power unit change. Norris won the last two races. 53 laps on Sunday at 3pm.",
+  "storylines": [
+    {
+      "title": "Fifty-nine points",
+      "text": "Antonelli 242, Russell 183, Hamilton 183. Russell starts second, Antonelli 19th.",
+      "kind": "verified"
+    },
+    {
+      "title": "A first for Gasly",
+      "text": "Gasly's first career pole, at the circuit where he won his only Grand Prix, in 2020.",
+      "kind": "verified"
+    },
+    {
+      "title": "Penalties",
+      "text": "Antonelli and Albon go to the back after power unit changes; Alonso and Lawson start from the pit lane. Piastri drops three places.",
+      "kind": "verified"
+    }
+  ],
+  "circuit": {
+    "overtaking_aids": "Four Straight Mode zones: the start/finish straight, Turns 3 to 4, Turns 7 to 8 and Turns 10 to 11 (Ascari to the Parabolica). Overtake detection is just before Turn 11, with activation on its exit onto the start/finish straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 5000,
+        "to_m": 600
+      },
+      {
+        "name": "Turns 3 to 4",
+        "from_m": 1350,
+        "to_m": 1790
+      },
+      {
+        "name": "Turns 7 to 8",
+        "from_m": 2610,
+        "to_m": 3600
+      },
+      {
+        "name": "Turns 10 to 11",
+        "from_m": 3860,
+        "to_m": 4780
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 4790
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at_m": 660
+      },
+      {
+        "n": "4",
+        "at_m": 1830
+      },
+      {
+        "n": "7",
+        "at_m": 2566
+      },
+      {
+        "n": "8",
+        "at_m": 3641
+      }
+    ],
+    "map_note": "Corners 1, 4, 7 and 8 and the detection point placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Variante del Rettifilo",
+        "text": "Turns 1 and 2, the chicane at the end of the main straight: the main passing place, and busy on the first lap.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Lesmo",
+        "text": "Turns 6 and 7, two quick rights that set up the long run to Ascari.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Parabolica",
+        "text": "Turn 11, the long right onto the main straight, with the detection point just before it.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 25 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "The fastest lap of the year: long straights and few corners, so low drag and slipstreaming matter most.",
+    "dek": "Eleven corners in the royal park of Monza: the Temple of Speed, and the fastest lap of the year."
+  },
+  "strategy": {
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Monza was {medians} (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "One stop in 2023 and 2025. In 2024 more of the top 10 stopped twice, and Leclerc won on one.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects one stop to be the likely race. Two stops becomes an attacking option if wear is worse than expected. The time lost in the pit lane makes the tyre choice decisive.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Expected",
+          "sequence": [],
+          "note": "Compound order not published."
+        },
+        {
+          "label": "Two stops",
+          "tag": "If wear is high",
+          "sequence": [],
+          "note": ""
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli, as reported by Sky Sport Italia; dry race assumed. No pit windows published."
+    },
+    "one_vs_two": "One stop is the likely race. Drivers starting from the back may try something different.",
+    "pit_window": "Not published by Pirelli.",
+    "neutralisation": "A Safety Car would make a stop cheap and could help the drivers starting from the back.",
+    "what_to_watch": [
+      "Gasly and Russell into the first chicane.",
+      "Antonelli from 19th.",
+      "Russell's chance to cut the gap."
+    ]
+  },
+  "briefing": {
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 242, Russell 183."
+      },
+      {
+        "title": "Second",
+        "text": "Russell 183, Hamilton 183."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 425, Ferrari 338."
+      }
+    ],
+    "five_things": [
+      "Gasly from his first pole.",
+      "Russell alongside him, with Antonelli at the back.",
+      "Ferrari at home: Leclerc third, Hamilton fourth.",
+      "Piastri from sixth after a penalty.",
+      "Norris, winner of the last two races, from eighth."
+    ]
+  },
+  "sources": {
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-italian-grand-prix.7nOpWdCgvCBFDGlnODs0gk"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: Sky Sport Italia",
+      "url": "https://sport.sky.it/formula-1/2026/09/06/f1-gp-monza-2026-italia-strategie-pirelli"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide",
+      "url": "https://formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-autodromo-nazionale-monza.51PKqBRlxNs0fzLWQzsnd0"
+    },
+    "grid": {
+      "label": "Pole and penalties: FIA; Formula1.com",
+      "url": "https://api.fia.com/news/f1-gasly-takes-sensational-first-career-pole-monza-ahead-russell-and-piastri"
+    }
+  }
+}

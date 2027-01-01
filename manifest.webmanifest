@@ -1,0 +1,20 @@
+{
+  "name": "JP Motorsport Journal",
+  "short_name": "JPMJ",
+  "description": "Formula 1 race recaps, verdicts, standings and the 2027 calendar.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F2EC",
+  "theme_color": "#191A1C",
+  "icons": [
+    {"src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "img/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "2027 Season", "url": "./season-2027.html"},
+    {"name": "Standings", "url": "./standings.html"},
+    {"name": "Search", "url": "./search.html"}
+  ]
+}

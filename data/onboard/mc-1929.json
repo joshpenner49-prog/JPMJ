@@ -1,0 +1,56 @@
+{
+ "_about": "JP's onboard lap of Monaco (2027 car, EA Sports F1 26, Time Trial, T-cam), edited with tools/onboard/render.py. Times are seconds in the edited video: the line, then each corner's turn-in, found from the footage and checked frame by frame. The lap ends where the frame matches the start frame. Gears: all read off the wheel display, see tools/onboard/mc-1929.json.",
+ "video": {
+  "hls": "media/onboard/monaco/index.m3u8",
+  "poster": "media/onboard/monaco/poster.jpg"
+ },
+ "game": "EA Sports F1 26",
+ "mode": "Time Trial",
+ "camera": "T-cam",
+ "line": [
+  1.6,
+  74.26
+ ],
+ "corners": {
+  "1": 5.9,
+  "2": 12.4,
+  "3": 14.3,
+  "4": 18.1,
+  "5": 23.9,
+  "6": 28.3,
+  "7": 32.3,
+  "8": 35.5,
+  "9": 41.7,
+  "10": 47.3,
+  "11": 49.2,
+  "12": 54.2,
+  "13": 56.1,
+  "14": 57.7,
+  "15": 59.7,
+  "16": 61.2,
+  "17": 63.3,
+  "18": 64.9,
+  "19": 69.1
+ },
+ "gears": {
+  "1": 2,
+  "2": 6,
+  "3": 4,
+  "4": 2,
+  "5": 2,
+  "6": 1,
+  "7": 1,
+  "8": 1,
+  "9": 6,
+  "10": 2,
+  "11": 2,
+  "12": 4,
+  "13": 5,
+  "14": 5,
+  "15": 3,
+  "16": 3,
+  "17": 4,
+  "18": 1,
+  "19": 2
+ }
+}

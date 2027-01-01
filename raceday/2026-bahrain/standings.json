@@ -1,0 +1,170 @@
+{
+  "season": 2026,
+  "after_round": 15,
+  "rounds_total": 23,
+  "drivers": [
+    {
+      "name": "Kimi Antonelli",
+      "team": "Mercedes",
+      "points": 302
+    },
+    {
+      "name": "George Russell",
+      "team": "Mercedes",
+      "points": 236
+    },
+    {
+      "name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "points": 199
+    },
+    {
+      "name": "Lando Norris",
+      "team": "McLaren",
+      "points": 186
+    },
+    {
+      "name": "Charles Leclerc",
+      "team": "Ferrari",
+      "points": 179
+    },
+    {
+      "name": "Max Verstappen",
+      "team": "Red Bull",
+      "points": 163
+    },
+    {
+      "name": "Oscar Piastri",
+      "team": "McLaren",
+      "points": 120
+    },
+    {
+      "name": "Isack Hadjar",
+      "team": "Red Bull",
+      "points": 86
+    },
+    {
+      "name": "Liam Lawson",
+      "team": "Racing Bulls",
+      "points": 59
+    },
+    {
+      "name": "Pierre Gasly",
+      "team": "Alpine",
+      "points": 41
+    },
+    {
+      "name": "Arvid Lindblad",
+      "team": "Racing Bulls",
+      "points": 37
+    },
+    {
+      "name": "Franco Colapinto",
+      "team": "Alpine",
+      "points": 27
+    },
+    {
+      "name": "Oliver Bearman",
+      "team": "Haas",
+      "points": 20
+    },
+    {
+      "name": "Gabriel Bortoleto",
+      "team": "Audi",
+      "points": 10
+    },
+    {
+      "name": "Nico Hülkenberg",
+      "team": "Audi",
+      "points": 7
+    },
+    {
+      "name": "Esteban Ocon",
+      "team": "Haas",
+      "points": 7
+    },
+    {
+      "name": "Carlos Sainz",
+      "team": "Williams",
+      "points": 7
+    },
+    {
+      "name": "Alexander Albon",
+      "team": "Williams",
+      "points": 5
+    },
+    {
+      "name": "Fernando Alonso",
+      "team": "Aston Martin",
+      "points": 3
+    },
+    {
+      "name": "Yuki Tsunoda",
+      "team": "Racing Bulls",
+      "points": 1
+    },
+    {
+      "name": "Lance Stroll",
+      "team": "Aston Martin",
+      "points": 0
+    },
+    {
+      "name": "Valtteri Bottas",
+      "team": "Cadillac",
+      "points": 0
+    },
+    {
+      "name": "Sergio Pérez",
+      "team": "Cadillac",
+      "points": 0
+    }
+  ],
+  "constructors": [
+    {
+      "name": "Mercedes",
+      "points": 538
+    },
+    {
+      "name": "Ferrari",
+      "points": 378
+    },
+    {
+      "name": "McLaren",
+      "points": 306
+    },
+    {
+      "name": "Red Bull",
+      "points": 263
+    },
+    {
+      "name": "Racing Bulls",
+      "points": 83
+    },
+    {
+      "name": "Alpine",
+      "points": 68
+    },
+    {
+      "name": "Haas",
+      "points": 27
+    },
+    {
+      "name": "Audi",
+      "points": 17
+    },
+    {
+      "name": "Williams",
+      "points": 12
+    },
+    {
+      "name": "Aston Martin",
+      "points": 3
+    },
+    {
+      "name": "Cadillac",
+      "points": 0
+    }
+  ],
+  "race": "Azerbaijan Grand Prix",
+  "note": "Standings after Round 15 (Azerbaijan Grand Prix), from f1db. A snapshot for this edition: it never changes."
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Departures · JPMJ homepage concept</title>
+<meta name="claude:search" content="A homepage concept styled as a giant split-flap departures board, like an old airport or station board. Five red start lights come on and go out, then every letter on the board clatters through the alphabet to spell out the next race, the countdown to lights out and the latest Formula 1 headlines, which keep rotating.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{background:radial-gradient(ellipse at 50% 0%,#1a1612,#09080a 60%)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{display:flex;align-items:center;gap:12px;font:400 20px var(--serif);color:var(--champ)}
+.top nav{display:flex;gap:22px;font:600 13px var(--sans)}
+.top nav a{color:var(--ink);text-decoration:none}
+@media(max-width:760px){.top nav{display:none}}
+.wrap{max-width:1320px;margin:0 auto;padding:3vh 3vw 6vh}
+.gantry{display:flex;justify-content:center;gap:clamp(8px,1.6vw,20px);margin:2vh 0 3vh}
+.pod{background:#121012;border:1px solid #2a2629;border-radius:12px;padding:8px;display:grid;gap:8px}
+.pod i{display:block;width:clamp(22px,3.2vw,40px);aspect-ratio:1;border-radius:50%;background:#2a0b0c;box-shadow:inset 0 2px 6px #000;transition:background .05s,box-shadow .05s}
+.pod.on i{background:radial-gradient(circle at 40% 35%,#ff8a7a,#e2252b 45%,#7d0d10);box-shadow:0 0 22px rgba(226,37,43,.8),inset 0 -2px 4px rgba(0,0,0,.4)}
+.board{background:#0d0c0d;border:1px solid #2a2629;border-radius:18px;padding:clamp(10px,2vw,26px);box-shadow:0 40px 120px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.04)}
+.head{display:flex;justify-content:space-between;font:600 11px var(--mono);letter-spacing:.22em;color:var(--gold);padding:0 4px 12px;border-bottom:1px solid #221f22;margin-bottom:12px}
+.row{display:flex;gap:var(--g);margin:0 0 var(--g)}
+.row.lab{margin-top:14px}
+.cell{position:relative;width:var(--w);height:calc(var(--w)*1.42);border-radius:3px;background:linear-gradient(#1c1a1c 0 49.4%,#000 49.4% 50.6%,#161416 50.6%);color:#efe2c2;font:600 calc(var(--w)*.98)/calc(var(--w)*1.42) var(--mono);text-align:center;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.cell.gold{color:var(--gold)}.cell.red{color:#ff4d4f}.cell.dim{color:#8f8676}
+.cell.f{animation:fl .07s linear}
+@keyframes fl{0%{transform:scaleY(1)}50%{transform:scaleY(.2);filter:brightness(.5)}100%{transform:scaleY(1)}}
+.sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:5vh}
+@media(max-width:800px){.sub{grid-template-columns:minmax(0,1fr)}}
+.sub a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel);transition:border-color .3s,transform .4s}
+.sub a:hover{border-color:var(--gold);transform:translateY(-4px)}
+.sub .k{font:500 11px var(--mono);letter-spacing:.2em;color:var(--gold)}
+.sub h3{margin:10px 0 6px;font:400 28px/1.05 var(--serif);color:var(--champ)}
+.sub p{margin:0;color:var(--dim)}
+.snd{position:fixed;right:16px;bottom:16px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(17,15,18,.8);color:var(--dim);font:600 12px var(--sans);cursor:pointer}
+</style>
+</head>
+<body>
+<a class="back" href="index.html" style="top:auto;bottom:16px">← All concepts</a>
+<div class="top"><div class="brand"><span data-insignia data-size="44" data-theme="light" data-decorative></span>JP Motorsport Journal</div>
+  <nav><a href="#">Onboard</a><a href="#">Circuit guides</a><a href="#">Season 2027</a><a href="#">The Annual</a></nav></div>
+<div class="wrap">
+  <div class="gantry" id="gantry" aria-hidden="true"></div>
+  <div class="board" id="board" role="img" aria-label="Split-flap board: next race Bahrain Grand Prix, countdown and latest headlines">
+    <div class="head"><span>JPMJ · DEPARTURES</span><span id="clock">--:--</span></div>
+    <div id="rows"></div>
+  </div>
+  <div class="sub">
+    <a href="#"><span class="k">ONBOARD</span><h3>Ride six laps of 2027</h3><p>Bahrain, Jeddah, Melbourne, Suzuka, Shanghai and Miami.</p></a>
+    <a href="#"><span class="k">SEASON 2027</span><h3>24 rounds, 10 Sprints</h3><p>The calendar opens in Bahrain on 14 March.</p></a>
+    <a href="#"><span class="k">IN PRINT</span><h3>The Annual, Edition 001</h3><p>The 2026 season in one bound book.</p></a>
+  </div>
+</div>
+<button class="snd" id="snd" aria-pressed="false">Sound off</button>
+<script src="assets/precision-mark.js"></script>
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const CH = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.,'-·/";
+  // headlines from the live site's ticker
+  const NEWS = [["FERRARI", "VASSEUR RESIGNS AS TEAM PRINCIPAL"], ["ASTON MARTIN", "WHEATLEY IN CHARGE FROM 1 JANUARY"], ["CHAMPION", "ANTONELLI LIFTS THE TROPHY"],
+    ["RECAP", "VERSTAPPEN WINS THE ABU DHABI FINALE"], ["IN PRINT", "THE 2026 ANNUAL IS ON SALE"], ["ONBOARD", "RIDE JP'S LAP OF SUZUKA"]];
+  const race = new Date("2027-03-14T18:00:00+03:00");
+  let cols, rows = [], snd = null;
+
+  // gantry
+  $("#gantry").innerHTML = '<div class="pod"><i></i><i></i></div>'.repeat(5);
+  const pods = [...document.querySelectorAll(".pod")];
+
+  function layout() {
+    const W = $("#board").clientWidth - 2 * parseFloat(getComputedStyle($("#board")).paddingLeft);
+    cols = W < 520 ? 16 : W < 900 ? 22 : 30;
+    const g = W < 520 ? 3 : 5, w = (W - g * (cols - 1)) / cols;
+    document.documentElement.style.setProperty("--w", w + "px"); document.documentElement.style.setProperty("--g", g + "px");
+    const N = 9; $("#rows").innerHTML = "";
+    rows = [];
+    for (let r = 0; r < N; r++) { const el = document.createElement("div"); el.className = "row" + (r === 4 ? " lab" : ""); el.innerHTML = '<div class="cell"> </div>'.repeat(cols); $("#rows").append(el); rows.push([...el.children].map((c) => ({ el: c, ch: " ", to: " ", t: 0 }))); }
+  }
+  const pad = (s) => (s.length > cols ? s.slice(0, cols) : s + " ".repeat(cols - s.length));
+  function wrap(s) { const out = [""]; s.split(" ").forEach((w) => { const L = out[out.length - 1]; if ((L + (L ? " " : "") + w).length > cols) out.push(w); else out[out.length - 1] = L + (L ? " " : "") + w; }); return out; }
+  function setRow(r, text, cls, delay = 0) { const t = pad(text); rows[r].forEach((c, i) => { c.to = t[i]; c.t = performance.now() + delay + i * 18; c.el.className = "cell" + (cls ? " " + cls : ""); }); }
+
+  function countdown() {
+    let s = Math.max(0, Math.floor((race - Date.now()) / 1000));
+    const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
+    return cols < 26 ? `${d}D ${String(h).padStart(2, "0")}H ${String(m).padStart(2, "0")}M` : `LIGHTS OUT IN ${d}D ${String(h).padStart(2, "0")}H ${String(m).padStart(2, "0")}M`;
+  }
+  let ni = 0;
+  function fill(first) {
+    const o = (k) => race.toLocaleString(undefined, k).toUpperCase().replace(/[^A-Z0-9:]/g, "");
+    const lt = `${o({ weekday: "short" })} ${o({ day: "numeric" })} ${o({ month: "short" })} ${race.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false })}` + (cols < 26 ? "" : "  YOUR TIME");
+    setRow(0, "NEXT  ROUND 01", "gold", 0);
+    setRow(1, cols < 20 ? "BAHRAIN GP" : "BAHRAIN GRAND PRIX", "", 120);
+    setRow(2, lt, "dim", 240);
+    setRow(3, countdown(), "red", 360);
+    showNews(first ? 600 : 0);
+  }
+  function showNews(delay) {
+    const [tag, head] = NEWS[ni % NEWS.length]; ni++;
+    setRow(4, "LATEST · " + tag, "gold", delay);
+    const L = wrap(head); for (let r = 5; r < 9; r++) setRow(r, L[r - 5] || "", "", delay + (r - 4) * 120);
+  }
+
+  // the clatter: each cell steps through the drum until it reaches its letter
+  function tick(now) {
+    let flips = 0;
+    rows.forEach((row) => row.forEach((c) => {
+      if (c.ch === c.to || now < c.t) return;
+      if (now - (c.last || 0) < 55) return;
+      c.last = now; const i = CH.indexOf(c.ch), j = CH.indexOf(c.to);
+      const L = CH.length, ahead = (j - i + L) % L;
+      c.ch = j < 0 || i < 0 ? c.to : CH[(i + (ahead > 9 ? 3 : 1)) % L];
+      c.el.textContent = c.ch; c.el.classList.remove("f"); void c.el.offsetWidth; c.el.classList.add("f"); flips++;
+    }));
+    if (snd && flips) click(Math.min(flips, 12));
+    requestAnimationFrame(tick);
+  }
+
+  // optional sound: a short burst of filtered noise per batch of flips
+  let ac;
+  function click(n) { const t = ac.currentTime, b = ac.createBuffer(1, 600, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < 600; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 70);
+    const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2400; g.gain.value = 0.04 * Math.sqrt(n); s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(t); }
+  $("#snd").onclick = () => { if (!ac) ac = new AudioContext(); snd = !snd; $("#snd").textContent = snd ? "Sound on" : "Sound off"; $("#snd").setAttribute("aria-pressed", !!snd); };
+
+  layout(); requestAnimationFrame(tick);
+  // lights sequence, then the board fills
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { pods.forEach((p) => p.classList.add("on")); setTimeout(() => { pods.forEach((p) => p.classList.remove("on")); fill(true); }, 300); }
+  else { pods.forEach((p, i) => setTimeout(() => p.classList.add("on"), 500 + i * 900)); setTimeout(() => { pods.forEach((p) => p.classList.remove("on")); fill(true); }, 500 + 4 * 900 + 700 + Math.random() * 1500); }
+  setInterval(() => { if (rows[3]) setRow(3, countdown(), "red"); }, 30000);
+  setInterval(() => showNews(0), 7000);
+  setInterval(() => { $("#clock").textContent = new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }); }, 1000);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { const old = cols; layout(); if (old) { rows.forEach((r) => r.forEach((c) => c.el.textContent = " ")); fill(false); } }, 200); });
+}
+</script>
+</body>
+</html>

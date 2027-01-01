@@ -1,0 +1,774 @@
+{
+ "_about": "Everything the F1 Academy section shows. Edit this file, then run: python3 tools/build_f1_academy.py. 'confirmed': true means checked on f1academy.com on the date in 'checked'. Anything else came from Josh's brief (Wikipedia, 28 Dec 2026) and must be checked before launch.",
+ "updated": "2027-01-01",
+ "hide_placeholders": true,
+ "_hide_placeholders": "Launch setting: Josh's unwritten parts are left out of the pages, and the season preview stays unpublished until all of it is written. Add his words as \"intro\", a driver's \"josh_note\" / \"rookie_line\", and \"preview\": {standfirst, open_title, title_pick, strongest_team, rookie, dark_horse, round_to_watch, prediction}. Set to false to show the dashed [JOSH] boxes again.",
+ "points": {
+  "confirmed": true,
+  "checked": "2026-12-28",
+  "source": "https://www.f1academy.com/About/FAQ",
+  "reverse_grid": [
+   10,
+   8,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "feature": [
+   25,
+   18,
+   15,
+   12,
+   10,
+   8,
+   6,
+   4,
+   2,
+   1
+  ],
+  "opening": [
+   25,
+   18,
+   15,
+   12,
+   10,
+   8,
+   6,
+   4,
+   2,
+   1
+  ],
+  "pole": 2,
+  "pole_note": "Feature Race pole only",
+  "fastest_lap": 1,
+  "fastest_lap_note": "One point per race, if the driver finishes in the points (top eight in the Reverse Grid Race, top ten otherwise).",
+  "reversed_places": 8,
+  "max_two_race": 39,
+  "max_three_race": 65
+ },
+ "drivers": [
+  {
+   "name": "Emma Felbermayr",
+   "team": "Rodin Motorsport",
+   "partner": "Audi",
+   "confirmed": false,
+   "note": "2026: Audi, Rodin Motorsport, #5, 3rd (125 pts) per f1academy.com. 2027 seat not found there yet.",
+   "record_2026": {
+    "pos": 3,
+    "points": 125,
+    "wildcard": false,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": 6,
+       "FR": 25
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": 1,
+       "RG": 3,
+       "FR": 18
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 10,
+       "FR": 15
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": 0,
+       "FR": 10
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": 10,
+       "RG": 5,
+       "FR": 10
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": 0,
+       "FR": 12
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": "Emma Felbermayr enters the 2027 season as one of the championship's leading protagonists. At just 19, she is among the most experienced drivers on the grid in single-seater competition, having continued to develop through Audi's driver programme. Felbermayr is certainly one to watch during the opening rounds, particularly following her Feature Race victory in Shanghai last season. With another year of experience behind her, the Austrian will undoubtedly have her sights set on championship honours.",
+   "number_2026": "5",
+   "number_2027": null,
+   "partner_confirmed": false
+  },
+  {
+   "name": "Ella Häkkinen",
+   "team": "Rodin Motorsport",
+   "partner": "McLaren",
+   "confirmed": true,
+   "checked": "2026-12-28",
+   "source": "https://www.f1academy.com/Latest/2u7iXX8rl7bDUJXchZxGBv/ella-haekkinen-joins-2027-f1-academy-grid-with-mclaren",
+   "record_2026": null,
+   "rookie": true,
+   "josh_note": "Ella Häkkinen could arguably be one of the biggest stories of the 2027 season, and for good reason. The daughter of two-time Formula 1 World Champion Mika Häkkinen, Ella arrives at Rodin Motorsport, a team with historical ties to McLaren, her father's former team. It will be fascinating to see how the young Finn adapts to the demands of F1 ACADEMY, following her development in the F4 CEZ Championship and throughout her karting career. With the backing of McLaren and a famous surname comes considerable attention, but 2027 represents an opportunity for Ella to begin establishing her own identity in motorsport.",
+   "number_2026": null,
+   "number_2027": null,
+   "partner_confirmed": true,
+   "rookie_line": "Carrying a famous surname and the backing of McLaren, Häkkinen arrives with considerable attention surrounding her debut, but 2027 is her opportunity to establish herself on her own terms."
+  },
+  {
+   "name": "Alba Larsen",
+   "team": null,
+   "partner": "Ferrari",
+   "confirmed": false,
+   "note": "2026: Ferrari, MP Motorsport, #12, 4th (104 pts) per f1academy.com. 2027 seat not found there yet.",
+   "record_2026": {
+    "pos": 4,
+    "points": 104,
+    "wildcard": false,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": 0,
+       "FR": 4
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": 10,
+       "RG": 0,
+       "FR": 9
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 0,
+       "FR": 1
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": 8,
+       "FR": 18
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": 16,
+       "RG": 10,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": 10,
+       "FR": 18
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": "Alba Larsen enters the 2027 campaign as one of the leading championship favourites, carrying the historic Ferrari banner into what will be her third and final F1 ACADEMY season. In 2026, the young Dane demonstrated impressive pace and racecraft, closing out the season with a victory and a further podium in Las Vegas. With both Nina Gademan and reigning champion Alisha Palmowski departing the championship, Larsen arguably emerges as the leading contender among the returning drivers. The question now is whether she can convert that potential into championship glory for the Scuderia. With two seasons of experience behind her, Larsen will be determined to make her final F1 ACADEMY campaign a memorable one.",
+   "number_2026": "12",
+   "number_2027": null,
+   "partner_confirmed": false
+  },
+  {
+   "name": "Chiara Bättig",
+   "team": null,
+   "partner": "Red Bull",
+   "confirmed": false,
+   "note": "2026: wildcard entries, 14th (22 pts) per f1academy.com. 2027 seat not found there yet.",
+   "record_2026": {
+    "pos": 14,
+    "points": 22,
+    "wildcard": true,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": null,
+       "FR": null
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": null,
+       "RG": null,
+       "FR": null
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 2,
+       "FR": 20
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": null,
+       "FR": null
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": null,
+       "RG": null,
+       "FR": null
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": null,
+       "FR": null
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": "16-year-old Swiss phenom Chiara Bättig impressed in 2026, making an immediate statement during her Silverstone Wild Card appearance by securing pole position and a podium on debut. It will be interesting to see how Bättig adapts to the demands of a full-time campaign, and whether she can translate that impressive debut into consistent performances throughout the season.",
+   "number_2026": null,
+   "number_2027": null,
+   "partner_confirmed": false
+  },
+  {
+   "name": "Jade Jacquet",
+   "team": "ART Grand Prix",
+   "partner": "Williams",
+   "confirmed": true,
+   "checked": "2026-12-28",
+   "note": "ART seat confirmed in the Kosterman and Sato announcements. Williams and #95 are her 2026 details; not restated for 2027.",
+   "source": "https://www.f1academy.com/Latest/VfBe0TwHGADJExQZc8HaP/kokoro-sato-lands-2027-f1-academy-seat-with-haas",
+   "record_2026": {
+    "pos": 13,
+    "points": 26,
+    "wildcard": false,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": 0,
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": 1,
+       "RG": 0,
+       "FR": 12
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": 5,
+       "FR": 8
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": "Jade Jacquet, the first woman to win a French F4 race, returns for her sophomore campaign looking to establish herself early in the season. A strong start will be crucial for the young Frenchwoman, who will be eager to carry the momentum built during the closing stages of 2026. Having secured her maiden F1 ACADEMY points in Austin before following it up with a fourth-place finish in the Feature Race, Jacquet has already demonstrated flashes of considerable potential. It will be interesting to see how much progress she has made under the structured Williams Driver Academy programme, and what impact that development will have on her racecraft.",
+   "number_2026": "95",
+   "number_2027": null,
+   "partner_confirmed": false
+  },
+  {
+   "name": "Kokoro Sato",
+   "team": "ART Grand Prix",
+   "partner": "Haas",
+   "confirmed": true,
+   "checked": "2026-12-28",
+   "source": "https://www.f1academy.com/Latest/VfBe0TwHGADJExQZc8HaP/kokoro-sato-lands-2027-f1-academy-seat-with-haas",
+   "record_2026": null,
+   "rookie": true,
+   "josh_note": "Kokoro Sato is a name that carries considerable recognition within Japanese karting circles, having established an impressive record across the country's domestic karting championships. Sato made her transition into car racing through the Japanese KYOJO Cup, where she secured a runner-up finish in 2026. However, the defining challenge of her F1 ACADEMY debut will undoubtedly be adaptability. Moving away from the familiarity of Japanese motorsport, Sato faces the task of adjusting to international competition, unfamiliar circuits and a new racing environment. In F1 ACADEMY, she will have the opportunity to establish her reputation on a much wider stage, with her performances ultimately speaking louder than her previous achievements.",
+   "number_2026": null,
+   "number_2027": null,
+   "partner_confirmed": true,
+   "rookie_line": "Japan's rising talent takes her racing career onto the international stage, with adaptability and the ability to translate her domestic success into F1 ACADEMY results firmly in focus."
+  },
+  {
+   "name": "Esmee Kosterman",
+   "team": "ART Grand Prix",
+   "partner": null,
+   "supporter": "The LEGO Group",
+   "confirmed": true,
+   "checked": "2026-12-28",
+   "note": "#32 is her 2026 number; not restated for 2027.",
+   "source": "https://www.f1academy.com/Latest/1FvFcOJEMcRSKcZL1jXLLR/kosterman-returns-with-lego-for-the-2027-season",
+   "record_2026": {
+    "pos": 17,
+    "points": 12,
+    "wildcard": false,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": 0,
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": 5,
+       "FR": 1
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": 4,
+       "RG": 0,
+       "FR": 2
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": 0,
+       "FR": 0
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": "Esmee Kosterman will be looking to build on the progress made during her first full-time F1 ACADEMY campaign in 2026, where she achieved four points-scoring finishes, including two in front of her home crowd at the now-departed Zandvoort venue. The major talking point heading into 2027 is her change of team, as Kosterman joins ART Grand Prix's three-driver line-up alongside Jacquet and Sato. Having shown flashes of pace throughout her previous campaign, greater consistency will be the priority this season. The Dutchwoman will be eager to translate those occasional performances into more regular points finishes.",
+   "number_2026": "32",
+   "number_2027": null,
+   "partner_confirmed": true
+  },
+  {
+   "name": "Megan Bruce",
+   "team": "Campos Racing",
+   "partner": null,
+   "supporter": "TAG Heuer",
+   "confirmed": true,
+   "checked": "2026-12-28",
+   "note": "#4 is her 2026 number; not restated for 2027.",
+   "source": "https://www.f1academy.com/Latest/39wMSz6a09g76vSwZcm4lj/bruce-stays-with-tag-heuer-for-second-f1-academy-campaign-in-2027",
+   "record_2026": {
+    "pos": 6,
+    "points": 59,
+    "wildcard": false,
+    "rounds": [
+     {
+      "round": "Shanghai",
+      "races": {
+       "RG": 0,
+       "FR": 2
+      }
+     },
+     {
+      "round": "Montreal",
+      "races": {
+       "OR": 18,
+       "RG": 2,
+       "FR": 15
+      }
+     },
+     {
+      "round": "Silverstone",
+      "races": {
+       "RG": 0,
+       "FR": 2
+      }
+     },
+     {
+      "round": "Zandvoort",
+      "races": {
+       "RG": 2,
+       "FR": 8
+      }
+     },
+     {
+      "round": "Austin",
+      "races": {
+       "OR": 0,
+       "RG": 2,
+       "FR": 1
+      }
+     },
+     {
+      "round": "Las Vegas",
+      "races": {
+       "RG": 6,
+       "FR": 1
+      }
+     }
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Standings/Driver",
+    "checked": "2026-12-28"
+   },
+   "rookie": false,
+   "josh_note": "At 22 years old, Megan Bruce is one of five returning drivers on the 2027 F1 ACADEMY grid. Bruce has established herself as a consistent podium contender, with the backing of a team capable of fighting for championship honours. Having demonstrated her potential during her rookie campaign, Bruce will be eager to make the next step and establish herself as a genuine championship contender.",
+   "number_2026": "4",
+   "number_2027": null,
+   "partner_confirmed": true
+  }
+ ],
+ "grid_size": null,
+ "calendar": [
+  {
+   "round": 1,
+   "place": "Jeddah",
+   "circuit": "sa-2021",
+   "start": "2027-03-19",
+   "end": "2027-03-21",
+   "confirmed": false,
+   "last_time": {
+    "season": 2025,
+    "races": [
+     [
+      "Race 1",
+      "E. Lloyd"
+     ],
+     [
+      "Race 2",
+      "M. Weug"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=3",
+    "checked": "2026-12-28"
+   },
+   "country": "Saudi Arabia"
+  },
+  {
+   "round": 2,
+   "place": "Shanghai",
+   "circuit": "cn-2004",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "confirmed": false,
+   "last_time": {
+    "season": 2026,
+    "races": [
+     [
+      "Reverse Grid Race",
+      "N. Gademan"
+     ],
+     [
+      "Feature Race",
+      "E. Felbermayr"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=4",
+    "checked": "2026-12-28"
+   },
+   "country": "China"
+  },
+  {
+   "round": 3,
+   "place": "Montreal",
+   "circuit": "ca-1978",
+   "start": "2027-05-21",
+   "end": "2027-05-23",
+   "confirmed": false,
+   "last_time": {
+    "season": 2026,
+    "races": [
+     [
+      "Opening Race",
+      "A. Palmowski"
+     ],
+     [
+      "Reverse Grid Race",
+      "M. Paatz"
+     ],
+     [
+      "Feature Race",
+      "A. Palmowski"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=4",
+    "checked": "2026-12-28"
+   },
+   "country": "Canada"
+  },
+  {
+   "round": 4,
+   "place": "Silverstone",
+   "circuit": "gb-1948",
+   "start": "2027-07-02",
+   "end": "2027-07-04",
+   "confirmed": false,
+   "last_time": {
+    "season": 2026,
+    "races": [
+     [
+      "Reverse Grid Race",
+      "E. Felbermayr"
+     ],
+     [
+      "Feature Race",
+      "A. Palmowski"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=4",
+    "checked": "2026-12-28"
+   },
+   "country": "Great Britain"
+  },
+  {
+   "round": 5,
+   "place": "Hungaroring",
+   "circuit": "hu-1986",
+   "start": "2027-07-30",
+   "end": "2027-08-01",
+   "confirmed": false,
+   "new": true,
+   "last_time": null,
+   "country": "Hungary"
+  },
+  {
+   "round": 6,
+   "place": "Austin",
+   "circuit": "us-2012",
+   "start": "2027-10-22",
+   "end": "2027-10-24",
+   "confirmed": false,
+   "last_time": {
+    "season": 2026,
+    "races": [
+     [
+      "Opening Race",
+      "A. Palmowski"
+     ],
+     [
+      "Reverse Grid Race",
+      "A. Larsen"
+     ],
+     [
+      "Feature Race",
+      "N. Gademan"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=4",
+    "checked": "2026-12-28"
+   },
+   "country": "United States"
+  },
+  {
+   "round": 7,
+   "place": "Las Vegas",
+   "circuit": "us-2023",
+   "start": "2027-11-18",
+   "end": "2027-11-20",
+   "confirmed": false,
+   "last_time": {
+    "season": 2026,
+    "races": [
+     [
+      "Reverse Grid Race",
+      "A. Larsen"
+     ],
+     [
+      "Feature Race",
+      "A. Palmowski"
+     ]
+    ],
+    "source": "https://www.f1academy.com/Racing-Series/Calendar?seasonid=4",
+    "checked": "2026-12-28"
+   },
+   "country": "United States"
+  }
+ ],
+ "results": [],
+ "champion": null,
+ "top5_2026": [
+  {
+   "pos": 1,
+   "name": "Alisha Palmowski",
+   "points": 209
+  },
+  {
+   "pos": 2,
+   "name": "Nina Gademan",
+   "points": 134
+  },
+  {
+   "pos": 3,
+   "name": "Emma Felbermayr",
+   "points": 125
+  },
+  {
+   "pos": 4,
+   "name": "Alba Larsen",
+   "points": 104
+  },
+  {
+   "pos": 5,
+   "name": "Payton Westcott",
+   "points": 82
+  }
+ ],
+ "top5_2026_source": "https://www.f1academy.com/Racing-Series/Standings/Driver (checked 2026-12-28)",
+ "format": {
+  "confirmed": true,
+  "checked": "2026-12-28",
+  "source": "https://www.f1academy.com/About/FAQ",
+  "season": 2026,
+  "races": [
+   {
+    "code": "OR",
+    "name": "Opening Race",
+    "grid": "Second-fastest qualifying times",
+    "when": "Saturday",
+    "only": "Montreal and Austin in 2026"
+   },
+   {
+    "code": "RG",
+    "name": "Reverse Grid Race",
+    "grid": "Top eight from qualifying, reversed",
+    "when": "Saturday"
+   },
+   {
+    "code": "FR",
+    "name": "Feature Race",
+    "grid": "Qualifying order",
+    "when": "Sunday"
+   }
+  ],
+  "note_2027": "2027 weekend format not yet published; this is the 2026 format."
+ },
+ "eligibility": {
+  "confirmed": true,
+  "checked": "2026-12-28",
+  "source": "https://www.f1academy.com/About/FAQ",
+  "text": [
+   "Drivers may race two seasons (two or more rounds counts as a season, wild cards included).",
+   "From 2027 a driver who raced the two previous seasons may be given an exemption for a third.",
+   "A champion may not race in the series again."
+  ]
+ },
+ "rookie_note": "A rookie is in her first F1 Academy season. Neither Häkkinen nor Sato appears in the 2026 standings.",
+ "f1_teams": [
+  "Alpine",
+  "Aston Martin",
+  "Audi",
+  "Cadillac",
+  "Ferrari",
+  "Haas",
+  "McLaren",
+  "Mercedes",
+  "Racing Bulls",
+  "Red Bull",
+  "Williams"
+ ],
+ "f1_teams_note": "The 11 F1 teams for 2027 (data/grid-2027.json). A team shows a driver only once the drivers list gives her that F1 partner.",
+ "teammates_note": "Team-mate battles count only drivers confirmed in the same team, from 2027 results.",
+ "calendar_note": "Dates as announced. Not yet on f1academy.com (checked 28 December 2026).",
+ "results_format": {
+  "_how": "Add one entry per round after it is run. 'order' is the classified finishing order, first to last (drivers on this grid only need be listed; anyone not in 'drivers' is ignored for points here only if 'ignore_unknown' is true). 'pole' gets the Feature Race pole points; 'fastest_lap' gets one point if she finished in the points. 'verdict' is Josh's score out of 10 per race; leave null until he gives one.",
+  "_example": {
+   "round": 1,
+   "races": [
+    {
+     "code": "RG",
+     "order": [
+      "Name",
+      "Name"
+     ],
+     "fastest_lap": "Name"
+    },
+    {
+     "code": "FR",
+     "order": [
+      "Name"
+     ],
+     "pole": "Name",
+     "fastest_lap": "Name"
+    }
+   ],
+   "verdict": {
+    "RG": null,
+    "FR": null
+   }
+  }
+ },
+ "numbers_note": "number_2027 stays null until F1 Academy publishes 2027 numbers; plates show initials until then.",
+ "preview": {
+  "standfirst": "The reigning champion has departed, the established contenders are returning, and a new generation is ready to make its mark. F1 ACADEMY enters 2027 with its most intriguing title battle yet.",
+  "open_title": "With reigning champion Alisha Palmowski's exit, it has left a vacuum in the space of F1 ACADEMY dominance, who will grab the reins and snatch the championship from the grid. 2027 is also a key opportunity for the series to show its depth of driver quality, rather than another season of sheer dominance from the leading driver, this grid is not only packed with intriguing storylines but also loaded with experience.",
+  "title_pick": "My pick is the Danish superstar and icon Alba Larsen. Alba finished the 2026 campaign off strong with a podium and a win in Vegas, but also matched Alisha Palmowski's pace in the final race of the season, that's promising for her 2027 campaign as Palmowski and Nina Gademan part ways with the series. Alba's strength is in her finish and momentum, it may be a close championship until the finale of the season.",
+  "strongest_team": "My provisional choice is Rodin Motorsport.\nThe biggest advantage is having Felbermayr returning for a third season. She already knows the team, has a race victory under her belt and has demonstrated championship-level potential.\nPairing her with Häkkinen gives Rodin an interesting combination of experience and developing talent.",
+  "rookie": "Häkkinen gets my vote.\nHer karting achievements, F4 CEZ experience and McLaren backing make her one of the most intriguing newcomers.\nThere will inevitably be attention surrounding her family name, but her development should be judged on her own performances.\nI'm particularly interested in seeing how she handles the pressure of representing McLaren in an international championship.",
+  "dark_horse": "Jacquet is my dark horse.\nHer rookie campaign showed flashes of potential, and her late-season improvement was particularly encouraging.\nHer fourth-place Feature Race finish in Austin was a career-best result in F1 ACADEMY, while her French F4 victory demonstrated that she has the ability to compete for wins.\nA second season could see her make a substantial step forward.\nI wouldn't be surprised to see her become a regular podium contender.",
+  "round_to_watch": "Montreal gets my vote.\nThe Circuit Gilles-Villeneuve provides a fantastic challenge, with heavy braking zones, close barriers and opportunities for overtaking.\nIt's also a circuit where F1 ACADEMY has already produced some memorable racing.\nThe other interesting choice is Budapest. The Hungaroring makes its F1 ACADEMY debut in 2027, which introduces a completely new challenge for the entire field.",
+  "prediction": "1. Alba Larsen\n2. Emma Felbermayr\n3. Jade Jacquet"
+ },
+ "_josh_words": "Josh's own words, sent 31 Dec 2026. Only spelling, capitals and apostrophes were corrected; nothing else is changed.",
+ "intro": "A NEW ERA BEGINS.\nThe 2027 F1 ACADEMY season arrives with a championship wide open for the taking. With reigning champion Alisha Palmowski departing, a new generation of contenders prepares to fight for the crown, bringing together established names, returning talents and an exciting collection of newcomers. From Ferrari-backed Alba Larsen's pursuit of championship glory to the arrival of highly anticipated rookies Ella Häkkinen and Kokoro Sato, there is no shortage of storylines heading into the new campaign. Seven rounds, three continents and one championship. The road to the 2027 title starts here."
+}

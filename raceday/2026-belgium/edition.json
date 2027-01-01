@@ -1,0 +1,523 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 10,
+  "rounds_total": 23,
+  "grand_prix": "Belgian Grand Prix",
+  "circuit_name": "Circuit de Spa-Francorchamps",
+  "race_date": "Sunday 19 July 2026",
+  "race_date_iso": "2026-07-19",
+  "race_time": "15:00",
+  "race_laps": 44,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "7.004 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "44",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "308.052 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "19, clockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "1950",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2007 layout)",
+        "value": "1:44.701 (2024)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 7004,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": null,
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Five Straight Mode zones: the start/finish straight, the run from La Source to Eau Rouge, the Kemmel Straight, Turns 15 to 16 towards Blanchimont, and the run to the Bus Stop chicane. Straight Mode is off through Eau Rouge and Blanchimont. Overtake detection is at Turn 19, with activation onto the start/finish straight.",
+    "straight_mode_zones": [
+      {
+        "name": "Start/finish straight",
+        "from_m": 6700,
+        "to_m": 200
+      },
+      {
+        "name": "La Source to Eau Rouge",
+        "from_m": 300,
+        "to_m": 880
+      },
+      {
+        "name": "Kemmel Straight",
+        "from_m": 1150,
+        "to_m": 2230
+      },
+      {
+        "name": "Turns 15 to 16",
+        "from_m": 5050,
+        "to_m": 5740
+      },
+      {
+        "name": "Run to the Bus Stop",
+        "from_m": 6090,
+        "to_m": 6590
+      }
+    ],
+    "overtake_detection": [
+      {
+        "at_m": 6660
+      }
+    ],
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 3.4,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "5",
+        "at": 32.4,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "10",
+        "at": 52.1,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 5 and 10 and the detection point placed on the outline; zone ends drawn from published descriptions, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Eau Rouge and Raidillon",
+        "text": "The steep climb after La Source, flat out in the dry. Straight Mode is off through it.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Kemmel Straight to Les Combes",
+        "text": "The longest full-throttle run of the lap, and the main place to pass.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Bus Stop chicane",
+        "text": "The last braking zone, with the detection point at its exit.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 23 seconds from pit entry to exit in recent years.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "The longest lap of the year, with long full-throttle runs, so how drivers use their energy is a big factor.",
+    "dek": "Nineteen corners through the Ardennes: the longest lap of the year, with Eau Rouge and Raidillon."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 23 s",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 23 s",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 23 s",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "23.5 s in 2023, 23.1 s in 2024, 23.7 s in 2025",
+    "history": [
+      {
+        "year": 2023,
+        "pattern": "Mostly two stops",
+        "detail": "Seven stopped twice of the top 10, two stopped once, one stopped three times",
+        "kind": "measured"
+      },
+      {
+        "year": 2024,
+        "pattern": "Two stops",
+        "detail": "Eight stopped twice of the top 10, one stopped once, one stopped three times",
+        "kind": "measured"
+      },
+      {
+        "year": 2025,
+        "kind": "measured",
+        "pattern": "One stop (wet start)",
+        "detail": "All of the top 10 stopped once: a wet start, then one change to slicks"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Spa was 23.5 s in 2023, 23.1 s in 2024, 23.7 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Two stops was most common in 2023 and 2024. 2025 started wet, and everyone made one change to slicks.",
+    "tyres": "Pirelli has nominated C2 (hard), C3 (medium) and C4 (soft).",
+    "compounds": {
+      "S": "C4",
+      "M": "C3",
+      "H": "C2"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects one stop to be fastest: medium to hard, switching between laps 17 and 23. Starting on softs is slightly slower; two stops about eight seconds slower.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Pirelli's quickest",
+          "sequence": [
+            "M",
+            "H"
+          ],
+          "note": "Stop between laps 17 and 23."
+        },
+        {
+          "label": "One stop",
+          "tag": "Slightly slower",
+          "sequence": [
+            "S",
+            "H"
+          ],
+          "note": "Soft start."
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli, as reported by F1Technical; dry race assumed."
+    },
+    "one_vs_two": "Pirelli puts two stops about eight seconds slower. Rain, always possible at Spa, would change everything.",
+    "pit_window": "Laps 17 to 23 for medium to hard.",
+    "neutralisation": "A long lap means a Safety Car bunches the field a long way. A stop under one saves a lot of time.",
+    "what_to_watch": [
+      "Antonelli and Verstappen into La Source.",
+      "Norris and Hadjar coming through from the back.",
+      "Rain, and the Ardennes weather."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 2,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 3,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 4,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 5,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 6,
+        "driver": "Oscar Piastri",
+        "team": "McLaren"
+      },
+      {
+        "pos": 7,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 8,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 9,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 10,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 11,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 12,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 13,
+        "driver": "Lando Norris",
+        "team": "McLaren",
+        "note": "10-place penalty"
+      },
+      {
+        "pos": 14,
+        "driver": "Oliver Bearman",
+        "team": "Haas"
+      },
+      {
+        "pos": 15,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 16,
+        "driver": "Esteban Ocon",
+        "team": "Haas"
+      },
+      {
+        "pos": 17,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 18,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 19,
+        "driver": "Carlos Sainz",
+        "team": "Williams",
+        "note": "10-place penalty"
+      },
+      {
+        "pos": 20,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin",
+        "note": "10-place penalty"
+      },
+      {
+        "pos": 21,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull",
+        "note": "30-place penalty"
+      },
+      {
+        "pos": 22,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin",
+        "note": "20-place penalty"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Lando Norris: 10-place grid penalty; Carlos Sainz: 10-place grid penalty; Lance Stroll: 10-place grid penalty; Isack Hadjar: 30-place grid penalty; Fernando Alonso: 20-place grid penalty. Pole: Antonelli, 1:44.361.",
+    "schedule": [
+      {
+        "day": "Fri 17 Jul",
+        "session": "Practice 1",
+        "time": "13:30"
+      },
+      {
+        "day": "Fri 17 Jul",
+        "session": "Practice 2",
+        "time": "17:00"
+      },
+      {
+        "day": "Sat 18 Jul",
+        "session": "Practice 3",
+        "time": "12:30"
+      },
+      {
+        "day": "Sat 18 Jul",
+        "session": "Qualifying",
+        "time": "16:00"
+      },
+      {
+        "day": "Sun 19 Jul",
+        "session": "Grand Prix (44 laps)",
+        "time": "15:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "The lead",
+        "text": "Antonelli 179, Russell 154, Hamilton 147."
+      },
+      {
+        "title": "Fourth",
+        "text": "Leclerc 108, Norris 97."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 333, Ferrari 255."
+      }
+    ],
+    "five_things": [
+      "Antonelli from pole after a bad day at Silverstone.",
+      "Verstappen on the front row.",
+      "Russell from third, 25 points behind.",
+      "Norris from 13th after a 10-place penalty.",
+      "Five Straight Mode zones, the most since Australia."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-belgian-grand-prix.5RaQVyMqM9Fl5ON3xTcVO0"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli strategy: F1Technical",
+      "url": "https://www.f1technical.net/news/28965"
+    },
+    "zones": {
+      "label": "Straight Mode zones and Overtake detection: Formula1.com circuit guide; F1Technical",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-circuit-de-spa-francorchamps.pC5N3J3W9LEj8REFvU6FX"
+    },
+    "zones_2": {
+      "label": "Five zones: F1Technical",
+      "url": "https://www.f1technical.net/news/28910"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "8 December 2026",
+  "short_name": "Belgian GP",
+  "slug": "belgium",
+  "circuit_id": "be-1925",
+  "location": "Spa-Francorchamps",
+  "timezone_label": "CEST (UTC+2), local time at Spa",
+  "tz_abbr": "CEST",
+  "filename": "JP-Race-Day-Belgian-GP-2026.pdf",
+  "cover": {
+    "headline": "Antonelli back on pole",
+    "standfirst": "He scored nothing at Silverstone and his lead is down to 25 points. Verstappen starts alongside; five drivers have grid penalties.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Kimi Antonelli took pole with a 1:44.361, 0.317 seconds ahead of Max Verstappen, with George Russell third. Charles Leclerc won at Silverstone, where Antonelli finished 15th. His lead over Russell is down to 25 points. Five drivers have grid penalties, Lando Norris among them. 44 laps on Sunday at 3pm.",
+  "storylines": [
+    {
+      "title": "Twenty-five points",
+      "text": "Antonelli 179, Russell 154, Hamilton 147. Antonelli finished 15th at Silverstone, where Leclerc won.",
+      "kind": "verified"
+    },
+    {
+      "title": "Grid penalties",
+      "text": "Norris, Sainz and Stroll have 10-place penalties, Alonso 20 and Hadjar 30. Norris qualified third and starts 13th.",
+      "kind": "verified"
+    },
+    {
+      "title": "Five zones",
+      "text": "Five Straight Mode zones, the most since Australia, including the run down to Eau Rouge.",
+      "kind": "verified"
+    }
+  ]
+}

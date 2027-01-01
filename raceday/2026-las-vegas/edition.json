@@ -1,0 +1,500 @@
+{
+  "_about": "Hand-written part of the Annual edition: race-morning facts only. tools/raceday_retro.py merges it with f1db.",
+  "status": "final",
+  "series": "annual",
+  "edition": null,
+  "season": 2026,
+  "round": 21,
+  "rounds_total": 23,
+  "grand_prix": "Las Vegas Grand Prix",
+  "circuit_name": "Las Vegas Strip Circuit",
+  "race_date": "Saturday 21 November 2026",
+  "race_date_iso": "2026-11-21",
+  "race_time": "20:00",
+  "race_laps": 50,
+  "facts_source": "f1db",
+  "circuit": {
+    "facts": [
+      {
+        "label": "Circuit length",
+        "value": "6.201 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race laps",
+        "value": "50",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Race distance",
+        "value": "309.958 km",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Corners",
+        "value": "17, anticlockwise",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "First Grand Prix",
+        "value": "2023",
+        "kind": "verified",
+        "source": "f1db"
+      },
+      {
+        "label": "Lap record (2023 layout)",
+        "value": "1:33.365 (2025)",
+        "kind": "verified",
+        "source": "f1db"
+      }
+    ],
+    "lap_m": 6201,
+    "overtaking_aids_kind": "verified",
+    "time_gain_loss_kind": "analysis",
+    "aero_note": "Detection just out of Turn 16 not drawn",
+    "map_sections": [],
+    "overtaking_aids_note": "Active aero Straight Mode works in FIA-designated zones, and Overtake Mode gives a car within one second of the car ahead at the detection point extra electrical energy.",
+    "overtaking_aids": "Three Straight Mode zones: Turn 4 to Turn 5, Turn 12 to Turn 14 down the Strip, and Turn 16 to Turn 17. Overtake detection is just out of Turn 16, with activation on the run to Turn 17.",
+    "straight_mode_zones": [
+      {
+        "name": "Turn 4 to Turn 5",
+        "from_m": 1440,
+        "to_m": 1670
+      },
+      {
+        "name": "The Strip, Turn 12 to Turn 14",
+        "from_m": 3150,
+        "to_m": 4990
+      },
+      {
+        "name": "Turn 16 to Turn 17",
+        "from_m": 5150,
+        "to_m": 5780
+      }
+    ],
+    "overtake_detection": false,
+    "map_markers": [
+      {
+        "n": "1",
+        "at": 2.2,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "4",
+        "at": 23.0,
+        "dx": 0,
+        "dy": 14
+      },
+      {
+        "n": "14",
+        "at": 81.2,
+        "dx": 0,
+        "dy": 14
+      }
+    ],
+    "map_note": "Corners 1, 4 and 14 placed on the outline; zone ends drawn from published corner references, so they are approximate.",
+    "key_sections": [
+      {
+        "name": "Turn 1",
+        "text": "A slow left after the pit straight: the first braking zone and the busiest corner on the opening lap.",
+        "kind": "analysis"
+      },
+      {
+        "name": "The Strip",
+        "text": "From Turn 12 the cars run flat out down Las Vegas Boulevard for more than 1.9 km: the main overtaking chance.",
+        "kind": "verified",
+        "source": "f1"
+      },
+      {
+        "name": "Turn 14",
+        "text": "The heavy stop at the end of the Strip, the payoff for a good tow.",
+        "kind": "analysis"
+      },
+      {
+        "name": "Pit lane",
+        "text": "About 21–22 seconds from pit entry to exit in 2023, 2024 and 2025.",
+        "kind": "measured",
+        "source": "f1db"
+      }
+    ],
+    "time_gain_loss": "Low downforce for the Strip means little grip everywhere else, on a cold night: keeping the tyres warm matters.",
+    "dek": "Seventeen corners, anticlockwise, through the casino district at night, then flat out down Las Vegas Boulevard."
+  },
+  "strategy": {
+    "pit_loss_rows": [
+      {
+        "condition": "Green flag",
+        "pit_lane": "about 22 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "see note",
+        "saving": "—",
+        "net_kind": "estimate",
+        "net_source": "f1db"
+      },
+      {
+        "condition": "Virtual Safety Car",
+        "pit_lane": "about 22 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less than green",
+        "saving": "roughly 17–40%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      },
+      {
+        "condition": "Safety Car",
+        "pit_lane": "about 22 s",
+        "pit_lane_kind": "measured",
+        "net_loss": "less again",
+        "saving": "roughly 35–60%",
+        "net_kind": "estimate",
+        "net_source": "vsc"
+      }
+    ],
+    "pit_lane_medians": "22.2 s in 2023, 21.3 s in 2024, 21.6 s in 2025",
+    "history": [
+      {
+        "year": 2023,
+        "pattern": "Two stops",
+        "detail": "Eight stopped twice of the top 10, two stopped once",
+        "kind": "measured"
+      },
+      {
+        "year": 2024,
+        "pattern": "Two stops",
+        "detail": "Nine stopped twice of the top 10, one stopped three times",
+        "kind": "measured"
+      },
+      {
+        "year": 2025,
+        "pattern": "One stop",
+        "detail": "All of the top 10 stopped once",
+        "kind": "measured"
+      }
+    ],
+    "undercut": "Undercut: pit first and use the new tyres' extra grip to gain the time you lose in the pit lane before your rival stops. It works best when new tyres are much faster than worn ones.",
+    "overcut": "Overcut: stay out longer and gain time on a clear track while your rival is held up on cold new tyres or in traffic. It works best when tyres warm up slowly or the pitting car rejoins in traffic.",
+    "neutralisation_kind": "analysis",
+    "one_vs_two_kind": "analysis",
+    "pit_window_kind": "verified",
+    "tyres_kind": "verified",
+    "tyre_plan_note": "the predicted race strategies and pit windows from Pirelli after qualifying.",
+    "foot": "Pit times: f1db · Compounds and strategy: Pirelli",
+    "pit_loss_notes": [
+      "Time in the pit lane is measured: the median from pit entry to pit exit at Las Vegas was 22.2 s in 2023, 21.3 s in 2024, 21.6 s in 2025 (f1db timing data). It does not change under a VSC or Safety Car because the pit-lane speed limit still applies.",
+      "Under a VSC or Safety Car, published estimates put the saving at roughly 17–40% and 35–60% of the green-flag loss."
+    ],
+    "history_note": "Two stops in 2023 and 2024, when graining on a cold track forced them; one stop in 2025.",
+    "tyres": "Pirelli has nominated C3 (hard), C4 (medium) and C5 (soft), its three softest compounds, because of the low temperatures.",
+    "compounds": {
+      "S": "C5",
+      "M": "C4",
+      "H": "C3"
+    },
+    "tyre_plan": {
+      "kind": "verified",
+      "summary": "Pirelli expects one stop to be fastest, with all three compounds possibly playing a role. How much the tyres grain decides it.",
+      "strategies": [
+        {
+          "label": "One stop",
+          "tag": "Fastest on paper",
+          "sequence": []
+        }
+      ],
+      "deltas": [],
+      "deltas_note": "Not published by Pirelli for this race.",
+      "source_line": "Pirelli preview, as reported by Tyrepress; dry race assumed. Compound order and pit windows not confirmed."
+    },
+    "one_vs_two": "One stop if graining stays under control; two if it does not.",
+    "pit_window": "Not confirmed.",
+    "neutralisation": "A street circuit with walls: a Safety Car at the right time can change the number of stops.",
+    "what_to_watch": [
+      "Verstappen from pole, chasing his third Las Vegas win.",
+      "Antonelli from sixth.",
+      "Graining, and whether one stop holds."
+    ]
+  },
+  "briefing": {
+    "grid": [
+      {
+        "pos": 1,
+        "driver": "Max Verstappen",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 2,
+        "driver": "George Russell",
+        "team": "Mercedes"
+      },
+      {
+        "pos": 3,
+        "driver": "Lando Norris",
+        "team": "McLaren"
+      },
+      {
+        "pos": 4,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull"
+      },
+      {
+        "pos": 5,
+        "driver": "Arvid Lindblad",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 6,
+        "driver": "Kimi Antonelli",
+        "team": "Mercedes",
+        "note": "5-place penalty"
+      },
+      {
+        "pos": 7,
+        "driver": "Liam Lawson",
+        "team": "Racing Bulls"
+      },
+      {
+        "pos": 8,
+        "driver": "Pierre Gasly",
+        "team": "Alpine"
+      },
+      {
+        "pos": 9,
+        "driver": "Franco Colapinto",
+        "team": "Alpine"
+      },
+      {
+        "pos": 10,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 11,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari"
+      },
+      {
+        "pos": 12,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi"
+      },
+      {
+        "pos": 13,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi"
+      },
+      {
+        "pos": 14,
+        "driver": "Alexander Albon",
+        "team": "Williams"
+      },
+      {
+        "pos": 15,
+        "driver": "Rafael Câmara",
+        "team": "Haas"
+      },
+      {
+        "pos": 16,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 17,
+        "driver": "Oscar Piastri",
+        "team": "McLaren",
+        "note": "10-place penalty"
+      },
+      {
+        "pos": 18,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin"
+      },
+      {
+        "pos": 19,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac"
+      },
+      {
+        "pos": 20,
+        "driver": "Carlos Sainz",
+        "team": "Williams",
+        "note": "10-place penalty"
+      },
+      {
+        "pos": 21,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin",
+        "note": "10-place penalty"
+      },
+      {
+        "pos": 22,
+        "driver": "Oliver Bearman",
+        "team": "Haas",
+        "note": "35-place penalty"
+      }
+    ],
+    "penalties": "Formula 1's official starting grid. Kimi Antonelli: 5-place grid penalty for a sixth combustion engine; Oscar Piastri, Carlos Sainz and Lance Stroll: 10-place grid penalties; Oliver Bearman: 35-place grid penalty. Fastest in qualifying: Antonelli, 1:33.893; pole position: Verstappen.",
+    "schedule": [
+      {
+        "day": "Thu 19 Nov",
+        "session": "Practice 1",
+        "time": "16:30"
+      },
+      {
+        "day": "Thu 19 Nov",
+        "session": "Practice 2",
+        "time": "20:00"
+      },
+      {
+        "day": "Fri 20 Nov",
+        "session": "Practice 3",
+        "time": "16:30"
+      },
+      {
+        "day": "Fri 20 Nov",
+        "session": "Qualifying",
+        "time": "20:00"
+      },
+      {
+        "day": "Sat 21 Nov",
+        "session": "Grand Prix (50 laps)",
+        "time": "20:00"
+      }
+    ],
+    "schedule_kind": "verified",
+    "grid_note": "The official starting grid.",
+    "sign_off": false,
+    "sign_off_note": "Annual editions carry no sign-off.",
+    "sign_off_title": null,
+    "glossary": [
+      [
+        "Undercut",
+        "Pitting before a rival to use new tyres' extra pace to get ahead when they stop."
+      ],
+      [
+        "Overcut",
+        "Staying out longer than a rival to gain time while they warm up new tyres or sit in traffic."
+      ],
+      [
+        "Pit window",
+        "The range of laps when a stop makes strategic sense."
+      ],
+      [
+        "Degradation",
+        "How quickly a tyre loses grip and lap time as it wears."
+      ],
+      [
+        "VSC",
+        "Virtual Safety Car: everyone must slow to a set pace; positions are frozen and no one may overtake."
+      ],
+      [
+        "Safety Car",
+        "A physical car leads the field at reduced speed, bunching everyone up behind it."
+      ],
+      [
+        "Straight Mode",
+        "2026 active aero: wings flatten to cut drag in designated zones. Replaces DRS."
+      ],
+      [
+        "Overtake Mode",
+        "Extra electrical energy for a car within one second of the car ahead at the detection point."
+      ],
+      [
+        "Parc fermé",
+        "From qualifying until the race, cars cannot be changed without a penalty."
+      ]
+    ],
+    "battles": [
+      {
+        "title": "Second place",
+        "text": "Verstappen 279, Russell 262, Hamilton 261."
+      },
+      {
+        "title": "Behind them",
+        "text": "Leclerc 249, Norris 246."
+      },
+      {
+        "title": "Constructors",
+        "text": "Mercedes 652, Ferrari 510, Red Bull 415."
+      }
+    ],
+    "five_things": [
+      "Verstappen from pole after Antonelli's penalty.",
+      "Russell alongside him.",
+      "Antonelli from sixth.",
+      "Norris, the winner in Brazil, from third.",
+      "Piastri, Sainz, Stroll and Bearman starting further back after penalties."
+    ]
+  },
+  "sources": {
+    "f1db": {
+      "label": "f1db: results, grid, timing, pit stops and standings (CC BY 4.0)",
+      "url": "https://github.com/f1db/f1db"
+    },
+    "outline": {
+      "label": "f1-circuits, track outline (MIT)",
+      "url": "https://github.com/bacinger/f1-circuits"
+    },
+    "vsc": {
+      "label": "VSC and SC savings: FormulaDream; Race Sundays",
+      "url": "https://www.formuladream.app/blog/f1-pit-stop-cost-measured"
+    },
+    "regs": {
+      "label": "2026 aero rules: Motor Sport",
+      "url": "https://www.motorsportmagazine.com/articles/single-seaters/f1/explained-the-new-mode-names-for-active-aero-and-energy-boost-for-f1-2026/"
+    },
+    "pirelli_compounds": {
+      "label": "Compounds: Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2026-las-vegas-grand-prix.1HEaoIW48MVZs9cAT7rP2w"
+    },
+    "pirelli_strategy": {
+      "label": "Pirelli preview: Tyrepress",
+      "url": "https://www.tyrepress.com/2026/11/pirelli-prepares-for-cold-weather-tyre-management-challenge-at-las-vegas-grand-prix/"
+    },
+    "penalty": {
+      "label": "Antonelli's penalty: Al Jazeera",
+      "url": "https://www.aljazeera.com/sports/2026/11/21/verstappen-escapes-las-vegas-discipline-takes-pole-as-antonelli-penalised"
+    },
+    "f1": {
+      "label": "Straight Mode zones, detection and the Strip: Formula1.com circuit guide",
+      "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-las-vegas-strip-circuit.1W9ULMy0aEkvfsJ9tRzItg"
+    }
+  },
+  "annual_note": "Annual edition · made in December 2026 from race-morning information",
+  "publication_date": "December 2026 (Annual edition)",
+  "last_verified": "9 December 2026",
+  "short_name": "Las Vegas GP",
+  "slug": "las-vegas",
+  "circuit_id": "us-2023",
+  "location": "Las Vegas, Nevada",
+  "timezone_label": "PST (UTC−8), local time in Las Vegas",
+  "tz_abbr": "PST",
+  "filename": "JP-Race-Day-Las-Vegas-GP-2026.pdf",
+  "cover": {
+    "headline": "Verstappen inherits pole",
+    "standfirst": "Antonelli was fastest but starts sixth after an engine penalty. Behind the champion, five drivers are fighting for second.",
+    "photo": null,
+    "photo_note": "No photo: the cover uses the circuit outline."
+  },
+  "intro": "Kimi Antonelli, already the champion, set the fastest time in qualifying, 0.258 seconds ahead of Max Verstappen, but a five-place penalty for a sixth combustion engine drops him to sixth. Verstappen starts from pole, with George Russell alongside. Lando Norris won in Brazil. 50 laps on Saturday night at 8pm.",
+  "storylines": [
+    {
+      "title": "The fight for second",
+      "text": "Verstappen 279, Russell 262, Hamilton 261, Leclerc 249, Norris 246: 33 points between them with three races left.",
+      "kind": "verified"
+    },
+    {
+      "title": "Verstappen's Vegas",
+      "text": "He won here in 2023 and 2025; Russell won in 2024.",
+      "kind": "verified"
+    },
+    {
+      "title": "Five penalties",
+      "text": "Antonelli drops five places; Piastri, Sainz and Stroll ten; Bearman 35.",
+      "kind": "verified"
+    }
+  ]
+}

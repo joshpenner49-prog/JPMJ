@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The living painting · JPMJ homepage concept</title>
+<meta name="claude:search" content="A homepage concept where JP's onboard lap of Suzuka plays full screen as a moving oil painting. Drag your mouse or finger across it to wipe the paint away and reveal the real footage underneath; the paint slowly flows back. The JP insignia and masthead sit on top, with the latest headlines below.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.stage video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;pointer-events:none;background:linear-gradient(rgba(9,8,10,.55),transparent)}
+.brand{display:flex;align-items:center;gap:12px;font:400 20px var(--serif);color:var(--champ)}
+.top nav{display:flex;gap:22px;font:600 13px var(--sans);color:var(--ink);pointer-events:auto}
+.top nav a{color:inherit;text-decoration:none}
+@media(max-width:760px){.top nav{display:none}}
+.copy{position:absolute;left:4vw;bottom:9vh;max-width:min(720px,92vw);pointer-events:none}
+.copy .k{font:500 12px var(--mono);letter-spacing:.22em;color:var(--gold);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.copy h1{margin:12px 0 14px;font:400 clamp(46px,7.4vw,118px)/.9 var(--serif);color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.45)}
+.copy h1 em{color:var(--champ)}
+.copy p{margin:0;color:#f1ead8;font-size:17px;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.copy .row{display:flex;gap:12px;margin-top:22px;pointer-events:auto;flex-wrap:wrap}
+.hint{position:absolute;right:4vw;bottom:9vh;font:500 11px var(--mono);letter-spacing:.2em;color:#fff;display:flex;align-items:center;gap:10px;text-shadow:0 1px 8px #000;transition:opacity .6s}
+.hint i{width:34px;height:34px;border-radius:50%;border:1.5px solid #fff;animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@media(max-width:760px){.hint{right:auto;left:4vw;top:84px;bottom:auto}}
+.news{max-width:1300px;margin:0 auto;padding:12vh 5vw}
+.news h2{margin:8px 0 30px;font:400 clamp(36px,4.4vw,64px)/1 var(--serif)}
+.news .k{font:500 12px var(--mono);letter-spacing:.2em;color:var(--gold)}
+.it{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.it b{font:500 12px var(--mono);letter-spacing:.16em;color:var(--gold);padding-top:6px}
+.it span{font:400 clamp(20px,2.2vw,28px)/1.25 var(--serif)}
+@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+</head>
+<body>
+<a class="back" href="index.html" style="top:auto;bottom:16px">← All concepts</a>
+<section class="stage" id="stage">
+  <video id="v" muted loop playsinline autoplay preload="auto" src="assets/painted-suzuka.mp4"></video>
+  <canvas id="c" aria-label="JP's Suzuka onboard painted in oils; drag to reveal the real footage"></canvas>
+  <div class="top"><div class="brand"><span data-insignia data-size="40" data-theme="light" data-decorative></span>JP Motorsport Journal</div>
+    <nav><a href="#">Onboard</a><a href="#">Circuit guides</a><a href="#">Season 2027</a><a href="#">The Annual</a></nav></div>
+  <div class="copy"><span class="k">ONBOARD · SUZUKA · THE S CURVES</span>
+    <h1>Formula 1, <em>painted</em> lap by lap.</h1>
+    <p>News, circuit guides and onboard laps, from JP's desk.</p>
+    <div class="row"><a class="btn" href="#">Ride the lap</a><a class="btn ghost" href="#news">Latest news</a></div></div>
+  <div class="hint" id="hint"><i></i>DRAG TO WIPE THE PAINT</div>
+</section>
+<section class="news" id="news">
+  <span class="k">THE LATEST</span><h2>From the paddock</h2>
+  <div class="it"><b>FERRARI</b><span>Fred Vasseur resigns as Team Principal with immediate effect; CEO Benedetto Vigna takes interim charge</span></div>
+  <div class="it"><b>ASTON MARTIN</b><span>Jonathan Wheatley is Team Principal from 1 January; Andy Cowell leaves at the end of December</span></div>
+  <div class="it"><b>CHAMPION</b><span>Kimi Antonelli lifts the World Championship trophy at the FIA Awards in Shanghai</span></div>
+  <div class="it"><b>IN PRINT</b><span>The 2026 Annual is now on sale in print: 34 pages, printed to order and shipped by Lulu</span></div>
+</section>
+<script src="assets/precision-mark.js"></script>
+<script type="module">
+import * as THREE from "./assets/three.module.js";
+{
+  const v = document.getElementById("v"), cv = document.getElementById("c"), stage = document.getElementById("stage");
+  v.play().catch(() => {});
+  const R = new THREE.WebGLRenderer({ canvas: cv, antialias: false }); R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const tex = new THREE.VideoTexture(v); tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = tex.magFilter = THREE.LinearFilter;
+  const quad = new THREE.PlaneGeometry(2, 2), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  // reveal mask: ping-pong buffers at low resolution; brush stamps raise it, it decays back to paint
+  const MW = 256, MH = 256, opt = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
+  let A = new THREE.WebGLRenderTarget(MW, MH, opt), B = new THREE.WebGLRenderTarget(MW, MH, opt);
+  const maskM = new THREE.ShaderMaterial({
+    uniforms: { prev: { value: null }, p0: { value: new THREE.Vector2(-9, -9) }, p1: { value: new THREE.Vector2(-9, -9) }, rad: { value: 0.1 }, asp: { value: 1 }, decay: { value: 0.9935 } },
+    vertexShader: "varying vec2 u;void main(){u=uv;gl_Position=vec4(position,1.);}",
+    fragmentShader: `uniform sampler2D prev;uniform vec2 p0,p1;uniform float rad,asp,decay;varying vec2 u;
+      float seg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.);return length(pa-ba*h);}
+      void main(){vec2 px=vec2(1./${MW}.,1./${MH}.);
+        float m=texture2D(prev,u).r*.6+(texture2D(prev,u+vec2(px.x,0)).r+texture2D(prev,u-vec2(px.x,0)).r+texture2D(prev,u+vec2(0,px.y)).r+texture2D(prev,u-vec2(0,px.y)).r)*.1;
+        vec2 s=vec2(asp,1.);float d=seg(u*s,p0*s,p1*s);m=max(m*decay,smoothstep(rad,rad*.35,d));gl_FragColor=vec4(m,0,0,1);}` });
+  const showM = new THREE.ShaderMaterial({
+    uniforms: { vid: { value: tex }, mask: { value: null }, cover: { value: new THREE.Vector4(1, 1, 0, 0) }, t: { value: 0 } },
+    vertexShader: "varying vec2 u;void main(){u=uv;gl_Position=vec4(position,1.);}",
+    fragmentShader: `uniform sampler2D vid,mask;uniform vec4 cover;uniform float t;varying vec2 u;
+      void main(){vec2 q=u*cover.xy+cover.zw;
+        float m=texture2D(mask,u).r;vec2 e=vec2(1./256.);
+        vec2 g=vec2(texture2D(mask,u+vec2(e.x,0)).r-texture2D(mask,u-vec2(e.x,0)).r,texture2D(mask,u+vec2(0,e.y)).r-texture2D(mask,u-vec2(0,e.y)).r);
+        vec2 smear=g*.035;                     // paint is pushed aside at the brush edge
+        vec3 paint=texture2D(vid,vec2(q.x,.5+q.y*.5)+smear).rgb;
+        vec3 real=texture2D(vid,vec2(q.x,q.y*.5)).rgb;
+        float k=smoothstep(.05,.55,m);
+        vec3 c=mix(paint,real,k);
+        float rim=smoothstep(.0,.25,length(g))*(1.-k)*.35;c+=vec3(.85,.66,.33)*rim;   // a gold wet edge
+        gl_FragColor=vec4(c,1.);
+        #include <colorspace_fragment>
+      }` });
+  const sMask = new THREE.Scene(), sShow = new THREE.Scene();
+  sMask.add(new THREE.Mesh(quad, maskM)); sShow.add(new THREE.Mesh(quad, showM));
+
+  function size() {
+    const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false);
+    const va = 16 / 9, sa = w / h; maskM.uniforms.asp.value = sa;
+    // cover-fit the 16:9 picture
+    if (sa > va) showM.uniforms.cover.value.set(1, va / sa, 0, (1 - va / sa) / 2); else showM.uniforms.cover.value.set(sa / va, 1, (1 - sa / va) / 2, 0);
+    maskM.uniforms.rad.value = sa < 1 ? 0.16 : 0.1;
+  }
+  addEventListener("resize", size); size();
+
+  let cur = null, last = null, user = false;
+  const at = (e) => { const r = cv.getBoundingClientRect(); return new THREE.Vector2((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height); };
+  stage.addEventListener("pointermove", (e) => { cur = at(e); if (!user) { user = true; document.getElementById("hint").style.opacity = 0; } });
+  stage.addEventListener("pointerleave", () => { cur = null; last = null; });
+  stage.addEventListener("touchmove", (e) => { const t = e.touches[0]; cur = at(t); user = true; document.getElementById("hint").style.opacity = 0; }, { passive: true });
+
+  (function loop(now) {
+    let p = cur;
+    if (!user) { const s = now / 1000; p = new THREE.Vector2(0.55 + 0.3 * Math.sin(s * 0.9), 0.55 + 0.22 * Math.sin(s * 1.7)); }   // a demo stroke until someone touches it
+    maskM.uniforms.prev.value = A.texture;
+    maskM.uniforms.p1.value.copy(p || new THREE.Vector2(-9, -9)); maskM.uniforms.p0.value.copy(last && p ? last : (p || new THREE.Vector2(-9, -9)));
+    R.setRenderTarget(B); R.render(sMask, cam); R.setRenderTarget(null);
+    [A, B] = [B, A]; last = p ? p.clone() : null;
+    showM.uniforms.mask.value = A.texture; showM.uniforms.t.value = now / 1000;
+    R.render(sShow, cam); requestAnimationFrame(loop);
+  })(performance.now());
+}
+</script>
+</body>
+</html>
