@@ -1,7 +1,34 @@
 # JPSF 1.3 draft: change log
 
-> **Status: DRAFT — NOT APPROVED.** Documentation only. Nothing has been implemented, and no file other than
+> **Status: DRAFT — NOT APPROVED.** Documentation only (revisions 1 to 3.1). Nothing has been implemented, and no file other than
 > `JPSF-1.3-DRAFT.md`, `JPSF-1.3-REVIEW.md` and this log has been changed. `JPSF.md` (1.2) is untouched.
+
+## Revision 3 to revision 3.1
+
+Every substantive change, with the finding it answers. Rule numbers refer to revision 3.1 of the draft. The
+reasoning, evidence and status of each finding are in the review pack, §0.
+
+| # | Finding | Change |
+|---|---|---|
+| C35 | R31-01 | **Theorem 1** split into an exact identity and a bound. The bound needs only the absence of **backward** steps, so forward steps are allowed; it is non-strict in general and strict when ρ_max > 0 (revision 3 wrote it as strict). |
+| C36 | R31-01 | **Window and ties made precise** (§1.4.2): the window is half-open, so an observation leaves at exactly `s_i + W`; the order statistic is over a multiset; a record's `kt` uses lower-offset records only; reset and connection are decided by offset. The §1.4.4 row at +9 400 is relabelled, and E there is a left-limit supremum. |
+| C37 | R31-01 | **A9 and A10 no longer circular**: A10 is now the threshold `d* = ρ_max·W/(1 − ρ_max)` and A9 is the single assumption, stated for every window. The meaning is unchanged with the weakest floor. E6 and the §10.2 rows follow. |
+| C38 | R31-01 | **Tightness of d\* derived analytically** (M observations received together, provider slow at the worst rate); the numerical result is now corroboration only. |
+| C39 | R31-01 | **Theorem 2**: sup instead of max; the catch-up stated with `x = E(u_L) − π(u_L)`; what holds across epochs (the magnitude) and what does not (the S-duration). |
+| C40 | R31-01 | **Theorem 3** restated under the plain assumptions, with a proof that A9 carries over to the continuation. (a) is proved for any number of steps, `E ≤ π + Σ(s)`; new (c), separated steps act independently (proved by induction); new (d), closely spaced steps (proved, weak bound); revision 3's "(b) applies to each step separately" was unproved and is replaced by (c). The proof of (b) now notes the observations it covers. |
+| C41 | R31-01 | **Cases table**: each row states whether it is proved; "delay floor rises: stall ≤ δ + ρ_max·W" is marked **approximate, not proved**; the wrong-stamp-after-silence row is split into a guaranteed part and a conditional part, and the M = 1 behaviour is stated. An evidence-status paragraph separates proof, deterministic evaluation and randomised runs. |
+| C42 | R31-02 | **Pending**: `duplicate` removed as an expiry cause (G25, G38); new **G40** (duplicates dropped on arrival, against the accepted and the pending set; not logged; counted) and **G41** (bound order; revisions with no car count towards `N_total` only); a nine-row **state-transition table** (record, counter, content, recovery, determinism); L2's `pending_expired` causes listed; audit step 5 re-runs the release loop instead of assuming pending order (a cascade can release a later offset first). |
+| C43 | R31-03 | **§1.10 clock domains** named; **regression** redefined as `m < m_last` within one epoch (revision 3's wording, and the review pack's C-3, compared a monotonic reading with an S value); `max(U, a_prev)` stated to be a label choice; UTC unavailable defined (`utc` null, `s₀ = a_prev`, no log opened without UTC, δ check off); pending deadlines that passed during downtime expire as `epoch_end`; outstanding backfill requests become `timed_out` at a new epoch (K22, L2, audit step 6); `server_clock` scheduled on the monotonic clock; a **"what happens when"** table; guaranteed-now versus deferred stated. |
+| C44 | R31-03 | **K23**: until the Live Transport document defines and verifies a mechanism, no connector timestamp is used as `rx`. |
+| C45 | R31-04 | New **§2.6**: a per-stream **revision basis** (`provider` with evidence, `content` by a documented content rule, `arrival` by default); **V19** (no `rev` from arrival order, receipt time or adapter counters); **V20** (behaviour for provider versions that are available, absent, duplicated, reset, inconsistent, or not demonstrably monotonic); **V21** (`amend` under the `arrival` basis). New capture-record field `revisions`; new counters `provider_version_collision` and `provider_version_anomaly`. V18's exception 1 names the affected streams; §5.1 and §9 state the basis assumed; §9.10 B reworded (both statements carry `rev` 0). D25 revised. |
+| C46 | R31-05 | **P5** recovers an interval only under a **completeness basis** defined by the adapter specification; without one, `completed` and `covered` prove nothing. New **§7.7**, EV1–EV6 to be defined for every batch rule, with the 1.2 OpenF1 rules listed and nothing invented; this is a condition for approving any grading implementation. New capture-record field `backfill.completeness`; §7.1 and the §7.2 table annotated; §9's invented provider declares a completeness basis for §9.3. D27 revised. |
+| C47 | R31-06 | New **§3.5**: consistency (established), integrity and authenticity (not established: no hash chain, signature or checkpoint) and completeness (partly). LM10 narrowed; new LM14. Review pack: A-2 claims only inconsistent modifications; new A-3 documents that a consistent rewrite passes. |
+| C48 | R31-07 | **V18** rewritten around an explicit equivalence of admitted sets, with (a) final selection, (b) as known at cutoffs where the sets are equivalent and (c) nothing claimed about `kt`, τ or other cutoffs. **R8a–c** rewritten to match. Review pack: T-5a–c, T-7 (label-shift invariance; viewer part deferred) and E-8 (split into E-8a, guaranteed, and E-8b, conditional) rewritten. |
+| C49 | Found in review | **Duplicate identity** (§2.2): same `id`, `rev`, `rx` and signature. Revision 3's "identical signature" would have dropped A → B → A corrections and rule-2 re-publications, because 1.2's `signature()` excludes `rev` and `rx`. Review pack: new T-19. |
+| C50 | R31-08 | The eight timelines not previously recomputed (§9.1, 9.2, 9.4, 9.5, 9.6, 9.8, 9.9, 9.11) were recomputed by a scratch evaluator: 46 of 46 values agree, and no number changed. §9.6's "reject it on expiry" is now "expire it with cause `timeout`". Review pack §0.10 lists what was and was not machine-checked; revision 3's unsupported remark that these were "checked in revision 2" is withdrawn. |
+| C51 | Consistency | V11 counters (`duplicate`, provider-version counters); audit step 2 skips the δ check where `utc` is null; new AM19–AM21 and LM15–LM16; §11 index and rule index (V1–V21, G35–G41, EV1–EV6); header and status "Revision 3.1". Review pack: new §0 (status of each finding, evidence classification, unresolved steps), in-place "(3.1)" amendments to §1 and §2.1, decision register with recommended statuses and conditions, tests C-2, C-3, C-5, C-7, E-9, T-11, T-12, T-20 and CG-7h, new mutants, and §8 rebuilt as a table of outstanding dependencies. |
+
+---
 
 ## Revision 2 to revision 3
 

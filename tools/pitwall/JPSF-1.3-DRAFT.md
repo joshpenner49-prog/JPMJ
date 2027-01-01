@@ -1,6 +1,6 @@
-# JP Session Format (JPSF) 1.3: DRAFT specification for review, revision 3
+# JP Session Format (JPSF) 1.3: DRAFT specification for review, revision 3.1
 
-> **Status: DRAFT — NOT APPROVED. Revision 3. Not in force.**
+> **Status: DRAFT — NOT APPROVED. Revision 3.1. Not in force.**
 > `JPSF.md` (version 1.2) remains the only specification in force. Nothing in this document is
 > implemented: no source, adapter, application code, data format, validator or test has been changed.
 > Phase 2A's implementation step and Phase 2B have not begun, and begin only after JP approves this text.
@@ -122,7 +122,8 @@ receipt, without any hold, at server time s_i (the record's `a`). The source is 
   clock P (K2). An event is sent after it happens, so its stamp is never ahead of the provider's clock at sending.
 
 Notation for the analysis only (these quantities are not observable): σ_i is the instant the provider sent
-observation i, written on S (S extended at its own rate where needed); `d_i = s_i − σ_i ≥ 0` is its delivery
+observation i, written on S (where σ_i precedes the epoch's start, on S extended backwards from the epoch's anchor at
+the monotonic clock's rate; this extended scale is notation only and is never recorded); `d_i = s_i − σ_i ≥ 0` is its delivery
 delay, including any connector hop and processing before the record is appended; π(s) is the provider clock's
 reading at instant s; `θ(s) = s − π(s)` is the true offset; `X_i = p_i − π(σ_i)` is the observation's **lead**
 (0 for a truthful heartbeat, ≤ 0 for an event time, > 0 for a stamp ahead of the provider's clock). The
@@ -141,11 +142,17 @@ Parameters (recorded in the capture record; chosen from measurement, not here): 
 
 ```
 Obs(s)  = { observations i :  s − W < s_i ≤ s,
-            appended after the later of the epoch's start and the last reconnection }
-raw(s)  = s − o₍M₎(s)     where o₍M₎(s) is the M-th smallest o_i in Obs(s);
+            with an offset above that of the latest `open`, `epoch` or `connected` record }
+raw(s)  = s − o₍M₎(s)     where o₍M₎(s) is the M-th smallest o_i in Obs(s), counted as a multiset;
                           defined only while the upstream is connected and |Obs(s)| ≥ M
 E(s)    = sup { raw(u) : u ≤ s, raw(u) defined }        (over the whole log, all epochs)
 ```
+
+Precisely: the window is half-open, so an observation received at s_i leaves it **at** `s_i + W` (it is in
+Obs(s) for `s_i ≤ s < s_i + W`). Observations with equal `a` or equal offsets each count. For the `kt` of the
+record with offset k (L4), Obs and E are computed from the records with offsets below k only, evaluated at
+`s = a_k`: a `clock` record with the same `a` as an event but a higher offset does not count for it. "Connected"
+and "reset" are likewise decided by offset order (E7).
 
 - **E11 Order statistic** [D21, replaced]. raw uses the M-th smallest apparent offset in the window, not the
   smallest. M = 1 is revision 2's plain minimum. There is no suspect state, no confirmation and no memory of
@@ -176,8 +183,8 @@ times and immediately before the earlier expiry instants; all are computable fro
 - **E2 Monotone** (guaranteed by construction).
 - **E3 Shape** (guaranteed), above.
 - **E5 Recorded** (guaranteed): every input to E is a log record, so E and every `kt` can be recomputed.
-- **E6 Not optimistic** (**conditional**; §1.4.3): E(s) ≤ π(s) holds only under A3, A9 and A10 and in the
-  absence of backward provider clock steps. Monotonicity does not imply it. With a backward step the guarantee is
+- **E6 Not optimistic** (**conditional**; §1.4.3): E(s) ≤ π(s) holds only under A3 and A9 (with the threshold
+  d* of A10) and in the absence of backward provider clock steps. Monotonicity does not imply it. With a backward step the guarantee is
   bounded optimism (Theorem 3), not non-optimism.
 
 #### 1.4.3 Analysis
@@ -185,83 +192,141 @@ times and immediately before the earlier expiry instants; all are computable fro
 Assumptions (also listed in §10.2):
 
 - **A3 Rate.** Between provider clock steps, π advances at a rate within `[1 − ρ_max, 1 + ρ_max]` of S,
-  with ρ_max < 1. The rate is relative: it includes the error of the authority's own monotonic clock.
+  with 0 ≤ ρ_max < 1. The rate is relative, so it includes the error of the authority's own monotonic clock.
+  Where σ_i precedes the epoch's start, S is extended backwards at the same rate (§1.4.1), and A3 is assumed on
+  that extended scale.
 - **A3b Steps.** The provider clock may step forwards or backwards. Steps are not excluded; their effect is
-  bounded below.
-- **A9 Faulty observations are a minority of M.** An observation is **faulty** if its lead `X_i > 0` or it
-  violates A10. In every window, at most M − 1 observations are faulty.
-- **A10 Delay floor.** Every non-faulty observation has `d_i ≥ d_floor` with
-  **`d_floor ≥ ρ_max · W / (1 − ρ_max)`**.
+  bounded below. A step at instant s_b means π jumps there; a message sent at σ ≥ s_b is sent after the step.
+- **A10 Delay threshold.** `d* = ρ_max · W / (1 − ρ_max)`. This is a number fixed by the parameters, not an
+  assumption about the network; A9 uses it. (Revision 3 stated A10 as an assumption, "every non-faulty observation
+  has d_i ≥ d_floor ≥ d*", while A9 defined "faulty" as violating A10, which was circular. The meaning is
+  unchanged with `d_floor = d*`, the weakest value for which the results hold.)
+- **A9 Faulty observations are fewer than M in every window.** An observation is **faulty** if its lead
+  `X_i > 0` or its delay `d_i < d*`. For **every** s, the set Obs(s) (which excludes an observation received at
+  exactly `s − W`, §1.4.2) contains at most M − 1 faulty observations. Observations with equal `a` or equal
+  offsets count separately. This is the only assumption about wrong stamps and fast deliveries.
 
-**Theorem 1 (error of raw).** Let raw(s) be defined, with no provider clock step between the earliest σ_i of
-the window and s. Then
+**Evidence status of this section.** The theorems below are proved here, by the author of this draft, step by
+step; **nobody else has reviewed the proofs** (review pack §0). Separately, a deterministic reference evaluator
+reproduced the worked example (§1.4.4), and randomised numerical runs found no violation of any bound; those runs
+are corroboration only, not proof (review pack §2.1). Statements marked *approximate* below are not proved.
+
+**Theorem 1 (error of raw).** Let raw(s) be defined. Then, exactly and with no assumption,
 
 ```
 raw(s) − π(s) = θ(s) − o₍M₎(s) = the M-th largest, over i in Obs(s), of  ( X_i − d_i − ε_i )
-    where  ε_i = θ(σ_i) − θ(s) = (π(s) − π(σ_i)) − (s − σ_i),   so by A3  |ε_i| ≤ ρ_max·(s − σ_i)
+    where  ε_i = θ(σ_i) − θ(s) = (π(s) − π(σ_i)) − (s − σ_i)
 ```
 
-*Derivation.* `raw − π = (s − o₍M₎) − (s − θ(s)) = θ(s) − o₍M₎`. Subtracting a constant preserves order, so
-this is the M-th largest of `θ(s) − o_i = X_i − d_i − ε_i`. Since `s − σ_i = (s − s_i) + d_i < W + d_i`,
+If the provider clock has no **backward** step in `(σ_i, s]` (forward steps are allowed), A3 gives
+`π(s) − π(σ_i) ≥ (1 − ρ_max)(s − σ_i)`, so `−ε_i ≤ ρ_max·(s − σ_i)`. If there is no step at all in `(σ_i, s]`,
+also `ε_i ≤ ρ_max·(s − σ_i)`.
+
+*Derivation.* `raw − π = (s − o₍M₎) − (s − θ(s)) = θ(s) − o₍M₎`, and `θ(s) − o_i = X_i − d_i − ε_i` by the
+definitions of §1.4.1. The M-th smallest `o_i` gives the M-th largest `θ(s) − o_i`, because subtracting from a
+constant reverses order; ties do not matter, since an order statistic of a multiset is a value, whichever equal
+element supplies it. With no backward step in the window, and since `s − σ_i = (s − s_i) + d_i` with
+`0 ≤ s − s_i < W` (the window is `(s − W, s]`):
 
 ```
-X_i − d_i − ε_i  <  X_i + ρ_max·W − (1 − ρ_max)·d_i                       (each term)
-raw(s) − π(s)    <  X₍M₎ + ρ_max·W                                        (X₍M₎: the M-th largest lead in the window)
+X_i − d_i − ε_i  ≤  X_i − (1 − ρ_max)·d_i + ρ_max·(s − s_i)  ≤  X_i + ρ_max·W − (1 − ρ_max)·d_i     (each term)
+raw(s) − π(s)    ≤  X₍M₎ + ρ_max·W                  (X₍M₎: the M-th largest lead in Obs(s))
 ```
 
-the second because order statistics are monotone in their arguments and `d_i ≥ 0`.
+The second line holds because `d_i ≥ 0` and an order statistic is monotone in its arguments: if `a_i ≤ b_i` for
+every i, the M-th largest of the a_i is at most the M-th largest of the b_i. Both inequalities are strict when
+ρ_max > 0 (because `s − s_i < W`); with ρ_max = 0 they can hold with equality. Revision 3 wrote them as strict
+without that condition.
 
-**Corollary 1 (raw is not optimistic).** Under A3, A9 and A10, with no step in the window: `raw(s) ≤ π(s)`.
-*Proof.* At most M − 1 terms come from faulty observations, so the M-th largest term is at most the largest
-non-faulty term. A non-faulty term is below `0 + ρ_max·W − (1 − ρ_max)·d_i ≤ 0` exactly when
-`d_i ≥ ρ_max·W/(1 − ρ_max)`, which is A10.
+**Corollary 1 (raw is not optimistic).** Under A3 and A9, with no backward step in the window:
+`raw(s) ≤ π(s)`. *Proof.* Obs(s) has at least M observations, of which at most M − 1 are faulty (A9), so at
+least one of the M largest terms comes from a non-faulty observation, and the M-th largest term is at most the
+largest non-faulty term. A non-faulty term has `X_i ≤ 0` and `d_i ≥ d*`, so it is at most
+`ρ_max·W − (1 − ρ_max)·d* = 0` (strictly below 0 when ρ_max > 0).
 
-*The delay-floor condition, checked.* `d_floor ≥ ρ_max·W/(1 − ρ_max)` is the correct condition for this model:
-the window is measured on S by receipt time, delays are measured on S, and the rate bound is relative to S. It
-is sufficient, and it cannot be weakened in the worst case: with the provider clock slow at rate `1 − ρ_max` and
-constant delay d, the supremum of `E − π` equals `ρ_max·W − (1 − ρ_max)·d` (checked numerically, review pack
-§2.1). Revision 2's A10 stated "a floor above ρ_max·W", which disagreed with its own derivation; corrected. As an
-illustration only: ρ_max = 100 ppm and W = 60 s give 6.0006 ms.
+*The threshold d\*, derived and shown to be tight.* Sufficiency is Corollary 1. Tightness: take truthful
+heartbeats (X = 0), a constant delay d, the provider slow at exactly `1 − ρ_max` with no step, and M observations
+received together at instant r (bursts are allowed). For s just below r + W, these M observations are the oldest in
+the window and each has the term `−d − ε = −d + ρ_max·(s − σ) = ρ_max·(s − r) − (1 − ρ_max)·d`; every younger
+observation's term is smaller. So `raw(s) − π(s) → ρ_max·W − (1 − ρ_max)·d` as s → r + W, and `E − π` has the same
+supremum (E ≥ raw, and Theorem 2). This is positive exactly when `d < d*`. Hence no threshold below d* works for
+every observation pattern that A3 allows; for M = 1 no burst is needed. The same value was found numerically
+(review pack §2.1); the numbers corroborate the derivation, they are not its basis. As an illustration only:
+ρ_max = 100 ppm and W = 60 s give d* = 6.0006 ms.
 
-*Without A9 or A10.* If A10 fails but at most M − 1 observations per window have positive lead, raw is ahead by
-less than ρ_max·W (Theorem 1 with X₍M₎ ≤ 0). If M or more observations in one window are ahead, raw can be ahead
-by up to their M-th largest lead plus ρ_max·W. Nothing in the feed distinguishes M coordinated ahead stamps
-from a genuine forward step of the provider clock; this is limitation LM9.
+*Without A9.* If more than M − 1 observations in one window are faulty only because their delay is below d*
+(leads still ≤ 0), Theorem 1 gives optimism **at most ρ_max·W** (X₍M₎ ≤ 0). If M or more observations in one window
+are ahead, raw can be ahead by up to their M-th largest lead plus ρ_max·W. Nothing in the feed distinguishes M
+coordinated ahead stamps from a genuine forward step of the provider clock; this is limitation LM9.
 
-**Theorem 2 (the clamp).** If the provider clock has not stepped backwards before s:
+**Theorem 2 (the clamp).** For every s,
 
 ```
-E(s) − π(s) = max over u ≤ s of [ raw(u) − π(u) − (π(s) − π(u)) ]  ≤  max over u ≤ s of [ raw(u) − π(u) ]
+E(s) − π(s) = sup over u ≤ s of [ raw(u) − π(u) − (π(s) − π(u)) ]
 ```
 
-because π does not decrease. Within one epoch and a step-free interval, `π(s) − π(u) ≥ (1 − ρ_max)(s − u)`.
+(the supremum is over instants u at which raw is defined; it need not be attained, because raw can fall at an
+expiry instant, §1.4.4). If the provider clock has no backward step in `(u, s]`, then `π(s) − π(u) ≥ 0`, and,
+within one epoch, `π(s) − π(u) ≥ (1 − ρ_max)(s − u)`. Hence:
 
 1. Monotonicity is **guaranteed** by construction, whatever the provider does.
-2. The clamp **preserves** non-optimism: if raw was never ahead, E is never ahead.
-3. The clamp **does not create** non-optimism and **cannot correct** an optimistic value: if raw was ahead by
-   x at u, E stays ahead until π catches up, at most `x/(1 − ρ_max)` after the last moment raw is ahead. E can
-   only stall; it never moves back.
-4. E ≥ raw: the clamp can only reduce lag.
+2. The clamp **preserves** non-optimism: with no backward step before s, `E(s) − π(s) ≤ sup over u ≤ s of
+   (raw(u) − π(u))`, so if raw was never ahead, E is never ahead. This uses π's values at real instants only, so it
+   holds across epochs.
+3. The clamp **does not create** non-optimism and **cannot correct** an optimistic value. Let `u_L` be an instant
+   after which raw is never ahead, with no backward step after `u_L`, and let `x = E(u_L) − π(u_L) > 0`. Then for
+   s ≥ u_L in the same epoch, `E(s) − π(s) ≤ max(x − (1 − ρ_max)(s − u_L), 0)`: the optimism ends within
+   `x/(1 − ρ_max)` of `u_L`. If an epoch boundary falls in between, the bound still holds on P but its duration
+   cannot be stated in S (K22). E can only stall; it never moves back.
+4. E ≥ raw wherever raw is defined: the clamp can only reduce lag.
 
-**Theorem 3 (a backward provider clock step).** Let the provider clock step back by Δ > 0 at instant s_b, with
-no other step, and let A3, A9 and A10 hold with respect to its continuation `π̃(s) = π(s) + Δ` for s ≥ s_b.
+**Theorem 3 (backward provider clock steps).** Let A3 and A9 hold (A9 with leads measured against π, as
+defined), and let the provider clock step back by Δ_k > 0 at instants s_1 < s_2 < … . Write
+`Σ(s) = Σ over k with s_k ≤ s of Δ_k`.
 
-- (a) **Magnitude:** `E(s) ≤ π(s) + Δ` at every s. *Proof.* Every observation's lead relative to π̃ is at most
-  0 (pre-step heartbeats: 0; post-step heartbeats: −Δ), so Corollary 1 and Theorem 2 give E ≤ π̃.
-- (b) **Duration:** the optimism ends by `s_b + W + (2Δ + ρ_max·W)/(1 − ρ_max)`. *Proof.* Relative to π, a
-  pre-step observation's term is below `Δ + ρ_max·W − (1 − ρ_max)·d_j`, positive only if
-  `d_j < (Δ + ρ_max·W)/(1 − ρ_max)`; such an observation was received before `s_b + (Δ + ρ_max·W)/(1 − ρ_max)`
-  and leaves the window W later. Post-step terms are not positive (Corollary 1 relative to π). Once no positive
-  pre-step term remains, raw ≤ π, and by (a) and Theorem 2(3) E is caught up within `Δ/(1 − ρ_max)`.
-- With several backward steps, (a) holds with Δ replaced by their sum (same proof with π̃ including all of them);
-  (b) applies to each step separately when they are further apart than its bound.
+- (a) **Magnitude, any number of steps:** `E(s) ≤ π(s) + Σ(s)` at every s. *Proof.* Let π̃ be the continuation
+  without the backward steps, `π̃(u) = π(u) + Σ(u)`; it has no backward step and satisfies A3. An observation's
+  lead measured against π̃ is `X_i − Σ(σ_i) ≤ X_i`, so A9 measured against π̃ follows from A9 measured against π.
+  Corollary 1 for π̃ gives raw ≤ π̃ wherever raw is defined; Theorem 2(2) for π̃ gives E ≤ π̃.
+- (b) **Duration, one step Δ at s_b:** the optimism ends by `s_b + W + (2Δ + ρ_max·W)/(1 − ρ_max)`, if that time
+  is in the epoch of s_b. *Proof.* For s ≥ s_b, a term of an observation sent before the step (σ_j < s_b) is, by
+  Theorem 1 with `π(s) − π(σ_j) ≥ (1 − ρ_max)(s − σ_j) − Δ`, at most `X_j + Δ + ρ_max·W − (1 − ρ_max)·d_j`. For a
+  non-faulty one it is positive only if `d_j < (Δ + ρ_max·W)/(1 − ρ_max)`; then
+  `s_j = σ_j + d_j < s_b + (Δ + ρ_max·W)/(1 − ρ_max)`, and it leaves the window at `s_j + W` (it is excluded at
+  exactly that instant). A non-faulty observation sent at or after s_b has no backward step in `(σ_j, s]`, so its
+  term is ≤ 0 (Corollary 1). So from `s_L = s_b + W + (Δ + ρ_max·W)/(1 − ρ_max)` every non-faulty term is ≤ 0 and,
+  by A9 as in Corollary 1, raw ≤ π. At s_L, `E − π ≤ Δ` by (a); Theorem 2(3) ends the optimism within
+  `Δ/(1 − ρ_max)` more. The argument covers every observation pattern A9 allows: it classifies observations only
+  by σ_j against s_b and by their delay, and uses the window boundary only as the expiry instant `s_j + W`.
+- (c) **Separated steps act independently.** If `s_{k+1} ≥ s_k + B_k`, where
+  `B_k = W + (2Δ_k + ρ_max·W)/(1 − ρ_max)`, for every k (all in one epoch), then after s_k, and until s_{k+1},
+  `E ≤ π + Δ_k` (not Σ), and the optimism from step k ends by `s_k + B_k`. *Proof.* By induction on k; the case
+  k = 1 is (a) and (b). Assume it for k − 1, and write `L = s_{k−1} + B_{k−1} − Δ_{k−1}/(1 − ρ_max)`, the instant
+  from which raw ≤ π by the proof of (b) for step k − 1. For s ≥ s_k let π̃_k be π with step k removed
+  (`π̃_k = π + Δ_k` from s_k); it has no backward step in `(L, s]`. Split u ≤ s in Theorem 2, for π̃_k:
+  (i) u ≥ L. A non-faulty observation in Obs(u) sent after s_{k−1} has no backward step of π̃_k in `(σ_j, u]`,
+  so its term is ≤ 0 (Corollary 1). One sent before s_{k−1} and still in the window at u ≥ s_k has
+  `d_j > s_k − W − s_{k−1} ≥ (2Δ_{k−1} + ρ_max·W)/(1 − ρ_max)`; its term against π̃_k is at most
+  `X_j + Δ_{k−1} + ρ_max·W − (1 − ρ_max)·d_j < X_j − Δ_{k−1} ≤ 0`. (One sent before an earlier step s_{k−i} has a
+  delay longer by at least the intervening gaps, each at least that step's B, which covers the intervening steps
+  in the same way.) For u in `[L, s_k)` the terms are ≤ 0 by the proof of (b). So `raw(u) ≤ π̃_k(u)`.
+  (ii) u < L. `raw(u) ≤ E(L) ≤ π(L) + Δ_{k−1}` (E is monotone; the induction hypothesis at L), and
+  `π̃_k(s) ≥ π(L) + (1 − ρ_max)(s − L) ≥ π(L) + Δ_{k−1}`, because `s − L ≥ s_k − L ≥ Δ_{k−1}/(1 − ρ_max)`. So
+  `raw(u) ≤ π̃_k(s)`. Hence `E(s) ≤ π̃_k(s) = π(s) + Δ_k`. The duration then follows as in (b), with π̃_k in place
+  of π̃: only observations sent in `[s_{k−1}, s_k)` can have positive terms after s_k.
+- (d) **Steps closer together.** After the last step s_n of any sequence, the optimism ends by
+  `s_n + W + (2Σ + ρ_max·W)/(1 − ρ_max)` with `Σ = Σ(s_n)`, if that time is in the same epoch. *Proof.* As (b),
+  with `π(s) − π(σ_j) ≥ (1 − ρ_max)(s − σ_j) − Σ` for observations sent before s_n, and (a) for the magnitude at
+  s_L. This bound uses the sum of **all** earlier steps, so it is weak when early steps are long past; (c) is the
+  useful statement for separated steps. Closely spaced steps do accumulate: in the numerical runs, two steps of 100
+  and 300 ms 100 ms apart gave an optimism of 399.5 ms (review pack §2.1).
 
-A backward step is therefore the one case in which E is **expected** to be optimistic; the guarantee is
-bounded optimism. No rule based on offsets can tell a backward step from a move to a slower route, because both
-raise the offsets. A backward step also makes later event times `t` smaller than earlier ones; JPSF does not
-re-time them (K2; LM11).
+A backward step is therefore the one case in which E is **expected** to be optimistic; the guarantee is bounded
+optimism. No rule based on offsets can tell a backward step from a move to a slower route, because both raise the
+offsets. A backward step also makes later event times `t` smaller than earlier ones; JPSF does not re-time them
+(K2; LM11).
 
-**Theorem 4 (lag).** With no step in the window, `π(s) − raw(s)` is the M-th smallest, over the window, of
+**Theorem 4 (lag).** With no step at all in the window, `π(s) − raw(s)` is the M-th smallest, over the window, of
 `d_i − X_i + ε_i`. For truthful heartbeats this is the M-th smallest delay in the window, to within
 `ρ_max·(W + d_i)`; event-time observations add their staleness `−X_i ≥ 0`. E lags by at most raw's lag.
 
@@ -269,15 +334,17 @@ re-time them (K2; LM11).
 
 | Case | Effect on E | Bound | Status |
 |---|---|---|---|
-| Jitter above the floor | Lag is the M-th smallest delay in the window (Theorem 4). | — | Conditional (A3, A10) |
-| Delay floor falls by δ | E jumps forward by about δ once M faster observations are in the window. | Jump ≤ current lag (Corollary 1) | Conditional |
-| Delay floor rises by δ | When fewer than M fast observations remain, raw falls by about δ; E stalls. | Stall ≤ δ + ρ_max·W | Shape guaranteed; bound conditional (A3) |
-| Drift within ρ_max | Tracked by the window. | raw error < ρ_max·W; not optimistic with A10 | Conditional (A3, A10) |
-| Forward provider step Δ | E lags an extra Δ until M post-step observations are in the window, then jumps Δ. | No optimism | Conditional (A3, A9, A10) |
-| Backward provider step Δ | E ahead by up to Δ, then stalls until π catches up. | ≤ Δ; ends within `W + (2Δ + ρ_max·W)/(1 − ρ_max)` | Conditional (Theorem 3) |
-| Up to M − 1 wrong stamps in a window, any lead | No optimism. They can reduce lag while present and cause a stall when they leave. | — | Conditional (A9) |
+| Jitter, delays at or above d* | Lag is the M-th smallest delay in the window (Theorem 4). | — | Proved, conditional (A3, A9) |
+| Delay floor falls | E jumps forward once M faster observations are in the window. | Never ahead (Corollary 1), so the jump ≤ the lag before it | Proved, conditional (A3, A9) |
+| Delay floor rises by δ | When fewer than M fast observations remain, raw falls by about δ; E stalls. | About δ + ρ_max·W | Shape guaranteed (E3); the bound is **approximate, not proved** |
+| Drift within ρ_max | Tracked by the window. | Never ahead (Corollary 1) | Proved, conditional (A3, A9) |
+| Forward provider step Δ | E lags an extra Δ until M post-step observations are in the window, then jumps. | Never ahead: Theorem 1 allows forward steps | Proved, conditional (A3, A9) |
+| One backward provider step Δ | E ahead by up to Δ, then stalls until π catches up. | ≤ Δ; ends within `W + (2Δ + ρ_max·W)/(1 − ρ_max)` | Proved, conditional (Theorem 3 a, b) |
+| Several backward steps | Optimism up to the sum of the steps so far; separated steps act independently. | Theorem 3 (a), (c), (d) | Proved, conditional; (c) and (d) also checked numerically |
+| Up to M − 1 faulty observations in every window, any lead | No optimism. They can reduce lag while present and cause a stall when they leave. | — | Proved, conditional (A9) |
 | M or more stamps ahead in one window, including a "ratchet" of stamps each further ahead | E ahead by up to the M-th largest lead + ρ_max·W, then stalls. | Not detectable from the feed | **Not guaranteed** (LM9) |
-| A wrong stamp after silence, a reconnection or a new epoch | Cannot move E alone: the window must again hold M observations (E8, E10). | — | Conditional (A9) |
+| Fewer than M observations since a reset or stall, whatever their content | E does not move (E8, E10). | — | **Guaranteed**, for any M |
+| A wrong stamp after silence, a reconnection or a new epoch | With M ≥ 2 it cannot move E alone (row above); once M observations are present, no optimism under A9. With M = 1 a single stamp can move E. | — | Guaranteed part: E8, E10; the rest conditional (A9) |
 | Outage | E frozen (E4); window reset (E7); moves again after M new observations. | — | Shape guaranteed |
 | Provider silent while connected | Stall (E8). | — | Guaranteed |
 | Authority restart, reboot or clock discontinuity | New epoch (§1.10): as an outage. | — | Shape guaranteed |
@@ -287,8 +354,8 @@ re-time them (K2; LM11).
 | Property | Status |
 |---|---|
 | A live snapshot at server time s contains only revisions accepted by s (no future knowledge), whatever E does. | **Guaranteed** |
-| As known equals what the live view showed (R1), R2, and the audit (§3.4): they need E only to be deterministic, causal and monotone. | **Guaranteed** |
-| The live view is "about `lag + D` behind the provider's current time". | **Conditional** (A3, A9, A10, no backward step); lag itself is not observable (§1.4.5). |
+| As known equals what the live view showed (R1), R2, and the audit's consistency checks (§3.4): they need E only to be deterministic, causal and monotone. | **Guaranteed** |
+| The live view is "about `lag + D` behind the provider's current time". | **Conditional** (A3, A9, no backward step); lag itself is not observable (§1.4.5). |
 | An optimistic E shows the cursor beyond what has been received: cars age towards `delayed`, and more revisions count as late. It never shows a fact that was not received. | Consequence, stated |
 | A pessimistic E puts the view further behind; correctness is unaffected. | Consequence, stated |
 
@@ -321,15 +388,15 @@ True offset θ = 2 000 ms, so π(s) = s − 2 000. Heartbeats each second. Obser
 | +6 600 | 2–4 | 900, 2 400, 2 500 | 2 400 | +4 200 | +4 200 | +4 600 | 400 | #1 expired (+2 600 + W) |
 | +7 400 | 3–6 | 900, 2 400, 2 500, 2 900 | 2 400 | +5 000 | +5 000 | +5 400 | 400 | #2 expired, #6 entered |
 | +8 500 | 4–6 | 900, 2 400, 2 900 | 2 400 | +6 100 | +6 100 | +6 500 | 400 | #3 expired |
-| +9 400 (just after) | 5, 6 | 2 400, 2 900 | 2 900 | +6 500 | **+7 000** | +7 400 | 400 | #4 expired: raw falls; E held |
+| +9 400 | 5, 6 | 2 400, 2 900 | 2 900 | +6 500 | **+7 000** | +7 400 | 400 | #4 leaves at exactly +5 400 + W; raw falls; E held at raw's left limit (a supremum) |
 | +9 500 | 5–7 | 2 400, 2 900, 3 500 | 2 900 | +6 600 | +7 000 | +7 500 | 500 | stall continues |
 | +9 600 | 5–8 | 2 400, 2 600, 2 900, 3 500 | 2 600 | +7 000 | +7 000 | +7 600 | 600 | stall of 200 ms ends |
 
 E never exceeds π and never decreases. While present, the faulty stamp lowered o₍2₎ to a genuine value (it
 occupied the first place), which reduced lag; when it expired, raw fell and E stalled for 200 ms. With M = 1 the
 same data make E jump to +4 500 at s = +5 400, 1 100 ms ahead of π, and E stays ahead, held at +8 500 from
-s = +9 400 until π reaches it at s = +10 500 (Theorem 2(3)). Both runs were reproduced by a scratch evaluator
-(review pack §2.1).
+s = +9 400 until π reaches it at s = +10 500 (Theorem 2(3)). Both runs were reproduced by a deterministic scratch
+reference evaluator, including the exclusion of #4 at exactly +9 400 (review pack §2.1).
 
 #### 1.4.5 What can be measured
 
@@ -486,43 +553,75 @@ server time in **epochs** and never relies on continuity between them.
   where m is a reading of a monotonic clock that the host never steps (it may slew its rate), in whole
   milliseconds (truncated), and **(m₀, s₀)** is the epoch's **anchor pair**, persisted in the record that starts
   the epoch (`open` for epoch 0, `epoch` after, §3.2). s₀ is that record's `a`.
+- **Domains.** m, m₀ and m_last are readings of one monotonic clock (the *host-monotonic* domain); s₀, a, rx
+  and a_prev are server time S; U is a reading of the host's UTC clock. Within an epoch the only mapping between
+  them is K15. A monotonic reading is never compared with an S value or with U; S values of different epochs are
+  never subtracted or compared as times (K22).
 - **K20 Epoch boundaries.** A new epoch MUST begin: (i) when the log is opened; (ii) whenever an authority
   process starts, after a crash or a planned restart, even on the same host (monotonic readings are not assumed
   comparable across processes); (iii) after a host reboot (a case of ii); (iv) whenever the authority cannot show
   that it is reading the same monotonic clock as its anchor (a change of host or clock source); (v) when a
-  server-clock check finds a discontinuity (K24); (vi) when a reading would give an `a` smaller than the last
-  record's (a platform defect; the new epoch's record says so).
-- **K21 Anchoring a new epoch.** The authority reads m₀ and the host's UTC clock U together and sets
-  **`s₀ = max(U, a_prev)`**, where a_prev is the `a` of the log's last complete record (for epoch 0, `s₀ = U`).
-  The record stores m₀, U, s₀ and whether the maximum took effect (`adjusted`). So `a` never decreases across
-  epochs, and the anchor can be checked by anyone. How U is disciplined (`utc_source`) is informative.
+  server-clock check finds a discontinuity (K24); (vi) on a **regression**: the authority keeps the last monotonic
+  reading m_last it used in the current epoch, and a new reading `m < m_last` (same clock, same domain) is not
+  used to stamp anything. Because both map through the same anchor, this is exactly the case in which K15 would
+  give an `a` below the epoch's previous `a`. The `reason` is informative (an authority that cannot tell a reboot
+  from a restart writes `restart`); every reason has the same effect.
+- **K21 Anchoring a new epoch.** The authority reads m₀ and U together and sets **`s₀ = max(U, a_prev)`**,
+  where a_prev is the `a` of the log's last complete record (for epoch 0, `s₀ = U`). The record stores m₀, U, s₀
+  and whether the maximum took effect (`adjusted`). This is a **choice of label** for the new epoch's origin, not
+  a comparison of clocks: it makes the numbers `a` non-decreasing in offset order and asserts nothing about how
+  much time passed between epochs. If UTC cannot be read, `utc` is null, `utc_source` is `"unavailable"` and
+  `s₀ = a_prev`; a log cannot be opened without a UTC reading. How U is disciplined (`utc_source`) is informative.
 - **K22 No S arithmetic across epochs.** Every comparison or difference of S values — window membership,
-  freshness ages, pending deadlines, hold durations, `a − rx` — MUST use values from one epoch. Consequently, at
-  the start of every epoch after the first: the observation window is empty (E7); the upstream is down until a
-  `connected` record; every pending revision left from the previous epoch expires (cause `epoch_end`, G38);
-  every stream's freshness age is unknown until its first receipt in the new epoch; grading holds of the
-  previous epoch are lost, and their samples count as falling in a coverage hole (Q6). E itself is on P and
-  continues across epochs as its running maximum (§1.4.2), so `kt` never decreases.
-- **K23 `rx` uses the authority's epoch clock.** `rx` MUST be a reading of the current epoch's clock, taken
-  when the authority, or a connector process shown to read the same monotonic clock with the same anchor,
-  received the provider message. A connector that cannot be shown to (another host, or a clock it cannot
-  identify) does not stamp `rx`: `rx` is then the authority's receipt of the connector's message, and the extra
-  hop is part of the delivery delay. The authority MUST reject, and count, any event with `rx > a` or
-  `rx < s₀` of the current epoch. So `rx ≤ a`, within one epoch, holds for every `event` record (guaranteed).
+  freshness ages, pending deadlines, hold durations, backfill deadlines, `a − rx` — MUST use values from one
+  epoch. Consequently, at the start of every epoch after the first: the observation window is empty (E7); the
+  upstream is down until a `connected` record; every pending revision left from the previous epoch expires (cause
+  `epoch_end`, G38), including any whose deadline passed while no process was running (an old-epoch deadline is
+  not compared with a new-epoch time); every stream's freshness age is unknown until its first receipt in the new
+  epoch; outstanding backfill requests become `timed_out`; grading holds of the previous epoch are lost, and their
+  samples count as falling in a coverage hole (Q6). E itself is on P and continues across epochs as its running
+  maximum (§1.4.2), so `kt` never decreases.
+- **K23 `rx` uses the authority's epoch clock.** `rx` MUST be a reading of the current epoch's clock, taken by the
+  authority when it received the message. A connector process could stamp `rx` only if it were **shown** to read
+  the same monotonic clock with the same anchor; how that is shown is a matter for the Live Transport document
+  (D15), which does not yet exist. **Until it defines and verifies that, no connector qualifies: a timestamp
+  supplied by a connector is never used as `rx`**; `rx` is the authority's receipt of the connector's message, and
+  the connector hop is part of the delivery delay. The authority MUST reject, and count, any event with `rx > a`
+  or `rx < s₀` of the current epoch. So `rx ≤ a`, within one epoch, holds for every `event` record (guaranteed).
 - **K24 UTC is informative; the clock is checked.** Nothing in JPSF's correctness depends on S agreeing with
   UTC. The authority MUST append a `server_clock` record `{m, utc}` at least every sync interval (capture
-  record). The audit checks that each such record's `a = s₀ + (m − m₀)`, and follows the divergence
-  `δ = utc − a`. If δ changes between consecutive `server_clock` records of an epoch by more than the tolerance Z
-  (capture record), the authority MUST start a new epoch (K20 v). This catches a monotonic clock that stopped or
-  jumped, for example while the host was suspended. It also fires, harmlessly but at the cost of a
-  re-establishment, when the host's UTC clock itself is stepped: the two cannot be told apart from inside the
-  host (LM12).
+  record), scheduled on the monotonic clock. The audit checks that each such record's `a = s₀ + (m − m₀)`, and
+  follows the divergence `δ = utc − a` (a difference of two numbers, used only to detect a change; it is not a
+  comparison of S with UTC as times). If δ changes between consecutive `server_clock` records of an epoch by more
+  than the tolerance Z (capture record), the authority MUST start a new epoch (K20 v). This catches a monotonic
+  clock that stopped or jumped, for example while the host was suspended. It also fires, harmlessly but at the cost
+  of a re-establishment, when the host's UTC clock itself is stepped: the two cannot be told apart from inside the
+  host (LM12). Gradual UTC slewing within Z per interval does not fire it. If `utc` is null the check cannot be made;
+  the capture summary says so, and the property "a violation larger than Z is detected" does not hold for that
+  stretch.
+
+**What happens when** (the core specification; nothing here depends on the Live Transport document):
+
+| Situation | Defined behaviour | Exposure before it takes effect |
+|---|---|---|
+| Authority process restarts (crash or planned) | New epoch (K20 ii), anchored by K21; pending `epoch_end`; window empty; freshness unknown; holds lost. The new process reads the log to find the unresolved pending records. | None within the new epoch. A crash can leave a truncated last line (L8). |
+| Host reboots | The same as a restart (K20 iii). | As above. |
+| Monotonic clock regresses within a process | New epoch, reason `regression` (K20 vi); the regressed reading is not used. | None: detected at the reading. |
+| Monotonic clock stops or jumps (for example across a suspend) | Detected by K24 when δ changes by more than Z; new epoch `discontinuity`. | Up to one sync interval of records stamped with S behind (or ahead of) real time: freshness ages, pending and backfill deadlines and hold durations in that stretch are wrong by up to the stop. A change of δ below Z is not detected. |
+| Host UTC clock steps | No S value changes. If the step exceeds Z, K24 starts a new epoch (a false alarm, LM12). | None for S. |
+| UTC unavailable | `utc` null; `s₀ = a_prev`; discontinuity detection off for that stretch (K24). | Stops of the monotonic clock go undetected. |
+| A connector's clock is not shown to share the authority's epoch | Its timestamps are not `rx` (K23); the authority stamps receipt. | None: the hop is delay. |
+
+**Guaranteed now, and deferred.** Guaranteed by this specification: the epoch rules, `a` non-decreasing, `rx ≤ a`
+within an epoch, rejection of out-of-epoch `rx`, no cross-epoch S arithmetic, and detection of δ changes larger
+than Z while UTC is readable. **Deferred to the Live Transport document (D15):** any mechanism by which a connector
+could be shown to share the epoch clock (until then none does), and how a viewer estimates S for `now()` (K13).
 
 | Property | Status |
 |---|---|
 | `a` non-decreasing in offset order, within and across epochs | **Guaranteed** by K20 (vi), K21 and the single writer (A11) |
 | `rx ≤ a`, both in one epoch, for every accepted event | **Guaranteed** by the K23 rejection |
-| S never steps within an epoch | **Conditional** on the host's monotonic clock; a violation larger than Z is detected within one sync interval (K24) |
+| S never steps within an epoch | **Conditional** on the host's monotonic clock; a violation larger than Z is detected within one sync interval while UTC is readable (K24) |
 | S elapses at the rate of real time | **Conditional** (A2); measured through δ |
 | S agrees with UTC | Not required; measured through δ |
 | S is continuous across epochs | **Not guaranteed, and not needed** (K22) |
@@ -563,8 +662,16 @@ Envelope field **`amend`** [D5, approved]:
 1. `rev₂ > rev₁`; or
 2. `rev₂ = rev₁`, both `rx` are set, and `rx₂ > rx₁` (as 1.2).
 
-This is a strict partial order. Two revisions with identical content signatures (1.2 `signature()`) are the
-same revision (a duplicate: dropped, counted).
+This is a strict partial order.
+
+**Duplicates** (revised in 3.1). Two revisions of one fact are **duplicates** when they have the same `rev`, the
+same `rx` (both null in batch captures) and the same content signature (1.2 `signature()`). A duplicate carries no
+information the first copy lacks: the later copy is dropped and counted (`duplicate`), and the first is kept. Two
+revisions with the same content but a different `rev` or `rx` are **not** duplicates: both are kept, and selection
+orders them. (Revision 3 said "identical content signatures are the same revision". Because 1.2's `signature()`
+excludes `rev` and `rx`, that would have dropped a correction back to an earlier value, A → B → A, and a
+re-publication under rule 2, leaving B selected in both cases. 1.2 itself compares only with the current winner and
+selects A. Batch captures are unaffected: no held session repeats an id.)
 
 **Conflict.** Two revisions of one fact with **different** signatures, neither superseding the other (same
 `rev`, and `rx` equal or either `rx` null), are **in conflict**.
@@ -589,17 +696,29 @@ What is, and is not, independent of arrival order [R3-01]:
   time, and therefore `kt` and τ, depend on when and in what order revisions arrive. Two captures that receive the
   same provider messages in different orders or at different times can show different as-known histories at the
   same cursor. This is not a defect: as known records what was known when. Example: §9.10.
-- **V18 Final outcome.** As finalised (K = ∞) does not use `kt`, and uses `rx` only to order two revisions of
-  equal `rev` (rule 2, or a conflict when the `rx` are equal). So if two captures admitted **equivalent
-  revisions** of a fact — equal in content and `rev`, and in the order of `rx` (earlier, equal or later) between
-  any two of equal `rev` — that fact has the same selection in both as finalised at every T, and as known at every
-  T at which, in both captures, all its revisions are admitted. The snapshots agree wherever this holds for every
-  fact. In particular a conflict has the same outcome (withheld until superseded) in any arrival order. Arrival
-  order can change the revisions themselves in exactly two declared ways:
-  1. **Rule 2** of supersession orders two revisions with the same `rev` by `rx`, that is, by arrival. If a
-     provider re-publishes a fact without a version number and the network reorders the two messages, the other
-     content becomes final [D25]. Batch captures (`rx` null) are unaffected.
-  2. **Pending expiry**: a revision that expires (G30, G37) is not in the admitted set.
+- **V18 Final outcome.** Selection uses, of each revision, only its content signature, `rev`, `layer`, `kt` (for
+  admission) and the **order** of `rx` between revisions of equal `rev` (rule 2; a conflict when the `rx` are
+  equal). Call two sets of revisions of one fact **equivalent** when there is a one-to-one matching between them
+  that preserves signature, `rev` and `layer`, and preserves, for every two revisions of equal `rev`, whether the
+  first `rx` is earlier, equal or later. Then, for two captures:
+  - (a) if the fact's **final** admitted sets (K = ∞) are equivalent, its selection as finalised is the same at
+    every T (guaranteed);
+  - (b) at a cutoff K, if the fact's sets `admitted(K)` are equivalent in both, its as-known selection at every T
+    with `T + D = K` is the same (guaranteed); in particular once each capture has admitted all of the fact's
+    revisions (and no more arrive), as known agrees from then on;
+  - (c) nothing is claimed for cutoffs at which the admitted sets differ. **`kt` values, τ and the cursors at which
+    changes appear are not part of the equivalence and generally differ** (V17).
+
+  So a conflict has the same outcome (withheld until superseded) in any arrival order. Arrival order can make the
+  final admitted sets non-equivalent in exactly two declared ways, and in no other:
+  1. **Rule 2** orders two revisions with the same `rev` by `rx`, that is, by arrival. If a provider re-publishes
+     a fact without a trustworthy version number and the network reorders the two messages, the other content
+     becomes final [D25]. This affects only streams whose revision basis is `arrival` (§2.6) and collisions of
+     provider versions. Batch captures (`rx` null) are unaffected.
+  2. **Pending expiry and refusal**: a revision that expires or is refused (G30, G37, G38) is not in the admitted
+     set.
+
+  (Which copy of a duplicate is kept does not matter: duplicates have equal `rx`.)
 - **V12 Quarantine.** A conflicted fact is **withheld**: it is absent from the snapshot, exactly as if unknown.
   Lower revisions are not shown in its place (both conflicting revisions say they supersede them). Both
   conflicting revisions stay in the history; the quality report counts the conflict and lists both.
@@ -636,8 +755,8 @@ on all nine sessions.
   at or after the cut, in the readings the package serves. For batch captures (one revision per fact) this is
   today's rule unchanged.
 - **V11** The quality report counts `updated`, `corrected`, `retracted`, `conflicted`, `mislabelled_update`,
-  `stale_correction`, `no_visible_effect`, `pending_released`, `pending_expired` (by cause) and
-  `pending_refused` (by cause) separately; 1.2's `corrected` continues as `updated + corrected + retracted`.
+  `stale_correction`, `no_visible_effect`, `duplicate`, `provider_version_collision`, `provider_version_anomaly`,
+  `pending_released`, `pending_expired` (by cause) and `pending_refused` (by cause) separately; 1.2's `corrected` continues as `updated + corrected + retracted`.
 
 ### 2.5 What is *not* a correction
 
@@ -647,6 +766,39 @@ on all nine sessions.
 | A changed schedule | `schedule` (§5.4) | The schedule changed at that moment. |
 | A driver substitution | `entry` (§5.5) | The entry list changed at that moment. |
 | A manifest value wrong from the start | `entry` update at the window start (G18) | Expressed as an entry fact; its `kt` says when it was learnt. |
+
+### 2.6 Where `rev` comes from: provider versions and adapter rules [D25, revised in 3.1]
+
+`rev` decides supersession (rule 1) with no regard to arrival, so a `rev` that is wrong is worse than none: it
+makes an arbitrary choice look authoritative. An adapter MUST therefore derive `rev` only from evidence it can
+name, and MUST declare, per stream, which **revision basis** it uses (capture record, `revisions`, §6.2):
+
+| Basis | `rev` is | Allowed when | Supersession between statements of a fact |
+|---|---|---|---|
+| `provider` | An order-preserving map of a version the provider supplies for the fact | The provider's documentation, or evidence recorded with the adapter specification, establishes that the version is unique to each content of the fact and increases along the fact's history. **No such evidence exists for any provider today; none is assumed.** | Rule 1: independent of arrival |
+| `content` | A function of the revision's content alone, by a rule written in the adapter specification, that increases along every genuine history of the fact (for example §5.1: the number of completed parts of a lap) | The rule is documented and depends on nothing but the content | Rule 1 between different stages; rule 2 between statements of the same stage |
+| `arrival` | The same `rev` for every statement of the fact (the first statement's) | Always (the default) | Rule 2: by `rx`, that is, by arrival (V18 1, declared) |
+
+- **V19 No invented versions.** An adapter MUST NOT derive `rev` from arrival order, receipt time, its own
+  counters, or any quantity it cannot show to order the provider's statements. Where the provider supplies nothing
+  usable, the basis is `arrival`, and the arrival dependence is declared, not hidden.
+- **V20 Provider version information, case by case.** What the adapter may do, and what remains a limitation:
+
+| Provider version information | Can `rev` be derived safely? | Permitted behaviour |
+|---|---|---|
+| Available and reliable (established as above) | Yes | Basis `provider`. |
+| Absent | No | Basis `content` where a documented content rule exists; otherwise `arrival`. |
+| Duplicated (one version, two contents) | Not for those statements | Both get the same `rev`; rule 2 orders them by `rx`, or they conflict if the `rx` are equal (V12). The adapter counts `provider_version_collision`; it MUST NOT invent a tie-break. |
+| Reset (the version restarts, for example after a provider restart) | Only if the provider documents a reset signal and the order of its resets | With such a signal, `rev` maps the pair (reset generation, version) in that documented order. Without one, a reset cannot be told from a late message, so the basis MUST NOT be `provider`. |
+| Inconsistent with other evidence (for example a higher version stating older content) | No | The adapter cannot adjudicate. It keeps the declared basis for the rest of the capture (the basis never changes mid-capture), counts `provider_version_anomaly`, and the capture report marks the stream's basis as **contradicted**: V18's equivalence still holds, but the `rev` order is no longer evidence of the provider's order. |
+| Present but not demonstrably monotonic | No | It MUST NOT be used as `rev`. Whether it is kept as informative provider metadata is for the adapter specification (2E), outside `rev`. |
+
+- **V21 Amend under the `arrival` basis.** Every statement of a fact has the first statement's `rev`; `amend` is
+  absent on `rev` 0 (V2) and otherwise as the adapter can tell from the content. V11 classifies rule-2
+  supersessions by comparing contents (`updated` if only nulls were filled, `corrected` otherwise).
+
+Which basis each provider stream can have is not decided here. It is established, with evidence, in the live
+adapter specification (2E); until then every stream is `arrival` (LM8).
 
 ---
 
@@ -673,9 +825,9 @@ recomputed by anyone, without the store.
 | `upstream` | `{ state: "connected" \| "down" }` | The connector's state changes. |
 | `event` | `{ event }`: a complete JPSF event, with `rx` and `kt` | A revision is accepted. |
 | `pending` | `{ id, rev, rx, kind, driver, t, reasons, sig }` | A received revision enters the pending set (§5.6). No content. |
-| `pending_expired` | `{ id, rev, rx, sig, cause }` | A pending revision leaves without being accepted (G30, G38). |
+| `pending_expired` | `{ id, rev, rx, sig, cause }`; `cause` ∈ `timeout`, `epoch_end`, `close` | A pending revision leaves without being accepted (G30, G38). |
 | `pending_refused` | `{ id, rev, rx, kind, driver, t, reasons, sig, cause }` | A revision that should be pending is refused by a bound (G37). |
-| `backfill` | `{ request, from_p, to_p, streams, state, covered }`; `state` ∈ `requested`, `completed`, `partial`, `refused`, `unsupported`, `timed_out` | A backfill request changes state (§6.3). |
+| `backfill` | `{ request, from_p, to_p, streams, state, covered }`; `state` ∈ `requested`, `completed`, `partial`, `refused`, `unsupported`, `timed_out` | A backfill request changes state (§6.3); `timed_out` also at a new epoch (K22) and at `close` (Q11). |
 | `close` | `{}` | The live layer ends (the upstream closed at session end). |
 | `finalisation` | `{ method, inputs }` | A finalisation pass begins; its revisions follow as `event` records with `layer: "final"` and no `kt`. |
 
@@ -684,14 +836,15 @@ JSON serialisation, with object keys sorted and no whitespace, of the revision's
 `covered` is a list of `[from_p, to_p)` pairs for `partial`, and null otherwise.
 
 - **L3** Every accepted revision appears exactly once, as one `event` record; its `a` is the record's `a`. The
-  JPSF event itself does not carry `a` [D1, approved]: the association is the record.
+  JPSF event itself does not carry `a` [D1, approved]: the association is the record. A duplicate (§2.2) dropped on
+  arrival is not recorded; it is counted in the quality report only.
 - **L4** `kt` of an `event` record equals E evaluated at its `a` over the `open`, `epoch`, `clock` and `upstream`
   records with **lower offsets**. Offsets, not times, break ties between records with equal `a`.
 - **L5** Records after `close` are finalisation: `event` records there MUST carry `layer: "final"` and no
   `kt`. No live-layer `event` record may follow `close`.
 - **L6** Each `pending` record is followed by exactly one outcome with the same `id`, `rev`, `rx` and `sig`: an
   `event` record (release) or a `pending_expired` record. A release follows the record that released it (G25);
-  its order among releases and its precedence against expiry are fixed by G35 and G36.
+  its order among releases is the release loop's (G25) and its precedence against expiry is fixed by G36.
 - **L7** An epoch consists of its `open` or `epoch` record and the records up to the next `epoch` record. Every
   S difference is taken within one epoch (K22).
 - **L8** A truncated last line (a crash during a write) is not a record. The next epoch's record follows the last
@@ -712,7 +865,7 @@ Given `manifest.json`, `capture.json` and `log.jsonl`, an auditor MUST be able t
 2. **Server clock.** Every epoch's anchor has `s = max(utc, a_prev)` (or `s = utc` for epoch 0) and `adjusted`
    says whether the maximum took effect. Every `server_clock` record has `a = s₀ + (m − m₀)` for its epoch; the
    sync interval is respected; where δ changes by more than Z between consecutive `server_clock` records of one
-   epoch, the next record is an `epoch` record with reason `discontinuity`.
+   epoch (both with `utc` present), the next record is an `epoch` record with reason `discontinuity`.
 3. **Edge.** Recompute, from the `open`, `epoch`, `clock` and `upstream` records and W and M, the window, the
    order statistic, freezes (E4), resets (E7), stalls (E8), establishment (E10) and E, including raw's values just
    before each expiry instant.
@@ -721,24 +874,34 @@ Given `manifest.json`, `capture.json` and `log.jsonl`, an auditor MUST be able t
    are rejected, not recorded; it is checked through the rejection counts in the quality report.)
 5. **Pending.** Every `pending` record has exactly one outcome (L6). For each release: the releasing record has a
    lower offset, its `a` is below the revision's deadline `rx + P_max`, the released event's signature hashes to
-   `sig`, releases after one releasing record appear in pending order (G35), and the revision was acceptable at
-   that point. For each expiry with cause `timeout`: its `a ≥ rx + P_max`, and no record with `a ≥ rx + P_max`
-   precedes it (G36). `epoch_end` expiries immediately follow their `epoch` record; `close` expiries immediately
+   `sig`, and the releases that follow one releasing record are exactly those the release loop produces (G25:
+   re-run it over the pending set, taking the lowest acceptable pending offset each time; a cascade can release a
+   later-offset revision first). For each expiry with cause `timeout`: its `a ≥ rx + P_max`, and no record with
+   `a ≥ rx + P_max` precedes it (G36). `epoch_end` expiries immediately follow their `epoch` record; `close` expiries immediately
    precede `close`. Every refusal occurred when the bound was reached, recounted from the log (G37). Every reason
    can be re-derived: for `car_not_entered`, the car was inactive at `t` under the `entry` events accepted before
    the `pending` record; for `no_edge`, E was not yet established.
 6. **Backfill.** Every request reaches a terminal state; `timed_out` is written no later than the first record at
-   or after the request's deadline (B_max); `covered` lies within `[from_p, to_p)`.
+   or after the request's deadline (B_max), or right after a new `epoch` record, or right before `close`;
+   `covered` lies within `[from_p, to_p)`.
 7. For every record after `close`: finalisation only (L5).
 8. The summaries in `capture.json` (epochs, coverage, stalls, backfill, pending, on-time fractions) equal those
    derived from the log.
 
 Any failure is a defect in the capture, reported; the capture is not repaired.
 
-**What the audit cannot establish** (LM10): that the monotonic clock was read correctly between `server_clock`
-records (beyond Z); that `rx` was taken at receipt; any provider-side quantity (true delays, leads, the provider's
-clock). The audit proves that every `kt` follows from the recorded inputs by the stated rules; whether the inputs
-were true is a separate matter.
+### 3.5 What the audit establishes, and what it does not [R31-06]
+
+| Property | Meaning | Established by the log and the audit? |
+|---|---|---|
+| **Consistency** | Every derived value recorded in the log (`kt`, anchors, pending outcomes, backfill outcomes, summaries) agrees with the rules applied to the recorded inputs. | **Yes**, completely: steps 1–8 recompute every one. |
+| **Integrity and authenticity** | The records were written by the authority and not altered since. | **No.** The format has no hash chain, signature or external checkpoint. Anyone able to write the file can replace it with a different log that is consistent (for example with other `a` values and `kt` recomputed to match), and the audit will pass it. |
+| **Completeness** | No record was removed, omitted or cut off. | **Partly.** Contiguous offsets reveal a removed record only if the offsets were not renumbered. Every `pending` record must have an outcome, and every backfill request a terminal state, so removing one of those alone is detected. A log cut off after a complete record, with no `close`, cannot be told from a capture that ended there (except by the absence of `close`). Duplicates dropped on arrival and events rejected before acceptance are not logged; their counts cannot be audited. |
+
+So the audit shows that **the recorded `kt` follow from the recorded inputs by the stated rules**. It does not show
+that the log is the one the authority wrote, nor that the inputs were true (LM10). Tampering is detected only when
+it breaks consistency; it is not detected in general (LM14). Protecting integrity (a hash chain over records, a
+signature, or checkpoints held elsewhere) is not part of this draft; adding it would be a separate decision.
 
 ---
 
@@ -762,9 +925,9 @@ Both apply the 1.2 reveal rules at T and differ only in each fact's selected rev
 | **R4 Attribution** | Every difference between the readings at T is explained by a revision of a fact involved with `kt > T + D` (correction, retraction, late arrival, backfill, or the second half of a conflict) or by a finalisation revision. | Diff at harness moments; search for the explanation. |
 | **R5 Batch identity** | For batch captures both readings equal the 1.2 snapshot at every T. | 2.0 harness, all nine held sessions, both readings. |
 | **R6 Monotone knowledge** | For fixed T and growing K, each fact's `top(K)` only moves forward in supersession, except that a conflict can appear and later be resolved (V13, V15). | Property test. |
-| **R8a Deterministic selection** (revised) | Any ingestion order and any duplication of a fixed set of accepted revisions (with their recorded `kt` and `rx`) gives identical snapshots in both readings at every (T, K), conflicts included (V6). | Permutation and duplication test over recorded logs. |
-| **R8b Final outcome** (new) | Two captures that admitted equivalent revisions of a fact (content, `rev`, and `rx` order between revisions of equal `rev`) agree on that fact as finalised at every T, and as known at every T at which both have admitted all its revisions (V18). | Simulated live runs of the same provider messages with reordered or retimed delivery. |
-| **R8c Declared dependence** (new) | Between such runs, as-known differences are confined to facts whose revisions were admitted at different `kt`, at cursors before the later `kt − D` (V17); as-finalised differences arise only through rule 2 or pending expiry (V18). | The same runs; every difference attributed. |
+| **R8a Deterministic selection** (revised) | Any ingestion order and any duplication of a fixed set of accepted revisions (the `event` records of one log, with their recorded `kt` and `rx`) gives identical snapshots in both readings at every (T, K), conflicts included (V6). | Permutation and duplication of the event records of recorded logs, ingested into a store. |
+| **R8b Final outcome** (revised in 3.1) | For a fact whose final admitted sets are equivalent in two captures (V18: matched signature, `rev`, `layer`, and `rx` order within equal `rev`), the as-finalised selection agrees at every T; at any cutoff K at which its admitted sets are equivalent, the as-known selection at `T = K − D` agrees. Nothing is asserted about `kt`, τ, or cutoffs at which the admitted sets differ. | Simulated live runs of the same provider messages with reordered or retimed delivery, chosen so that the equivalence holds; compare only where it holds. |
+| **R8c Declared dependence** (revised in 3.1) | Between two runs of the same provider messages, every as-known difference at a cursor T is at a fact whose admitted sets at `K = T + D` are not equivalent (V17), and every as-finalised difference is at a fact whose final sets are not equivalent because of rule 2 or a pending expiry or refusal (V18 1, 2). | The same runs; every difference is matched to one of these causes. Only these causes are tested; the claim is not extended to other perturbations. |
 
 ### 4.3 The finalisation layer [D6, approved]
 
@@ -791,6 +954,10 @@ the partial state without changing an existing field's meaning.
 | 2 | `update` | Sector 2 completed | `sectors_s: [s1, s2, null]` | `t + s1 + s2` |
 | 3 | `update` | The lap ends | `sectors_s: [s1, s2, s3]`, `time_s` | `t + time_s` |
 | 4… | `correction` | A value re-published differently | changed values | reveal time of the first changed value |
+
+The `rev` column assumes a basis that supports it (§2.6): under `content`, revisions 0–3 are the stages and a
+correction of a completed lap keeps `rev` 3 and supersedes by rule 2; `rev` 4 and above require the `provider`
+basis; under `arrival`, every row has `rev` 0.
 
 - **G1** A null is unknown; completion state (1.2: `pending` while in progress, `none` after) says whether more
   can come.
@@ -892,9 +1059,10 @@ is established (E10).
   at the authority. Equal `rx` values are thereby ordered; no other tie-break is needed.
 - **G25 Release** (preserved). Immediately after any record that can make pending revisions acceptable (an
   accepted `entry` event; the `clock` record that first establishes E), the authority repeats: take the
-  acceptable pending revision with the lowest pending offset; re-validate it (a duplicate of an accepted revision
-  leaves with cause `duplicate`, G38); append it as an `event` record. It stops when no pending revision is
-  acceptable. Each released revision's `a` is its own append time and `kt = E(a)`, so
+  acceptable pending revision with the lowest pending offset; append it as an `event` record. (A pending revision
+  can never have become a duplicate by then: an identical revision arriving later is dropped on arrival against the
+  pending set, G40.) It stops when no pending revision is acceptable. Each released revision's `a` is its own
+  append time and `kt = E(a)`, so
   `kt(released) ≥ kt(releasing record)` (guaranteed: it is appended later and E is monotone). Pending therefore
   **delays knowledge time honestly**: the revision is as late as its wait. A release can cascade (a released
   `entry` can activate a car for other pending revisions); the same loop handles it, in the same order.
@@ -911,8 +1079,17 @@ is established (E10).
   **never evicted** by later arrivals, so each pending revision's outcome depends only on its own deadline and on
   releases, never on what arrives after it. There is no early eviction; refusal happens only on arrival [D22].
 - **G38 Other outcomes.** `epoch_end`: every pending revision left from the previous epoch expires, in pending
-  order, immediately after the new `epoch` record (K22). `close`: every pending revision expires, in pending order,
-  immediately before `close`. `duplicate`: at release (G25).
+  order, immediately after the new `epoch` record (K22); the new process finds them as the `pending` records with no
+  outcome. `close`: every pending revision expires, in pending order, immediately before `close`. (Revision 3 also
+  listed `duplicate` as an expiry cause at release; it is removed, G40.)
+- **G40 Duplicates on arrival** (3.1). A received revision that is a duplicate (§2.2: same `id`, `rev`, `rx` and
+  signature) of an accepted revision **or of a pending one** is dropped before any other decision: it is not
+  pending, not refused and not logged, and it is counted (`duplicate`) in the quality report. The revision it
+  duplicates keeps its own state and outcome. Nothing is lost, because the content is identical. So no pending
+  revision can be a duplicate when it is released, and `duplicate` is not a pending outcome.
+- **G41 Bound order.** For a revision with a car, `N_car` is checked before `N_total`, so the cause is
+  `bound_car` when both would be exceeded. A revision with no car (for example one pending only for `no_edge`)
+  counts towards `N_total` only. A released, expired or refused revision no longer counts.
 - **G39 What is retained.** `pending` and `pending_refused` records hold the revision's identity (`id`, `rev`,
   `rx`), what is needed to explain the decision (`kind`, `driver`, `t`, `reasons`, `cause`) and a digest `sig`
   (L2) — not its content. The content of a revision that never becomes an event is not retained. `sig` lets the
@@ -931,14 +1108,26 @@ is established (E10).
 - **G34 Finalisation.** Revisions that expired or were refused may be re-added by the finalisation layer if the
   provider's final data contains them; they are then present in as finalised only.
 
-| Outcome | Record | Cause | When |
-|---|---|---|---|
-| Released | `event` | — | After a releasing record, before the deadline (G25) |
-| Expired | `pending_expired` | `timeout` | At the deadline; before any record at or after it (G36) |
-| Expired | `pending_expired` | `epoch_end` | Right after a new `epoch` record (G38) |
-| Expired | `pending_expired` | `close` | Right before `close` (G38) |
-| Dropped at release | `pending_expired` | `duplicate` | During release (G25) |
-| Refused on arrival | `pending_refused` | `bound_car`, `bound_total` | Instead of `pending` (G37) |
+**State transitions.** Every received, valid live-layer revision takes exactly one path. "Deterministic under
+replay" means the audit re-derives the transition from the log alone (§3.4 step 5); it does not mean that a
+different delivery of the same provider messages takes the same path (V17, V18 2).
+
+| # | Transition | Condition | Record written | Counter (V11) | Content | Recoverable by finalisation | Deterministic under replay |
+|---|---|---|---|---|---|---|---|
+| 1 | Received → **dropped as duplicate** | Same `id`, `rev`, `rx`, signature as an accepted or pending revision (G40) | None | `duplicate` | Not needed: identical to the one kept | — | The kept revision's path is; the count is not auditable (§3.5) |
+| 2 | Received → **accepted** | Acceptable (§5.6) | `event` | — | Kept (the event) | — | Yes |
+| 3 | Received → **pending** | Not acceptable; both bounds have room | `pending` | — | **Discarded** (G39); `sig` kept | — | Yes (reasons re-derivable, step 5) |
+| 4 | Received → **refused, per car** | Not acceptable; `N_car` reached (G37, G41) | `pending_refused`, cause `bound_car` | `pending_refused.bound_car` | Discarded; `sig` kept | Yes, if final data contain it (G34) | Yes (bound recounted from the log) |
+| 5 | Received → **refused, global** | Not acceptable; `N_car` not reached; `N_total` reached | `pending_refused`, cause `bound_total` | `pending_refused.bound_total` | Discarded; `sig` kept | Yes (G34) | Yes |
+| 6 | Pending → **released** | Becomes acceptable after a releasing record, before its deadline (G25, G36) | `event` (after the releasing record) | `pending_released` | Kept (the event; its signature must hash to `sig`) | — | Yes (the release loop is re-run) |
+| 7 | Pending → **expired, timeout** | Reaches `rx + P_max` unreleased; written before any record with `a ≥` the deadline (G30, G36) | `pending_expired`, cause `timeout` | `pending_expired.timeout` | Lost | Yes (G34) | Yes |
+| 8 | Pending → **expired, epoch end** | A new epoch starts (K22) | `pending_expired`, cause `epoch_end`, right after the `epoch` record | `pending_expired.epoch_end` | Lost | Yes (G34) | Yes |
+| 9 | Pending → **expired, close** | The live layer ends | `pending_expired`, cause `close`, right before `close` | `pending_expired.close` | Lost | Yes (G34) | Yes |
+
+Precedence at one moment: duplicate (1) is decided first; at a deadline, expiry (7) precedes any record at or
+after it, so a release (6) at the deadline is impossible (G36); at an epoch boundary (8) no old-epoch deadline is
+compared with new-epoch time. A pending revision is never evicted: no transition removes it because of a later
+arrival.
 
 ### 5.7 Provisional results (proposal I)
 
@@ -980,7 +1169,8 @@ transitions and anchors live in the log, where offsets order them (L4); the reco
 | `server_clock` | object | `{kind: "monotonic, epoch-anchored", sync_interval_ms, discontinuity_tolerance_ms (Z)}` (§1.10). |
 | `edge` | object | `{method: "windowed order statistic, clamped", window_ms (W), order (M), source}` (§1.4). |
 | `pending` | object | `{timeout_ms (P_max), max_per_car (N_car), max_total (N_total)}` (§5.6). |
-| `backfill` | object | `{timeout_ms (B_max)}` (§6.3). |
+| `backfill` | object | `{timeout_ms (B_max), completeness: {<stream>: "<adapter specification reference>" or null}}` (§6.3, P5, §7.7). |
+| `revisions` | object | Per stream: `{basis: "provider" \| "content" \| "arrival", rule, evidence}` (§2.6). |
 | `grading` | object | Per stream: `{hold_ms (H), rules: "<document reference>"}` (§7). |
 | `summary.epochs` | list | `{epoch, reason, from_offset, adjusted}` (§1.10). |
 | `summary.upstream` | list | `{state, from_s, to_s, from_p, to_p}`; `from_p`, `to_p` are E at the ends. |
@@ -996,11 +1186,17 @@ The store reads only `presentation_delay_ms` and `summary.upstream`.
 
 - **P1** A coverage hole is a `down` interval, or the gap between two epochs, mapped onto P as
   `[from_p, to_p)`: E at the drop (the epoch's last record) and E when it moves again.
-- **P5 Recovery** (new). A terminal backfill outcome makes parts of a hole **recovered**: `completed` the whole
-  requested interval; `partial` exactly the intervals listed in `covered` (an empty list if the provider does not
-  say which); `refused`, `unsupported` and `timed_out` nothing. A recovered interval may contain no data: the
-  provider delivered everything it had, which was nothing. That is evidence of absence, as batch would see it.
-  Everything else in a hole is **unrecovered**. A request with no terminal outcome within `B_max` of its
+- **P5 Recovery** (revised in 3.1). A terminal backfill outcome can make parts of a hole **recovered**, but only
+  for a stream whose **completeness basis** is defined (§7.7): the adapter specification states, for that provider
+  and stream, what a `completed` response and a `covered` interval assert, and that the assertion is backed by the
+  provider's documented behaviour. With that basis: `completed` recovers the whole requested interval; `partial`
+  exactly the intervals listed in `covered` (an empty list if the provider does not say which); `refused`,
+  `unsupported` and `timed_out` nothing. A recovered interval may contain no data; only under such a basis is that
+  **confirmed absence**, as batch would see it. **Without a defined completeness basis** (the capture record's
+  `backfill.completeness` for the stream is null), no outcome recovers anything: `completed` and `covered` are
+  recorded but are not treated as proof of completeness, and everything in the hole stays **unrecovered**. This is
+  the position for every stream until the adapter specification (2E/2H) defines the basis. Everything else in a
+  hole is **unrecovered**. A request with no terminal outcome within `B_max` of its
   `requested` record is recorded as `timed_out`; data arriving after that are late arrivals (Q10).
 - **P2** In live captures, each stream's freshness entry carries `coverage: "hole"` (unrecovered at the reading's
   K) or `"covered"`. In as known, a recovery counts from the E at the `a` of the `backfill` record that states
@@ -1056,7 +1252,8 @@ testable states:
   example `[t, t + H]` and the lap's crossing window). **Evidence** is the data in it. Evidence is **timely** if it
   was accepted before the sample had to be decided under Q4, **delayed** otherwise.
 - An evidence interval is **complete** when every part of it is either outside every hole or recovered (P5), and
-  **incomplete** when any part is unrecovered.
+  **incomplete** when any part is unrecovered. The evidence intervals themselves are not yet specified for any
+  provider (§7.7); until they are, Q6 (a) cannot be applied and no grading implementation can be approved.
 
 ### 7.2 Obligations for live adapters (proposal L)
 
@@ -1104,6 +1301,9 @@ testable states:
 | Meets a hole | `partial`; some part it meets is not in `covered` | Rejected (Q6 b) |
 | Meets a hole | `refused`, `unsupported`, `timed_out` | Rejected (Q6 b) |
 | Any | A check the batch rules never make for this class | Not made (Q7) |
+
+The rows `completed` and `partial` apply only to a stream with a defined completeness basis (P5, §7.7). Without
+one, every case in which the evidence interval meets a hole is rejected once the outcome is terminal (Q6 b).
 
 ### 7.3 Holding and knowledge time
 
@@ -1156,6 +1356,36 @@ samples; A_B, A_C: batch- and causally-accepted sets.
 
 As finalised (after finalisation) uses batch grading (M7); as known uses causal grading. Their map difference is
 exactly FA (retracted by finalisation) and OR (added by finalisation). Held batch sessions are not re-graded.
+
+### 7.7 Dependency: the evidence specification (a condition for approving any grading implementation) [D27, R31-05]
+
+Q2, Q6 and QC9 refer to "the intervals the batch rules consult". This draft does not define them for any
+provider, and it does not invent them. The live adapter specification (2E/2H) MUST define, **for every batch
+grading rule that needs evidence**:
+
+| # | Item to define | Why Q6 needs it |
+|---|---|---|
+| EV1 | The evidence interval the rule requires, on the provider axis, as a function of the sample (and lap) | To decide whether a hole meets it |
+| EV2 | Whether each boundary is inclusive or exclusive | A sample at a boundary must have one answer |
+| EV3 | Which provider records establish coverage of the interval | Without them, "covered" has no content |
+| EV4 | How missing or unavailable records are represented | To tell a gap from a record that says "nothing" |
+| EV5 | How partial coverage is distinguished from complete coverage (the meaning of `completed` and of `covered`) | P5's completeness basis |
+| EV6 | How confirmed absence (the provider has no such data) is distinguished from missing evidence | Recovered-empty parity (Q6 a) |
+
+The OpenF1 batch rules of 1.2 §8 item 4 are the ones this applies to. What is known about each from 1.2, and what is
+not yet defined:
+
+| Batch rule (1.2 §8 item 4) | Evidence it needs | EV1–EV6 |
+|---|---|---|
+| Drop `0,0` samples | The sample alone | EV1 is the sample itself; no interval. The rest not needed. |
+| Drop repeated x, y a car cannot have stayed at | Neighbouring samples of the same car | **Not defined**: how many neighbours, over what time |
+| Drop isolated stray samples | Neighbouring samples of the same car | **Not defined** |
+| Reject whole laps whose timing-line crossing disagrees with the timing stream by more than 1 s beyond the sample spacing | The lap's samples around the crossing, and the lap's start from the timing stream | **Not defined**: the crossing window, the boundaries, and which records show it is covered |
+| Exemptions: lap 1, pit-out laps, laps starting in the pit lane, laps starting during a red flag or within 5 minutes of the resumption | The lap's class (Q7) | The class inputs (pit-lane visits, red-flag periods) are themselves evidence with intervals: **not defined** |
+
+Until EV1–EV6 are defined, with evidence, for a rule: that rule's evidence is treated as **incomplete** whenever it
+meets a hole (Q6 b), no `covered` interval or `completed` outcome counts as proof of completeness (P5), and **no
+implementation of causal grading may be approved**. This is a condition on D27, not a gap in it.
 
 ---
 
@@ -1220,7 +1450,10 @@ offset is 2 400; with W = 60 000 ms and M = 2, once established `E(s) = s − 2 
 by 0.4 s). A fact at provider time p reaches the feed 0.4 s later and arrives 0.4 s after that:
 `rx = p + 2 800`, and with no hold `a = rx`, so `kt = E(a) = p + 400`. **D = 3 000 ms is illustrative, not a
 proposal**, as are the other parameters used below. The upstream is connected from provider-equivalent
-t₀ − 3 600 000. Times are offsets from t₀.
+t₀ − 3 600 000. Times are offsets from t₀. The invented provider has a `provider` revision basis (§2.6) for laps,
+results and race control, except in §9.10 B, which shows the `arrival` basis, and a defined completeness basis
+(P5, §7.7) for backfilled positions, used in §9.3. Both are invented for the examples; neither is a claim about a
+real provider.
 
 ### 9.1 A lap known sector by sector (updates, on time)
 
@@ -1373,7 +1606,7 @@ readings agree. §9.7 shows the same substitution arriving late.
 
 Car 7's colour: AF shows the corrected colour at every T (the update's `t` is the window start); AK from
 T = +897 400. If the provider later sent a fact for car 8 dated after the substitution, the authority would hold
-it pending (G19) and, with no reactivation, reject it on expiry (G30).
+it pending (G19) and, with no reactivation, expire it with cause `timeout` (G30).
 
 ### 9.7 A car's events before its entry (pending)
 
@@ -1452,15 +1685,16 @@ In history 1, τ(A) = +400 000 (its first reveal) and τ(B) = +400 000 (the with
 its start): λ = 100 400 and 100 550.
 
 **B. The declared dependence: rule 2.** A provider re-publishes lap 41 of car 7 without a version number: C1
-(lap 91.2 s) sent at provider time +600 000, C2 (91.3 s) at +600 500. The adapter gives both `rev` 1.
+(lap 91.2 s) sent at provider time +600 000, C2 (91.3 s) at +600 500. This stream's basis is `arrival` (§2.6), so both carry the fact's first `rev`, 0.
 
 | | Receipts | Final (rule 2: later `rx` supersedes at equal `rev`) |
 |---|---|---|
 | History 1 | C1 rx +602 800, C2 rx +603 300 | C2: 91.3 |
 | History 2 (C1 delayed in the network) | C2 rx +603 300, C1 rx +603 800 | C1: 91.2 |
 
-The same provider messages give different final outcomes: V18 (1), declared, not hidden [D25]. Had the adapter
-derived `rev` from a provider sequence number, C2 would be `rev` 2 and final in both histories.
+The same provider messages give different final outcomes: V18 (1), declared, not hidden [D25]. Under a `provider`
+basis (§2.6), C2 would carry the higher `rev` and be final in both histories; an adapter may use that basis only
+with evidence that the provider's versions order its statements (V19, V20).
 
 ### 9.11 A held sample, and a fault found late
 
@@ -1528,6 +1762,9 @@ T. The provider would normally also correct the end of lap 11; that is a separat
 | AM16 | Evidence partly recovered by a backfill. | Incomplete: the sample is never accepted (Q6 b). |
 | AM17 | Whether S continues across a restart. | No: a new epoch, and no S arithmetic across epochs (K20, K22). |
 | AM18 | "Order independence". | Three separate statements: V6 (guaranteed), V17 (not), V18 (with two declared exceptions). |
+| AM19 | What a duplicate is. | Same `id`, `rev`, `rx` and signature (§2.2); dropped on arrival, including against the pending set (G40). |
+| AM20 | Where `rev` may come from. | A declared revision basis; never arrival order or adapter counters (§2.6, V19). |
+| AM21 | Whether `completed` or `covered` proves completeness. | Only under a completeness basis defined by the adapter specification (P5, §7.7). |
 
 ### 10.2 Assumptions
 
@@ -1542,8 +1779,8 @@ T. The provider would normally also correct the end of lap 11; that is a separat
 | A6 | No provider chosen; D, W, M, H, `P_max`, `N_car`, `N_total`, `B_max`, Z and the sync interval are measured later. | — |
 | A7 | One viewer; multi-viewer capable. | — |
 | A8 | A car number identifies one driver per session. | Names changed by `update`. |
-| A9 | In every window at most M − 1 observations are faulty (a stamp ahead of the provider's clock, or below the delay floor). | E can be ahead by up to the M-th largest lead plus ρ_max·W (Theorem 1); not detectable (LM9). |
-| A10 | Every non-faulty observation's delay is at least `ρ_max·W/(1 − ρ_max)`. | raw can be ahead by less than ρ_max·W (Theorem 1). |
+| A9 | In every window (s − W, s] at most M − 1 observations are faulty: a stamp ahead of the provider's clock, or a delay below d*. | If only delays fail: raw ahead by at most ρ_max·W. If M or more leads are positive: ahead by up to the M-th largest lead plus ρ_max·W (Theorem 1); not detectable (LM9). |
+| A10 | The delay threshold `d* = ρ_max·W/(1 − ρ_max)` (a definition used by A9, not a separate assumption). | — (see A9). |
 | A11 | One writer appends to the canonical log and reads the clock under the same serialisation as the append. | L1 could fail; the audit detects it. |
 | A12 | `rx` is taken at receipt by the authority or a connector sharing its epoch clock (K23). | Delays are misattributed; not detectable in the log (LM10). |
 
@@ -1558,12 +1795,15 @@ T. The provider would normally also correct the end of lap 11; that is a separat
 | LM5 | Pending expiry and refusal (G30, G37) lose revisions whose entry arrives too late or beyond the bounds; only finalisation can recover them, and the capture cannot reconstruct them (G39). |
 | LM6 | Conflict withholding (V12) can hide a fact until the provider supersedes it. |
 | LM7 | The estimator's parameters, the pending bounds and the backfill timeout are unmeasured until a provider is chosen. |
-| LM8 | Rule 2 makes the final outcome depend on arrival order for providers that re-publish without version numbers (V18, D25). |
+| LM8 | Rule 2 makes the final outcome depend on arrival order for streams with the `arrival` revision basis, which is every stream until the adapter specification establishes another (V18, §2.6, D25). |
 | LM9 | A provider whose clock stamps are ahead in M or more observations of one window cannot be detected from the feed; E follows it. |
-| LM10 | The audit proves that every `kt` follows from the recorded inputs. It cannot verify the monotonic clock between `server_clock` records (beyond Z), that `rx` was taken at receipt, or any provider-side quantity. |
+| LM10 | The audit proves consistency: every `kt` follows from the recorded inputs. It cannot verify the monotonic clock between `server_clock` records (beyond Z), that `rx` was taken at receipt, or any provider-side quantity (§3.5). |
 | LM11 | A backward provider clock step makes E optimistic for a bounded time (Theorem 3) and makes later event times smaller than earlier ones; JPSF does not re-time (K2). |
 | LM12 | A new epoch costs a re-establishment (M observations), the expiry of every pending revision and the loss of grading holds. A step of the host's UTC clock triggers one unnecessarily (K24). |
 | LM13 | Samples whose evidence is unrecovered are rejected in the live layer (QC9): coverage holes cost displayed positions until finalisation (M9). |
+| LM14 | The log has no integrity protection: a consistent rewrite of the log passes the audit, and truncation after a complete record is indistinguishable from an ended capture (§3.5). |
+| LM15 | Until the adapter specification defines the evidence intervals and completeness bases (§7.7), every hole that meets a sample's evidence rejects the sample, and causal grading cannot be approved for implementation. |
+| LM16 | A stop of the monotonic clock, or a change of δ below Z, is not detected until the next `server_clock` record, or at all; records in that stretch carry S values off by up to the stop (§1.10). |
 
 ---
 
@@ -1588,11 +1828,11 @@ T. The provider would normally also correct the end of lap 11; that is a separat
 | Log | `server_clock {m, utc}` | Periodic clock check | K24, §3.2 |
 | Log | `clock {p, source}`, `upstream {state}` | Inputs to E | §1.4, §3.2 |
 | Log | `event {event}` | Accepted revision and its `a` | L3 |
-| Log | `pending {id, rev, rx, kind, driver, t, reasons, sig}`, `pending_expired {id, rev, rx, sig, cause}`, `pending_refused {…, cause}` | Pending set, outcomes | §5.6, §3.2 |
+| Log | `pending {id, rev, rx, kind, driver, t, reasons, sig}`, `pending_expired {id, rev, rx, sig, cause: timeout \| epoch_end \| close}`, `pending_refused {…, cause: bound_car \| bound_total}` | Pending set, outcomes | §5.6, §3.2 |
 | Log | `backfill {request, from_p, to_p, streams, state, covered}` | Backfill requests and outcomes | P5, §3.2 |
 | Log | `close`, `finalisation {method, inputs}` | End of the live layer; finalisation passes | §4.3 |
 | Files | `log.jsonl`, `capture.json`, `events.req.jsonl` | Live captures; batch with required features | §3.3, §6, B5 |
-| Capture record | `presentation_delay_ms`, `presentation_delay_basis`, `server_clock`, `edge` (`window_ms`, `order`), `pending`, `backfill`, `grading`, `summary.*` | Configuration and re-derivable summaries | §6.2 |
+| Capture record | `presentation_delay_ms`, `presentation_delay_basis`, `server_clock`, `edge` (`window_ms`, `order`), `pending`, `backfill` (`timeout_ms`, `completeness`), `revisions`, `grading`, `summary.*` | Configuration and re-derivable summaries | §6.2, §2.6, §7.7 |
 | Package | `PACK_VERSION` 2 for non-empty `requires` | Fail closed in old readers | B5 |
 | Snapshot (live captures only) | `freshness.<s>.coverage`, `clock.limit_remaining_s`, the reading and K | Holes, time limits, reading shown | §6.3, G11, D14 |
 | Metrics | `null` with `status: "no_denominator"` | Not-applicable ratios | MZ |
@@ -1601,7 +1841,7 @@ T. The provider would normally also correct the end of lap 11; that is a separat
 
 K1–K24 time (K15, K20–K24 server-clock epochs; K16 information time); E1–E11 edge (E1 causal, E2 monotone,
 E3 shape, E4 freeze, E5 recorded, E6 not optimistic, conditional, E7 reset, E8 stall, E9 withdrawn in revision 3,
-E10 establishment, E11 order statistic); Theorems 1–4 (§1.4.3); V1–V18 revisions (V6 deterministic selection,
-V17 live histories, V18 final outcome); L1–L8 log; R1–R7, R8a–R8c readings; F1–F4 finalisation; G1–G39 growing
-facts, entries and pending (G35–G39 order, precedence, bounds, outcomes, retention); P1–P5 coverage; Q1–Q11
-grading obligations; M1–M9 and MZ metrics; QC1–QC9 criteria; B1–B7 compatibility.
+E10 establishment, E11 order statistic); Theorems 1–4 (§1.4.3); V1–V21 revisions (V6 deterministic selection,
+V17 live histories, V18 final outcome, V19–V21 revision basis); L1–L8 log (§3.5 audit reach); R1–R7, R8a–R8c readings; F1–F4 finalisation; G1–G39 growing
+facts, entries and pending (G35–G41 order, precedence, bounds, outcomes, retention, duplicates, bound order); P1–P5
+coverage; Q1–Q11 grading obligations; EV1–EV6 evidence specification (§7.7); M1–M9 and MZ metrics; QC1–QC9 criteria; B1–B7 compatibility.
