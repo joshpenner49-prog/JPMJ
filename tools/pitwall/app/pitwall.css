@@ -80,6 +80,8 @@ button, select, input { font: inherit; color: inherit; }
 .trk-pit-casing { fill: none; stroke: #2A2618; stroke-linejoin: round; stroke-linecap: round; }
 .trk-corner text { fill: var(--c-muted); font-family: var(--mono); font-weight: 600; text-anchor: middle; dominant-baseline: central; }
 .trk-pitlabel { fill: var(--gold); font-family: var(--mono); font-weight: 600; letter-spacing: .12em; opacity: .8; }
+/* a corner number or the pit-lane caption under a car or its tag gives way (labels.mjs) */
+.trk-corner g.is-covered { opacity: .12; }
 
 /* cars: the shape says what the car is doing, the colour is the team */
 .car { cursor: pointer; }
@@ -166,7 +168,8 @@ button, select, input { font: inherit; color: inherit; }
 .pd-id { display: flex; gap: 12px; align-items: center; min-width: 0; flex: 1; }
 .pd-id > div { min-width: 0; }
 .pd-no { font-family: var(--mono); font-size: 30px; font-weight: 500; color: var(--team); line-height: 1; min-width: 36px; }
-.pd-name { font-family: var(--serif); font-size: 21px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* P4: a name that does not fit wraps between first and family name (never cut off); two lines at most */
+.pd-name { font-family: var(--serif); font-size: 21px; line-height: 1.15; text-wrap: balance; overflow-wrap: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; padding-bottom: 2px; margin-bottom: -2px; }
 .pd-team { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); margin-top: 4px; }
 .pd-pos { text-align: right; flex: none; }
 .pd-pos span { display: block; font-family: var(--mono); font-size: 26px; font-weight: 500; line-height: 1; }
@@ -196,6 +199,7 @@ button, select, input { font: inherit; color: inherit; }
 .pd-sectors [data-v="none"], .pd-sectors [data-v="pending"] { color: var(--c-faint); }
 .pd-tyre { display: flex; gap: 12px; align-items: center; font-size: 13px; }
 .pd-tyre small { display: block; color: var(--c-faint); font-size: 11px; margin-top: 2px; }
+.pd-tyre .ps-derived { margin-left: 6px; }
 .cmp-lg { width: 34px !important; height: 34px !important; font-size: 14px !important; border-width: 3px !important; }
 .pd-tyre .cmp, .pd-stints .cmp { border-radius: 50%; border: 2px solid var(--c-muted); display: inline-grid; place-items: center; font-family: var(--mono); font-weight: 600; color: var(--c-text); flex: none; }
 .pd-stints { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -357,16 +361,26 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
 @media (max-width: 860px) {
   .pw { height: auto; min-height: 100dvh; grid-template-rows: auto auto auto auto; }
   .pw-key { display: grid; grid-template-columns: 1fr 1fr; }
-  .pw-top { flex-wrap: wrap; gap: 8px 14px; padding: 10px 14px; }
+  /* P1: a two-row header so the map and the panel tabs fit on the first screen.
+     Row 1: mark, event, source. Row 2: flag, lap, clock. The circuit, session type and date are in
+     the Session tab, and the scheduled laps in the lap counter, so the meta line is not repeated here. */
+  .pw-top { flex-wrap: wrap; gap: 6px 12px; padding: 8px 12px; }
+  .pw-top::after { content: ""; order: 5; flex-basis: 100%; height: 0; }
   .pw-brand { border-right: 0; padding-right: 0; }
-  .pw-event { order: 5; flex-basis: 100%; }
-  .pw-event-name { font-size: 18px; }
-  .pw-mode { margin-left: auto; }
-  .pw-flagbox { order: 6; }
-  .pw-flag { min-width: 0; }
-  .pw-lap, .pw-clock { order: 7; align-items: flex-start; }
+  .pw-mark { font-size: 22px; }
+  .pw-word { display: none; }
+  .pw-event { flex: 1 1 0; }
+  .pw-event-name { font-size: 16px; }
+  .pw-event-meta { display: none; }
+  .pw-mode { font-size: 9px; letter-spacing: .1em; padding: 4px 6px; }
+  .pw-flagbox { order: 6; flex: 1 1 auto; min-width: 0; flex-direction: row; align-items: center; gap: 8px; }
+  .pw-flag { min-width: 0; flex: none; padding: 6px 10px; font-size: 11px; }
+  .pw-flag-sub { min-width: 0; min-height: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+  .pw-lap, .pw-clock { order: 7; align-items: flex-end; }
+  .pw-top .pw-k { font-size: 9px; }
+  .pw-top .pw-v { font-size: 17px; line-height: 1.1; }
   .pw-main { display: flex; flex-direction: column; }
-  .pw-mapwrap { order: 1; height: min(58vh, 88vw); min-height: 290px; }
+  .pw-mapwrap { order: 1; height: min(56vh, 82vw); min-height: 260px; }
   .pw-tower { order: 2; border-right: 0; border-top: 1px solid var(--c-rule); overflow: visible; font-size: 12px; }
   .tw-head, .tw-row { grid-template-columns: 22px 58px minmax(0, 1fr) 78px 70px 46px; padding: 0 10px; }
   .tw-head .c-a, .tw-row .c-a, .tw-head .c-lap, .tw-row .c-lap, .tw-head .c-pit, .tw-row .c-pit, .pw-tower .c-s { display: none; }
@@ -391,9 +405,27 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
   .pw-speeds { order: 2; flex: 1; }
   .pw-speeds button { flex: 1; min-width: 0; padding: 6px 2px; }
   .pw-timeline { order: 3; flex-basis: 100%; }
-  .pw-now { order: 4; flex-basis: 100%; width: auto; display: flex; justify-content: space-between; align-items: baseline; text-align: left; min-width: 0; margin-top: -4px; }
+  .pw-now { order: 4; flex-basis: 100%; width: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: left; min-width: 0; margin-top: -4px; }
   .pw-map-tools { right: auto; }
-  .pw-now-t { font-size: 14px; }
+  .pw-now-t { font-size: 14px; flex: none; white-space: nowrap; }
+  /* the progress line gives way to the time: contain keeps its text width out of the page's minimum width */
+  .pw-now-s { flex: 1 1 0; min-width: 0; contain: inline-size; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pw-ib { min-width: 38px; padding: 6px 5px; }
   .pw-play { width: 40px; height: 40px; }
+}
+/* P2: laptops and tablets with the panels open (861 to 1699 px, where the panels are shown on demand). The side column already shows the
+   selected car's sectors, lap and pit stops, so the tower keeps what compares the whole field: position,
+   status, gap (and best in timed sessions), last lap and tyre. It drops the interval, lap count, sectors
+   and pit count. With the panels closed the tower is unchanged (the standalone tower keeps every column),
+   and so is the 1700 px+ layout, where the panels are always shown beside a full tower. */
+@media (max-width: 1699px) and (min-width: 861px) {
+  .pw[data-side="open"] .pw-tower .c-lap, .pw[data-side="open"] .pw-tower .c-s, .pw[data-side="open"] .pw-tower .c-pit,
+  .pw[data-side="open"] .pw-tower[data-kind="race"] .c-a { display: none; }
+  .pw[data-side="open"] .pw-tower[data-kind="race"] :is(.tw-head, .tw-row) { grid-template-columns: 22px 64px 40px 74px 70px 46px; column-gap: 6px; }
+  .pw[data-side="open"] .pw-tower[data-kind="timed"] :is(.tw-head, .tw-row) { grid-template-columns: 22px 64px 40px 70px 70px 70px 46px; column-gap: 6px; }
+}
+
+/* the narrowest phones (320 px): the phone tower's fixed columns (274 px plus gaps) would not fit */
+@media (max-width: 360px) {
+  .tw-head, .tw-row { grid-template-columns: 20px 50px minmax(0, 1fr) 72px 64px 40px; column-gap: 4px; padding: 0 8px; }
 }

@@ -221,6 +221,17 @@ Each phase ends with real data checked, not just a screen that looks right.
 - Chosen licensed provider, relay, live adapter, rate limits, reconnection and recovery tests
   against a real session. Live goes on only after it has run cleanly through practice sessions.
 
+**Technical debt carried into later phases** (the full register, with reasons, is REVIEW-1F.md §5;
+the milestones are proposals for JP to confirm when the next milestone is approved):
+- Phase 2: circuit local time beside UTC (debt item 4); what remains of map label collisions, i.e. tags
+  hidden in tight packs (item 5, otherwise resolved at Phase 1 closure); split the browser checks before
+  adding more; tower column definitions in one place; release-build caching; test hooks out of `main.mjs`.
+- Phase 3: panels keyed on the snapshot revision instead of rebuilt each frame (item 1), before charts
+  join the panels; per-driver best sectors.
+- Phase 6: race-control list virtualised (item 2); message-type rules for the chosen provider (item 3).
+- Public release gate: no inline styles, so the CSP drops `'unsafe-inline'`; build-time import rewriting
+  made robust.
+
 **Public release gate:** Pit Wall replay goes public when (a) the data source is cleared in
 writing and (b) Phase 1 and 2 tests pass on at least three different races (a normal race, a
 safety-car race and a red-flag race).

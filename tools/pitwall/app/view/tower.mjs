@@ -25,6 +25,8 @@ export class TimingTower {
     const key = heads.join("|");
     if (this.heads === key) return;
     this.heads = key;
+    // "timed" (qualifying, practice: BEST and GAP) or "race" (INT and GAP): the compact layout keeps BEST
+    this.host.dataset.kind = heads[0] === "BEST" ? "timed" : "race";
     this.head.replaceChildren(...[["pos", "P"], ["drv", "Driver"], ["st", ""], ["a", heads[0]], ["b", heads[1]], ["lap", "Lap"], ["last", "Last lap"], ["s s1", "S1"], ["s s2", "S2"], ["s s3", "S3"], ["ty", "Tyre"], ["pit", "Pit"]].map(([c, t]) => h("span", "c-" + c.replace(" ", " c-"), t)));
   }
 

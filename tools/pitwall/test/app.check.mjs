@@ -17,7 +17,7 @@ import { rcModel } from "../app/view/rc-model.mjs";
 import { sessionModel } from "../app/view/session-model.mjs";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium, devices } = require("playwright");
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PACKS = path.join(HERE, "..", "data", "pack");
 const BASE = process.env.PITWALL_URL || "http://127.0.0.1:8770";
@@ -704,6 +704,141 @@ try {
     check(`Layout ${name}: no sideways scroll, map is the main element, page equals engine`, !m.overflowX && m.mapH >= 280 && r.bad.length === 0, `map ${m.mapW}×${m.mapH} (${Math.round(m.share * 100)}% of the first screen)${m.overflowX ? "; SIDEWAYS SCROLL" : ""}${r.bad.length ? "; " + r.bad.slice(0, 3).join("; ") : ""}`);
     await shot(page, `9-layout-${name}.png`);
     await page.close();
+  }
+
+  // ---------- 10. Phase 1 closure visual requirements (P1 to P4) ----------
+  // Phones emulate real devices (mobile viewport), where content wider than the screen zooms the whole
+  // page out instead of scrolling: so "no sideways overflow" is clientWidth === innerWidth as well.
+  async function openDev(dev, id, t) {
+    const ctx = await browser.newContext(typeof dev === "string" ? { ...devices[dev] } : { viewport: dev });
+    const page = await ctx.newPage();
+    page.errors = [];
+    page.on("pageerror", (e) => page.errors.push(String(e)));
+    await page.goto(`${BASE}/?session=${id}&t=${t}`);
+    await page.waitForFunction(() => window.__pw && window.__pw.ready && window.__pw.last && window.__pw.last.snapshot, null, { timeout: 30000 });
+    await page.waitForTimeout(250);
+    page.done = () => ctx.close();
+    return page;
+  }
+  const sideways = () => { const d = document.documentElement; return d.clientWidth !== innerWidth || d.scrollWidth > d.clientWidth + 1; };
+
+  // P1: on phones the panel tabs and some of their content are on the first screen, with no sideways overflow
+  {
+    const out = [];
+    let ok = true;
+    for (const dev of ["iPhone SE", "iPhone 13", "Pixel 7"]) {
+      for (const [id, m] of [["11326", "gb12"], ["11295", "mc01"]]) {
+        const page = await openDev(dev, id, moment(m));
+        const r = await page.evaluate((sw) => {
+          const tabs = document.querySelector(".ps-tabs").getBoundingClientRect(), tr = document.querySelector(".pw-transport").getBoundingClientRect(), top = document.querySelector(".pw-top").getBoundingClientRect();
+          return { header: Math.round(top.height), tabsBottom: Math.round(tabs.bottom), transportTop: Math.round(tr.top), sideways: new Function("return (" + sw + ")()")() };
+        }, sideways.toString());
+        const room = r.transportTop - r.tabsBottom;
+        const good = r.tabsBottom <= r.transportTop && room >= 24 && r.header <= 100 && !r.sideways && page.errors.length === 0;
+        if (!good) ok = false;
+        out.push(`${dev} ${id}: header ${r.header}, tabs end ${r.tabsBottom}, ${room}px of panel before the controls${r.sideways ? ", SIDEWAYS" : ""}${good ? "" : " FAIL"}`);
+        if (dev === "iPhone 13") await shot(page, `10-p1-${id}-iphone13.png`);
+        await page.done();
+      }
+    }
+    check("P1 phones (iPhone SE, iPhone 13, Pixel 7; race and qualifying): compact header, panel tabs and content on the first screen, no sideways overflow", ok, out.join(" | "));
+  }
+
+  // P2: laptops and tablets with the panels open drop the columns the driver panel repeats; the standalone tower keeps them all
+  {
+    const out = [];
+    let ok = true;
+    const cols = (page) => page.evaluate(() => {
+      const vis = (row) => [...row.children].filter((c) => getComputedStyle(c).display !== "none");
+      const head = vis(document.querySelector(".tw-head")), rows = [...document.querySelectorAll(".tw-row")].slice(0, 5);
+      const aligned = rows.every((row) => { const v = vis(row); return v.length === head.length && head.every((c, i) => Math.abs(c.getBoundingClientRect().left - v[i].getBoundingClientRect().left) < 3); });
+      const clipped = rows.flatMap((row) => vis(row).filter((c) => c.tagName === "SPAN" && c.scrollWidth > c.clientWidth + 1).map((c) => c.className));
+      return { names: head.map((c) => c.className.replace(/^c-/, "").split(" ")[0]), aligned, clipped, side: document.querySelector(".pw").dataset.side || "" };
+    });
+    const ALL = ["pos", "drv", "st", "a", "b", "lap", "last", "s", "s", "s", "ty", "pit"];
+    for (const [vp, id, m, want] of [
+      [{ width: 1280, height: 800 }, "11326", "gb12", { open: ["pos", "drv", "st", "b", "last", "ty"], closed: ["pos", "drv", "st", "a", "b", "lap", "last", "ty", "pit"] }],
+      [{ width: 1024, height: 768 }, "11295", "mc01", { open: ["pos", "drv", "st", "a", "b", "last", "ty"], closed: ["pos", "drv", "st", "a", "b", "lap", "last", "ty", "pit"] }],
+      [{ width: 1600, height: 900 }, "11326", "gb12", { open: ["pos", "drv", "st", "b", "last", "ty"], closed: ALL }],
+      [{ width: 1920, height: 1080 }, "11326", "gb12", { open: ALL, closed: null }],
+    ]) {
+      const page = await openDev(vp, id, moment(m));
+      const res = {};
+      for (const state of ["closed", "open"]) {
+        if (want[state] === null) continue;
+        if (state === "open") { await page.evaluate(() => window.__pw.info(true)); await page.waitForTimeout(150); }
+        else if (vp.width < 1700) { await page.evaluate(() => window.__pw.info(false)); await page.waitForTimeout(150); }
+        const c = await cols(page);
+        const good = JSON.stringify(c.names) === JSON.stringify(want[state]) && c.aligned && c.clipped.length === 0;
+        if (!good) ok = false;
+        res[state] = `${c.names.join(" ")}${c.aligned ? "" : " MISALIGNED"}${c.clipped.length ? " CLIPPED " + c.clipped.join(",") : ""}${good ? "" : " FAIL"}`;
+      }
+      if (vp.width === 1280) await shot(page, "10-p2-1280-panels-open.png");
+      out.push(`${vp.width} ${id} closed [${res.closed || "n/a (panels always open)"}] open [${res.open}]`);
+      await page.done();
+    }
+    check("P2 laptop and tablet (861–1699 px): panels open drops interval (races), lap, sectors and pit from the tower; panels closed and 1700 px+ keep every column; heads align, nothing clipped", ok, out.join(" | "));
+  }
+
+  // P3: map labels in crowded moments: no tag covers another tag or another car; the selected car's tag always shows
+  {
+    const out = [];
+    let ok = true;
+    const measure = (page) => page.evaluate(() => {
+      const box = (e) => e.getBoundingClientRect();
+      const hit = (a, b) => a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
+      const cars = [...document.querySelectorAll(".pw-map .car")].filter((g) => g.style.display !== "none");
+      const tags = cars.filter((g) => g.querySelector(".tag").style.display !== "none");
+      let tt = 0, tc = 0, tl = 0;
+      for (let i = 0; i < tags.length; i++) for (let j = i + 1; j < tags.length; j++) if (hit(box(tags[i].querySelector(".tag")), box(tags[j].querySelector(".tag")))) tt++;
+      for (const a of tags) for (const c of cars) if (c !== a && hit(box(a.querySelector(".tag")), box(c.querySelector(".dot")))) tc++;
+      for (const l of document.querySelectorAll(".trk-corner g:not(.is-covered)")) if (tags.some((a) => hit(box(l), box(a.querySelector(".tag"))))) tl++;
+      const sel = document.querySelector(".pw-map .car.is-sel");
+      return { cars: cars.length, tags: tags.length, tt, tc, tl, selTag: sel ? sel.querySelector(".tag").style.display !== "none" : null };
+    });
+    for (const dev of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, "iPhone 13"]) {
+      for (const [id, m, sel] of [["11326", "gb01", true], ["11326", "gb10", false], ["11295", "mc01", true], ["11342", "hu01", false]]) {
+        const page = await openDev(dev, id, moment(m));
+        // select the mid-field car of the moment (in a pack), taken from the snapshot itself
+        if (sel) { await page.evaluate(() => { const t = window.__pw.last.snapshot.tower; window.__pw.select(t[Math.floor(t.length / 2)].driver); }); await page.waitForTimeout(150); }
+        const r = await measure(page);
+        const good = r.tt === 0 && r.tc === 0 && r.tl === 0 && (!sel || r.selTag === true) && page.errors.length === 0;
+        if (!good) ok = false;
+        const name = typeof dev === "string" ? dev : dev.width;
+        if (!good || (m === "mc01" && name === 1366)) out.push(`${name} ${m}: ${r.tags}/${r.cars} tags shown, tag/tag ${r.tt}, tag/car ${r.tc}, tag over a label ${r.tl}${sel ? `, selected tag ${r.selTag === null ? "NO CAR SELECTED" : r.selTag ? "shown" : "HIDDEN"}` : ""}${good ? "" : " FAIL"}`);
+        if (m === "mc01" && name === 1366) await shot(page, "10-p3-pack-1366.png");
+        await page.done();
+      }
+    }
+    check("P3 map labels (three screen sizes, four crowded moments incl. a grid and a red-flag pit queue): no overlaps; the selected car's tag always shown", ok, out.join(" | ") || "all clear");
+  }
+
+  // P4: the driver panel shows every driver's full name (wraps, never cut off) on tablets, laptops and small phones
+  {
+    const out = [];
+    let ok = true;
+    for (const dev of [{ width: 1180, height: 820 }, { width: 1024, height: 768 }, "iPad Mini", "iPhone SE"]) {
+      for (const [id, m] of [["11326", "gb10"], ["9636", "sp01"]]) {
+        const page = await openDev(dev, id, moment(m));
+        const drivers = await page.evaluate(() => window.__pw.last.snapshot.tower.map((r) => r.driver));
+        const bad = [];
+        let two = 0;
+        for (const d of drivers) {
+          await page.evaluate((x) => window.__pw.select(x), d);
+          await page.waitForTimeout(40);
+          const r = await page.evaluate(() => {
+            const n = document.querySelector(".pd-name"), tm = document.querySelector(".pd-team"), lh = parseFloat(getComputedStyle(n).lineHeight);
+            return { name: n.textContent, clip: n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + lh / 2 || tm.scrollWidth > tm.clientWidth + 1, lines: Math.round((n.clientHeight - 2) / lh) };
+          });
+          if (r.clip) bad.push(r.name);
+          if (r.lines > 1) two++;
+        }
+        if (bad.length) ok = false;
+        out.push(`${typeof dev === "string" ? dev : dev.width + "×" + dev.height} ${id}: ${drivers.length} names, ${two} on two lines${bad.length ? ", CLIPPED " + bad.join(", ") : ""}`);
+        await page.done();
+      }
+    }
+    check("P4 driver panel names (tablet, laptop, iPad Mini, iPhone SE; every driver of two sessions): no name or team line cut off", ok, out.join(" | "));
   }
 } finally {
   await browser.close();

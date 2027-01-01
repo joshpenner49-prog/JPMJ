@@ -72,8 +72,8 @@ Performance: 60 fps on desktop, and on a Pixel 7 profile with 4× CPU throttling
 ## Not yet (by plan)
 
 Full timing tower and controls (1D); driver panels, full race control, status (1E); hosting (1F).
-Corner and car labels can overlap where cars bunch (pit lane under a red flag); selection and the
-tooltip resolve it for now. Times are shown in UTC (race control messages quote local time).
+Corner and car labels could overlap where cars bunch (pit lane under a red flag). Resolved at Phase 1
+closure: see below. Times are shown in UTC (race control messages quote local time).
 Delayed positions do not occur in the sessions held (positions arrive continuously; a car in its
 garage keeps sending a frozen fix), so that state is covered by unit tests only.
 
@@ -199,3 +199,19 @@ They are drawn faded and counted in the Session tab; the browser checks compare 
 - `build_release.mjs` builds the private release tree; `serve.mjs <port> --release` serves it as a
   static host would. `test/security.test.mjs` covers hostile input; `test/perf.check.cjs` reproduces
   the performance measurements.
+
+## Phase 1 closure
+
+Four layout changes, approved by JP as quality requirements (details and measurements in REVIEW-1F.md §6):
+- **Phones**: a compact two-row header, so the panel tabs and the start of the panel are on the first
+  screen. No page is wider than the screen, including 320 px phones and qualifying.
+- **Laptops and tablets with the panels open** (861–1699 px): the tower drops the columns the driver panel
+  repeats (interval in races, lap, sectors, pit count). The map gains about 110 px. With the panels closed,
+  and at 1700 px and over, the tower is unchanged.
+- **Map labels** (`view/labels.mjs`): each tag takes a free place around its car, hides when there is
+  none (never the selected car's) and keeps its place while that place stays free. Corner numbers and the
+  pit-lane caption fade under a car. Cars are never moved. During playback the pass runs at most ten times
+  a second.
+- **Driver panel**: long names wrap between first and family name instead of being cut off.
+
+Technical debt and its milestones: REVIEW-1F.md §5 and PLAN.md §5.

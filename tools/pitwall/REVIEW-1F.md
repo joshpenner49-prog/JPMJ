@@ -114,7 +114,8 @@ reviewed in 1C to 1E.
 Checked and found correct, though it looked wrong: Silverstone's final laps read far slower than the laps
 before them. Race control has the safety car out for those laps, so these are real safety-car laps.
 
-**Proposed, not made (these change layout or content; they need JP's decision)**
+**Proposed in 1F (these changed layout or content, so they waited for JP's decision). JP approved all four as
+quality requirements; all four are now done. See §6 for what was built and measured.**
 - **P1, phones with short screens** (iPhone 13 in Safari, 664 px of viewport): the header and map fill the
   screen, so after tapping "Race control" the panel begins below the fold and only the tab bar is visible.
   Options: (a) a compact phone header (event name and the flag/lap/time on one line; circuit and date
@@ -130,7 +131,7 @@ before them. Race control has the safety car out for those laps, so these are re
 
 ## 4. What the tests establish, and what they do not
 
-**Unit suite: 332 tests** (`node --test tools/pitwall/test/*.test.mjs`)
+**Unit suite: 342 tests** at Phase 1 closure (332 in 1F, plus 10 for map label placement; `node --test tools/pitwall/test/*.test.mjs`)
 - `unit` (42), `sessions` (21): the JPSF validator and the store's rules, on invented data: laps, gaps,
   sectors, stints, pit stops, qualifying segments and clocks, red flags, practice clocks.
 - `openf1` (38): the adapter and store on the **real sessions**, checked against f1db's published results
@@ -143,8 +144,10 @@ before them. Race control has the safety car out for those laps, so these are re
 - `view` (20), `panels` (11), `racecontrol` (4): the presentation models show the engine's values as they
   are; derived values are labelled as derived; missing streams are reported rather than hidden.
 - `security` (5): hostile input never becomes markup, style, attribute or a request path.
+- `labels` (10, added at closure): map tag placement on invented positions: no overlaps, packs, the
+  selected car, priority, stability, fixed labels, and its cost.
 
-**Browser checks: 34 check points producing 49 results** (`test/app.check.mjs`, real Chromium, real
+**Browser checks: 38 check points producing 53 results** at closure (49 in 1F, plus one each for P1 to P4) (`test/app.check.mjs`, real Chromium, real
 sessions). These compare what is on screen with the engine at the same moment: playback frame by frame,
 seeks across chunks, a real pit stop every 0.5 s, the São Paulo red flag, Monaco qualifying's red flag with
 cars held in the pit lane, loading (no stale cars, tower, panels or header), a retirement, the finish,
@@ -166,15 +169,94 @@ the dev server and on the release build.**
 
 ## 5. Technical debt
 
-- Inline team colours keep `style-src 'unsafe-inline'` in the CSP (see §1).
-- The visible panel rebuilds its HTML every frame and compares strings; it should key on snapshot revision.
-- The race-control list is not virtualised (DOM grows with the message count).
-- Message types for non-flag messages come from keyword rules in the adapter; a reworded message could be
-  grouped differently (the original text is always shown).
-- Circuit local time is not in the data, so message texts with local times stand next to UTC unconverted.
-- Map label placement has no collision handling (P3).
-- The browser checks live in one 700-line script; failures are reported as text, not per-test.
-- `build_release.mjs` rewrites imports with a regular expression; it throws when something it expects
-  is missing, but a new import form (dynamic `import()`) would need handling.
+JP asked for the five outstanding items to stay documented with future milestones. The milestones are
+the phases in PLAN.md §5; the assignments are proposals for JP to confirm when the next milestone is
+approved. Nothing here is removed: a resolved item stays, marked resolved, with what remains of it.
+
+**The five outstanding items**
+
+| # | Item | Status | Milestone | Why then |
+|---|------|--------|-----------|----------|
+| 1 | The visible panel rebuilds its HTML every frame and compares strings; it should key on the snapshot's revision | Open | Phase 3 (telemetry), before any chart joins a panel | Costs about 4% of a throttled phone's CPU today; a chart in the panel would make a per-frame rebuild expensive |
+| 2 | The race-control list is not virtualised (the DOM grows with the message count) | Open | Phase 6 (live), measured first on the longest held session | Live sessions only ever grow; a 3-hour suspended race is not yet measured (§4) |
+| 3 | Message types for non-flag messages come from keyword rules in the adapter; a reworded message could be grouped differently (the original text is always shown) | Open | Phase 6 (live), when the licensed provider is chosen | The rules are written against one provider's wording; a new provider means a new adapter and new rules |
+| 4 | Circuit local time is not in the data, so message texts with local times stand next to UTC unconverted | Open | Phase 2 | Needs the circuit's UTC offset in the session metadata (adapter and package change); small and self-contained |
+| 5 | Map label placement had no collision handling (P3) | **Resolved at Phase 1 closure** | What remains: Phase 2 | See below |
+
+What remains of item 5: in a tight pack (the grid, a pit-lane queue) most tags are hidden rather than
+moved far from their cars. The selected car's tag is always shown, and zooming in brings tags back. Label
+sizes are estimated from character counts for the current font. If JP wants names in packs, the Phase 2
+option is leader lines or a count badge on the pack.
+
+**Other debt (kept from 1F, with milestones)**
+- Inline team colours keep `style-src 'unsafe-inline'` in the CSP (see §1). *Public release gate.*
+- `build_release.mjs` rewrites imports with a regular expression. It throws when something it expects is
+  missing, but a new import form (dynamic `import()`) would need handling. *Public release gate.*
+- The browser checks live in one script (now about 900 lines) and report failures as text, not per test.
+  *Start of Phase 2, before new checks are added.*
 - The release build rebuilds every Brotli file each time (about 3 minutes for 9 sessions); it could skip
-  unchanged content.
+  unchanged content. *Phase 2 (tooling).*
+- `main.mjs` holds the controller and the test hooks; the hooks could move to their own module. *Phase 2.*
+- The driver panel has no per-driver best sectors (the store does not expose them). *Phase 3.*
+
+**New at closure (small, recorded so they are not lost)**
+- The compact tower's columns (P2) and the phone tower's columns are set in CSS, separately from the
+  column list in `view/tower.mjs`. A new tower column means updating all three. *Phase 2, with the checks refactor.*
+- The label collision pass runs at most ten times a second during playback (see §6). *No action planned;
+  revisit only if a faster display shows tags overlapping for a moment.*
+
+## 6. Phase 1 closure (after JP's conditional approval)
+
+**History.** The working branch's public history was rewritten to remove OpenF1-derived figures. See
+HOSTING.md §5 for what changed and the limits of a history rewrite.
+
+**P1, compact phone header** (`@media (max-width: 860px)` in `app/pitwall.css`). The header is two short
+rows: the JP mark, event name and mode on the first; flag, lap and clock on the second. Circuit and date
+stay in the Session tab. The map is a little shorter and the progress line shortens with an ellipsis.
+Measured (emulated devices, first screen): iPhone 13 header 148 → 81 px, with 100 px of panel visible
+under the tabs before the controls (9 px before). In qualifying the tabs were below the fold; now 69 px of
+panel shows. iPhone SE: the tabs were below the fold in both sessions; now 61 px (race) and 30 px
+(qualifying) show. Pixel 7: 256 px.
+
+Fixing P1 turned up two overflow defects, both fixed:
+- The progress line's text width set the page's minimum width, so qualifying pages on an iPhone 13 were
+  395 px wide on a 390 px screen. Mobile browsers then zoom the whole page out slightly. The earlier
+  checks missed this because they compared `scrollWidth` with `innerWidth`, and on a mobile viewport
+  `innerWidth` grows with the page. The check now also requires `clientWidth === innerWidth`.
+- On 320 px phones the tower's fixed columns did not fit. They are narrower below 360 px.
+
+**P2, compact tower with panels open** (861–1699 px). The driver panel already shows the selected car's
+interval, lap, sectors and pit stops. So with the panels open the tower keeps what compares the whole
+field: position, status, gap (and best in timed sessions), last lap and tyre. With the panels closed, and
+at 1700 px and over where the panels sit beside a full tower, every column stays. Measured at 1280×800:
+tower 479 → 371 px (race) or 443 px (qualifying), map 579 px wide (was 471). At 1024×768: map 323 px
+(was 215). At 1600×900: map 869 px (was 589).
+
+**P3, map label collisions** (`app/view/labels.mjs`, pure; `view/map.mjs` applies it). Each car's tag
+takes the first of eight places around its car that covers no other tag and no other car. The selected
+car goes first, then running order. A tag stays in last frame's place while that place is free, so tags
+do not flicker. A tag with no free place is hidden; the selected car's tag never is. Corner numbers and
+the pit-lane caption fade when a car or tag covers them. Cars never move: positions remain exactly the
+engine's. Measured at the grid, a green-flag race moment, Monaco qualifying's red-flag pit queue and
+Hungary, at 1920, 1366 and iPhone 13: no tag covers another tag or another car, and no tag sits on a
+visible label.
+
+Cost: placement takes about 45 µs a frame in script. Running it on every frame still cost the throttled
+Pixel 7 about 5 fps (51–54 fps against 58–59 on the committed code, in repeated A/B runs). The cost was
+the restyle and repaint of tags and labels changing at 32× speed. The pass now runs at most every 100 ms
+during playback, always followed by a trailing pass, and the labels' fade transition was removed. Re-measured
+on the same profile: 59–60 fps, with 8–24 frames over 20 ms in about 1,170. The committed code gave 10–37.
+In the final full performance run (every device and panel at 32×) every case is 60 fps except this one:
+58 fps, 48 frames over 20 ms in 1,145, none over 50 ms. That is at the edge of the committed code's range
+in the A/B runs (58–59 fps, 10–37), so a small residual cost on the slowest profile cannot be ruled out.
+
+**P4, driver names on tablets.** A name that does not fit now wraps between first and family name instead
+of being cut off, with two lines at most. Measured for every driver of two sessions: at 1024 and 1180 px
+with panels open, 6–7 names were cut off; now none are, and 7–8 wrap to two lines. iPhone SE: 4–5 cut
+off, now none. Also fixed: the "derived" badge in the tyre line touched the text before it.
+
+**New browser checks** (section 10 of `test/app.check.mjs`): P1 on three phones in race and qualifying;
+P2 at four widths with panels open and closed (exact columns, heads aligned, nothing clipped); P3 at
+three sizes and four crowded moments, with a car selected in a pack; P4 for every driver of two sessions
+at four sizes. The first P3 run failed: the check selected a car number not entered in 2026. It now
+takes the mid-field car from the snapshot, and counts "no car selected" as a failure, never a pass.

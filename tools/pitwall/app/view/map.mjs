@@ -4,6 +4,7 @@
 // and each car at exactly the position the replay store gives for the moment shown. No tweening,
 // no interpolation, no prediction: a car moves only when the store has a newer recorded sample.
 import { carView, safeColour } from "./states.mjs";
+import { placeTags, SLOTS } from "./labels.mjs";
 
 const NS = "http://www.w3.org/2000/svg";
 const el = (n, a = {}, parent) => {
@@ -18,6 +19,9 @@ export function projection(trackmap) {
   const r = ((trackmap.rotation + 90) * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
   return (x, y) => [y * c + x * s, x * c - y * s];
 }
+
+/** Label collision pass, at most this often during playback (ms). */
+const PLACE_MS = 100;
 
 export class CircuitMap {
   /**
@@ -65,7 +69,8 @@ export class CircuitMap {
       const g = el("g", {}, this.gLabels);
       const t = el("text", { x: 0, y: 0, "font-size": 10 }, g);
       t.textContent = cn.t;
-      return { g, x, y };
+      // the label's box in screen pixels around its centre (monospace, 10 px: about 6.1 px a character)
+      return { id: "c" + cn.t, g, x, y, hw: 3.2 * String(cn.t).length + 2, hh: 7, covered: false };
     });
     if (pits.length) {
       const longest = pits.reduce((a, b) => (b.length > a.length ? b : a));
@@ -73,7 +78,7 @@ export class CircuitMap {
       const g = el("g", {}, this.gLabels);
       const t = el("text", { class: "trk-pitlabel", x: 0, y: 0, "font-size": 9 }, g);
       t.textContent = "PIT LANE";
-      this.pitLabel = { g, x: mid[0], y: mid[1] };
+      this.pitLabel = { id: "pit", g, x: mid[0], y: mid[1], hw: 30, hh: 6.5, covered: false };
     }
     this.gCars = el("g", {}, svg);
 
@@ -92,7 +97,7 @@ export class CircuitMap {
     this._applyView();
   }
 
-  setLabels(on) { this.labels = on; this.svg.classList.toggle("no-tags", !on); this._restyleAll(); }
+  setLabels(on) { this.labels = on; this.svg.classList.toggle("no-tags", !on); this._restyleAll(); this._placeLabels(); }
 
   select(driver) {
     this.selected = driver;
@@ -102,6 +107,50 @@ export class CircuitMap {
     }
     const c = driver !== null ? this.cars.get(driver) : null;
     if (c) this.gCars.appendChild(c.g); // on top
+    this._placeLabels();
+  }
+
+  /**
+   * Label collisions: give each car's name tag a free place around its car (the selected car first,
+   * then running order), hide a tag that has no free place (never the selected car's), and fade the
+   * corner numbers and pit-lane caption that a car or tag covers. Cars themselves never move.
+   * Works in screen pixels (map units / u), where a tag is always 31 x 14.
+   */
+  /**
+   * During playback the collision pass runs at most every PLACE_MS (cars still move every frame, their
+   * tags with them); a trailing pass always follows, so a paused or seeked view is settled. Placing on
+   * every frame cost the throttled phone profile about 5 fps in restyle and repaint, for no visible gain.
+   */
+  _schedulePlace() {
+    const now = performance.now(), wait = PLACE_MS - (now - (this._placedAt || 0));
+    if (wait <= 0) { clearTimeout(this._placeTimer); this._placeTimer = null; this._placeLabels(); return; }
+    if (!this._placeTimer) this._placeTimer = setTimeout(() => { this._placeTimer = null; this._placeLabels(); }, wait);
+  }
+
+  _placeLabels() {
+    if (!this.order || !this.u) return;
+    this._placedAt = performance.now();
+    const u = this.u, cars = [];
+    const push = (d) => { const c = this.cars.get(d); if (c && c.shown) cars.push({ id: d, x: c.x / u, y: c.y / u, prev: c.slot }); };
+    if (this.selected !== null) push(this.selected);
+    for (const d of this.order) if (d !== this.selected) push(d);
+    const statics = [...this.corners, ...(this.pitLabel ? [this.pitLabel] : [])].map((o) => {
+      const x = o.x / u, y = o.y / u;
+      return { id: o.id, box: [x - o.hw, y - o.hh, x + o.hw, y + o.hh] };
+    });
+    const { slot, covered } = placeTags(cars, statics, { keep: this.selected, tags: this.labels });
+    this.placement = { slot, covered };
+    for (const [d, i] of slot) {
+      const c = this.cars.get(d);
+      if (c.slot === i) continue;
+      c.slot = i;
+      if (i < 0) c.tag.style.display = "none";
+      else { c.tag.style.display = ""; c.tag.setAttribute("transform", `translate(${SLOTS[i][0]} ${SLOTS[i][1]})`); }
+    }
+    for (const o of [...this.corners, ...(this.pitLabel ? [this.pitLabel] : [])]) {
+      const on = covered.has(o.id);
+      if (on !== o.covered) { o.covered = on; o.g.classList.toggle("is-covered", on); }
+    }
   }
 
   /**
@@ -130,6 +179,8 @@ export class CircuitMap {
       }
     }
     for (const [d, c] of this.cars) if (!seen.has(d) && c.shown) { c.g.style.display = "none"; c.shown = false; }
+    this.order = rows.map((r) => r.driver);
+    this._schedulePlace();
     return this.lastViews;
   }
 
@@ -155,7 +206,7 @@ export class CircuitMap {
     el("rect", { x: 0, y: 0, width: 2.5, height: 14, fill: safeColour(row.colour) }, tag);
     const t = el("text", { x: 5.5, y: 7.5, "font-size": 10 }, tag);
     t.textContent = row.code || String(row.driver);
-    const c = { g, ring, dot, sel, tag, shown: true, kind: null, delayed: null, x: 0, y: 0 };
+    const c = { g, ring, dot, sel, tag, shown: true, kind: null, delayed: null, x: 0, y: 0, slot: 0 };
     g.addEventListener("click", (e) => { e.stopPropagation(); this.onSelect(row.driver); });
     g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.onSelect(row.driver); } });
     g.addEventListener("pointerenter", () => this.onHover(row.driver));
@@ -198,6 +249,7 @@ export class CircuitMap {
     this.corners.forEach(lab);
     if (this.pitLabel) lab(this.pitLabel);
     this._restyleAll();
+    this._placeLabels();
   }
 
   _interact() {
