@@ -19,7 +19,10 @@ export const STANDING_LIMITS = [
 ];
 
 const ago = (s) => (s < 1 ? "under 1 s earlier" : `${fmtDur(s)} earlier`);
-const day = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+// toLocaleDateString builds a formatter on every call; the date never changes within a session
+const DAY = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const dayMemo = new Map();
+const day = (t) => { if (!dayMemo.has(t)) dayMemo.set(t, DAY.format(new Date(t))); return dayMemo.get(t); };
 
 export function sessionModel(snapshot, manifest, T, replayStatus = {}) {
   const m = manifest.session, prov = manifest.provenance || {}, st = manifest.streams || {};

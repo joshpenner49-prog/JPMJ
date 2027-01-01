@@ -300,6 +300,8 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
   .pw-side { display: none; }
   .pw[data-side="open"] .pw-side { display: grid; }
   .pw-info-btn { display: block; }
+  /* the map tools wrap before they reach the Panels button when the map is narrow */
+  .pw-map-tools { right: 118px; flex-wrap: wrap; }
 }
 
 /* ---------- replay controls ---------- */
@@ -333,7 +335,8 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
 .tl-track:focus-visible .tl-thumb { box-shadow: 0 0 0 3px rgba(227,196,111,.45); }
 .tl-hover { position: absolute; top: -18px; transform: translateX(-50%); font-family: var(--mono); font-size: 10px; color: var(--c-text); background: var(--c-deep); border: 1px solid var(--c-rule); padding: 1px 5px; pointer-events: none; }
 .tl-ends { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; color: var(--c-faint); margin-top: 1px; }
-.pw-now { flex: none; text-align: right; width: 200px; position: relative; }
+/* fixed width: the timeline must never change length under the pointer as this text changes */
+.pw-now { flex: none; text-align: right; width: 256px; position: relative; }
 .pw-now-t { font-family: var(--mono); font-size: 16px; font-variant-numeric: tabular-nums; display: flex; gap: 8px; justify-content: flex-end; align-items: baseline; }
 .pw-now-s { font-family: var(--mono); font-size: 10.5px; color: var(--c-muted); letter-spacing: .06em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pw-loading { position: absolute; right: 100%; margin-right: 8px; top: 4px; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); animation: blink 1s steps(2) infinite; }
@@ -344,12 +347,12 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
   .pw[data-side="open"] .pw-main { grid-template-columns: auto minmax(0, 1fr) 330px; }
   .pw-top { gap: 14px; }
   .pw-transport { gap: 12px; padding: 10px 14px 12px; }
-  .pw-now { width: 170px; }
+  .pw-now { width: 236px; }
   .pw-ib { min-width: 40px; }
   .pw-lap .pw-v, .pw-clock .pw-v { font-size: 18px; }
-  .pw-tower { --tw-cols: 22px 64px 40px 62px 70px 26px 66px 0 0 0 38px 18px; }
+  .pw-tower { --tw-cols: 22px 64px 40px 62px 70px 26px 66px 0 0 0 46px 18px; }
   .pw-tower .c-s { display: none; }
-  .tw-head, .tw-row { column-gap: 5px; grid-template-columns: 22px 64px 40px 62px 70px 26px 66px 38px 18px; }
+  .tw-head, .tw-row { column-gap: 5px; grid-template-columns: 22px 64px 40px 62px 70px 26px 66px 46px 18px; }
 }
 @media (max-width: 860px) {
   .pw { height: auto; min-height: 100dvh; grid-template-rows: auto auto auto auto; }
@@ -388,7 +391,8 @@ li[data-kind="chequered"] .rc-type[data-src="provider"] { background: var(--ivor
   .pw-speeds { order: 2; flex: 1; }
   .pw-speeds button { flex: 1; min-width: 0; padding: 6px 2px; }
   .pw-timeline { order: 3; flex-basis: 100%; }
-  .pw-now { order: 4; flex-basis: 100%; display: flex; justify-content: space-between; align-items: baseline; text-align: left; min-width: 0; margin-top: -4px; }
+  .pw-now { order: 4; flex-basis: 100%; width: auto; display: flex; justify-content: space-between; align-items: baseline; text-align: left; min-width: 0; margin-top: -4px; }
+  .pw-map-tools { right: auto; }
   .pw-now-t { font-size: 14px; }
   .pw-ib { min-width: 38px; padding: 6px 5px; }
   .pw-play { width: 40px; height: 40px; }

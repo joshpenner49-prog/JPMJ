@@ -187,3 +187,15 @@ They are drawn faded and counted in the Session tab; the browser checks compare 
   keyed updates if the race-control feed grew to thousands of messages.
 - `main.mjs` is now the largest file (controller plus test hooks); the test hooks could move to a
   separate module.
+
+## Phase 1F: production readiness
+
+- **HOSTING.md**: requirements, the release layout (content-addressed files, precompressed packages,
+  revalidated indexes), options compared, the recommendation, what can and cannot be deployed under
+  the current permissions, and the blockers before any deployment. Nothing is deployed.
+- **REVIEW-1F.md**: security findings and fixes, performance measurements and bottlenecks, the visual
+  review (changes made and proposals awaiting a decision), what the tests do and do not establish,
+  technical debt.
+- `build_release.mjs` builds the private release tree; `serve.mjs <port> --release` serves it as a
+  static host would. `test/security.test.mjs` covers hostile input; `test/perf.check.cjs` reproduces
+  the performance measurements.

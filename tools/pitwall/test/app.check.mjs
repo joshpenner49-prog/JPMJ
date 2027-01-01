@@ -468,8 +468,11 @@ try {
       loadingLabel: !document.querySelector('[data-bind="loading"]').hidden,
       thumbLoading: document.querySelector(".tl-track").classList.contains("is-loading"),
       time: document.querySelector('[data-bind="time"]').textContent,
+      header: ["flag", "lap", "clock", "flag-sub"].map((k) => document.querySelector(`[data-bind="${k}"]`).textContent),
+      flagState: document.querySelector('[data-bind="flag"]').dataset.flag,
     }));
     check("Jump to an unloaded moment: tower values hidden with a loading notice, no cars, loading shown on the controls", during.towerLoading && during.maskShown && during.bodyHidden && during.cars === 0 && during.loadingLabel && during.thumbLoading && during.time.startsWith(moment("gb15").slice(11, 19)), JSON.stringify(during));
+    check("Jump to an unloaded moment: the header's flag, lap and clock wait too (never the previous moment's)", JSON.stringify(during.header) === JSON.stringify(["–", "–", "–", ""]) && during.flagState === "none", JSON.stringify(during.header));
     await shot(page, "13-loading-after-jump.png");
     await page.waitForFunction((t) => window.__pw.ready && window.__pw.last.T === t && window.__pw.last.snapshot, T, { timeout: 30000 });
     const r = await compare(page, id);

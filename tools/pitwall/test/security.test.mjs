@@ -73,9 +73,9 @@ test("a package index naming a file outside the package is refused before anythi
   const { ReplaySource } = await import("../src/replay.mjs");
   const fetched = [];
   const ix = (file) => ({ manifest: { drivers: [] }, span: { from: 0, to: 1 }, core: { chunks: [{ file, from: 0, to: 1 }] }, keyframes: [], positions: { chunks: [] } });
-  for (const bad of ["../../secret.json", "/etc/passwd.json", "https://example.invalid/x.json", "a/../../b.json", "x.js", "%2e%2e/x.json"]) {
+  for (const bad of ["../../secret.json", "/etc/passwd.json", "https://example.invalid/x.json", "a/../../b.json", "x.js", "%2e%2e/x.json", "core/.json", "core//x.json", "core/x..json", "./x.json", "core/x.json?y=1"]) {
     assert.throws(() => new ReplaySource(ix(bad), async (rel) => { fetched.push(rel); return {}; }), /unsafe file name/, bad);
   }
   assert.deepEqual(fetched, []);
-  assert.doesNotThrow(() => new ReplaySource(ix("core/000.json"), async () => ({})));
+  for (const good of ["core/000.json", "core/0000.6dfefe238d.json", "geometry.json"]) assert.doesNotThrow(() => new ReplaySource(ix(good), async () => ({})), good);
 });

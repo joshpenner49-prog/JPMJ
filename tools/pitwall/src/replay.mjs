@@ -22,7 +22,8 @@ export function httpLoader(base) {
   };
 }
 
-const SAFE_FILE = /^[a-z0-9_-]+(\/[a-z0-9_-]+)*\.json$/i;
+// relative path of plain segments (letters, digits, _ -, dot-separated parts): no "..", no "/", no scheme
+const SAFE_FILE = /^[a-z0-9_-]+(?:\.[a-z0-9_-]+)*(?:\/[a-z0-9_-]+(?:\.[a-z0-9_-]+)*)*\.json$/i;
 const KEEP_BEHIND_MS = 120000; // instant rewind buffer
 const COMPACT_EVERY_MS = 120000;
 const AHEAD_MS = 90000; // position prefetch window ahead of the cursor
@@ -49,7 +50,7 @@ export class ReplaySource {
     this.stats = { files: 0, gzip_bytes: 0, bytes: 0, rebuilds: 0, compacted: 0 };
     this.sizes = new Map();
     // file names come from the package and become request paths: plain relative names only
-    for (const c of [...index.core.chunks, ...index.keyframes, ...index.positions.chunks]) {
+    for (const c of [...index.core.chunks, ...index.keyframes, ...index.positions.chunks, ...(index.geometry ? [index.geometry] : [])]) {
       if (typeof c.file !== "string" || !SAFE_FILE.test(c.file)) throw new Error(`package index: unsafe file name ${JSON.stringify(c.file)}`);
     }
     for (const c of index.core.chunks) this.sizes.set(c.file, c);

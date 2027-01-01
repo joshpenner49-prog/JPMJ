@@ -14,6 +14,10 @@ import { sessionModel } from "./view/session-model.mjs";
 import { renderDriver, renderRc, renderSession } from "./view/panels.mjs";
 
 const q = new URLSearchParams(location.search);
+// where packages and circuit traces live: set by index.html (the release build rewrites these)
+const meta = (n, d) => (document.querySelector(`meta[name="${n}"]`) || {}).content || d;
+const PACKS = meta("pw-packs", "/pitwall/data/pack/");
+const TRACKMAPS = meta("pw-trackmaps", "/site/data/trackmap/");
 const SESSION = (q.get("session") || "11326").replace(/[^\w-]/g, "");
 const $ = (sel) => document.querySelector(`[data-bind="${sel}"]`);
 const root = document.querySelector(".pw");
@@ -29,10 +33,10 @@ let src, map, tower, timeline;
 boot().catch((e) => fail(`Could not open session ${SESSION}: ${e.message}`));
 
 async function boot() {
-  src = await ReplaySource.open(httpLoader(`/pitwall/data/pack/${SESSION}/`));
+  src = await ReplaySource.open(httpLoader(`${PACKS}${SESSION}/`));
   const m = src.manifest.session;
   const [trackmap, geometry] = await Promise.all([
-    fetch(`/site/data/trackmap/${m.circuit_id}.json`).then((r) => { if (!r.ok) throw new Error(`no circuit trace for ${m.circuit_id}`); return r.json(); }),
+    fetch(`${TRACKMAPS}${encodeURIComponent(m.circuit_id)}.json`).then((r) => { if (!r.ok) throw new Error(`no circuit trace for ${m.circuit_id}`); return r.json(); }),
     src.geometry().catch(() => null),
   ]);
 
@@ -116,6 +120,11 @@ function draw() {
     setMapStatus(status.core === "error" ? "error" : "loading", status.core === "error" ? "Session data failed to load" : `Loading ${fmtUtc(T)} UTC…`);
     setBanner(status.core === "error" ? "error" : null, status.core === "error" ? status.errors.join(" · ") : "");
     $("progress").textContent = "Loading…";
+    // the header is part of the moment too: flag, lap and clock wait with everything else
+    const fl = $("flag"); fl.dataset.flag = "none"; fl.textContent = "–";
+    $("flag-sub").textContent = ""; $("flag-sub").title = "";
+    $("lap").textContent = "–"; $("clock").textContent = "–";
+    root.dataset.suspended = "0";
     drawSide(null, status, T);
     state.ready = false;
     window.__pw.last = { T, status, views: new Map(), snapshot: null };
@@ -162,7 +171,9 @@ function draw() {
   $("lap").textContent = timed ? (s.segment && s.segment.name ? s.segment.name : "–") : s.lap && s.lap.current ? `${s.lap.current}${s.lap.total ? " / " + s.lap.total : ""}` : "–";
   const c = s.clock || {};
   $("clock").textContent = c.remaining_s !== null && c.remaining_s !== undefined ? fmtClock(c.remaining_s) : fmtClock(c.elapsed_s);
-  $("progress").textContent = progressText(s, timed);
+  const prog = progressText(s, timed);
+  $("progress").textContent = prog;
+  $("progress").title = prog;
 
   drawSide(snapshot, status, T);
   drawTip(snapshot);
@@ -293,6 +304,7 @@ function setBanner(kind, text) {
 
 function fail(msg) {
   root.dataset.state = "error";
+  if (!src) $("event").textContent = "Session not available";
   setBanner("error", msg);
 }
 
@@ -397,6 +409,9 @@ window.__pw = {
   get ready() { return state.ready && !src.worker && src.status(state.T).core === "ready"; },
   get playing() { return state.playing; },
   get rate() { return state.rate; },
+  get span() { return src.span; },
+  /** What the replay source holds: cached files by kind, and running totals. */
+  cache() { const k = {}; for (const v of src.cache.values()) k[v.kind] = (k[v.kind] || 0) + 1; return { ...k, rebuilds: src.stats.rebuilds, compacted: src.stats.compacted, fetched: src.stats.files }; },
   play(rate) { if (rate) setRate(rate); setPlaying(true); },
   pause() { setPlaying(false); },
   jump(T) { jumpTo(T); },
