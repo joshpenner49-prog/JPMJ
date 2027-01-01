@@ -218,6 +218,12 @@ option is leader lines or a count badge on the pack.
   which side of its car a tag sits. *Phase 2F, with tight-pack labelling (JP approved 2F labelling on
   the condition that car positions stay authoritative): decide whether a jump or resize should re-place
   tags from scratch.*
+- Performance, iPad gen 7 profile, Session tab: one run of the Phase 2.0 code showed 59 fps with 21
+  frames over 20 ms; two further runs gave 60 fps with none (the committed code: 0–1). A rare hitch on
+  that profile cannot be ruled out. *Under observation: re-measure in every later performance run.*
+- Evidence limitation: the Phase 2.0 release-cache tests were run and checked, but their console logs
+  were not saved to files (PHASE2-0-REPORT.md §5). *Record only; save the logs of any future cache test.*
+- Test hooks ship in the release build. *Phase 2I (security), as planned.*
 
 ## 6. Phase 1 closure (after JP's conditional approval)
 

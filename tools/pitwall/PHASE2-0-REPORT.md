@@ -1,6 +1,6 @@
 # Phase 2.0 (groundwork): completion report
 
-For JP's review. Phase 2.0 only: no engine change, no JPSF change, no data-format change, nothing
+**Status: approved and closed by JP on 1 January 2027** (see §11). Originally written for JP's review. Phase 2.0 only: no engine change, no JPSF change, no data-format change, nothing
 deployed, launch and live-site branches untouched. **Phase 2A has not started and will not start
 without your approval.**
 
@@ -383,3 +383,30 @@ Private, git-ignored, not committed (preserved for review):
 
 Phase 2.0 is complete, subject to your review. Phase 2A (the JPSF 1.3 time model specification) has not
 begun and will not begin until you approve it.
+
+## 11. Closure (1 January 2027)
+
+JP approved Phase 2.0 as complete. The following limitations are acknowledged, not reasons to reject,
+and are carried forward:
+
+1. **M8 and held-data testing.** M8 shows the limit of testing against held data: a defect in a
+   situation the data never contains cannot be caught there. Synthetic (invented) scenarios remain
+   essential and must grow as new rare situations are identified (HARNESS.md §5 and §8).
+2. **History-dependent map label placement** remains recorded debt for Phase 2F (REVIEW-1F.md §5).
+3. **The occasional iPad performance hitch** (one run of the changed code: 59 fps, 21 slow frames on
+   the Session tab; not reproduced in two further runs) stays under observation: re-measure in every
+   later performance run (REVIEW-1F.md §5).
+4. **Release-cache evidence limitation.** The release-cache test logs were not saved to files (§5, §8);
+   the results rest on the figures recorded at the time.
+5. **Test hooks in the release build** remain until the planned Phase 2I security work.
+
+Phase 2A may be prepared and planned, but not implemented, until its JPSF 1.3 specification and precise
+time-model definitions have been presented and separately approved. The requirements for knowledge time,
+clock mapping, causal position grading and snapshot validation remain in force.
+
+Note on deployment: §7's "nothing deployed" describes Phase 2.0 and remains true of it. Separately, on
+1 January 2027 at 10:35 UTC, JP's scheduled site launch (the F1 Academy section, the 2027 rules page,
+homepage updates and the 2027 footer) was pushed to `redesign/premium` at 34f196b, with JP's explicit
+approval for each push. That launch contains no Pit Wall code or data and no OpenF1-derived content
+(`check_public.py` clean). `claude/f1-academy-phase-1` is at the same commit.
+
