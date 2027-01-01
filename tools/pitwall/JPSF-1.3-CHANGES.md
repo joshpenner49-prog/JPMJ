@@ -1,7 +1,24 @@
 # JPSF 1.3 draft: change log
 
-> **Status: DRAFT — NOT APPROVED.** Documentation only (revisions 1 to 3.1). Nothing has been implemented, and no file other than
+> **Status: DRAFT — NOT APPROVED.** Documentation only (revisions 1 to 3.2). Nothing has been implemented, and no file other than
 > `JPSF-1.3-DRAFT.md`, `JPSF-1.3-REVIEW.md` and this log has been changed. `JPSF.md` (1.2) is untouched.
+
+## Revision 3.1 to revision 3.2
+
+A narrow mathematical correction. Only the draft's E6 and §1.4.3 changed in substance; the other entries follow
+from them. Reasoning, counterexamples and evidence: review pack §0.11.
+
+| # | Finding | Change |
+|---|---|---|
+| C52 | R32-01 | **Corollary 1's condition corrected.** 3.1 required "no backward step in the window", which is false as worded (counterexample: a step after an observation's send time but before the receipt window makes raw ahead while the window holds no step and A9 holds) and also not necessary. Replaced by **C1(s)**: at most M − 1 observations of Obs(s) are *exposed*, meaning `X_i > 0` or `d_i < d* + Δ_i(s)/(1 − ρ_max)`, with `Δ_i(s)` the backward steps in `(σ_i, s]`. Proved; the threshold is shown not to be lowerable; C1 reduces to A9 without steps; three sufficient conditions listed. |
+| C53 | R32-01 | Theorem 1's derivation names the interval `(σ_i, s]` per observation and notes it can precede the window and the epoch. Theorem 3 (b) now applies C1 directly; (b) and (c)(i) cite Theorem 1, not Corollary 1, for per-term bounds. |
+| C54 | R32-02 | **Theorem 4 replaced.** 3.1's version was wrong: its condition for raw's lag was the R32-01 error, and "E lags by at most raw's lag" holds only as `lag_E ≤ lag_raw` yet was used as if E's lag were about the M-th smallest delay. Counterexample (past backward step, then a window in which no observation is touched by any step: raw's lag 50, E ahead by 390). New parts: (a) exact identity; (b) lower and upper bounds on raw's lag with separate per-observation conditions; (c) `lag_E ≤ lag_raw` always; (d) `lag_E` as an infimum over the history, with an if-and-only-if condition for E ≤ π; (e) no current-window condition bounds E's lag from below. Epochs: (d) holds across epochs; E is not reset, so historical optimism carries over. |
+| C55 | R32-02 | Dependent text: E6 (the condition is historical, over all epochs); a preface to the cases table (non-step rows assume no backward step at any time); the jitter row (raw's lag versus E's); "the live view is about lag + D behind" (conditional on the whole history); "cost of M". |
+| C56 | R32-03 | **Strictness stated per inequality.** The first line of Theorem 1's chain is split into (1) and (2): (1) can be an equality for any ρ_max; (2) is strict when ρ_max > 0; (3) inherits strictness when ρ_max > 0 (argument given) and can be an equality when ρ_max = 0. 3.1's "both inequalities are strict when ρ_max > 0" withdrawn. The bound is unchanged. |
+| C57 | R32-04 | Cases-table row for a rising delay floor: the bound is approximate, not proved, and has not been checked numerically; the reason is given. |
+| C58 | Consistency | Review pack: new §0.11; §0 retitled; in-place "(3.2)" notes in §0.2 (Theorem 1 condition, strictness, evidence table, "unresolved proof steps"), §1.2, §1.3; D3's register entry (not recommended for approval before an independent review); tests E-4 (no backward step at any time), E-6 (non-strict bound, catch-up stated with x), E-10 split into E-10a (proved, conditional) and E-10b (approximate, observation only), new E-11 and E-12; rule map; §8 proof-review row; §9.3 checks; §10. Headers and status lines say revision 3.2. No other decision, rule or section changed. |
+
+---
 
 ## Revision 3 to revision 3.1
 

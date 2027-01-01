@@ -1,6 +1,6 @@
-# JPSF 1.3 draft, revision 3.1: review pack
+# JPSF 1.3 draft, revision 3.2: review pack
 
-> **Status: DRAFT — NOT APPROVED.** Companion to `JPSF-1.3-DRAFT.md` (revision 3.1). Nothing here is implemented
+> **Status: DRAFT — NOT APPROVED.** Companion to `JPSF-1.3-DRAFT.md` (revision 3.2). Nothing here is implemented
 > or approved for implementation. No file under `src/`, `adapters/`, `app/` or `test/`, no existing data
 > format, and `JPSF.md` (1.2, in force) have been changed. This pack records how each review finding was
 > handled and why, traceability, the effect on the existing engine, the decision register and the validation
@@ -8,7 +8,13 @@
 
 ---
 
-## 0. Revision 3.1: targeted review of revision 3 (R31-01 to R31-08)
+## 0. Revisions 3.1 and 3.2: targeted reviews (R31-01 to R31-08; R32-01 to R32-04)
+
+Revision 3.2 (§0.11) is a narrow mathematical correction of 3.1. It changes only the draft's §1.4 (E6 and the
+analysis of §1.4.3) and the statements in this pack and the change log that depend on it. §0.1 to §0.10 record
+revision 3.1 and are amended in place only where 3.2 found them wrong, marked "(3.2)".
+
+### Revision 3.1
 
 Revision 3 (5dc48ee) was reviewed again against eight findings. §1 and §2 below record revision 3's own
 dispositions; where 3.1 changed something they are amended in place and marked "(3.1)". Settled decisions (D21,
@@ -35,10 +41,13 @@ I re-derived every step from the definitions rather than from revision 3's summa
 
 **Changed.**
 - *Theorem 1* now separates an exact identity (no assumptions) from the bound. The bound needs only that there is
-  no **backward** step in the window: a forward step only lowers the terms. This was not stated before, and it is
+  no **backward** step in the window: a forward step only lowers the terms. (3.2: "in the window" was wrong; the
+  condition is per observation, over `(σ_i, s]`, §0.11.2.) This was not stated before, and it is
   what justifies "forward step: no optimism" in the cases table.
 - *Strictness.* Revision 3 wrote the bounds as strict. They are strict only when ρ_max > 0, because the strictness
   comes from `s − s_i < W`; with ρ_max = 0 equality can hold. They are now written "≤", with strictness stated.
+  (3.2: 3.1's draft text said both inequalities of the first line are strict when ρ_max > 0; the first of them is
+  not, §0.11.4.)
 - *Ties, boundaries, prefixes.* The window is half-open: an observation leaves **at** `s_i + W`. The order
   statistic is over a multiset, so equal offsets or equal `a` need no tie-break. For a record's `kt`, only records
   with lower offsets count. A9 is stated for every window `(s − W, s]`, and therefore holds for every prefix of
@@ -75,17 +84,19 @@ I re-derived every step from the definitions rather than from revision 3's summa
 | Statement | Mathematical proof | Deterministic reference evaluator | Randomised numerical runs | Unverified |
 |---|---|---|---|---|
 | Theorem 1 identity and bound | Yes (§1.4.3) | — | No violation found | Independent review |
-| Corollary 1 (non-optimism) | Yes | Worked example, M = 2 | No violation (M = 1, 2, 3) | Independent review |
+| Corollary 1 (non-optimism) | Yes (3.2: its stated condition was wrong; corrected to C1, §0.11.2) | Worked example, M = 2 | No violation (M = 1, 2, 3) | Independent review |
 | d* sufficient and tight | Yes (both directions) | — | Supremum matched exactly | Independent review |
 | Theorem 2 (clamp, catch-up) | Yes | Worked example, M = 1 | — | Independent review |
 | Theorem 3 (a), (b) one step | Yes | — | Within bounds (Δ = 200, 500, 1 000, 5 000 ms) | Independent review |
 | Theorem 3 (a) several steps, (c), (d) | Yes | — | Within bounds (§2.1, four scenarios) | Independent review |
-| Theorem 4 (lag) | Yes (direct from Theorem 1) | Worked example lags | — | Independent review |
+| Theorem 4 (lag) | 3.1 said yes; **3.2: the statement was wrong** (§0.11.3) and is replaced | Worked example lags | — | Independent review |
 | "Delay floor rises: stall about δ + ρ_max·W" | **No** | — | — | **Approximate, not proved** |
 | A3, A9 hold for a real provider | — | — | — | **Unverified**: to be measured (A6) |
 
 **Unresolved proof steps.** None known to me in Theorems 1–4 as now written. The only unproved statement is the
-one marked approximate. The proofs have had no independent review, and this pack cannot supply one.
+one marked approximate. The proofs have had no independent review, and this pack cannot supply one. (3.2: that
+claim was wrong. Revision 3.2 found two errors in statements 3.1 called proved, Corollary 1's condition and
+Theorem 4, and one wrong strictness remark. See §0.11.)
 
 ### 0.3 R31-02: pending transitions (D22)
 
@@ -217,6 +228,152 @@ been recomputed by an evaluator.** This is not a committed test. V-4 specifies t
 
 ---
 
+### 0.11 Revision 3.2: targeted mathematical corrections (R32-01 to R32-04)
+
+Starting point: commit 3c006e7 on `claude/redesign-phase-1-rhd0hg`, equal to the remote branch, clean tree.
+Only the draft's E6 and §1.4.3 changed in substance; everything else in 3.2 follows from those changes.
+
+#### 0.11.1 Status of each finding
+
+| Finding | Status | Where |
+|---|---|---|
+| R32-01 Corollary 1: backward-step condition | **Resolved**: the 3.1 condition is false as worded (counterexample); replaced by the per-observation count condition C1, proved, with its threshold shown not to be lowerable. **Still unproven by independent review.** | Draft Corollary 1, E6, Theorem 3 (b), (c) citations; this pack E-4, E-11 |
+| R32-02 Theorem 4: historical maximum | **Resolved**: the 3.1 theorem is wrong (its condition for raw's lag was wrong, and its E part held only as a one-sided inequality that the draft used as a two-sided one); counterexample given; replaced by parts (a)–(e). **Still unproven by independent review.** | Draft Theorem 4, cases table, "what E's errors can do", cost of M; this pack §1.3, E-12 |
+| R32-03 Theorem 1 strictness | **Resolved**: each inequality's equality case stated; the bound itself unchanged | Draft Theorem 1 derivation; this pack E-6 |
+| R32-04 E-10 classification | **Resolved**: E-10 split into a proved conditional part and an approximate, unproved part | This pack E-10a, E-10b, §0.2 table; draft cases table |
+
+#### 0.11.2 R32-01: the exact condition for Corollary 1
+
+*Derivation.* By Theorem 1, `raw(s) − π(s)` is the M-th largest of the terms `X_i − d_i − ε_i` over Obs(s).
+For one observation, A3 and A3b give `π(s) − π(σ_i) ≥ (1 − ρ_max)(s − σ_i) − Δ_i(s)`, where `Δ_i(s)` sums the
+backward steps in `(σ_i, s]` (forward steps only increase the advance). With `s − σ_i = (s − s_i) + d_i`:
+
+```
+term_i ≤ X_i + Δ_i(s) + ρ_max·(s − s_i) − (1 − ρ_max)·d_i
+```
+
+This is ≤ 0 whenever `X_i ≤ 0` and `d_i ≥ d* + Δ_i(s)/(1 − ρ_max)`, because then it is at most
+`ρ_max·((s − s_i) − W) ≤ 0` (strictly < 0 when ρ_max > 0). Call an observation failing this **exposed**. The
+M-th largest term is ≤ 0 as soon as at most M − 1 observations are exposed: among the M largest terms at least
+one is then not exposed, and the M-th largest is at most it. That is **C1(s)**.
+
+*Answers to the finding's questions.*
+- **Interval.** `(σ_i, s]` for each observation separately: from its own send time to the evaluation time. This
+  reaches back before the receipt window by that observation's delay, and possibly before the epoch's start
+  (where A3 is assumed on the extended scale, as before).
+- **Weakest condition.** Exactly, raw ≤ π iff fewer than M terms are positive; that is not checkable. In terms of
+  leads, delays and step sizes, C1 is the weakest: for a truthful observation with delay below
+  `d* + Δ_i(s)/(1 − ρ_max)`, a provider clock allowed by A3 (slow at exactly `1 − ρ_max`) makes the term positive
+  as `s − s_i → W` (checked exactly below). A condition using other information (for example the actual rate)
+  could be weaker; none is available from the feed.
+- **Which observations.** Neither every observation nor a particular one. It is a count: at most M − 1 exposed.
+  The proof does not identify which observation supplies the M-th largest term, so it cannot rely on particular
+  ones.
+- **A9.** Faulty observations are exposed whatever the steps. With no backward step in any observation's
+  interval, C1 is A9. A9 alone is not enough once a backward step lies in some non-faulty observation's interval;
+  A9 with some slack (fewer than M − 1 faulty) tolerates that many exposed non-faulty observations. Theorem 3 (b)
+  is now a direct use of C1: after `s_L`, every pre-step observation still in the window has delay at least
+  `d* + Δ/(1 − ρ_max)`, so only faulty ones are exposed.
+
+*Why 3.1's wording was wrong.* "No backward step in the window" (the receipt window `(s − W, s]`) is neither
+sufficient nor necessary:
+- not sufficient: ρ_max = 0, M = 1, W = 100; a truthful heartbeat sent at 0 with delay 150; a step back of 300 at
+  50. At s = 200 the window holds no step and A9 holds, but raw − π = +150;
+- not necessary: a step inside the window does no harm to observations sent after it, nor to earlier ones whose
+  delay exceeds the adjusted threshold.
+  Theorem 1 itself had always stated the condition over `(σ_i, s]`; the corollary's hypothesis did not match it.
+
+#### 0.11.3 R32-02: Theorem 4 re-derived
+
+*Is revision 3.1's Theorem 4 false as written?* Yes, in two respects.
+1. Its condition for raw's lag ("no step at all in the window") is the same error as R32-01: in the R32-01
+   example, raw's lag is −150, not the delay of 150.
+2. "E lags by at most raw's lag" is true, but only as `lag_E ≤ lag_raw`, which follows from `E ≥ raw` with no
+   assumption. It gives no lower bound on E's lag. The draft used it as though E's lag were about the M-th
+   smallest delay (the cases table's jitter row, "cost of M", the "lag + D behind" row). That reading is false.
+
+*Counterexample* (the finding's adversarial case: a prior backward step followed by recovery). ρ_max = 0, M = 1,
+W = 1 000; truthful heartbeats every 10 with delay 50; π(u) = u with a step back of 500 at 10 000. Exact values:
+
+| s | Earliest send in window | raw | E | π | lag_raw | lag_E |
+|---|---|---|---|---|---|---|
+| 11 039 | 9 990 (before the step) | 10 989 | 10 989 | 10 539 | −450 | −450 |
+| 11 040 | 10 000 (at the step, so after it, A3b) | 10 490 | 10 990 | 10 540 | 50 | −450 |
+| 11 100 | 10 060 | 10 550 | 10 990 | 10 600 | 50 | **−390** |
+| 11 490 | 10 450 | 10 940 | 10 990 | 10 990 | 50 | 0 |
+| 11 540 | 10 500 | 10 990 | 10 990 | 11 040 | 50 | 50 |
+
+From 11 040 on, no observation in the window has any step in its interval, so even the corrected current-window
+condition holds; raw's lag is exactly the delay; but E is ahead by up to 450 ms, because it keeps the supremum
+reached before. The optimism ends at 11 490, which is `u_L + x/(1 − ρ_max)` with `x = 450`, as Theorem 2(3)
+predicts; raw catches E at 11 540.
+
+*Replacement, with its conditions.*
+- (a) `lag_raw(s)` = M-th smallest of `d_i − X_i + ε_i`: exact, no assumption.
+- (b) Lower bound `(1 − ρ_max)·d₍M₎ − ρ_max·W` if every observation of Obs(s) has `X_i ≤ 0` and no backward step
+  in `(σ_i, s]`. Upper bound `(1 + ρ_max)·d₍M₎ + ρ_max·W` if every observation is a truthful heartbeat with no
+  step of either sign in `(σ_i, s]`. Both follow from the per-term bounds, because each is monotone in d_i.
+- (c) `lag_E ≤ lag_raw`, always.
+- (d) `lag_E(s) = inf over u ≤ s of [lag_raw(u) + π(s) − π(u)]`, from E's definition. So `lag_E(s) ≥ 0` **iff**
+  `raw(u) ≤ π(s)` for all earlier u. A sufficient condition is historical, not current: no backward step in
+  `(u, s]` and C1(u) at every earlier u at which raw was defined. With steps, `lag_E ≥ −Σ(s)` (Theorem 3 a).
+- (e) No condition on the current window alone bounds E's lag from below.
+
+*Epochs.* E is a supremum over the whole log and is not reset at a new epoch; only the window is. (d) uses π at
+real instants, so it holds across epochs, and historical optimism carries into a new epoch (checked: emptying the
+window at 11 060 gives the same values at 11 100). Only the S-duration of a catch-up is epoch-scoped, as already
+stated in Theorem 2(3).
+
+*Dependent statements updated.* E6 (the condition is historical); the cases table (a preface saying the
+non-step rows assume no backward step at any time, and the jitter row now distinguishes raw's lag from E's); "the
+live view is about lag + D behind" (conditional on the whole history); "cost of M"; this pack's §1.2 limits
+paragraph and §1.3 lag row; tests E-4 and new E-12. Theorems 2 and 3 are unchanged: they were already stated
+over the history (Theorem 2 uses the supremum; Theorem 3 bounds E, not raw).
+
+#### 0.11.4 R32-03: strictness in Theorem 1
+
+The displayed chain has three inequalities, now numbered in the draft:
+- (1) `X_i − d_i − ε_i ≤ X_i − (1 − ρ_max)·d_i + ρ_max·(s − s_i)` is A3's rate bound. **Equality** holds when π
+  advances at exactly `1 − ρ_max` over `(σ_i, s]` with no step, for any ρ_max. Checked exactly: ρ_max = 1/100,
+  d = 20, s − σ = 300: both sides are −17.
+- (2) `… ≤ X_i + ρ_max·W − (1 − ρ_max)·d_i` uses `s − s_i < W`: **strict when ρ_max > 0** (in the same example,
+  −17 < −14.8), equality when ρ_max = 0.
+- (3) `raw − π ≤ X₍M₎ + ρ_max·W`: strict when ρ_max > 0, because termwise strict inequality survives the M-th
+  order statistic (argument in the draft); equality attainable when ρ_max = 0 (truthful, zero delay, rate 1).
+
+Downstream: Corollary 1's "< 0 when ρ_max > 0" rests on (2), as now stated; the tightness argument's supremum is
+a limit as `s − s_i → W` and is not attained when ρ_max > 0, consistent with (2); E-6 said "below X + ρ_max·W",
+which is wrong for ρ_max = 0 and is now "at most, strictly below when ρ_max > 0". The bound itself is unchanged.
+
+#### 0.11.5 R32-04: E-10 and the delay-floor-rise bound
+
+E-10 classified both halves as "Bound". They have different standing:
+
+| Statement | Class | Basis |
+|---|---|---|
+| Delay floor falls: E's jump is at most the lag before it | **Proved, conditional** (E ≤ π just after the jump, which holds under Theorem 4 (d)'s historical condition: A9 throughout and no backward step at any earlier time) | After the jump E ≤ π (Corollary 1 and Theorem 4 d), so the jump is at most `π − E` before it |
+| Delay floor rises by δ: stall about δ + ρ_max·W | **Approximate, not proved, and not numerically checked** | "Floor" is not defined precisely enough to state a theorem; E can also stall after jitter alone, because it keeps a supremum set by a brief group of fast observations |
+
+E-10 is split into E-10a and E-10b. E-10b may record the stall in a test run but must not assert the bound. Every
+mention of the bound in the three documents now says approximate and unproved; none calls it a bound without that
+label.
+
+#### 0.11.6 Evidence for revision 3.2
+
+| Statement | Mathematical proof | Exact (rational) evaluation of a fixed example | Randomised runs | Unverified |
+|---|---|---|---|---|
+| Corollary 1 with C1 | Yes, in the draft (not independently reviewed) | R32-01 counterexample; the threshold `d* + Δ/(1 − ρ_max)`: a delay 0.1 below it gives raw − π = +0.099, at it −0.000 (ρ_max = 0.01, W = 500, Δ = 40) | 8 000 instants with up to four backward and forward steps, M = 1–3, ρ_max = 0, 1e-3, 1e-2: no instant with C1 true and raw > π; 2 079 instants with C1 false and raw > π. 1 063 further instants with exposed non-faulty observations but C1 true: raw ≤ π at all | Independent review |
+| 3.1's Corollary 1 wording false | Counterexample | Reproduced | — | — |
+| Theorem 4 (a)–(e) | Yes, in the draft | The table in §0.11.3 | 2 000 instants, no steps, arbitrary delays: (b) bounds and (c) held at all. With A9 imposed (delays ≥ d*) and forward steps: 2 000 instants, 0 ≤ lag_E ≤ lag_raw at all. Without A9, lag_E < 0 occurred (17 instants), as expected | Independent review |
+| 3.1's Theorem 4 false as used | Counterexample | Reproduced, including the epoch-reset variant | — | — |
+| Strictness of (1)–(3) | Yes | Equality in (1) and strictness in (2) for ρ_max = 1/100; equality in (3) for ρ_max = 0 | — | — |
+| Delay-floor-rise bound | **No** | — | — | **Approximate, not proved** |
+
+The evaluators are scratch scripts outside the repository (exact rational arithmetic for the fixed examples,
+floating point for the randomised runs). They sample the assumptions; they prove nothing.
+
+---
+
 ## 1. Disposition of the revision 3 findings (revision 3; amended where marked 3.1)
 
 | Finding | Disposition | Draft |
@@ -287,7 +444,8 @@ JP's list, answered rule by rule:
 | Auditability | E is a function of the `clock`, `upstream` and epoch records, W and M (§3.4 step 3) |
 
 **Limits, stated.** M or more coordinated ahead stamps in one window cannot be told from a genuine forward
-step (LM9). The cost is a lag equal to the M-th smallest delay, and M observations before each recovery.
+step (LM9). The cost is a lag of about the M-th smallest delay (raw's lag; E's is at most that, 3.2), and M
+observations before each recovery.
 
 ### 1.3 R3-03: mathematics
 
@@ -301,7 +459,7 @@ What changed, and why:
 | Non-optimism (E6) | Conditional on A3, A9, A10 | The same, **and no backward step**; A9 redefined (at most M − 1 faulty per window) | A backward step makes E optimistic; the old E6 ignored this while A3b allowed steps |
 | Backward step | "Optimism ≤ Δ for at most W + Δ" | Theorem 3: ≤ Δ (proved via the continuation π̃); ends within `W + (2Δ + ρ_max·W)/(1 − ρ_max)` | The old duration ignored pre-step observations still in flight after the step |
 | Wrong-stamp bound | "≤ X if X ≤ J" | Up to M − 1 stamps: no optimism. M or more: up to the M-th largest lead + ρ_max·W | Follows from Theorem 1 |
-| Lag | "About the least delay" | The M-th smallest delay, within ρ_max·(W + d) (Theorem 4) | Follows from Theorem 1 |
+| Lag | "About the least delay" | The M-th smallest delay, within ρ_max·(W + d) (Theorem 4). (3.2: that is raw's lag, with the step condition per observation; E's lag is at most raw's and can be negative after a past backward step, §0.11.3.) | Follows from Theorem 1 |
 | Clamp | Stated | Theorem 2, with the catch-up time `x/(1 − ρ_max)` | Made quantitative |
 
 The checks behind these statements are in §2.1; the derivations are in the draft's §1.4.3.
@@ -550,7 +708,7 @@ recommendation comes first.
 |---|---|---|---|---|
 | D1 | `kt` in the envelope; `a` in the canonical log | Approved | Unchanged | — |
 | D2 | D constant per session, measured | Approved | Unchanged (K17: it guarantees nothing) | — |
-| D3 | Live-edge estimator | **Revised**; recommended: approve, conditional on an independent review of §1.4.3 | M-th order statistic, clamped (E11). Theorems 1–4 re-derived in 3.1: forward steps allowed, strictness corrected, A9/A10 no longer circular, tightness derived, several backward steps proved (Theorem 3 a, c, d). One statement marked approximate. | A provider clock used directly, if one exists |
+| D3 | Live-edge estimator | **Revised**; **not recommended for approval until an independent review of §1.4.3 has taken place**; ready for that review | M-th order statistic, clamped (E11). Theorems 1–4 re-derived in 3.1. 3.2: Corollary 1's condition corrected to the per-observation count C1; Theorem 4 replaced (E's lag depends on the whole history); strictness stated per inequality. One statement remains approximate and unproved. | A provider clock used directly, if one exists |
 | D4 | Time-shift cutoff K = T + D | Approved | — | — |
 | D5 | Retraction | Approved | — | — |
 | D6 | `layer: "final"` | Approved | — | — |
@@ -626,14 +784,17 @@ Invented clock sequences with a known ground truth π.
 | E-1 | E never decreases; E(s) is unchanged by any record after s (prefix invariance); at equal `a`, only lower offsets count. | Guaranteed; adversarial inputs |
 | E-2 | Freeze while down; reset on reconnection and at every epoch; stall with fewer than M; establishment at the M-th observation. | Guaranteed |
 | E-3 | Shape: rate 1 or 0 between records; forward jumps only when observations are appended; raw falls only at expiry instants; the window `(s − W, s]` excludes `s − W` exactly. | Guaranteed |
-| E-4 | With A3 and A9 constructed to hold (random delays at or above d*, drift up to ±ρ_max, up to M − 1 faulty stamps of any lead per window, forward steps allowed): E ≤ π throughout. | Conditional |
+| E-4 | With A3 and A9 constructed to hold (random delays at or above d*, drift up to ±ρ_max, up to M − 1 faulty stamps of any lead per window, forward steps allowed) and **no backward step at any time**: E ≤ π throughout. | Conditional |
 | E-5 | A9 broken only through delays (delays below d*, leads ≤ 0): optimism at most ρ_max·W. With truthful heartbeats, constant delay d, worst-case drift and M observations received together, the supremum equals `ρ_max·W − (1 − ρ_max)·d` (the tightness derivation of §1.4.3). | Bound |
-| E-6 | M faulty stamps in one window, ahead by X: optimism below X + ρ_max·W, then a stall until caught up within X/(1 − ρ_max). | Declared limit (LM9) |
+| E-6 | M faulty stamps in one window, the M-th largest lead X₍M₎: optimism at most X₍M₎ + ρ_max·W (strictly below when ρ_max > 0), then a stall until π catches up, within x/(1 − ρ_max) of the last instant raw is ahead, where x ≤ X₍M₎ + ρ_max·W is E's lead then. | Declared limit (LM9) |
 | E-7 | A ratchet (stamps each further ahead, fewer than M per level per window): no optimism. | Conditional; adversarial |
 | E-8a | Fewer than M observations since a reset, stall or new epoch, of any content (including one far ahead after silence): E does not move. | Guaranteed; adversarial; any M |
 | E-8b | Once M observations are present after such a reset, with at most M − 1 faulty: no optimism. With M = 1, one stamp ahead after silence moves E, as documented. | Conditional (A9); declared for M = 1 |
 | E-9 | One backward step Δ: optimism ≤ Δ, ending within `W + (2Δ + ρ_max·W)/(1 − ρ_max)`. Several steps: ≤ Σ(s) at all times (Theorem 3 a); separated by more than each B_k, each ≤ its own Δ_k and ending within its own bound (c); closely spaced, ending within (d)'s bound. Observations sent before a step but received after it are included. | Bound (Theorem 3) |
-| E-10 | Delay floor falls by δ: jump ≤ the lag. Rises by δ: stall ≤ δ + ρ_max·W. | Bound |
+| E-10a | Delay floor falls: E's jump is at most the lag just before it (no backward step at any time; A9). | Proved, conditional |
+| E-10b | Delay floor rises by δ: record the stall; compare with δ + ρ_max·W for information only. The test must not assert that bound. | **Approximate, not proved**; observation only |
+| E-11 | Corollary 1's condition: a backward step before the receipt window but after an observation's send time makes raw ahead even though the window holds no step and A9 holds (draft counterexample); the computed C1 fails there. Randomised: wherever C1 holds, raw ≤ π. | Conditional; adversarial |
+| E-12 | Theorem 4 (d), (e): after a backward step whose observations have all left the window, raw's lag equals the delay while E is still ahead (the §0.11.3 table, exactly); `lag_E ≤ lag_raw` at every instant; `lag_E = inf over u of (lag_raw(u) + π(s) − π(u))`; the same with a new epoch in between. | Guaranteed (c), (d); the example is exact |
 
 ### 6.4 Server clock and audit
 
@@ -743,7 +904,7 @@ thresholds. Only aggregate numbers are reported; no sample, position or derived 
 
 | Rules | Tests |
 |---|---|
-| E1–E11, Theorems 1–4 | E-1 to E-10, V-4 |
+| E1–E11, Theorems 1–4, Corollary 1 (C1) | E-1 to E-9, E-10a, E-10b, E-11, E-12, V-4 |
 | K15, K20–K24, L1, L7, L8 | C-1 to C-7, A-1, A-2, A-3, T-7 |
 | K3–K19 | A-1, T-1, T-7, T-8, T-17, T-18 |
 | L2–L6, §3.5 | V-2, V-3, A-1, A-2, A-3, T-10, T-11 |
@@ -769,11 +930,11 @@ release build (2I).
 
 ---
 
-## 8. Outstanding dependencies and open points (3.1)
+## 8. Outstanding dependencies and open points (3.1; 3.2 where marked)
 
 | Depends on | What | Blocks |
 |---|---|---|
-| **Independent proof review** | Theorems 1–4 and Corollary 1 (draft §1.4.3), proved here and checked numerically, not reviewed by anyone else. The delay-floor-rise bound is marked approximate and is not proved. | The condition attached to D3's recommended approval |
+| **Independent proof review** | Theorems 1–4 and Corollary 1 (draft §1.4.3), as corrected in 3.2, proved here and checked numerically, not reviewed by anyone else. Revisions 3.1 and 3.2 each found errors in statements previously called proved, which is a reason to require the review. The delay-floor-rise bound is approximate and is not proved. | D3; any claim in §1.4 beyond E1–E5 and E8–E11 |
 | **OpenF1 (live) adapter specification, 2E/2H** | The revision basis of every stream (§2.6), with evidence for any `provider` basis; the completeness basis of every backfilled stream (P5); EV1–EV6 for every batch grading rule (§7.7); the exact meaning of `completed` and `covered` | Any `provider` or `content` basis; any recovery of a hole; **approval of any grading implementation** |
 | **Live Transport document (D15)** | How, if ever, a connector is shown to share the authority's epoch clock (until then none does, K23); how a viewer estimates S for `now()` (K13); the version handshake (B7) | Connector-stamped `rx`; the viewer-clock part of T-7 |
 | **Parameter measurement (A6)** | D, W, M, H, `P_max`, `N_car`, `N_total`, `B_max`, Z, the sync interval, and ρ_max (hence d*) | Every numeric bound; whether A9 holds for a real provider |
@@ -834,6 +995,32 @@ Every row below was actually run. "Scratch" means a script outside the repositor
 Not done: an independent proof review; any committed or executed test of the specification (none exists; §6
 describes tests to be written after approval); any check against real provider data.
 
+### 9.3 For revision 3.2
+
+Every row below was actually run unless it says otherwise. "Scratch" means a script outside the repository
+(`r32.py` and `r32b.py` in the session scratchpad), not a committed test.
+
+| Check | Result |
+|---|---|
+| Starting state | Branch `claude/redesign-phase-1-rhd0hg`; HEAD 3c006e7, equal to `origin` after a fetch; clean tree |
+| Derivations of Corollary 1 (C1), Theorem 1's equality cases and Theorem 4 (a)–(e), by hand from the definitions | Written out in the draft; **reasoning, not machine-checked, not independently reviewed** |
+| Scratch, exact arithmetic: R32-01 counterexample | raw − π = +150 at s = 200 with no step in the receipt window and A9 holding |
+| Scratch, exact: threshold of C1 | 0.1 below `d* + Δ/(1 − ρ_max)`: +0.099; at it: −0.000 (ρ_max = 0.01, W = 500, Δ = 40) |
+| Scratch, randomised: C1 sufficient | 8 000 instants, no counterexample; 2 079 instants where C1 failed and raw was ahead; 1 063 instants with exposed non-faulty observations and C1 true, raw ≤ π at all |
+| Scratch, exact: Theorem 4 counterexample | The §0.11.3 table, every value; the epoch-reset variant gives the same values at 11 100 |
+| Scratch, randomised: Theorem 4 (b), (c); (d) with A9 | 2 000 + 2 000 instants, no violation; lag_E < 0 appears only when A9 is not imposed (17 instants), as expected |
+| Scratch, exact: strictness | (1) equality and (2) strict at ρ_max = 1/100; (3) equality at ρ_max = 0 |
+| Every JSON example parses; `kt = a − 2 400`, `rx ≤ a` | 13 objects; all hold |
+| Section references in the draft, the review pack and the change log | All resolve (one automatic flag was a false positive of the checker's context rule: §0.11.3 is in this pack) |
+| Rule, assumption and decision labels cited in any document are defined (draft) or in the register (§5) | No failures |
+| Test identifiers | All defined; the bare "E-8", "T-5" and "E-10" that remain are historical mentions |
+| Stale wording ("step in the window" as a condition, "Lag is the M-th smallest", "lags by at most", "both inequalities", the floor-rise bound without its label) | Only quoted or historical mentions remain |
+| Status "DRAFT — NOT APPROVED" in all three headers | Present |
+| Files changed | The three documents only; `JPSF.md`, `src/`, `app/`, `test/`, `adapters/`, `data/` and `PHASE2-PLAN.md` unchanged (`git diff`) |
+
+Not done: an independent review of any proof; any test of the specification (none exists); a proof or a numerical
+check of the delay-floor-rise bound.
+
 ---
 
 ## 10. What this revision does not do
@@ -842,3 +1029,4 @@ describes tests to be written after approval); any check against real provider d
 - It does not begin 2A's implementation step, 2B or any later milestone.
 - It does not choose a provider or set any parameter.
 - It does not draft the Live Transport document (D15).
+- (3.2) It does not change any decision other than D3's text, and no rule outside §1.4 of the draft.

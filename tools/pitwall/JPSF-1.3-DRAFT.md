@@ -1,6 +1,6 @@
-# JP Session Format (JPSF) 1.3: DRAFT specification for review, revision 3.1
+# JP Session Format (JPSF) 1.3: DRAFT specification for review, revision 3.2
 
-> **Status: DRAFT — NOT APPROVED. Revision 3.1. Not in force.**
+> **Status: DRAFT — NOT APPROVED. Revision 3.2. Not in force.**
 > `JPSF.md` (version 1.2) remains the only specification in force. Nothing in this document is
 > implemented: no source, adapter, application code, data format, validator or test has been changed.
 > Phase 2A's implementation step and Phase 2B have not begun, and begin only after JP approves this text.
@@ -183,9 +183,12 @@ times and immediately before the earlier expiry instants; all are computable fro
 - **E2 Monotone** (guaranteed by construction).
 - **E3 Shape** (guaranteed), above.
 - **E5 Recorded** (guaranteed): every input to E is a log record, so E and every `kt` can be recomputed.
-- **E6 Not optimistic** (**conditional**; §1.4.3): E(s) ≤ π(s) holds only under A3 and A9 (with the threshold
-  d* of A10) and in the absence of backward provider clock steps. Monotonicity does not imply it. With a backward step the guarantee is
-  bounded optimism (Theorem 3), not non-optimism.
+- **E6 Not optimistic** (**conditional**; §1.4.3): E(s) ≤ π(s) is guaranteed if A3 holds, there is no backward
+  provider clock step at any time before s (in any epoch), and A9 holds at every earlier instant at which raw was
+  defined (Theorem 4 d gives the exact condition). A backward step that lies outside the current window still
+  counts: its effect can outlast every observation it touched (Theorem 4, counterexample). Monotonicity
+  does not imply E6. With a backward step the guarantee is bounded optimism (Theorem 3), not non-optimism.
+  [3.2: revision 3.1 did not say that the absence of steps must hold over the whole history.]
 
 #### 1.4.3 Analysis
 
@@ -210,6 +213,8 @@ Assumptions (also listed in §10.2):
 step; **nobody else has reviewed the proofs** (review pack §0). Separately, a deterministic reference evaluator
 reproduced the worked example (§1.4.4), and randomised numerical runs found no violation of any bound; those runs
 are corroboration only, not proof (review pack §2.1). Statements marked *approximate* below are not proved.
+Revision 3.2 found that revision 3.1's Corollary 1 (its step condition) and Theorem 4 were wrong as stated, and
+corrected them with counterexamples (review pack §0.11); that is a further reason the independent review is needed.
 
 **Theorem 1 (error of raw).** Let raw(s) be defined. Then, exactly and with no assumption,
 
@@ -225,24 +230,87 @@ also `ε_i ≤ ρ_max·(s − σ_i)`.
 *Derivation.* `raw − π = (s − o₍M₎) − (s − θ(s)) = θ(s) − o₍M₎`, and `θ(s) − o_i = X_i − d_i − ε_i` by the
 definitions of §1.4.1. The M-th smallest `o_i` gives the M-th largest `θ(s) − o_i`, because subtracting from a
 constant reverses order; ties do not matter, since an order statistic of a multiset is a value, whichever equal
-element supplies it. With no backward step in the window, and since `s − σ_i = (s − s_i) + d_i` with
+element supplies it. Now take one observation i with no backward step in **`(σ_i, s]`**: the interval from its
+send time to the evaluation time. It is longer than the receipt window: σ_i is `d_i` before the receipt instant
+s_i, so it can lie before `s − W`, and before the epoch's start. Since `s − σ_i = (s − s_i) + d_i` with
 `0 ≤ s − s_i < W` (the window is `(s − W, s]`):
 
 ```
-X_i − d_i − ε_i  ≤  X_i − (1 − ρ_max)·d_i + ρ_max·(s − s_i)  ≤  X_i + ρ_max·W − (1 − ρ_max)·d_i     (each term)
-raw(s) − π(s)    ≤  X₍M₎ + ρ_max·W                  (X₍M₎: the M-th largest lead in Obs(s))
+(1)  X_i − d_i − ε_i  ≤  X_i − (1 − ρ_max)·d_i + ρ_max·(s − s_i)
+(2)                   ≤  X_i + ρ_max·W − (1 − ρ_max)·d_i
+(3)  raw(s) − π(s)    ≤  X₍M₎ + ρ_max·W        (X₍M₎: the M-th largest lead in Obs(s); needs (1) for every i in Obs(s))
 ```
 
-The second line holds because `d_i ≥ 0` and an order statistic is monotone in its arguments: if `a_i ≤ b_i` for
-every i, the M-th largest of the a_i is at most the M-th largest of the b_i. Both inequalities are strict when
-ρ_max > 0 (because `s − s_i < W`); with ρ_max = 0 they can hold with equality. Revision 3 wrote them as strict
-without that condition.
+Each inequality, with its equality cases [3.2: corrected]:
 
-**Corollary 1 (raw is not optimistic).** Under A3 and A9, with no backward step in the window:
-`raw(s) ≤ π(s)`. *Proof.* Obs(s) has at least M observations, of which at most M − 1 are faulty (A9), so at
-least one of the M largest terms comes from a non-faulty observation, and the M-th largest term is at most the
-largest non-faulty term. A non-faulty term has `X_i ≤ 0` and `d_i ≥ d*`, so it is at most
-`ρ_max·W − (1 − ρ_max)·d* = 0` (strictly below 0 when ρ_max > 0).
+- **(1)** is A3's rate bound `−ε_i ≤ ρ_max·(s − σ_i)`, expanded. It is **an equality** whenever π advances at
+  exactly `1 − ρ_max` over `(σ_i, s]` with no step, whatever ρ_max is. A forward step in `(σ_i, s]` makes it
+  strict. It is not strict merely because ρ_max > 0.
+- **(2)** uses `s − s_i < W`. It is **strict when ρ_max > 0**, for every observation, and an equality when
+  ρ_max = 0.
+- **(3)** follows from (2) by dropping `−(1 − ρ_max)·d_i ≤ 0` and taking the M-th largest of both sides: an order
+  statistic is monotone, so if `a_i ≤ b_i` for every i, the M-th largest of the a_i is at most the M-th largest of
+  the b_i. When ρ_max > 0 every term is strictly below its bound, and strictness survives the order statistic: the
+  M observations with the largest terms all have bounds above the M-th largest term, so at least M bounds exceed it.
+  So (3) is **strict when ρ_max > 0**. When ρ_max = 0 it can be an equality: truthful heartbeats with zero delay
+  and π advancing at rate 1 give `raw − π = 0 = X₍M₎`.
+
+So the chain as a whole is strict when ρ_max > 0, because of (2), and not because of (1). Revision 3 wrote every
+inequality as strict; revision 3.1 said "both inequalities are strict when ρ_max > 0", which is wrong for (1).
+Neither statement changes the bound.
+
+**Corollary 1 (raw is not optimistic)** [3.2: condition corrected]. For an instant s at which raw is defined,
+let `Δ_i(s)` be the total size of the backward provider clock steps in `(σ_i, s]` (0 if there are none), and call an
+observation i of Obs(s) **exposed at s** if
+
+```
+X_i > 0    or    d_i < d* + Δ_i(s)/(1 − ρ_max)
+```
+
+**Condition C1(s):** at most M − 1 observations of Obs(s) are exposed at s. Under A3, if C1(s) holds, then
+`raw(s) ≤ π(s)`, and `raw(s) < π(s)` when ρ_max > 0.
+
+*Proof.* For any observation, A3 and A3b give `π(s) − π(σ_i) ≥ (1 − ρ_max)(s − σ_i) − Δ_i(s)`: each backward
+step lowers the advance by its size, and forward steps only raise it. So, as in (1) and (2),
+`X_i − d_i − ε_i ≤ X_i + Δ_i(s) + ρ_max·(s − s_i) − (1 − ρ_max)·d_i`. For an observation that is not exposed
+(`X_i ≤ 0` and `(1 − ρ_max)·d_i ≥ ρ_max·W + Δ_i(s)`), the term is at most `ρ_max·(s − s_i) − ρ_max·W`, which is
+`≤ 0`, and `< 0` when ρ_max > 0. By Theorem 1, `raw(s) − π(s)` is the M-th largest term. Among the M largest terms
+at most M − 1 come from exposed observations, so at least one comes from an observation that is not exposed, and
+the M-th largest term is at most that term. Hence `raw(s) − π(s) ≤ 0`, strictly when ρ_max > 0. ∎
+
+*Which interval, and for which observations.* The step condition is per observation and runs over `(σ_i, s]`,
+from that observation's send time to the evaluation time. It is **not** a condition on the receipt window, and it
+need **not** hold for every observation: the proof never needs to know which observation supplies the M-th
+largest term, only that at most M − 1 observations could have a positive one. So C1 is a count. Faulty
+observations (A9) are exposed whatever the steps are; a non-faulty observation is exposed only if a backward step
+in its own interval `(σ_i, s]` raises its threshold above its delay. An observation sent at or after a step
+(σ_i ≥ s_b, A3b) is not affected by that step.
+
+*Relation to A9.* With no backward step in `(σ_i, s]` for any observation of Obs(s), `Δ_i(s) = 0` and C1(s) is
+exactly A9 at s. In general, each of the following implies C1(s):
+- A9 at s, and no backward step in `(σ_i, s]` for each **non-faulty** observation of Obs(s) (faulty ones need
+  nothing: they are already counted);
+- A9 at s, and no backward step in `(σ_min, s]`, where σ_min is the earliest send time of an observation in
+  Obs(s) (the simplest interval form: the window extended back by its longest delay);
+- A9 at s with f faulty observations, and at most `M − 1 − f` non-faulty observations whose delay is below their
+  step-adjusted threshold.
+
+*Not sufficient: "no backward step in the window".* Revision 3.1 stated Corollary 1 "with no backward step in the
+window". Read as the receipt window, that is false. Counterexample: ρ_max = 0 (so d* = 0), M = 1, W = 100. A
+truthful heartbeat is sent at 0 with delay 150 and received at 150; the provider clock steps back by 300 at 50.
+At s = 200 the window `(100, 200]` contains no step and A9 holds (no observation is faulty), yet
+`raw(200) = 200 − 150 = 50` while `π(200) = −100`: raw is ahead by 150. The observation is exposed (Δ = 300 > its
+delay of 150), so C1(200) fails, as it should. Nor is a backward step **inside** the window necessarily harmful:
+observations sent after it are unaffected, and one sent before it with a long enough delay is not exposed.
+(Reproduced by a scratch evaluator, review pack §0.11.)
+
+*Weakest form.* Given only the terms, `raw(s) ≤ π(s)` holds **if and only if** fewer than M terms are positive
+(the M-th largest term is positive exactly when M terms are); that is exact but not checkable. C1 is the weakest
+condition stated in the quantities the assumptions speak about (leads, delays, step sizes), in this sense: the
+per-observation threshold `d* + Δ_i(s)/(1 − ρ_max)` cannot be lowered. With π slow at exactly `1 − ρ_max`, a
+truthful observation whose delay is below it has a positive term as `s − s_i → W`; M such observations received
+together make raw ahead (the tightness argument below, with Δ added). At the threshold itself the term is
+`ρ_max·((s − s_i) − W) ≤ 0`.
 
 *The threshold d\*, derived and shown to be tight.* Sufficiency is Corollary 1. Tightness: take truthful
 heartbeats (X = 0), a constant delay d, the provider slow at exactly `1 − ρ_max` with no step, and M observations
@@ -294,8 +362,9 @@ defined), and let the provider clock step back by Δ_k > 0 at instants s_1 < s_2
   non-faulty one it is positive only if `d_j < (Δ + ρ_max·W)/(1 − ρ_max)`; then
   `s_j = σ_j + d_j < s_b + (Δ + ρ_max·W)/(1 − ρ_max)`, and it leaves the window at `s_j + W` (it is excluded at
   exactly that instant). A non-faulty observation sent at or after s_b has no backward step in `(σ_j, s]`, so its
-  term is ≤ 0 (Corollary 1). So from `s_L = s_b + W + (Δ + ρ_max·W)/(1 − ρ_max)` every non-faulty term is ≤ 0 and,
-  by A9 as in Corollary 1, raw ≤ π. At s_L, `E − π ≤ Δ` by (a); Theorem 2(3) ends the optimism within
+  term is ≤ 0 (Theorem 1). So from `s_L = s_b + W + (Δ + ρ_max·W)/(1 − ρ_max)` no non-faulty observation is exposed
+  (a pre-step one still in the window has `d_j ≥ d* + Δ/(1 − ρ_max)`), C1 holds by A9, and raw ≤ π
+  (Corollary 1). At s_L, `E − π ≤ Δ` by (a); Theorem 2(3) ends the optimism within
   `Δ/(1 − ρ_max)` more. The argument covers every observation pattern A9 allows: it classifies observations only
   by σ_j against s_b and by their delay, and uses the window boundary only as the expiry instant `s_j + W`.
 - (c) **Separated steps act independently.** If `s_{k+1} ≥ s_k + B_k`, where
@@ -305,7 +374,7 @@ defined), and let the provider clock step back by Δ_k > 0 at instants s_1 < s_2
   from which raw ≤ π by the proof of (b) for step k − 1. For s ≥ s_k let π̃_k be π with step k removed
   (`π̃_k = π + Δ_k` from s_k); it has no backward step in `(L, s]`. Split u ≤ s in Theorem 2, for π̃_k:
   (i) u ≥ L. A non-faulty observation in Obs(u) sent after s_{k−1} has no backward step of π̃_k in `(σ_j, u]`,
-  so its term is ≤ 0 (Corollary 1). One sent before s_{k−1} and still in the window at u ≥ s_k has
+  so its term is ≤ 0 (Theorem 1). One sent before s_{k−1} and still in the window at u ≥ s_k has
   `d_j > s_k − W − s_{k−1} ≥ (2Δ_{k−1} + ρ_max·W)/(1 − ρ_max)`; its term against π̃_k is at most
   `X_j + Δ_{k−1} + ρ_max·W − (1 − ρ_max)·d_j < X_j − Δ_{k−1} ≤ 0`. (One sent before an earlier step s_{k−i} has a
   delay longer by at least the intervening gaps, each at least that step's B, which covers the intervening steps
@@ -326,17 +395,60 @@ optimism. No rule based on offsets can tell a backward step from a move to a slo
 offsets. A backward step also makes later event times `t` smaller than earlier ones; JPSF does not re-time them
 (K2; LM11).
 
-**Theorem 4 (lag).** With no step at all in the window, `π(s) − raw(s)` is the M-th smallest, over the window, of
-`d_i − X_i + ε_i`. For truthful heartbeats this is the M-th smallest delay in the window, to within
-`ρ_max·(W + d_i)`; event-time observations add their staleness `−X_i ≥ 0`. E lags by at most raw's lag.
+**Theorem 4 (lag)** [3.2: rewritten; revision 3.1's statement was wrong]. Write `lag_raw(s) = π(s) − raw(s)`
+and `lag_E(s) = π(s) − E(s)`; a negative lag is optimism.
 
-**Cases.**
+- (a) **Exact, no assumption.** `lag_raw(s)` is the M-th smallest, over Obs(s), of `d_i − X_i + ε_i` (Theorem 1
+  negated).
+- (b) **raw's lag and the delays.** Let d₍M₎(s) be the M-th smallest delay in Obs(s).
+  *Lower bound:* if every observation of Obs(s) has `X_i ≤ 0` and no backward step in `(σ_i, s]`, then
+  `lag_raw(s) ≥ (1 − ρ_max)·d₍M₎(s) − ρ_max·W`. *Upper bound:* if every observation of Obs(s) is a truthful
+  heartbeat (`X_i = 0`) with no step of either sign in `(σ_i, s]`, then also
+  `lag_raw(s) ≤ (1 + ρ_max)·d₍M₎(s) + ρ_max·W`. *Proof.* Under the stated conditions
+  `−ρ_max·(s − σ_i) ≤ ε_i` (and `ε_i ≤ ρ_max·(s − σ_i)` with no step at all), `s − σ_i < W + d_i`, and `−X_i ≥ 0`;
+  each bound is monotone in d_i, so the M-th smallest term lies between the bounds evaluated at d₍M₎(s). Both are
+  strict when ρ_max > 0 (as (2) above) and attainable when ρ_max = 0. Event times (`X_i < 0`) add their staleness
+  `−X_i` and void only the upper bound; a forward step in `(σ_i, s]` raises the lag and also voids only the upper
+  bound. These are the "M-th smallest delay, within `ρ_max·(W + d₍M₎)`" of earlier revisions, with the step
+  condition stated per observation over `(σ_i, s]` rather than "in the window".
+- (c) **E against raw, always.** `E(s) ≥ raw(s)` wherever raw is defined, so `lag_E(s) ≤ lag_raw(s)`. This is an
+  upper bound on E's lag only. It gives **no lower bound**: E can be far ahead of raw.
+- (d) **E's lag, exactly.** From the definition of E as a supremum over the whole log,
+  `lag_E(s) = inf over u ≤ s (raw defined) of [ lag_raw(u) + (π(s) − π(u)) ]`. Hence `lag_E(s) ≥ 0`, that is
+  `E(s) ≤ π(s)`, **if and only if** `raw(u) ≤ π(s)` for every such u. A sufficient condition: no backward step in
+  `(u, s]` and C1(u), for every earlier u at which raw was defined; in particular A3 with A9 at every instant and
+  no backward step at any time before s. With backward steps, `lag_E(s) ≥ −Σ(s)` (Theorem 3 a), and Theorem 3
+  (b)–(d) and Theorem 2(3) say when the optimism ends.
+- (e) **No condition on the current window alone bounds E's lag from below**, because E keeps its historical
+  supremum.
+
+*Counterexample to revision 3.1's Theorem 4* (ρ_max = 0, so d* = 0; M = 1; W = 1 000). Truthful heartbeats are
+sent every 10 with constant delay 50; π(u) = u, and the provider clock steps back by 500 at 10 000. The last
+pre-step heartbeat (sent 9 990) is received at 10 040 and leaves the window at 11 040; until then raw follows it,
+`raw = s − 50`, ahead of π by 450, and E reaches 10 990. At s = 11 100 every observation in the window was sent at
+or after 10 060, so no observation in it has any step in `(σ_i, s]`: the current-window condition holds in the
+strongest per-observation form. There `lag_raw = 50`, exactly the delay, as (b) says; but `E = 10 990` and
+`π = 10 600`, so `lag_E = −390`: E is **ahead** by 390 ms. From u_L = 11 040 raw is never ahead, and
+`x = E(u_L) − π(u_L) = 10 990 − 10 540 = 450`; the optimism ends when π reaches E, at s = 11 490, as Theorem 2(3)
+says. E is then held until raw (`s − 550`) reaches it at s = 11 540, after which `lag_E = lag_raw = 50`.
+Revision 3.1's "with no step at all in the window, … E lags by at most raw's lag" is true only as the one-sided inequality (c);
+its condition was wrong for raw's lag, and it was used as though E's lag were about the M-th smallest delay, which
+this example refutes. A new epoch does not help: E is not reset at an epoch (§1.4.2), so the same values result
+if the window is emptied at 11 060. (Reproduced by a scratch evaluator, review pack §0.11.)
+
+*Epochs.* (a)–(c) concern one instant and one window, so they are within one epoch. (d) runs over the whole log:
+π is read at real instants, so the identity and the sign condition hold across epochs, and historical optimism
+carries into a new epoch. Only the S-duration of a catch-up is limited to one epoch (Theorem 2(3), K22).
+
+**Cases.** Except in the rows on backward steps, the rows assume no backward provider clock step at any time
+before s, in any epoch (not merely none in the window; Corollary 1, Theorem 4 d). "Lag" means E's lag unless
+stated.
 
 | Case | Effect on E | Bound | Status |
 |---|---|---|---|
-| Jitter, delays at or above d* | Lag is the M-th smallest delay in the window (Theorem 4). | — | Proved, conditional (A3, A9) |
+| Jitter, delays at or above d* | raw's lag is the M-th smallest delay in the window, within `ρ_max·(W + d₍M₎)` (Theorem 4 b); E's lag is between 0 and raw's lag (Theorem 4 c, d). | — | Proved, conditional (A3, A9) |
 | Delay floor falls | E jumps forward once M faster observations are in the window. | Never ahead (Corollary 1), so the jump ≤ the lag before it | Proved, conditional (A3, A9) |
-| Delay floor rises by δ | When fewer than M fast observations remain, raw falls by about δ; E stalls. | About δ + ρ_max·W | Shape guaranteed (E3); the bound is **approximate, not proved** |
+| Delay floor rises by δ | When fewer than M fast observations remain, raw falls by about δ; E stalls. | About δ + ρ_max·W | Shape guaranteed (E3). The bound is **approximate and not proved**: "floor" is not defined precisely enough to prove it, and no numerical check of it has been run. |
 | Drift within ρ_max | Tracked by the window. | Never ahead (Corollary 1) | Proved, conditional (A3, A9) |
 | Forward provider step Δ | E lags an extra Δ until M post-step observations are in the window, then jumps. | Never ahead: Theorem 1 allows forward steps | Proved, conditional (A3, A9) |
 | One backward provider step Δ | E ahead by up to Δ, then stalls until π catches up. | ≤ Δ; ends within `W + (2Δ + ρ_max·W)/(1 − ρ_max)` | Proved, conditional (Theorem 3 a, b) |
@@ -355,11 +467,12 @@ offsets. A backward step also makes later event times `t` smaller than earlier o
 |---|---|
 | A live snapshot at server time s contains only revisions accepted by s (no future knowledge), whatever E does. | **Guaranteed** |
 | As known equals what the live view showed (R1), R2, and the audit's consistency checks (§3.4): they need E only to be deterministic, causal and monotone. | **Guaranteed** |
-| The live view is "about `lag + D` behind the provider's current time". | **Conditional** (A3, A9, no backward step); lag itself is not observable (§1.4.5). |
+| The live view is "about `lag + D` behind the provider's current time". | **Conditional**: A3, A9 at every earlier instant, and no backward step at any earlier time in any epoch (Theorem 4 d). A backward step that no current observation is exposed to can still leave E ahead (Theorem 4, counterexample). Lag itself is not observable (§1.4.5). |
 | An optimistic E shows the cursor beyond what has been received: cars age towards `delayed`, and more revisions count as late. It never shows a fact that was not received. | Consequence, stated |
 | A pessimistic E puts the view further behind; correctness is unaffected. | Consequence, stated |
 
-**Cost of M.** Lag is the M-th smallest delay in the window rather than the smallest; establishment, recovery
+**Cost of M.** raw's lag is about the M-th smallest delay in the window rather than the smallest (E's lag is at
+most that, Theorem 4 c); establishment, recovery
 after an outage or stall, and recognition of a genuine forward change each need M observations. M is chosen from
 measurement [D21].
 
